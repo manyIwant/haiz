@@ -91,8 +91,18 @@ export class SoftShadow {
     mq.addEventListener("change", again);
     this.stop = () => { mo.disconnect(); mq.removeEventListener("change", again); };
   }
+  private at = 0;
+  private pending = 0;
+  /** the shadow is a blur: during a morph it is redrawn at most every other frame (a 30 ms budget),
+   * and always once more when the shape comes to rest */
   draw(d: string) {
     this.d = d;
+    const now = performance.now();
+    if (now - this.at < 30) {
+      if (!this.pending) this.pending = window.setTimeout(() => { this.pending = 0; this.at = 0; this.draw(this.d); }, 34);
+      return;
+    }
+    this.at = now;
     if (MAT.has("legacy-shadow")) { this.el.style.visibility = "hidden"; this.last = ""; return; }
     const key = d + themeKey();
     if (key === this.last || !this.g) return;
@@ -124,5 +134,5 @@ export class SoftShadow {
     }
     g.restore();
   }
-  destroy() { this.stop(); this.el.remove(); }
+  destroy() { this.stop(); clearTimeout(this.pending); this.el.remove(); }
 }

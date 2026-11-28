@@ -1,0 +1,849 @@
+[
+ {
+  "tag": "me-fresh",
+  "raf": 0,
+  "rafBy": [],
+  "running": 0,
+  "byTarget": {},
+  "fx": [
+   {
+    "el": "div.hkb",
+    "area": 91440,
+    "vis": false,
+    "bf": "blur(22px) saturate(1.7)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "svg",
+    "area": 43920,
+    "vis": true,
+    "bf": "",
+    "f": "drop-shadow(rgba(27, 31, 28, 0.05) 0px 1px 1px) drop-shadow(rgba(27, 31, 28, 0.1",
+    "wc": ""
+   },
+   {
+    "el": "div.dock-glass",
+    "area": 43920,
+    "vis": true,
+    "bf": "blur(22px) saturate(1.7)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "button.dock-bay",
+    "area": 3596,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "button.dock-bay",
+    "area": 3596,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "button.dock-bay.has-badge",
+    "area": 3596,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "button.dock-bay.is-active",
+    "area": 3596,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "div.hkb-pop",
+    "area": 3120,
+    "vis": true,
+    "bf": "blur(12px) saturate(1.6)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "button.gtog.gtog--md",
+    "area": 2812,
+    "vis": false,
+    "bf": "blur(12px) saturate(1.6)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "div.dock-plate",
+    "area": 2592,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "div.seg-plate",
+    "area": 2240,
+    "vis": false,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "button.gtog.gtog--sm",
+    "area": 1740,
+    "vis": true,
+    "bf": "blur(12px) saturate(1.6)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "circle",
+    "area": 1284,
+    "vis": false,
+    "bf": "",
+    "f": "drop-shadow(color(srgb 1 0.658824 0.180392) 0px 0px 2.5px)",
+    "wc": ""
+   },
+   {
+    "el": "span.gtog-led",
+    "area": 1024,
+    "vis": false,
+    "bf": "",
+    "f": "",
+    "wc": "transform"
+   },
+   {
+    "el": "span.gtog-knob",
+    "area": 1024,
+    "vis": false,
+    "bf": "blur(2px) saturate(1.9) brightness(1.08)",
+    "f": "",
+    "wc": "transform"
+   },
+   {
+    "el": "circle",
+    "area": 784,
+    "vis": true,
+    "bf": "",
+    "f": "drop-shadow(color(srgb 1 0.658824 0.180392) 0px 0px 2.5px)",
+    "wc": ""
+   },
+   {
+    "el": "span.gtog-led",
+    "area": 625,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform"
+   },
+   {
+    "el": "span.gtog-knob",
+    "area": 625,
+    "vis": true,
+    "bf": "blur(2px) saturate(1.9) brightness(1.08)",
+    "f": "",
+    "wc": "transform"
+   },
+   {
+    "el": "span.sw-knob",
+    "area": 484,
+    "vis": false,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "span.sw-knob",
+    "area": 484,
+    "vis": false,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "span.sw-knob",
+    "area": 484,
+    "vis": false,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "span.sw-knob",
+    "area": 484,
+    "vis": false,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "div.dock-dot",
+    "area": 16,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   }
+  ],
+  "fxCount": 23,
+  "nodes": 430,
+  "route": "#/me",
+  "recalcPerS": 0,
+  "layoutPerS": 0,
+  "taskMsPerS": 0,
+  "scriptMsPerS": 0,
+  "layers": 4,
+  "drawingLayers": 2,
+  "layerAreaVP": 7.41
+ },
+ {
+  "tag": "me-after-tour",
+  "raf": 0,
+  "rafBy": [],
+  "running": 0,
+  "byTarget": {},
+  "fx": [
+   {
+    "el": "div.hkb",
+    "area": 91440,
+    "vis": false,
+    "bf": "blur(22px) saturate(1.7)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "svg",
+    "area": 43920,
+    "vis": true,
+    "bf": "",
+    "f": "drop-shadow(rgba(27, 31, 28, 0.05) 0px 1px 1px) drop-shadow(rgba(27, 31, 28, 0.1",
+    "wc": ""
+   },
+   {
+    "el": "div.dock-glass",
+    "area": 43920,
+    "vis": true,
+    "bf": "blur(22px) saturate(1.7)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "button.dock-bay.is-active.is-focus",
+    "area": 5336,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "div.dock-plate",
+    "area": 4032,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "button.dock-bay",
+    "area": 3510,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "button.dock-bay",
+    "area": 3396,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "div.hkb-pop",
+    "area": 3120,
+    "vis": true,
+    "bf": "blur(12px) saturate(1.6)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "button.dock-bay.has-badge",
+    "area": 2924,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "button.gtog.gtog--md",
+    "area": 2812,
+    "vis": false,
+    "bf": "blur(12px) saturate(1.6)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "div.seg-plate",
+    "area": 2240,
+    "vis": false,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "button.gtog.gtog--sm",
+    "area": 1740,
+    "vis": true,
+    "bf": "blur(12px) saturate(1.6)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "circle",
+    "area": 1284,
+    "vis": false,
+    "bf": "",
+    "f": "drop-shadow(color(srgb 1 0.658824 0.180392) 0px 0px 2.5px)",
+    "wc": ""
+   },
+   {
+    "el": "span.gtog-led",
+    "area": 1024,
+    "vis": false,
+    "bf": "",
+    "f": "",
+    "wc": "transform"
+   },
+   {
+    "el": "span.gtog-knob",
+    "area": 1024,
+    "vis": false,
+    "bf": "blur(2px) saturate(1.9) brightness(1.08)",
+    "f": "",
+    "wc": "transform"
+   },
+   {
+    "el": "circle",
+    "area": 784,
+    "vis": true,
+    "bf": "",
+    "f": "drop-shadow(color(srgb 1 0.658824 0.180392) 0px 0px 2.5px)",
+    "wc": ""
+   },
+   {
+    "el": "span.gtog-led",
+    "area": 625,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform"
+   },
+   {
+    "el": "span.gtog-knob",
+    "area": 625,
+    "vis": true,
+    "bf": "blur(2px) saturate(1.9) brightness(1.08)",
+    "f": "",
+    "wc": "transform"
+   },
+   {
+    "el": "span.sw-knob",
+    "area": 484,
+    "vis": false,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "span.sw-knob",
+    "area": 484,
+    "vis": false,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "span.sw-knob",
+    "area": 484,
+    "vis": false,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "span.sw-knob",
+    "area": 484,
+    "vis": false,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "div.dock-dot",
+    "area": 16,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   }
+  ],
+  "fxCount": 23,
+  "nodes": 430,
+  "route": "#/me",
+  "recalcPerS": 0,
+  "layoutPerS": 0,
+  "taskMsPerS": 0,
+  "scriptMsPerS": 0,
+  "layers": 4,
+  "drawingLayers": 2,
+  "layerAreaVP": 7.41
+ },
+ {
+  "tag": "today",
+  "raf": 0,
+  "rafBy": [],
+  "running": 0,
+  "byTarget": {},
+  "fx": [
+   {
+    "el": "svg",
+    "area": 201600,
+    "vis": true,
+    "bf": "",
+    "f": "drop-shadow(rgba(27, 31, 28, 0.05) 0px 1px 1px) drop-shadow(rgba(27, 31, 28, 0.1",
+    "wc": ""
+   },
+   {
+    "el": "div.dock-glass",
+    "area": 201600,
+    "vis": true,
+    "bf": "blur(22px) saturate(1.7)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "div.hkb",
+    "area": 91440,
+    "vis": false,
+    "bf": "blur(22px) saturate(1.7)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "li.task",
+    "area": 20495,
+    "vis": false,
+    "bf": "",
+    "f": "",
+    "wc": "transform"
+   },
+   {
+    "el": "li.task",
+    "area": 20495,
+    "vis": false,
+    "bf": "",
+    "f": "",
+    "wc": "transform"
+   },
+   {
+    "el": "li.task",
+    "area": 20495,
+    "vis": false,
+    "bf": "",
+    "f": "",
+    "wc": "transform"
+   },
+   {
+    "el": "li.task",
+    "area": 20495,
+    "vis": false,
+    "bf": "",
+    "f": "",
+    "wc": "transform"
+   },
+   {
+    "el": "li.task.is-done",
+    "area": 20495,
+    "vis": false,
+    "bf": "",
+    "f": "",
+    "wc": "transform"
+   },
+   {
+    "el": "button.dock-bay.is-active.is-focus",
+    "area": 6148,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "div.dock-plate",
+    "area": 4704,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "button.dock-bay",
+    "area": 3470,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "button.dock-bay.has-badge",
+    "area": 3302,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "div.hkb-pop",
+    "area": 3120,
+    "vis": true,
+    "bf": "blur(12px) saturate(1.6)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "button.dock-bay",
+    "area": 2876,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "button.gtog.gtog--sm",
+    "area": 1740,
+    "vis": true,
+    "bf": "blur(12px) saturate(1.6)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "circle",
+    "area": 784,
+    "vis": true,
+    "bf": "",
+    "f": "drop-shadow(color(srgb 1 0.658824 0.180392) 0px 0px 2.5px)",
+    "wc": ""
+   },
+   {
+    "el": "span.gtog-led",
+    "area": 625,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform"
+   },
+   {
+    "el": "span.gtog-knob",
+    "area": 625,
+    "vis": true,
+    "bf": "blur(2px) saturate(1.9) brightness(1.08)",
+    "f": "",
+    "wc": "transform"
+   },
+   {
+    "el": "div.dock-dot",
+    "area": 16,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   }
+  ],
+  "fxCount": 19,
+  "nodes": 450,
+  "route": "#/today",
+  "recalcPerS": 0,
+  "layoutPerS": 0,
+  "taskMsPerS": 0,
+  "scriptMsPerS": 0,
+  "layers": 4,
+  "drawingLayers": 2,
+  "layerAreaVP": 7.41
+ },
+ {
+  "tag": "study",
+  "raf": 0,
+  "rafBy": [],
+  "running": 0,
+  "byTarget": {},
+  "fx": [
+   {
+    "el": "div.hkb",
+    "area": 91440,
+    "vis": false,
+    "bf": "blur(22px) saturate(1.7)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "svg",
+    "area": 43920,
+    "vis": true,
+    "bf": "",
+    "f": "drop-shadow(rgba(27, 31, 28, 0.05) 0px 1px 1px) drop-shadow(rgba(27, 31, 28, 0.1",
+    "wc": ""
+   },
+   {
+    "el": "div.dock-glass",
+    "area": 43920,
+    "vis": true,
+    "bf": "blur(22px) saturate(1.7)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "button.dock-bay.is-active.is-focus",
+    "area": 6148,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "div.dock-plate",
+    "area": 4704,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "button.dock-bay",
+    "area": 3414,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "div.hkb-pop",
+    "area": 3120,
+    "vis": true,
+    "bf": "blur(12px) saturate(1.6)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "button.dock-bay",
+    "area": 2985,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "button.dock-bay.has-badge",
+    "area": 2985,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "button.gtog.gtog--sm",
+    "area": 1740,
+    "vis": true,
+    "bf": "blur(12px) saturate(1.6)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "circle",
+    "area": 784,
+    "vis": true,
+    "bf": "",
+    "f": "drop-shadow(color(srgb 1 0.658824 0.180392) 0px 0px 2.5px)",
+    "wc": ""
+   },
+   {
+    "el": "span.gtog-led",
+    "area": 625,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform"
+   },
+   {
+    "el": "span.gtog-knob",
+    "area": 625,
+    "vis": true,
+    "bf": "blur(2px) saturate(1.9) brightness(1.08)",
+    "f": "",
+    "wc": "transform"
+   },
+   {
+    "el": "div.dock-dot",
+    "area": 16,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   }
+  ],
+  "fxCount": 14,
+  "nodes": 399,
+  "route": "#/study",
+  "recalcPerS": 0,
+  "layoutPerS": 0,
+  "taskMsPerS": 0,
+  "scriptMsPerS": 0,
+  "layers": 4,
+  "drawingLayers": 2,
+  "layerAreaVP": 7.41
+ },
+ {
+  "tag": "campus",
+  "raf": 0,
+  "rafBy": [],
+  "running": 0,
+  "byTarget": {},
+  "fx": [
+   {
+    "el": "svg",
+    "area": 201600,
+    "vis": true,
+    "bf": "",
+    "f": "drop-shadow(rgba(27, 31, 28, 0.05) 0px 1px 1px) drop-shadow(rgba(27, 31, 28, 0.1",
+    "wc": ""
+   },
+   {
+    "el": "div.dock-glass",
+    "area": 201600,
+    "vis": true,
+    "bf": "blur(22px) saturate(1.7)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "div.hkb",
+    "area": 91440,
+    "vis": false,
+    "bf": "blur(22px) saturate(1.7)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "button.dock-bay.has-badge.is-active",
+    "area": 6148,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "div.dock-plate",
+    "area": 4704,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "button.dock-bay",
+    "area": 3414,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "div.hkb-pop",
+    "area": 3120,
+    "vis": true,
+    "bf": "blur(12px) saturate(1.6)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "button.dock-bay",
+    "area": 2985,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "button.dock-bay",
+    "area": 2985,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "div.seg-plate",
+    "area": 2592,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   },
+   {
+    "el": "button.gtog.gtog--sm",
+    "area": 1740,
+    "vis": true,
+    "bf": "blur(12px) saturate(1.6)",
+    "f": "",
+    "wc": ""
+   },
+   {
+    "el": "circle",
+    "area": 784,
+    "vis": true,
+    "bf": "",
+    "f": "drop-shadow(color(srgb 1 0.658824 0.180392) 0px 0px 2.5px)",
+    "wc": ""
+   },
+   {
+    "el": "span.gtog-led",
+    "area": 625,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform"
+   },
+   {
+    "el": "span.gtog-knob",
+    "area": 625,
+    "vis": true,
+    "bf": "blur(2px) saturate(1.9) brightness(1.08)",
+    "f": "",
+    "wc": "transform"
+   },
+   {
+    "el": "div.dock-dot",
+    "area": 16,
+    "vis": true,
+    "bf": "",
+    "f": "",
+    "wc": "transform, width"
+   }
+  ],
+  "fxCount": 15,
+  "nodes": 286,
+  "route": "#/campus",
+  "recalcPerS": 0,
+  "layoutPerS": 0,
+  "taskMsPerS": 0,
+  "scriptMsPerS": 0,
+  "layers": 4,
+  "drawingLayers": 2,
+  "layerAreaVP": 7.41
+ }
+]
