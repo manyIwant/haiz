@@ -1,0 +1,54 @@
+{
+  "env": "Playwright Chromium, SwiftShader GL (compositing and raster on CPU, so their cost is measurable), 360x800 @3, CPU 4x throttle. busy = ms of thread work per wall-clock second (lower is better), mean of 2 runs x 3 repetitions.",
+  "scenarios": {
+    "dockscrub": {
+      "2109": {
+        "fps": 56.1,
+        "p95": 33.3,
+        "raster": 1586.8,
+        "compositor_viz": 353.5,
+        "main": 457.2
+      },
+      "2110": {
+        "fps": 57.5,
+        "p95": 16.8,
+        "raster": 315.3,
+        "compositor_viz": 242.1,
+        "main": 565.7
+      }
+    },
+    "drawer": {
+      "2109": {
+        "fps": 49.7,
+        "p95": 33.4,
+        "raster": 1869.2,
+        "compositor_viz": 403.1,
+        "main": 667.2
+      },
+      "2110": {
+        "fps": 51,
+        "p95": 33.4,
+        "raster": 309.5,
+        "compositor_viz": 241.6,
+        "main": 773.2
+      }
+    },
+    "idle": {
+      "2109": {
+        "fps": 60,
+        "p95": 16.8,
+        "raster": 0,
+        "compositor_viz": 41.8,
+        "main": 57.8
+      },
+      "2110": {
+        "fps": 60,
+        "p95": 16.8,
+        "raster": 0.2,
+        "compositor_viz": 33.6,
+        "main": 78.8
+      }
+    }
+  },
+  "note": "2110 main-thread time is ~100 ms/s higher in the dock scrub here because the low-res shadow is a 2D canvas, which headless Chromium draws on the CPU; Android WebView draws canvases of this size on the GPU. Raster and compositor time are what the phone's GPU pays."
+}
