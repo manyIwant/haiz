@@ -95,7 +95,8 @@ jobs:
           "$BT/aapt2" dump badging out/HAIZ-Android.apk | head -3 | tee out/badging.txt
           grep -q "package: name='$HAIZ_PACKAGE' versionCode='${HAIZ_VERSION_CODE}' versionName='${HAIZ_VERSION_NAME}'" out/badging.txt
           "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest print out/HAIZ-Android.apk > out/manifest.xml
-          python3 native/scripts/check-update-provider.py out/manifest.xml
+          "$BT/aapt2" dump resources out/HAIZ-Android.apk > "$RUNNER_TEMP/haiz-resources.txt"
+          python3 native/scripts/check-update-provider.py out/manifest.xml "$RUNNER_TEMP/haiz-resources.txt"
           if [[ -f "$HOME/.config/haiz-android/signing.properties" ]]; then
             "$BT/apksigner" verify --verbose --print-certs out/HAIZ-Android.apk | tee out/signature.txt
             actual=$(awk '/certificate SHA-256 digest:/{print tolower($NF); exit}' out/signature.txt)
@@ -108,6 +109,24 @@ jobs:
           fi
           (cd out && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt)
           rm -f "$HOME/.config/haiz-android/signing.properties" "$RUNNER_TEMP/haiz-release.jks"
+      - name: Android 13 updater provider runtime regression
+        if: startsWith(github.ref, 'refs/tags/haiz-native-v') || inputs.publish == true
+        working-directory: native/android
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
+          IMAGE="system-images;android-33;google_apis;x86_64"
+          "$SDK/sdkmanager" --install "$IMAGE"
+          echo no | "$SDK/avdmanager" create avd --force --name haiz-provider-test --package "$IMAGE"
+          if [[ -e /dev/kvm ]]; then sudo chmod a+rw /dev/kvm; fi
+          "$ANDROID_HOME/emulator/emulator" -avd haiz-provider-test -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/haiz-emulator.log" 2>&1 &
+          EMU_PID=$!
+          trap 'kill "$EMU_PID" 2>/dev/null || true' EXIT
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          timeout 300 bash -c 'adb wait-for-device; until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == "1" ]]; do sleep 3; done'
+          adb shell input keyevent 82
+          ./gradlew --no-daemon connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=space.haiz.app.preview.HaizUpdateFileProviderTest
       - uses: actions/upload-artifact@v4
         with:
           name: haiz-android-${{ steps.v.outputs.name }}-${{ github.run_number }}

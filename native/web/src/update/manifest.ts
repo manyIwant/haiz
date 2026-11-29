@@ -50,6 +50,7 @@ export const ERROR_LABEL: Record<string, string> = {
   SIGNATURE_MISMATCH: "签名校验失败",
   NO_VERIFIED_APK: "没有已校验的安装包",
   BUSY: "正在下载",
+  UPDATE_PROVIDER_CONFIGURATION: "更新安装文件共享配置异常",
   IO: "存储异常",
 };
 
