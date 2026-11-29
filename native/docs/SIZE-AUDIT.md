@@ -34,7 +34,7 @@ Measured on the signed 004 experimental APK in CI: **139.0 MB** compressed (`lib
 |---|---|---:|---|
 | `ocr` · 本机文字识别 | PP-OCRv4 det (4.7 MB), rec (10.9 MB), keys | 15.6 MB | Real, with sha256 pinned in the manifest |
 | `lite` · 本机抽取 | UIE-nano INT8 | 17.1 MB | Measured, but adds no gain over Core (see the model report), so not offered by default |
-| `deep` · 本机语言模型 | Qwen3-0.6B MNN | ≈ 480 MB | Listed as unavailable: it needs the MNN runtime in the APK, and it is too slow and too inaccurate today |
+| `deep` · 本机语言模型 | Qwen3-0.6B MNN | ≈ 415 MB | Listed as unavailable: it needs the MNN runtime in the APK, and it is too slow and too inaccurate today |
 
 Every pack:
 
@@ -50,7 +50,7 @@ Downloads are allowed only from github.com, the GitHub release asset hosts and h
 
 ## 4. Recommendations (not done, they need your decision)
 
-1. **Move the 3D campus (`painting/twin`, 82 MB) into a pack.** The APK would drop to about 54 MB with ONNX Runtime included. The cost is that the 3D campus needs a one-time download, over GitHub, from the phone's own network. Until then it would show the existing 2D painting. This is the only change that matters at this scale, and it changes what a fresh install looks like, so I did not do it without asking.
+1. **Move the 3D campus (`painting/twin`, 82 MB) into a pack.** The APK would drop to about 57 MB with ONNX Runtime included. The cost is that the 3D campus needs a one-time download, over GitHub, from the phone's own network. Until then it would show the existing 2D painting. This is the only change that matters at this scale, and it changes what a fresh install looks like, so I did not do it without asking.
 2. Remove the duplicated `architecture.glb`: 3.5 MB, safe, but it touches the 榄仁 page's asset paths.
 3. Re-encode the twin textures. Lossless WebP saves only about 15 %. KTX2/Basis would save more but needs a loader change in the 3D page.
 4. Leave the ONNX Runtime **WebAssembly** file (`ort-wasm-simd-threaded.wasm`, 3.1 MB compressed) out of the APK. Android always uses the native runtime, so the file only matters for the browser preview. This is safe; it needs one line in the assemble step.

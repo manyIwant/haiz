@@ -36,7 +36,18 @@ D's time accuracy is 0 because every date it produced was wrong. The validator r
 
 ### MNN (Qwen3-0.6B and MNN-Pocket-0.3B)
 
-PENDING_MNN
+Both models ran under pymnn 3.6.2 on a 4-core x86 CI runner, CPU only, 4 threads, over 168 prompts: the test split plus the change cases.
+
+| Model | Weights | Wall time / message | Peak RSS | Valid JSON | Precision / recall (alone, validated) |
+|---|---:|---:|---:|---:|---|
+| MNN-Pocket-0.3B | 171 MB | ≈ 1.1 s | 341 MB | 98.8 % | **0 / 0** |
+| Qwen3-0.6B (MNN int4) | 414 MB | ≈ 8.3 s | 886 MB | 0 % | not scorable |
+
+- **Pocket-0.3B** produced well-formed JSON, but almost always the empty answer `{"items":[],"changes":[]}`. When it did write an item, it copied the schema text: kind `"homework|exam|event|deadline|bring|notice"`, plus an invented place "校园". The validator rejected all of it, so it found nothing.
+- **Qwen3-0.6B MNN** produced a run of "!" for every prompt until the 320-token limit. That is a numerical failure of this runtime/config on x86 (the official config sets `precision: low`), not a wrong answer. It needs a re-run with normal precision, or on the phone's ARM backend, before it says anything about the model. The same model through ONNX Runtime (group D above) did produce answers, and they were worse than Core.
+- Hybrid group E with either model scored exactly as Core alone (P 91.5 / R 90.2 on test), because Core's answer stood whenever the model added nothing valid.
+
+Conclusion: neither MNN model is ready to ship as the Deep pack. The 0.3B model is fast enough for a phone, but it does not understand the task without fine-tuning.
 
 ## What this means
 
