@@ -21,7 +21,7 @@ async function ortWeb() {
   return (webOrt ??= import("onnxruntime-web/wasm").then((m: any) => {
     const ort = m.default ?? m;
     ort.env.wasm.wasmPaths = new URL("ort/", document.baseURI).href;
-    ort.env.wasm.numThreads = Math.min(2, (navigator.hardwareConcurrency || 2));
+    ort.env.wasm.numThreads = (globalThis as any).crossOriginIsolated ? Math.min(2, navigator.hardwareConcurrency || 2) : 1;
     return ort;
   }));
 }

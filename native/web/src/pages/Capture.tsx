@@ -220,7 +220,7 @@ function AskTerm({ term, hint }: { term: string; hint: string }) {
         else setState((s) => ({ lexicon: [...s.lexicon.filter((e) => e.term !== term), { term, kind: isTime ? "time" : /地方|哪里/.test(hint) ? "place" : "thing", value: v.trim(), by: "mine" }] }));
         toast(`记住了：${term} = ${v.trim()}`);
       }}>记住</button>
-      <button type="button" className="link" onClick={() => go("me/lexicon")}>词典</button>
+      <button type="button" className="link" onClick={() => go("intel")}>词典</button>
     </div>
   );
 }

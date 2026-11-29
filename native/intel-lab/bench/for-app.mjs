@@ -1,0 +1,14 @@
+/** Collect bench results (results/*.json, local and CI) into the small summary the in-app Intelligence Lab shows. */
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+const pick = (s) => s && Object.fromEntries(Object.entries(s).filter(([k]) => !["detail", "misses"].includes(k)));
+const rows = [];
+for (const f of readdirSync("results").filter((f) => f.endsWith(".json")).sort()) {
+  const r = JSON.parse(readFileSync("results/" + f, "utf8"));
+  for (const g of r.groups ?? []) rows.push({ file: f, at: r.at, env: r.environment?.label ?? r.environment ?? "?", group: g.group, test: pick(g.test), dev: pick(g.dev), latencyMs: g.latencyMs, rssPeakMB: g.rssPeakMB, rssDeltaMB: g.rssDeltaMB, failures: g.failures, structuredOutput: g.structuredOutput, model: g.model ?? null });
+}
+// newest result per (group, env) wins
+const seen = new Map();
+for (const r of rows) seen.set(r.group + "|" + JSON.stringify(r.env), r);
+const out = { generatedAt: new Date().toISOString(), samples: { total: 330, dev: 165, test: 165 }, rows: [...seen.values()] };
+writeFileSync("../web/src/intel/lab-results.json", JSON.stringify(out, null, 1));
+console.log("rows", out.rows.length, out.rows.map((r) => r.group));

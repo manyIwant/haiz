@@ -8,6 +8,11 @@ import { WEEK } from "../data/demo";
 import { defaultSchedule, mergeLexicon } from "../intel/lexicon";
 import { understand as engineUnderstand, getProviders } from "../intel/engine";
 import type { Context, KnownEvent, Understanding } from "../intel/types";
+import "./lite";
+import { refresh as refreshPacks } from "./assets";
+
+// what is installed decides which tiers exist; checked once at start (and after every install)
+if (typeof caches !== "undefined" || typeof (globalThis as any).Capacitor !== "undefined") void refreshPacks().catch(() => {});
 
 export function contextNow(o: { group?: string; sender?: string; now?: Date } = {}): Context {
   const s = getState();

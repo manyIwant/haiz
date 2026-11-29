@@ -76,3 +76,18 @@
 .it-hist time { font-variant-numeric: tabular-nums; }
 .it-hist b { color: var(--ink-2); font-weight: 600; }
 .it-hist span { color: var(--ink-2); }
+
+/* 智能与资源 */
+.intel > .seg, .intel > [role="tablist"] { margin: 4px 0 8px; }
+.dict { gap: 0; }
+.dict-row { display: grid; grid-template-columns: 6em 1fr auto auto; gap: 10px; align-items: baseline; padding: 9px 2px; border-bottom: 0.5px solid var(--line-2); font-size: 13.5px; }
+.dict-row b { font-weight: 600; }
+.dict-row small { font-size: 11px; color: var(--ink-3); }
+.bench-wrap { overflow-x: auto; margin: 6px -4px; padding: 0 4px; }
+.bench { border-collapse: collapse; font-size: 12.5px; min-width: 640px; font-variant-numeric: tabular-nums; }
+.bench th, .bench td { padding: 7px 8px; text-align: right; border-bottom: 0.5px solid var(--line-2); white-space: nowrap; }
+.bench thead th { color: var(--ink-3); font-weight: 500; }
+.bench tbody th { text-align: left; font-weight: 600; white-space: normal; min-width: 9em; }
+.ib-diag-dl { display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; margin: 10px 0 14px; font-size: 13px; }
+.ib-diag-dl dt { color: var(--ink-3); white-space: nowrap; }
+.ib-diag-dl dd { margin: 0; color: var(--ink); line-height: 1.5; }
