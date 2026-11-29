@@ -34,11 +34,6 @@ jobs:
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    env:
-      KEYSTORE_BASE64: ${{ secrets.HAIZ_ANDROID_KEYSTORE_BASE64 }}
-      KEYSTORE_PASSWORD: ${{ secrets.HAIZ_ANDROID_STORE_PASSWORD }}
-      KEY_ALIAS: ${{ secrets.HAIZ_ANDROID_KEY_ALIAS }}
-      KEY_PASSWORD: ${{ secrets.HAIZ_ANDROID_KEY_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
         with: { lfs: false }
@@ -70,10 +65,15 @@ jobs:
           node scripts/prepare-www.mjs
           npx cap sync android
       - name: Restore the original HAIZ signing key (runner only)
-        if: env.KEYSTORE_BASE64 != ''
+        env:
+          KEYSTORE_BASE64: ${{ secrets.HAIZ_ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.HAIZ_ANDROID_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.HAIZ_ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.HAIZ_ANDROID_KEY_PASSWORD }}
         shell: bash
         run: |
           set -euo pipefail
+          if [[ -z "$KEYSTORE_BASE64" ]]; then echo "Signing key unavailable"; exit 0; fi
           mkdir -p "$HOME/.config/haiz-android"
           printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/haiz-release.jks"
           chmod 600 "$RUNNER_TEMP/haiz-release.jks"
@@ -109,24 +109,42 @@ jobs:
           fi
           (cd out && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt)
           rm -f "$HOME/.config/haiz-android/signing.properties" "$RUNNER_TEMP/haiz-release.jks"
-      - name: Android 13 updater provider runtime regression
+      - name: Enable KVM for Android 13 runtime regression
         if: startsWith(github.ref, 'refs/tags/haiz-native-v') || inputs.publish == true
-        working-directory: native/android
         shell: bash
         run: |
           set -euo pipefail
-          SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
-          IMAGE="system-images;android-33;google_apis;x86_64"
-          "$SDK/sdkmanager" --install "$IMAGE"
-          echo no | "$SDK/avdmanager" create avd --force --name haiz-provider-test --package "$IMAGE"
-          if [[ -e /dev/kvm ]]; then sudo chmod a+rw /dev/kvm; fi
-          "$ANDROID_HOME/emulator/emulator" -avd haiz-provider-test -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/haiz-emulator.log" 2>&1 &
-          EMU_PID=$!
-          trap 'kill "$EMU_PID" 2>/dev/null || true' EXIT
-          export PATH="$ANDROID_HOME/platform-tools:$PATH"
-          timeout 300 bash -c 'adb wait-for-device; until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == "1" ]]; do sleep 3; done'
-          adb shell input keyevent 82
-          ./gradlew --no-daemon :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=space.haiz.app.preview.HaizUpdateFileProviderTest
+          test -c /dev/kvm
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo chmod a+rw /dev/kvm
+          df -h
+          "$ANDROID_HOME/emulator/emulator" -accel-check
+      - name: Android 13 updater provider runtime regression
+        if: startsWith(github.ref, 'refs/tags/haiz-native-v') || inputs.publish == true
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 33
+          target: default
+          arch: x86_64
+          cores: 2
+          ram-size: 2048M
+          disk-size: 2048M
+          emulator-boot-timeout: 600
+          disable-linux-hw-accel: false
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none
+          working-directory: native/android
+          script: ./gradlew --no-daemon :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=space.haiz.app.preview.HaizUpdateFileProviderTest
+      - name: Retain Android regression reports on failure
+        if: failure() && (startsWith(github.ref, 'refs/tags/haiz-native-v') || inputs.publish == true)
+        uses: actions/upload-artifact@v4
+        with:
+          name: haiz-provider-regression-diagnostics
+          path: |
+            native/android/app/build/reports/androidTests/
+            native/android/app/build/outputs/androidTest-results/
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
           name: haiz-android-${{ steps.v.outputs.name }}-${{ github.run_number }}
