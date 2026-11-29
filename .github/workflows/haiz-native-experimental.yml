@@ -134,18 +134,18 @@ jobs:
           set -euo pipefail
           curl -fsSL -o baseline.apk "$STABLE_BASELINE_APK"
           echo "$STABLE_BASELINE_SHA256  baseline.apk" | sha256sum -c -
-      - name: Upgrade regression · stable 2111 installed, then this build installed over it (Android 13)
+      - name: Upgrade regression · stable 2111 installed, then this build installed over it (Android 11, ARM translation)
         if: steps.apk.outputs.signed == 'true'
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
         with:
-          api-level: 33
+          api-level: 30
           target: google_apis
           arch: x86_64
           cores: 2
           ram-size: 3072M
           disk-size: 4096M
           emulator-boot-timeout: 900
-          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu guest -camera-back none -camera-front none
           script: bash native/scripts/upgrade-regression.sh baseline.apk out/HAIZ-Android.apk
       - uses: actions/upload-artifact@v4
         if: always()

@@ -27,6 +27,7 @@ export function Me({ phone }: { phone: boolean }) {
   const role = useStore((s) => s.role);
   const compact = useStore((s) => s.railCompact);
   const tasks = useStore((s) => s.tasks);
+  const items = useStore((s) => s.items);
   const keyboard = useStore((s) => s.keyboard);
   const perf = useStore((s) => s.perfPanel);
   const [ver, setVer] = useState<string>(__APP_VERSION__);
@@ -42,7 +43,7 @@ export function Me({ phone }: { phone: boolean }) {
         <SemesterArc week={wk} />
         <div className="me-nums">
           <button type="button" className="me-num" onClick={(e) => go("growth", e.currentTarget)}>
-            <span className="t-num">{GROWTH.streak}</span><small>连续专注天数</small>
+            <span className="t-num">{items.filter((i) => i.status === "done" || i.status === "archived").length}</span><small>做完的事项</small>
           </button>
           <button type="button" className="me-num" onClick={(e) => go("today", e.currentTarget)}>
             <span className="t-num">{tasks.filter((t) => !t.done).length}</span><small>未完成待办</small>

@@ -1,8 +1,31 @@
 # HAIZ Native 004 · Performance report
 
-## What is missing
+## vivo S10 report (`haiz-perf-2026-11-29-01-40-15.json`, Native 003.1)
 
-The vivo S10 report named in the brief (`haiz-perf-2026-11-29-01-40-15.json`) was not attached to the request, and I have no phone. Every number below comes from a desktop CPU, a GitHub CI runner or a headless browser, and is labelled with where it came from. None of them is a phone measurement. Once the report is uploaded, or the 004 test APK runs on the S10, the in-app 诊断 tab (我 → 本机智能 → 诊断) exports the same fields as JSON (load time, run time, PSS before and after, available memory, thermal status) so the two can be compared directly.
+- **Device:** vivo V2121A, Android 13, 90 Hz, 360 × 800 CSS px at DPR 3, WebView 157.
+- **Memory at the time:** 1659 MB of 7516 MB available, app PSS 359 MB, thermal normal.
+- **Run:** 28 s across #/me, #/today, #/study and #/campus, 1641 frames.
+- **Overall:** 20.8 % of frames dropped. Only **one** long JS task (50 ms) in the whole run.
+
+| Where | What the frames show |
+|---|---|
+| #/me, 40:05–40:14, no route change, no 3D, no material experiment on | Page fps 13–30. Native frame total p50 113–238 ms, max 599 ms. RenderThread p95 up to 311 ms. GPU p95 under 13 ms (mostly under 5) |
+| #/today and #/campus, route changes | fps 50–79, RenderThread p95 25–45 ms |
+| #/me, quiet seconds (39:58, 40:04) | fps 89–90, RenderThread p95 ≈ 15 ms |
+
+**Reading.** The main thread is not the bottleneck: no long tasks, and the DOM node count is flat. Neither is the GPU. The time goes into the **WebView's RenderThread**. On Android WebView, Chromium's compositor draw and GPU raster run inside the app's RenderThread, so this means raster and compositing work: blur passes, large shadowed layers, layer re-uploads. This work is done at DPR 3, which is 9 × the pixels of a CSS px. It spikes on #/me in seconds without navigation, which points at something on that page being re-rastered while scrolling.
+
+On #/me, these elements carry a backdrop blur (measured in Chromium at the same viewport):
+
+- the large theme switch (12 px blur, with a 2 px blur on its knob);
+- the dock (22 px blur);
+- an always-mounted, hidden keyboard sheet (22 px blur; `visibility: hidden`).
+
+A desktop Chromium run with the same viewport shows no difference with or without them, so the cost is specific to the phone's WebView and cannot be settled from here.
+
+**Next measurement (no code needed).** In the 004 build, record 30 s of scrolling #/me twice: once as is, once with 性能面板 → 实验 → 关闭底栏背景模糊 on. If RenderThread p95 drops, the glass is the cause, and the fix is to swap the blur for a flat glaze while the page scrolls. If it does not drop, the next suspects are the shadowed cards and the semester-arc SVG. I did not change rendering on a guess.
+
+**Changed in 004 from this report's page:** the "连续专注天数" streak number on #/me is gone (the brief forbids streaks). It now counts items done.
 
 ## Measured
 

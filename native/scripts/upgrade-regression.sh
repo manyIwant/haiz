@@ -32,7 +32,7 @@ sleep 20
 log "abi: $(adb shell getprop ro.product.cpu.abilist | tr -d '\r')"
 adb uninstall "$PKG" >/dev/null 2>&1 || true
 install_apk "$OLD" "" || { log "FAIL: baseline install failed"; exit 1; }
-launch() { adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep "$1"; }
+launch() { adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true; sleep "$1"; wait_ready; }
 launch 25
 adb shell pidof "$PKG" >/dev/null || { log "FAIL: baseline did not start"; exit 1; }
 adb exec-out screencap -p > upgrade-before.png || true

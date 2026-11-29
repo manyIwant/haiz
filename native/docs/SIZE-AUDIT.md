@@ -26,7 +26,7 @@ The 3D campus is 70 % of the download. Everything else together is about 35 MB.
 | Java plugins, web code | < 0.5 MB | |
 | **Models** | **0 MB** | No model ships in the APK. OCR (15.6 MB) and Lite (17.1 MB) are optional packs |
 
-So the 004 test APK is about 136 MB (CI artifact 138.5 MB zipped). `useLegacyPackaging true` keeps the `.so` files compressed in the APK. That makes the download smaller, at the cost of extracting them on install.
+Measured on the signed 004 experimental APK in CI: **139.0 MB** compressed (`lib/arm64-v8a` 9.5 MB, `lib/armeabi-v7a` 8.6 MB; everything else matches 2111 entry for entry). `useLegacyPackaging true` keeps the `.so` files compressed in the APK. That makes the download smaller, at the cost of extracting them on install.
 
 ## 3. Resource packs (`services/assets.ts`)
 
@@ -53,4 +53,5 @@ Downloads are allowed only from github.com, the GitHub release asset hosts and h
 1. **Move the 3D campus (`painting/twin`, 82 MB) into a pack.** The APK would drop to about 54 MB with ONNX Runtime included. The cost is that the 3D campus needs a one-time download, over GitHub, from the phone's own network. Until then it would show the existing 2D painting. This is the only change that matters at this scale, and it changes what a fresh install looks like, so I did not do it without asking.
 2. Remove the duplicated `architecture.glb`: 3.5 MB, safe, but it touches the 榄仁 page's asset paths.
 3. Re-encode the twin textures. Lossless WebP saves only about 15 %. KTX2/Basis would save more but needs a loader change in the 3D page.
-4. Drop armeabi-v7a: saves 8.6 MB, but 32-bit-only phones could no longer install the app. Not recommended for a school audience with older phones.
+4. Leave the ONNX Runtime **WebAssembly** file (`ort-wasm-simd-threaded.wasm`, 3.1 MB compressed) out of the APK. Android always uses the native runtime, so the file only matters for the browser preview. This is safe; it needs one line in the assemble step.
+5. Drop armeabi-v7a: saves 8.6 MB, but 32-bit-only phones could no longer install the app. Not recommended for a school audience with older phones.
