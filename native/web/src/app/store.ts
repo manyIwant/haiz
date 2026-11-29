@@ -52,6 +52,8 @@ export type State = {
   rawsPending: number;
   lexicon: LexiconEntry[];
   /** Native 004 · classes this identity joined or created on the mock class server */
+  /** bumps when the identity's timetable is replaced (imports), so pages re-read WEEK */
+  weekRev: number;
   classes: { classId: string; role: "student" | "teacher"; joinedAt: number; seen: Record<string, number> }[];
   profile: Profile;
   /** device-level: may Lite / Deep run when installed */
@@ -91,6 +93,7 @@ let state: State = {
   rawsPending: 0,
   lexicon: [],
   classes: [],
+  weekRev: 0,
   profile: DEFAULT_PROFILE,
   intelPrefs: pref("intelPrefs", { lite: true, deep: false }),
 };

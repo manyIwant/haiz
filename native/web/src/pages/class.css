@@ -31,3 +31,10 @@
 .klass-board li em { font-style: normal; font-size: .6em; padding: 3px 10px; border-radius: 8px; background: var(--plate-2); align-self: center; }
 .klass-board li small { grid-column: 2; font-size: .62em; color: var(--ink-3); }
 .klass-board footer { font-size: 12px; color: var(--ink-3); }
+.sched-imp { margin-top: 14px; }
+.imp-prev { display: grid; gap: 6px; margin-top: 8px; }
+.imp-grid { display: grid; grid-template-columns: 2em repeat(5, minmax(0, 1fr)); gap: 3px; font-size: 12px; }
+.imp-grid b { font-weight: 600; color: var(--ink-3); text-align: center; }
+.imp-grid small { color: var(--ink-3); text-align: center; }
+.imp-grid span { padding: 4px 2px; border-radius: 6px; background: var(--plate); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.imp-grid span.is-empty { background: transparent; color: var(--ink-4, var(--ink-3)); }
