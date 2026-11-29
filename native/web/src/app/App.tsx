@@ -26,7 +26,7 @@ import { PhoneRail } from "../ui/PhoneRail";
 const Rings = lazy(() => import("../pages/Rings"));
 const Tree = lazy(() => import("../pages/Tree"));
 const Wander = lazy(() => import("../pages/Wander"));
-const Inbox = lazy(() => import("../pages/Inbox").then((m) => ({ default: m.Inbox })));
+const Capture = lazy(() => import("../pages/Capture").then((m) => ({ default: m.Capture })));
 
 const PARENT: Record<string, string> = { today: "today", schedule: "today", focus: "today", growth: "me", study: "study", campus: "campus", rings: "campus", tree: "campus", wander: "campus", me: "me", teacher: "me", inbox: "today" };
 
@@ -107,7 +107,7 @@ function PageHost({ route, phone }: { route: string; phone: boolean }) {
       case "wander": return <Wander phone={phone} />;
       case "me": return <Me phone={phone} />;
       case "teacher": return <Teacher phone={phone} />;
-      case "inbox": return <Inbox phone={phone} />;
+      case "inbox": return <Capture phone={phone} />;
     }
     return <Today phone={phone} />;
   })();

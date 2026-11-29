@@ -48,9 +48,11 @@ function Composer() {
   const [t, setT] = useState("");
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
+  const [img, setImg] = useState<RawMessage["image"]>();
   const file = useRef<HTMLInputElement>(null);
   const send = async (text: string, source: "paste" | "ocr", image?: RawMessage["image"]) => {
     const r = await ingest({ source, group: source === "paste" ? "" : "图片", text, image });
+    setImg(undefined);
     setMsg(!r ? "这条和已经收到的消息重复了。" : r.result?.irrelevant ? `没有找到需要做的事（${r.result.irrelevantWhy}）。` : `读出 ${r.result!.items.length} 个事项${r.result!.changes.length ? `、${r.result!.changes.length} 处变更` : ""}，见下方。`);
   };
   const pick = async (f: File) => {
@@ -59,6 +61,7 @@ function Composer() {
       const r = await recognizeImage(f);
       if (!r.text.trim()) { setMsg(`没有识别到文字（${r.engine}）。`); return; }
       setT(r.text);
+      setImg({ name: (f as File).name || "图片", dataUrl: r.thumb, engine: r.engine, confidence: r.lines?.length ? r.lines.reduce((a, l) => a + l.conf, 0) / r.lines.length : undefined });
       setMsg(`已用 ${r.engine} 识别（${Math.round(r.ms)} ms）。请核对文字后点「识别」。原图只保存在本机。`);
     } catch (e) { setMsg((e as Error).message); }
     finally { setBusy(false); }
@@ -71,7 +74,7 @@ function Composer() {
         <span className="cap-btns">
           <input ref={file} type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) void pick(f); e.target.value = ""; }} />
           <button type="button" className="ib-pill" disabled={busy} onClick={() => file.current?.click()} title={ocrStatus().note}>图片</button>
-          <button type="button" className="ib-pill ib-pill--pri" disabled={!t.trim() || busy} onClick={() => { const x = t.trim(); setT(""); void send(x, msg.startsWith("已用") ? "ocr" : "paste"); }}>识别</button>
+          <button type="button" className="ib-pill ib-pill--pri" disabled={!t.trim() || busy} onClick={() => { const x = t.trim(); setT(""); void send(x, img ? "ocr" : "paste", img); }}>识别</button>
         </span>
       </div>
     </div>
@@ -109,7 +112,7 @@ function RawCard({ raw, n }: { raw: RawMessage; n: number }) {
         <time>{ago(raw.receivedAt)}</time>
       </div>
       <Marked raw={raw} />
-      {raw.image && <small className="cap-img">图片识别（{raw.image.engine}）· 原图仅存本机</small>}
+      {raw.image && <figure className="cap-img">{raw.image.dataUrl && <img src={raw.image.dataUrl} alt="原图" loading="lazy" />}<figcaption>由这张图识别（{raw.image.engine}{raw.image.confidence ? `，平均置信 ${Math.round(raw.image.confidence * 100)}%` : ""}）· 原图只存在本机</figcaption></figure>}
       {r?.irrelevant && <p className="ib-empty">没有需要做的事：{r.irrelevantWhy}</p>}
       {r?.unresolved.map((u) => <AskTerm key={u.term} term={u.term} hint={u.hint} />)}
       {r?.items.map((c) => <CandidateRow key={c.id} raw={raw} c={c} />)}

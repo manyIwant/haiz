@@ -14,10 +14,13 @@ export function toTask(i: CampusItem, now = new Date()): Task {
   return { id: i.id, title: i.title, subject: i.subject ?? (i.kind === "event" ? "活动" : "日常"), due: i.when?.start ? fmtTime(i.when, now) : "时间待确认", note: [i.why, ...i.requirements].filter(Boolean).join("\n"), done: i.status === "done", urgent: !!i.when?.start && ts(i) - now.getTime() < 864e5 && ts(i) > now.getTime(), mine: i.sources.length === 0 };
 }
 export function toEvent(i: CampusItem, now = new Date()): Event | null {
-  if (!i.when?.start || !["event", "exam", "notice"].includes(i.kind)) return null;
+  if (!i.when?.start) return null;
+  // a dated deadline also marks the calendar (as 「截止」), so the week view shows the load
+  const due = !["event", "exam", "notice"].includes(i.kind);
+  if (due && !(i.when.deadline && (i.when.precision === "minute" || i.when.precision === "part"))) return null;
   const d = new Date(i.when.start);
   const day = Math.round((day0(d).getTime() - day0(now).getTime()) / 864e5);
-  return { id: i.id, day, date: i.when.start.slice(0, 10), time: i.when.precision === "minute" || i.when.precision === "part" ? i.when.start.slice(11, 16) : "全天", title: i.title, place: i.place ?? "", kind: i.kind === "exam" ? "exam" : i.sources.some((s) => s.source === "class") ? "school" : i.sources.length ? "school" : "me" };
+  return { id: i.id, day, date: i.when.start.slice(0, 10), time: i.when.precision === "minute" || i.when.precision === "part" ? i.when.start.slice(11, 16) : "全天", title: due ? `截止 · ${i.title}` : i.title, place: i.place ?? "", kind: i.kind === "exam" ? "exam" : i.sources.some((s) => s.source === "class") ? "school" : i.sources.length ? "school" : "me" };
 }
 export function projectTasks(items: CampusItem[], now = new Date()): Task[] {
   return items.filter((i) => TODO_KINDS.has(i.kind) && (i.status === "active" || i.status === "done") && i.appliesToMe !== false).sort((a, b) => ts(a) - ts(b)).map((i) => toTask(i, now));

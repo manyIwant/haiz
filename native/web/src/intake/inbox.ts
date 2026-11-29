@@ -62,17 +62,17 @@ export function resetWebDiag() { try { localStorage.removeItem(WEB_DIAG); } catc
 export async function importEntries(entries: { id?: string; source: string; group: string; text: string; at: number }[], count = false): Promise<number> {
   if (!getState().identity) return 0;
   const { ingest } = await import("../services/capture");
-  let added = 0, notTask = 0, duplicate = 0;
+  let added = 0, notTask = 0, duplicate = 0, merged = 0;
   for (const e of [...entries].sort((a, b) => a.at - b.at)) {
     const src = (["wechat", "qq", "tim", "dingtalk", "chaoxing", "share", "paste"].includes(e.source) ? e.source : "share") as SourceKey;
     const split = src === "share" || src === "paste" ? { sender: "", body: e.text.trim() } : splitNotification(e.text);
-    const before = getState().raws.length;
+    const twin = getState().raws.find((x) => similarText(x.text, split.body));
     const r = await ingest({ source: src, group: e.group, sender: split.sender, text: split.body, at: e.at });
     if (r && !r.result?.irrelevant) added++;
-    else if (!r && getState().raws.length === before && getState().raws.some((x) => similarText(x.text, split.body))) duplicate++;
+    else if (!r && twin) { if (twin.group !== e.group || twin.source !== src) merged++; else duplicate++; }
     else notTask++;
   }
-  if (count) bumpWeb({ imported: entries.length, added, notTask, duplicate, merged: 0, lastAt: Date.now() });
+  if (count) bumpWeb({ imported: entries.length, added, notTask, duplicate, merged, lastAt: Date.now() });
   return added;
 }
 /** Native 002/003 path, kept for its tests */

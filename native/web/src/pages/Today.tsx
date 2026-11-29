@@ -17,7 +17,7 @@ export function Today({ phone }: { phone: boolean }) {
   const open = tasks.filter((t) => !t.done).length;
   const left = todayCourses().filter((x) => !sd.preview && mins(x.end) > nowMins()).length;
   const next = nextCourse();
-  const inboxN = useStore((s) => s.inboxPending);
+  const inboxN = useStore((s) => s.rawsPending);
   return (
     <div className="today">
       <header className="hero" data-rv>

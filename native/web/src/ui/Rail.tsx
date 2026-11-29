@@ -77,7 +77,7 @@ function usePeeks() {
   const focus = useStore((s) => s.focus);
   const role = useStore((s) => s.role);
   const who = useStore((s) => s.identity);
-  const pending = useStore((s) => s.inboxPending);
+  const pending = useStore((s) => s.rawsPending);
   const c = useClimate();
   const last = c ? sameDayLastYear(c) : null;
   const m = clockNow().getMonth();

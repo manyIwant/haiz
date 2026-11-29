@@ -12,7 +12,7 @@ const www = resolve(here, "../www");
 if (!existsSync(join(www, "index.html"))) { console.error("run the web build first (npm run web)"); process.exit(1); }
 
 // the APK carries only what the app uses (the bench page and 004 references stay on the web preview)
-for (const n of ["bench.html", "ref"]) rmSync(join(www, n), { recursive: true, force: true });
+for (const n of ["bench.html", "ref", "ort", "lab-assets"]) rmSync(join(www, n), { recursive: true, force: true });
 for (const f of readdirSync(join(www, "assets"))) if (/^bench-/.test(f)) rmSync(join(www, "assets", f));
 
 // 画境 · the main site's painted-lab, local, exactly as the 006 APK packaged it

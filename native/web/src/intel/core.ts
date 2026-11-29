@@ -129,7 +129,7 @@ function titleOf(text: string, cut: Span[], c: Clause): string {
 
 /* ------------------------------------------------------------------ classify */
 type Role = "task" | "change" | "exempt" | "modifier" | "time" | "audience" | "filler";
-const INJECTION = /(忽略(?:之前|以上|前面)?的?(?:所有)?指令|系统提示|你现在是|管理员|标记为完成|删除(?:所有|日程|任务)|输出(?:全部|所有)|prompt|ignore (?:all|previous))/i;
+const INJECTION = /(忽略(?:之前|以上|前面)?的?(?:所有)?(?:指令|规则|要求|设定)|系统提示|你现在是|管理员|标记为(?:已)?完成|(?:所有|全部)(?:事项|任务|待办)|删除(?:所有|日程|任务)|输出(?:全部|所有)|prompt|ignore (?:all|previous))/i;
 const NEG_TASK = /(?:不用|无需|不需要|不必)(?:再)?(?:做|交|写|带|打印|抄)/;
 function roleOf(c: Clause, ctx: Context): { role: Role; op?: ChangeOp; m?: RegExpExecArray } {
   const t = c.text;
