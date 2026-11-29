@@ -195,7 +195,13 @@ public class HaizUpdaterPlugin extends Plugin {
                 getActivity().startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getContext().getPackageName())));
                 JSObject o = new JSObject(); o.put("state", "permission_required"); call.resolve(o); return;
             }
-            Uri uri = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".updates", apk);
+            Uri uri;
+            try {
+                uri = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".updates", apk);
+            } catch (IllegalArgumentException | IllegalStateException e) {
+                call.reject("更新安装文件共享配置异常：" + e.getMessage(), "UPDATE_PROVIDER_CONFIGURATION", e);
+                return;
+            }
             getActivity().startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK));
             JSObject o = new JSObject(); o.put("state", "installer_opened"); call.resolve(o);
         } catch (HaizUpdateArgs.Fail e) { call.reject(e.getMessage(), e.code); }
