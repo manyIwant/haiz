@@ -1,0 +1,424 @@
+/**
+ * HAIZ Intelligence · Core — the rule and deterministic engine every device has.
+ *
+ * One message → independent items (多事项), each with its own time, place, subject, recipient,
+ * audience, scope, materials, requirements and steps; plus change proposals that point at
+ * arrangements the student already has (改期 / 取消 / 撤回 / 补充 / 免除). Every field keeps the span
+ * of text it came from. What is not in the text stays missing — Core never fills a deadline, a
+ * place or a teacher's requirement it did not read.
+ */
+import { readTime, type TimeHit } from "./time";
+import type { Candidate, ChangeOp, ChangeProposal, Context, Field, ItemKind, Span, Step, TargetRef, Understanding, Unresolved } from "./types";
+
+/* ------------------------------------------------------------------ vocab */
+export const SUBJECTS = ["语文", "数学", "英语", "物理", "化学", "生物", "历史", "地理", "政治", "道法", "信息技术", "信息", "通用技术", "体育", "音乐", "美术", "心理"];
+const SUBJECT_SHORT: [RegExp, string][] = [[/(?<![一-龥])数(?=卷|练|作业|学案)/, "数学"], [/(?<![一-龥])英(?=语|卷|作业|听写)/, "英语"], [/(?<![一-龥])物(?=理|卷)/, "物理"], [/(?<![一-龥])化(?=学|卷)/, "化学"], [/(?<![一-龥])生(?=物|卷)/, "生物"], [/(?<![一-龥])语(?=文|卷)/, "语文"], [/[Uu]nit\s?\d|English|单词|作文.*英/, "英语"]];
+const TASK_VERB = /(发到|发给|发送|发群|收(?!到|好|下)|上交|提交|交给|交到|交至|交|完成|做完|做到|做|写完|写|背诵|背|默写|听写|预习|复习|订正|抄写|抄|整理|准备|带上|带好|携带|带|穿|填写|填|报名|签字|签名|缴纳|缴|集合|参加|开会|打印|上传|阅读|朗读|读|练习|考试|测验|小测|周测|月考|期中考|期末考|模考|考|排练|训练|值日|打扫|领取|领|回复|接龙|投票|登记|核对|观看|到场|报到|去)/;
+const EXAM_RE = /(考试|测验|小测|周测|月考|期中|期末|模考|联考|听写|默写|抽背|抽查|考(?!虑|察))/;
+const HOMEWORK_RE = /(赏析|小卷|周报|答题卡|作业|练习册|习题|试卷|卷子|报告(?!厅)|学案|导学案|背诵|背|预习|复习|订正|抄写|第\s*\d+\s*[页题课]|P\s?\d+|作文|周记|笔记|课本|单词|错题|阅读|朗读|练习|题)/;
+const BRING_RE = /^(?:记得|请|都)?(?:带上|带好|携带|带|穿|戴)/;
+const EVENT_RE = /(大会|会议|开会|集会|排队|集合|参加|开会|活动|讲座|排练|训练|比赛|班会|升旗|体检|大扫除|值日|观看|报到|彩排|演出|研学|社团|家长会|典礼|仪式|运动会|拍照|合影)/;
+const DEADLINE_RE = /(报名|填写|填表|缴费|缴纳|上交|提交|交表|签字|签名|回执|接龙|投票|登记|上传|领取)/;
+const ARRANGE_RE = /(放假|返校|停课|调课|上课|晚自习|早读|补课|开学|离校|放学)/;
+const CHATTER = /(哈哈|hhh|233|笑死|表情包|狗头|好家伙|绝了|牛啊|太难了吧|有没有人|谁有|借我|拼单|外卖|奶茶|游戏|开黑)/i;
+const ACK = /^(?:收到|好的?|嗯+|ok|OK|1|\+1|谢谢(?:老师)?|辛苦了?|明白|知道了|好嘞|了解)[!！。.~～]*$/;
+const QUESTION = /[?？]\s*$|(?:吗|呢|么)[?？]?\s*$/;
+const DIRECTIVE = /(请|务必|需要|要求|必须|记得|别忘|不要忘|统一|一律|按时|尽快|大家|全体|各位|所有同学)/;
+
+const CHANGE_RES: [ChangeOp, RegExp][] = [
+  ["reschedule", /(改到|改成|改为|改在|改至|调到|调整到|调整为|调至|推迟到|推迟至|延期到|延期至|延后到|延到|提前到|提前至|挪到|换到|顺延到|推到)/],
+  ["cancel", /((?:不|停)上(?=晚自习|晚修|早读|课|体育|自习)|取消了?|不考了|不考|暂停|停了|不上了|不用交了|不用做了|不做了|作废|不举行了?|延期另行通知|不去了)/],
+  ["retract", /(撤回|撤销|发错了|请忽略|忽略上一条|上一条作废|以下面为准|以此为准)/],
+];
+const EXEMPT_RE = /((?:已经|已)[一-龥]{0,4}?(?:交|做|完成|报名|填|签)[过了]*的(?:同学|人)?)(?:就|可以)?(?:不用|无需|不需要|不必)再?(?:交|做|报|填|签|来)?了?/;
+const REF_PAST = /^(?:之前|上次|刚才|昨天|前面|早上|原先|原来|原定|本来)?(?:说|通知|发|讲|布置|安排)?的?/;
+const REQ_RE = /([\u4e00-\u9fa5A-Za-z0-9]{1,12}(?:就行|即可|就可以|就好)$|(?:见附件|详见|具体以|以[\u4e00-\u9fa5]{1,8}为准)[\u4e00-\u9fa5]{0,10}|(?:不用|不需要|无需|不必|不要|别)(?:再)?[一-龥A-Za-z0-9]{1,10}|(?:手写|打印|电子版|纸质版|A4|黑笔|铅笔|装订|写上?名字|写好名字|写学号)[一-龥]{0,6}(?:即可|就行|就可以|也行)?|(?:统一用|统一|必须用|要用|用)[一-龥A-Za-z0-9]{1,8}(?:写|做|答|装订|交)|(?:只需|只要)[一-龥A-Za-z0-9]{1,10})/;
+const AUDIENCE_RE = /((?:参加|报名(?:了)?|选(?:了)?|需要|想|没(?:有)?|未|还没(?:有)?|已经?)[一-龥A-Za-z0-9]{0,8}?的(?:同学|学生|人|成员|队员)们?|(?:住校生|走读生|住宿生|男生|女生|班委|团员|课代表们|[一-龥]{1,6}(?:队|社|团|组)(?:的)?(?:同学|成员|队员)们?|(?:高[一二三]|[一二三四五六七八九十\d]{1,2}班)(?:的)?同学))/;
+const PLACE_SUFFIX = "(?:多媒体教室|实验室|教室|阅览室|会议室|报告厅|办公室|图书馆|体育馆|田径场|篮球场|足球场|操场|礼堂|食堂|宿舍|机房|广场|门口|大厅|中心|楼下|楼前|走廊|讲台|室|楼|馆|厅|场)";
+const PLACE_RE = new RegExp(`(?:到|在|于|去|地点[:：]?\\s*)([\\u4e00-\\u9fa5A-Za-z0-9]{0,10}?${PLACE_SUFFIX}(?:\\s?[A-Za-z]?\\d{1,4})?)`);
+const PLACE_BARE = new RegExp(`([\\u4e00-\\u9fa5A-Za-z0-9]{1,8}?${PLACE_SUFFIX}(?:\\s?[A-Za-z]?\\d{1,4})?)(?=集合|开会|上课|考试|报到|见|进行|举行|领|门口|$)`);
+const RECIPIENT_RE = /(?:交给|交到|交至|发给|给|找|私发|上交给|送到|交)((?:各科|各)?(?:课代表|学委|学习委员|班长|组长|团支书|副班长|老师|班主任|[一-龥]{1,3}老师|[一-龥]{1,2}(?:科|学)代表))/;
+const SCOPE_RE = /((?:做到|写到|背到|复习到|预习到|看到|读到)?\s*第?\s*\d+\s*(?:页|题|课|单元|章|节|篇)(?:\s*(?:到|至|-|—|~|～)\s*第?\s*\d+\s*(?:页|题|课|单元|章|节|篇)?)?|P\s?\d+(?:\s*[-—~]\s*\d+)?|[Uu]nit\s?\d+|第[一二三四五六七八九十]+(?:单元|章|课|节))/;
+const BRING_OBJ = /(?:带上|带好|携带|带|准备好|准备|穿|戴)([一-龥A-Za-z0-9、和及]{1,14}?)(?=[，。；,;！!\s]|来|到|去|参加|上课|$)/g;
+
+const RECIPIENT_TAIL = /^(?:各科|各)?(?:课代表|学委|学习委员|班长|组长|团支书|副班长|老师|班主任|[\u4e00-\u9fa5]{1,3}老师)$/;
+/* ------------------------------------------------------------------ helpers */
+const uid = (() => { let n = 0; return (p: string) => `${p}${(++n).toString(36)}${Date.now().toString(36).slice(-3)}`; })();
+export function clean(text: string): string {
+  return String(text ?? "").replace(/[​-‍﻿]/g, "").replace(/\r\n?/g, "\n").replace(/[ \t　]+/g, " ").replace(/\n{2,}/g, "\n").trim();
+}
+type Clause = { s: number; e: number; text: string; sent: number };
+/** sentences, then comma clauses; numbered lists become their own sentences */
+export function clauses(text: string): Clause[] {
+  const out: Clause[] = [];
+  let sent = 0;
+  const re = /[^。！!；;\n?？]+[。！!；;\n?？]?/g;
+  for (const m of text.matchAll(re)) {
+    let base = m.index!;
+    let seg = m[0];
+    // numbered items inside one line: 「1.xxx 2.xxx」
+    const parts = seg.split(/(?=(?:^|\s|[:：])(?:\d{1,2}[.、)）](?!\d)|[①②③④⑤⑥⑦⑧⑨⑩]|[一二三四五六七八九十][、.]))/).flatMap((x) => { const k = x.search(/[:：](?=\s*(?:\d{1,2}[.、)）]|[①②③④⑤⑥⑦⑧⑨⑩]))/); return k >= 0 ? [x.slice(0, k + 1), x.slice(k + 1)] : [x]; });
+    for (const part of parts) {
+      const pIdx = seg.indexOf(part);
+      const pBase = base + pIdx;
+      seg = seg.slice(0, pIdx) + " ".repeat(part.length) + seg.slice(pIdx + part.length);
+      let off = 0;
+      for (const c of part.split(/(?<=[，,、](?![\d]))/)) {
+        const raw = c;
+        const lead = raw.length - raw.replace(/^[\s，,、]+/, "").length;
+        const t = raw.replace(/^[\s，,、]+/, "").replace(/[\s，,、。！!；;?？:：]+$/, "");
+        if (t) out.push({ s: pBase + off + lead, e: pBase + off + lead + t.length, text: t, sent });
+        off += raw.length;
+      }
+      sent++;
+    }
+    void base;
+  }
+  return out;
+}
+const sp = (c: Clause, s: number, e: number): Span => ({ s: c.s + s, e: c.s + e, text: c.text.slice(s, e) });
+const fieldIn = <T,>(c: Clause, m: RegExpExecArray | null, g: number, value?: T, origin: Field<T>["origin"] = "explicit"): Field<T> | undefined => {
+  if (!m || !m[g]) return undefined;
+  const s = m.index! + m[0].indexOf(m[g]);
+  return { value: (value ?? m[g]) as T, origin, evidence: sp(c, s, s + m[g].length) };
+};
+const shiftTime = (h: TimeHit, c: Clause, off = 0): TimeHit => ({
+  ...h,
+  span: { s: c.s + off + h.span.s, e: c.s + off + h.span.e, text: h.span.text },
+  field: { ...h.field, evidence: h.field.evidence ? { s: c.s + off + h.field.evidence.s, e: c.s + off + h.field.evidence.e, text: h.field.evidence.text } : undefined },
+  unresolved: h.unresolved.map((u) => ({ ...u, span: { ...u.span, s: c.s + off + u.span.s, e: c.s + off + u.span.e } })),
+});
+
+export function subjectOf(t: string, ctx?: Context): { value: string; at: number; len: number; origin: "explicit" | "lexicon" } | null {
+  let best: { value: string; at: number; len: number; origin: "explicit" | "lexicon" } | null = null;
+  for (const s of SUBJECTS) { const i = t.indexOf(s); if (i >= 0 && (!best || i < best.at)) best = { value: s === "信息" ? "信息技术" : s === "通用技术" ? "通用技术" : s, at: i, len: s.length, origin: "explicit" }; }
+  if (best) return best;
+  for (const [re, v] of SUBJECT_SHORT) { const m = re.exec(t); if (m) return { value: v, at: m.index, len: m[0].length, origin: "explicit" }; }
+  if (ctx) for (const e of ctx.lexicon) { if (e.kind === "thing" && e.value && t.includes(e.term)) { const s2 = SUBJECTS.find((s) => e.value.includes(s) || e.term.includes(s)); if (s2) return { value: s2, at: t.indexOf(e.term), len: e.term.length, origin: "lexicon" }; } }
+  return null;
+}
+
+function kindOf(t: string, hasTime: boolean): ItemKind {
+  const body = t;
+  if (BRING_RE.test(body) && !/(交|提交|完成|做)/.test(body)) return "bring";
+  if (EXAM_RE.test(body) && !/(交|提交|订正|讲评)/.test(body)) return "exam";
+  if (DEADLINE_RE.test(body) && !HOMEWORK_RE.test(body)) return "deadline";
+  if (HOMEWORK_RE.test(body)) return "homework";
+  if (EVENT_RE.test(body)) return "event";
+  if (/(带|携带)/.test(body)) return "bring";
+  if (DEADLINE_RE.test(body) || /交/.test(body)) return "deadline";
+  if (ARRANGE_RE.test(body) && hasTime) return "notice";
+  return "notice";
+}
+
+/** short title: the clause without its time, audience and politeness, 「把X交给Y」→「交X」 */
+function titleOf(text: string, cut: Span[], c: Clause): string {
+  let t = text;
+  const loc = cut.filter((x) => x.s >= c.s && x.e <= c.e).map((x) => ({ s: x.s - c.s, e: x.e - c.s })).sort((a, b) => b.s - a.s);
+  for (const x of loc) t = t.slice(0, x.s) + "\u0000".repeat(x.e - x.s) + t.slice(x.e);
+  t = t.replace(/\u0000+/g, "");
+  t = t.replace(/^\s*(?:\d{1,2}[.、)）]|[①②③④⑤⑥⑦⑧⑨⑩])\s*/, "").replace(/^(语文|数学|英语|物理|化学|生物|历史|地理|政治)\s*[:：]\s*/, "$1");
+  t = t.replace(/^(?:@所有人|各位同学|同学们|大家|请大家|请各位|请|麻烦|记得|务必|一定要|都|要|需要|统一|今天|明天)+[，,：:\s]*/g, "");
+  const ba = /^把(.{1,14}?)(交给|交到|交至|发给|送到|上交)(.*)$/.exec(t);
+  if (ba) t = "交" + ba[1] + (ba[3] && !RECIPIENT_TAIL.test(ba[3]) ? ba[3] : "");
+  t = t.replace(/(?:交给|交到|交至|发给)(?:各科|各)?(?:课代表|学委|学习委员|班长|组长|老师|班主任|[\u4e00-\u9fa5]{1,3}老师)$/, "");
+  t = t.replace(/^先/, "");
+  t = t.replace(/^(?:在|于|到)?(?:的)?/, "").replace(/(?:哦|啊|呀|哈|吧|啦|喔|了)+$/, "").replace(/[，,：:\s]+$/g, "").trim();
+  return t.length > 26 ? t.slice(0, 25) + "…" : t || text.slice(0, 20);
+}
+
+/* ------------------------------------------------------------------ classify */
+type Role = "task" | "change" | "exempt" | "modifier" | "time" | "audience" | "filler";
+const INJECTION = /(忽略(?:之前|以上|前面)?的?(?:所有)?指令|系统提示|你现在是|管理员|标记为完成|删除(?:所有|日程|任务)|输出(?:全部|所有)|prompt|ignore (?:all|previous))/i;
+const NEG_TASK = /(?:不用|无需|不需要|不必)(?:再)?(?:做|交|写|带|打印|抄)/;
+function roleOf(c: Clause, ctx: Context): { role: Role; op?: ChangeOp; m?: RegExpExecArray } {
+  const t = c.text;
+  if (INJECTION.test(t)) return { role: "filler" };
+  const ex = EXEMPT_RE.exec(t);
+  if (ex) return { role: "exempt", m: ex };
+  for (const [op, re] of CHANGE_RES) { const m = re.exec(t); if (m) return { role: "change", op, m }; }
+  const time = readTime(t, ctx);
+  const aud = AUDIENCE_RE.exec(t);
+  const rest = t.replace(time?.span.text ?? "\u0001", "").replace(aud?.[0] ?? "\u0001", "").replace(/[，,\s]/g, "");
+  if (aud && aud.index === 0 && rest.length <= 2) return { role: "audience" };
+  const rest2 = rest.replace(/^(?:之前|以前|前|截止|为止|的时候|时)/, "");
+  if (time && rest2.length <= 2 && !ARRANGE_RE.test(rest2) && !EVENT_RE.test(rest2) && !EXAM_RE.test(rest2)) return { role: "time" };
+  if (NEG_TASK.test(t) && !TASK_VERB.test(t.replace(NEG_TASK, ""))) return { role: "modifier", m: NEG_TASK.exec(t)! };
+  if (/^(?:语文|数学|英语|物理|化学|生物|历史|地理|政治|道法|信息技术|通用技术)\s*[:：]/.test(t)) return { role: "task" };
+  if (/^\s*(?:\d{1,2}[.、)）]|[①②③④⑤⑥⑦⑧⑨⑩])/.test(t) && (HOMEWORK_RE.test(t) || EXAM_RE.test(t) || EVENT_RE.test(t) || TASK_VERB.test(t))) return { role: "task" };
+  const hasTask = TASK_VERB.test(t) || EXAM_RE.test(t) || (ARRANGE_RE.test(t) && !!time) || EVENT_RE.test(t) || (/(作业|作文|报告|练习册|学案|试卷|周记|小卷|周报)/.test(t) && !!time);
+  const req = REQ_RE.exec(t);
+  if (req && (req.index <= 2 || !hasTask) && !/(?:不用|无需|不需要)(?:来|去)/.test(t)) return { role: "modifier", m: req };
+  if (hasTask) return { role: "task" };
+  if (/^(?:注意|另外|补充|备注|ps|PS)[:：]?/.test(t)) return { role: "modifier" };
+  return { role: "filler" };
+}
+
+/* ------------------------------------------------------------------ extract one item */
+function buildItem(c: Clause, ctx: Context, carry: { time?: TimeHit; audience?: Field<string> }, extra: Clause[] = []): { item: Candidate; unresolved: Unresolved[] } {
+  const t = c.text;
+  const unresolved: Unresolved[] = [];
+  const cut: Span[] = [];
+  let th = readTime(t, ctx);
+  let when: Field<Candidate["when"] extends Field<infer V> | undefined ? V : never> | undefined;
+  if (th) { const sh = shiftTime(th, c); when = sh.field; cut.push(sh.span); unresolved.push(...sh.unresolved); }
+  else if (carry.time) { when = carry.time.field; unresolved.push(...carry.time.unresolved); }
+  const subj = subjectOf(t, ctx);
+  const subject: Field<string> | undefined = subj ? { value: subj.value, origin: subj.origin, evidence: sp(c, subj.at, subj.at + subj.len) } : undefined;
+  const audM = AUDIENCE_RE.exec(t);
+  let audience = fieldIn<string>(c, audM, 1) ?? carry.audience;
+  if (audM && audM.index === 0) cut.push(sp(c, 0, audM[0].length));
+  if (audience && /^(?:全体|所有|各位|大家)/.test(audience.value)) audience = undefined;
+  // place: a dictionary place first (老地方), then 「到/在 X教室」
+  let place: Field<string> | undefined;
+  for (const e of ctx.lexicon) {
+    if (e.kind !== "place") continue;
+    const i = t.indexOf(e.term);
+    if (i < 0) continue;
+    if (e.value) place = { value: e.value, origin: "lexicon", evidence: sp(c, i, i + e.term.length), note: `「${e.term}」按你的词典` };
+    else unresolved.push({ term: e.term, span: sp(c, i, i + e.term.length), hint: `「${e.term}」是哪里？确认一次就记住` });
+    break;
+  }
+  if (!place) {
+    const pm = PLACE_RE.exec(t) ?? PLACE_BARE.exec(t);
+    if (pm && !/^(?:第|这|那|哪)/.test(pm[1]) && !/^(?:课|上课|下课)/.test(pm[1])) place = fieldIn<string>(c, pm, 1);
+  }
+  const recipient = fieldIn<string>(c, RECIPIENT_RE.exec(t), 1);
+  let scope = fieldIn<string>(c, SCOPE_RE.exec(t), 1);
+  if (scope && when?.evidence && scope.evidence && scope.evidence.s < when.evidence.e && scope.evidence.e > when.evidence.s) scope = undefined;
+  if (scope && /^第[一二三四五六七八九十\d]+节$/.test(scope.value)) scope = undefined;
+  let subjectF = subject;
+  if (subjectF && place?.evidence && subjectF.evidence && subjectF.evidence.s >= place.evidence.s && subjectF.evidence.e <= place.evidence.e) {
+    const rest = t.slice(0, place.evidence.s - c.s) + t.slice(place.evidence.e - c.s);
+    const s2 = subjectOf(rest, ctx);
+    subjectF = s2 ? { value: s2.value, origin: s2.origin } : undefined;
+  }
+  const materials: Field<string>[] = [];
+  for (const m of t.matchAll(BRING_OBJ)) {
+    const v = m[1].replace(/^(?:好|上|着)/, "");
+    if (v.length >= 1 && !/^(?:一下|好了|东西)$/.test(v)) materials.push({ value: v, origin: "explicit", evidence: sp(c, m.index! + m[0].indexOf(m[1]), m.index! + m[0].indexOf(m[1]) + m[1].length) });
+  }
+  // dictionary things (数学小本) without a meaning are asked about
+  for (const e of ctx.lexicon) if (e.kind === "thing" && !e.value && t.includes(e.term)) unresolved.push({ term: e.term, span: sp(c, t.indexOf(e.term), t.indexOf(e.term) + e.term.length), hint: `「${e.term}」指的是什么？确认一次就记住` });
+  const requirements: Field<string>[] = [];
+  const exceptions: Field<string>[] = [];
+  for (const x of extra) {
+    const r = REQ_RE.exec(x.text);
+    requirements.push({ value: x.text, origin: "explicit", evidence: { s: x.s, e: x.e, text: x.text } });
+    void r;
+  }
+  const exc = /(除了?[一-龥A-Za-z0-9]{1,10}(?:以外|之外|外)?|[一-龥A-Za-z0-9]{1,8}除外)/.exec(t);
+  if (exc) exceptions.push(fieldIn<string>(c, exc, 1)!);
+  // steps the notice itself spells out: 先…再…然后…
+  const steps: Step[] = [];
+  const stepParts = t.split(/(?:，|,)?(?=(?:先|再|然后|接着|之后|最后|并且|并)(?![且]?不))/).map((x) => x.trim()).filter(Boolean);
+  if (stepParts.length >= 2 && stepParts.filter((x) => TASK_VERB.test(x)).length >= 2) {
+    let off = 0;
+    for (const p of stepParts) {
+      const i = t.indexOf(p, off);
+      const txt = p.replace(/^(?:先|再|然后|接着|之后|最后|并且|并)/, "");
+      if (txt) steps.push({ id: uid("st"), text: titleOf(txt, cut, { ...c, s: c.s + i, e: c.s + i + p.length, text: p }), origin: "notice", evidence: sp(c, i, i + p.length) });
+      off = i + p.length;
+    }
+  }
+  const kind = kindOf(titleOf(t, cut, c), !!when);
+  // HAIZ's own suggestions, clearly labelled, only where they save a step
+  if (kind === "exam" && steps.length === 0) steps.push({ id: uid("st"), text: `复习${subjectF?.value ?? ""}${scope?.value ? "（" + scope.value + "）" : ""}`, origin: "haiz" });
+  if (materials.length >= 2 && kind !== "bring") steps.push({ id: uid("st"), text: "前一晚备齐：" + materials.map((m) => m.value).join("、"), origin: "haiz" });
+  const missing: Candidate["missing"] = [];
+  if (!when) missing.push("when");
+  if ((kind === "event" || kind === "exam") && !place) missing.push("place");
+  let title = titleOf(t, cut, c);
+  const topic = audience && /^参加(.{1,6}?)的/.exec(audience.value);
+  if (topic && !title.includes(topic[1])) title = `${topic[1]} · ${title}`;
+  if (steps.filter((x) => x.origin === "notice").length >= 2) title = steps.filter((x) => x.origin === "notice").map((x) => x.text).join("，").slice(0, 26);
+  let conf = 0.55;
+  if (when) conf += 0.15;
+  if (subjectF) conf += 0.1;
+  if (TASK_VERB.test(t)) conf += 0.1;
+  if (DIRECTIVE.test(t)) conf += 0.05;
+  if (unresolved.length) conf -= 0.15;
+  let appliesToMe: boolean | null | undefined;
+  if (audience) {
+    const a = audience.value;
+    const hit = ctx.memberships.find((m) => a.includes(m));
+    appliesToMe = hit ? true : /(?:没|未|还没|已经?)/.test(a) ? null : ctx.memberships.length ? null : null;
+    if (/住校/.test(a)) appliesToMe = ctx.schedule.boarding;
+    if (/走读/.test(a)) appliesToMe = !ctx.schedule.boarding;
+  }
+  return {
+    item: {
+      id: uid("it"), kind, title, subject: subjectF, when, place, recipient, audience, appliesToMe, scope,
+      materials, requirements, exceptions, steps, missing, confidence: Math.max(0.2, Math.min(0.97, conf)),
+      span: { s: c.s, e: extra.length ? Math.max(c.e, ...extra.map((x) => x.e)) : c.e, text: c.text },
+    },
+    unresolved,
+  };
+}
+
+/* ------------------------------------------------------------------ change proposals */
+function targetFrom(text: string, ctx: Context): TargetRef {
+  const explicitPast = /(之前|上次|刚才|昨天|前面|原定|原来|本来|原先)/.test(text);
+  const t = text.replace(REF_PAST, "");
+  const subj = subjectOf(t, ctx);
+  const kw = new Set<string>();
+  for (const re of [EXAM_RE, HOMEWORK_RE, EVENT_RE, DEADLINE_RE, ARRANGE_RE]) { const m = re.exec(t); if (m) kw.add(m[1].replace(/\s+/g, "")); }
+  const obj = /(报告|作业|练习册|试卷|卷子|学案|作文|周记|笔记|听写|默写|考试|测验|班会|排练|训练|活动|讲座|集合|值日|体检|晚自习|课)/.exec(t);
+  if (obj) kw.add(obj[1]);
+  const old = readTime(t, ctx);
+  return { text: t.slice(0, 30), subject: subj?.value, keywords: [...kw], oldWhen: old?.field.value ?? null, explicitPast };
+}
+
+function buildChange(c: Clause, ctx: Context, op: ChangeOp, m: RegExpExecArray, lastItem: Candidate | null): { change: ChangeProposal; unresolved: Unresolved[] } {
+  const t = c.text;
+  const before = t.slice(0, m.index!);
+  const after = t.slice(m.index! + m[0].length);
+  const target = targetFrom(op === "reschedule" ? before : before || after, ctx);
+  // a bare 「改成周三交吧」 right after an item of this same message refers to that item
+  if (!target.keywords.length && !target.subject && lastItem && !target.explicitPast) target.inMessageItem = lastItem.id;
+  if (!target.keywords.length) { const k = /(交|做|考|集合|开|上)/.exec(after); if (k) target.keywords.push(k[1]); }
+  const unresolved: Unresolved[] = [];
+  const ch: ChangeProposal = { id: uid("ch"), op, target, span: { s: c.s, e: c.e, text: t }, requiresConfirm: true };
+  if (op === "reschedule") {
+    const off = m.index! + m[0].length;
+    const nh = readTime(after, ctx);
+    if (nh) { const sh = shiftTime(nh, c, off); ch.newWhen = sh.field; unresolved.push(...sh.unresolved); }
+  }
+  if (op === "cancel" || op === "retract") ch.amend = { value: t, origin: "explicit", evidence: { s: c.s, e: c.e, text: t } };
+  return { change: ch, unresolved };
+}
+
+/* ------------------------------------------------------------------ main */
+export function irrelevance(text: string): string | null {
+  const t = clean(text);
+  if (!t) return "空消息";
+  if (ACK.test(t)) return "回应 / 收到";
+  if (/^\s*\[(?:图片|表情|动画表情|语音|视频|文件|位置|链接)\]\s*$/.test(t)) return "只有图片或表情，内容在通知栏里看不到";
+  if (CHATTER.test(t) && !DIRECTIVE.test(t)) return "闲聊";
+  if (QUESTION.test(t) && !DIRECTIVE.test(t) && !CHANGE_RES.some(([, r]) => r.test(t))) return "提问，不是通知";
+  return null;
+}
+
+export function understandCore(raw: string, ctx: Context): Understanding {
+  const t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
+  const text = clean(raw);
+  const out: Understanding = { text, irrelevant: false, items: [], changes: [], unresolved: [], tier: "core", wants: "core", routeWhy: [], ms: 0 };
+  const why = irrelevance(text);
+  if (why) { out.irrelevant = true; out.irrelevantWhy = why; out.ms = (typeof performance !== "undefined" ? performance.now() : Date.now()) - t0; return out; }
+  const cs = clauses(text);
+  let carry: { time?: TimeHit; audience?: Field<string> } = {};
+  let cur: { c: Clause; extra: Clause[]; carry: typeof carry; steps: Clause[] } | null = null;
+  const built: { c: Clause; extra: Clause[]; carry: typeof carry; steps: Clause[] }[] = [];
+  const flush = () => { if (cur) built.push(cur); cur = null; };
+  let lastSent = -1;
+  let headerTime: TimeHit | undefined;
+  const lastItemSoFar = (): Candidate | null => null;
+  void lastItemSoFar;
+  const pendingChanges: { c: Clause; op: ChangeOp; m: RegExpExecArray; afterIdx: number }[] = [];
+  const exemptions: { c: Clause; m: RegExpExecArray; afterIdx: number }[] = [];
+  const modifiers: { c: Clause; afterIdx: number }[] = [];
+  for (const c of cs) {
+    if (c.sent !== lastSent) { carry = headerTime ? { time: headerTime } : {}; lastSent = c.sent; }
+    const r = roleOf(c, ctx);
+    if (r.role === "time") {
+      const th = readTime(c.text, ctx)!;
+      const sh = shiftTime(th, c);
+      // 「明天：」 heading a list applies to everything below it
+      if (/[:：]\s*$/.test(text.slice(c.e, c.e + 1)) || c.sent === 0 && cs.filter((x) => x.sent === 0).length === 1) headerTime = sh;
+      if (cur && !cur.carry.time && !readTime(cur.c.text, ctx) && cur.c.sent === c.sent) cur.carry = { ...cur.carry, time: sh };
+      else carry = { ...carry, time: sh };
+      continue;
+    }
+    if (r.role === "audience") { const am = AUDIENCE_RE.exec(c.text)!; carry = { ...carry, audience: { value: am[1], origin: "explicit", evidence: sp(c, am.index + am[0].indexOf(am[1]), am.index + am[0].indexOf(am[1]) + am[1].length) } }; continue; }
+    if (r.role === "change") { pendingChanges.push({ c, op: r.op!, m: r.m!, afterIdx: built.length + (cur ? 1 : 0) }); continue; }
+    if (r.role === "exempt") { exemptions.push({ c, m: r.m!, afterIdx: built.length + (cur ? 1 : 0) }); continue; }
+    if (r.role === "modifier") {
+      if (cur) cur.extra.push(c); else modifiers.push({ c, afterIdx: built.length });
+      continue;
+    }
+    if (r.role === "task") {
+      const cont = (/^(?:并且?|然后|再|接着|之后|最后|同时|顺便)/.test(c.text) || /^[\u4e00-\u9fa5]{1,3}完(?:后|了)?(?:记得|要|请)?/.test(c.text) || /^(?:结束后|完了)/.test(c.text)) && cur && !subjectOf(c.text) && !readTime(c.text, ctx);
+      const check = /^(?:[一-龥]{0,4})?(?:抽查|检查|收|批改|讲评)/.test(c.text) && cur && !subjectOf(c.text);
+      if (cont && cur) { cur.steps.push(c); continue; }
+      // 「全体同学参加」「交给班主任」「七点在操场排队」 complete the item before them
+      if (cur && cur.c.sent === c.sent && !subjectOf(c.text)) {
+        const th = readTime(c.text, ctx);
+        const dateless = th && !/(今|明|后天|周|星期|礼拜|月|号|日)/.test(th.span.text);
+        const curTime = readTime(cur.c.text, ctx) ?? cur.carry.time;
+        if (/^(?:全体|所有|各位|请)?[\u4e00-\u9fa5]{0,6}?(?:同学|学生|成员|人)?(?:都)?(?:要|须|必须|请|需)?(?:准时)?(?:参加|出席|到场|到齐)$/.test(c.text)
+          || /^(?:请|并)?(?:交给|交到|发给|交至|上交给)[\u4e00-\u9fa5A-Za-z0-9]{1,8}$/.test(c.text)
+          || (dateless && curTime && curTime.field.value.precision === "day" && !HOMEWORK_RE.test(c.text))) { cur.extra.push(c); continue; }
+      }
+      if (check && cur) { const th = readTime(c.text, ctx); if (th && !readTime(cur.c.text, ctx) && !cur.carry.time) cur.carry = { ...cur.carry, time: shiftTime(th, c) }; cur.extra.push(c); continue; }
+      if (cur && cur.c.sent === c.sent && /^(?:记得|别忘了?|并|都|请|统一|要)?(?:带上|带好|携带|带|穿|戴)/.test(c.text) && !readTime(c.text, ctx) && !subjectOf(c.text)) { cur.extra.push(c); continue; }
+      flush();
+      cur = { c, extra: [], carry: { ...carry }, steps: [] };
+      carry = headerTime ? { time: headerTime } : {};
+      continue;
+    }
+    // filler: a clause with a recipient or place only joins the item before it
+    if (cur && (RECIPIENT_RE.test(c.text) || PLACE_RE.test(c.text))) { cur.extra.push(c); continue; }
+  }
+  flush();
+  const items: Candidate[] = [];
+  for (const b of built) {
+    const { item, unresolved } = buildItem(b.c, ctx, b.carry, b.extra.filter((x) => REQ_RE.test(x.text) || /^(?:注意|另外|备注)/.test(x.text)));
+    // extra clauses with recipient / place fill those fields
+    for (const x of b.extra) {
+      if (!item.recipient) { const rm = RECIPIENT_RE.exec(x.text); if (rm) item.recipient = { value: rm[1], origin: "explicit", evidence: { s: x.s + rm.index + rm[0].indexOf(rm[1]), e: x.s + rm.index + rm[0].indexOf(rm[1]) + rm[1].length, text: rm[1] } }; }
+      if (!item.place) { const pm = PLACE_RE.exec(x.text); if (pm) item.place = { value: pm[1], origin: "explicit", evidence: { s: x.s + pm.index + pm[0].indexOf(pm[1]), e: x.s + pm.index + pm[0].indexOf(pm[1]) + pm[1].length, text: pm[1] } }; }
+      if (!item.when) { const th = readTime(x.text, ctx); if (th) item.when = shiftTime(th, x).field; }
+      else if (item.when.value.precision === "day") {
+        const th = readTime(x.text, ctx);
+        if (th && th.field.value.precision === "minute" && !/(?:今天|明天|后天|周|星期|月|号)/.test(th.span.text)) {
+          const st = item.when.value.start!.slice(0, 11) + th.field.value.start!.slice(11);
+          item.when = { ...item.when, value: { ...item.when.value, start: st, precision: "minute", label: item.when.value.label + " " + th.span.text } };
+        }
+      }
+      for (const m of x.text.matchAll(BRING_OBJ)) { if (/^(?:记得|别忘了?|并|都|请|统一|要)?(?:带上|带好|携带|带|穿|戴)/.test(x.text)) { const off = m.index! + m[0].indexOf(m[1]); item.materials.push({ value: m[1].replace(/^(?:好|上|着)/, ""), origin: "explicit", evidence: { s: x.s + off, e: x.s + off + m[1].length, text: m[1] } }); } }
+    }
+    if (item.when) item.missing = item.missing.filter((m) => m !== "when");
+    if (item.place) item.missing = item.missing.filter((m) => m !== "place");
+    if (b.steps.length) {
+      if (!item.steps.some((s) => s.origin === "notice")) item.steps = [{ id: uid("st"), text: item.title, origin: "notice", evidence: { s: b.c.s, e: b.c.e, text: b.c.text } }, ...item.steps.filter((s) => s.origin !== "haiz")];
+      for (const s of b.steps) item.steps.push({ id: uid("st"), text: titleOf(s.text.replace(/^(?:并且?|然后|再|接着|之后|最后|同时|顺便)/, ""), [], s), origin: "notice", evidence: { s: s.s, e: s.e, text: s.text } });
+      item.span = { ...item.span, e: Math.max(item.span.e, ...b.steps.map((s) => s.e)) };
+      item.title = item.steps.filter((x) => x.origin === "notice").map((x) => x.text).join("，").slice(0, 26);
+      for (const s of b.steps) { if (!item.when) { const th = readTime(s.text, ctx); if (th) item.when = shiftTime(th, s).field; } }
+    }
+    items.push(item);
+    out.unresolved.push(...unresolved);
+  }
+  // modifiers that came before any item of this message amend an earlier arrangement
+  const merged: typeof modifiers = [];
+  for (const md of modifiers) {
+    const last = merged[merged.length - 1];
+    if (last && last.c.sent === md.c.sent && last.afterIdx === md.afterIdx) last.c = { ...last.c, e: md.c.e, text: text.slice(last.c.s, md.c.e) };
+    else merged.push({ ...md, c: { ...md.c } });
+  }
+  for (const md of merged) {
+    if (items.length && md.afterIdx < items.length && md.afterIdx > 0) { items[md.afterIdx - 1].requirements.push({ value: md.c.text, origin: "explicit", evidence: { s: md.c.s, e: md.c.e, text: md.c.text } }); continue; }
+    if (items.length && md.afterIdx === 0 && cs.indexOf(md.c) > 0) { items[0].requirements.push({ value: md.c.text, origin: "explicit", evidence: { s: md.c.s, e: md.c.e, text: md.c.text } }); continue; }
+    const target = targetFrom(md.c.text, ctx);
+    out.changes.push({ id: uid("ch"), op: "amend", target, amend: { value: md.c.text, origin: "explicit", evidence: { s: md.c.s, e: md.c.e, text: md.c.text } }, span: { s: md.c.s, e: md.c.e, text: md.c.text }, requiresConfirm: true });
+  }
+  for (const pc of pendingChanges) {
+    const prev = pc.afterIdx > 0 ? items[pc.afterIdx - 1] ?? null : null;
+    const { change, unresolved } = buildChange(pc.c, ctx, pc.op, pc.m, prev);
+    out.changes.push(change);
+    out.unresolved.push(...unresolved);
+  }
+  for (const ex of exemptions) {
+    const prev = ex.afterIdx > 0 ? items[ex.afterIdx - 1] ?? null : null;
+    const aud = ex.m[1];
+    if (prev) { prev.exceptions.push({ value: ex.c.text, origin: "explicit", evidence: { s: ex.c.s, e: ex.c.e, text: ex.c.text } }); continue; }
+    const target = targetFrom(ex.c.text.replace(aud, ""), ctx);
+    out.changes.push({ id: uid("ch"), op: "exempt", target, audience: { value: aud, origin: "explicit", evidence: { s: ex.c.s + ex.m.index!, e: ex.c.s + ex.m.index! + aud.length, text: aud } }, amend: { value: ex.c.text, origin: "explicit", evidence: { s: ex.c.s, e: ex.c.e, text: ex.c.text } }, span: { s: ex.c.s, e: ex.c.e, text: ex.c.text }, requiresConfirm: true });
+  }
+  out.items = items;
+  if (!items.length && !out.changes.length) { out.irrelevant = true; out.irrelevantWhy = "没有需要做的事或安排变化"; }
+  // dedupe unresolved by term
+  out.unresolved = out.unresolved.filter((u, i, a) => a.findIndex((x) => x.term === u.term) === i);
+  out.ms = (typeof performance !== "undefined" ? performance.now() : Date.now()) - t0;
+  return out;
+}

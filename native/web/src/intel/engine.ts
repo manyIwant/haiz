@@ -1,0 +1,88 @@
+/**
+ * HAIZ Intelligence · the one entry point. understand(text) runs Core, asks the router whether a
+ * model would help, runs that provider if it is installed and the device can afford it right now,
+ * validates whatever comes back, then links it to existing arrangements. Providers are swappable:
+ * the browser uses ONNX Runtime Web / Transformers.js, Android uses the native ORT plugin, tests use
+ * fixtures. A provider failing, timing out or being absent just leaves the Core result.
+ */
+import { understandCore } from "./core";
+import { relate } from "./relation";
+import { route } from "./router";
+import { checkSpans, validateModelOutput } from "./validate";
+import type { Candidate, Context, Tier, Understanding } from "./types";
+
+export type Budget = { allowLite: boolean; allowDeep: boolean; reason?: string };
+export interface SemanticProvider {
+  tier: "lite" | "deep";
+  id: string;
+  /** ready to run without downloading anything */
+  ready(): boolean;
+  /**
+   * Lite returns extractive spans keyed by role; Deep returns raw model JSON. Both go through the
+   * validator. `signal` cancels (the student scrolled away, the app went to the background).
+   */
+  run(text: string, ctx: Context, draft: Understanding, signal?: AbortSignal): Promise<{ raw: unknown; ms: number; tokens?: number }>;
+}
+
+let providers: SemanticProvider[] = [];
+export const setProviders = (p: SemanticProvider[]) => { providers = p; };
+export const getProviders = () => providers;
+
+export type Options = { source?: "notice" | "paste" | "ocr" | "share"; budget?: Budget; force?: Tier; timeoutMs?: number; signal?: AbortSignal };
+
+export async function understand(text: string, ctx: Context, o: Options = {}): Promise<Understanding> {
+  const t0 = performance.now();
+  let u = understandCore(text, ctx);
+  const r = route(u, o.source);
+  u.wants = o.force ?? r.wants;
+  u.routeWhy = r.why;
+  const budget = o.budget ?? { allowLite: true, allowDeep: true };
+  const order: ("lite" | "deep")[] = u.wants === "deep" ? ["deep", "lite"] : u.wants === "lite" ? ["lite"] : [];
+  for (const tier of order) {
+    if ((tier === "lite" && !budget.allowLite) || (tier === "deep" && !budget.allowDeep)) { u.routeWhy.push(`${tier === "lite" ? "Lite" : "Deep"} 暂缓：${budget.reason ?? "设备忙"}`); continue; }
+    const p = providers.find((x) => x.tier === tier && x.ready());
+    if (!p) { u.routeWhy.push(`${tier === "lite" ? "Lite" : "Deep"} 模型未安装，使用规则结果`); continue; }
+    try {
+      const ctl = new AbortController();
+      o.signal?.addEventListener("abort", () => ctl.abort());
+      const timer = setTimeout(() => ctl.abort(), o.timeoutMs ?? (tier === "deep" ? 15000 : 4000));
+      const res = await p.run(u.text, ctx, u, ctl.signal);
+      clearTimeout(timer);
+      u = merge(u, res.raw, ctx, tier);
+      u.tier = tier;
+      u.routeWhy.push(`${p.id} 用时 ${Math.round(res.ms)} ms`);
+      break;
+    } catch (e) {
+      u.routeWhy.push(`${p.id} 未完成（${(e as Error).name === "AbortError" ? "超时或取消" : (e as Error).message}），使用规则结果`);
+    }
+  }
+  u = relate(u, ctx);
+  const bad = checkSpans(u);
+  if (bad.length) u.rejected = [...(u.rejected ?? []), `内部校验：${bad.join(",")} 依据错位`];
+  u.ms = performance.now() - t0;
+  return u;
+}
+
+/** union by span: the model may add items Core missed and fill fields Core left missing; it never overwrites a field Core read from the text */
+export function merge(core: Understanding, raw: unknown, ctx: Context, tier: "lite" | "deep"): Understanding {
+  const ids = ctx.events.map((e) => e.id);
+  const v = validateModelOutput(core.text, raw, ctx, ids);
+  const items = core.items.map((i) => ({ ...i }));
+  for (const m of v.items) {
+    const host = items.find((i) => overlap(i, m));
+    if (host) {
+      for (const k of ["when", "place", "recipient", "audience", "scope", "subject"] as const) if (!host[k] && m[k]) (host as any)[k] = { ...m[k], note: tier === "lite" ? "Lite 抽取" : "Deep 模型（已校验）" };
+      if (host.when) host.missing = host.missing.filter((x) => x !== "when");
+      if (host.place) host.missing = host.missing.filter((x) => x !== "place");
+      for (const s of m.steps) if (!host.steps.some((h) => h.text === s.text)) host.steps.push(s);
+    } else items.push({ ...m, confidence: 0.55 });
+  }
+  const changes = [...core.changes];
+  for (const c of v.changes) {
+    const host = changes.find((x) => x.span.s < c.span.e && c.span.s < x.span.e);
+    if (host) { if (!host.match && c.match) host.match = c.match; if (!host.newWhen && c.newWhen) host.newWhen = c.newWhen; }
+    else changes.push(c);
+  }
+  return { ...core, items, changes, irrelevant: items.length === 0 && changes.length === 0 ? core.irrelevant : false, rejected: [...(core.rejected ?? []), ...v.rejected] };
+}
+const overlap = (a: Candidate, b: Candidate) => a.span.s < b.span.e && b.span.s < a.span.e;
