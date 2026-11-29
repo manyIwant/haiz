@@ -32,3 +32,13 @@
 .desk-quiet { margin: 0; font-size: 12.5px; color: var(--ink-3); }
 .desk-calm { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--ink-3); }
 @media (prefers-reduced-motion: reduce) { .desk-new i { animation: none; } }
+
+/* 我的年轮 */
+.arch { display: grid; grid-template-columns: minmax(0, 280px) 1fr; gap: 18px; align-items: center; }
+.arch-ring { color: var(--ink); }
+.arch-ring svg { width: 100%; height: auto; display: block; }
+.arch-m { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.arch-m li { display: grid; gap: 1px; }
+.arch-m b { font-family: var(--font-serif); font-size: 14.5px; }
+.arch-m span { font-size: 12px; color: var(--ink-3); }
+@media (max-width: 560px) { .arch { grid-template-columns: 1fr; } .arch-ring { max-width: 260px; margin: 0 auto; } }
