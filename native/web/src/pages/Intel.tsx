@@ -4,6 +4,7 @@
  * results (labelled with where they were measured), and diagnostics to export. No model output on
  * this page is simulated: a tier that is not installed says so.
  */
+import { mirrorRank } from "../services/assets";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useStore, setState, toast } from "../app/store";
 import { PageHead } from "../ui/PageHead";
@@ -85,8 +86,9 @@ function PackCard({ id }: { id: PackId }) {
       {s.state === "unavailable" && <span className="pk-meta">{s.error}</span>}
       {s.state === "failed" && <span className="pk-err">{s.error}</span>}
       <span className="pk-meta">{p.fallback}</span>
+      {p.mirrors && <span className="pk-meta">下载来源（同一批文件，按 sha256 校验，哪个快用哪个，断了自动换下一个）：{(mirrorRank().length ? mirrorRank().map((r) => `${r.mirror.label}${r.ms != null ? ` ${r.ms} ms` : " 无响应"}`) : p.mirrors.map((m) => m.label)).join(" · ")}</span>}
       <div className="ib-acts">
-        {(s.state === "absent" || s.state === "failed") && <button type="button" className="ib-act ib-act--pri" onClick={() => void install(id)}>下载 {fmtMB(total)}</button>}
+        {(s.state === "absent" || s.state === "failed") && <button type="button" className="ib-act ib-act--pri" onClick={() => void install(id)}>{(navigator as any).connection?.type === "cellular" ? "用移动数据下载 " : "下载 "}{fmtMB(total)}</button>}
         {s.state === "paused" && <button type="button" className="ib-act ib-act--pri" onClick={() => void install(id)}>继续（已下 {fmtMB(s.received)}）</button>}
         {s.state === "downloading" && <button type="button" className="ib-act" onClick={() => void pause(id)}>暂停 · {pct}%</button>}
         {s.state === "verifying" && <span className="ib-linked">正在校验 sha256…</span>}

@@ -80,6 +80,10 @@ public class MainActivity extends BridgeActivity {
                 if ("https".equals(scheme) || "http".equals(scheme) || "mailto".equals(scheme) || "tel".equals(scheme) || "geo".equals(scheme)) return bridge.launchIntent(url);
                 return true;
             }
+            @Override public android.webkit.WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                android.webkit.WebResourceResponse r = HaizPackServer.serve(MainActivity.this, request);
+                return r != null ? r : super.shouldInterceptRequest(view, request);
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) { return navigate(request.getUrl()); }
             @Override public boolean shouldOverrideUrlLoading(WebView view, String url) { return navigate(Uri.parse(url)); }
             @Override public void onPageFinished(WebView view, String url) {

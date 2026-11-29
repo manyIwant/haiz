@@ -11,15 +11,20 @@
  */
 import { isNative } from "../platform/native";
 import { HaizAssets } from "../platform/infer";
+import TWIN from "./twin-pack";
 
-export type PackId = "ocr" | "lite" | "deep";
+export type PackId = "ocr" | "lite" | "deep" | "twin3d";
 export type PackFile = { path: string; bytes: number; sha256: string; urls: string[] };
 export type Pack = {
   id: PackId; name: string; what: string; version: string; license: string; source: string;
   files: PackFile[]; runtimeMB: number; platforms: ("android" | "web")[]; fallback: string;
   /** not yet published: shown honestly, cannot be installed */
   pending?: string;
+  /** mirrors holding byte-identical copies; ranked by a quick probe before each install */
+  mirrors?: Mirror[];
 };
+/** one download source for a whole pack: a base URL, and how a pack path maps onto it */
+export type Mirror = { id: string; label: string; base: string; flat?: boolean };
 export type PackState = { id: PackId; state: "absent" | "downloading" | "paused" | "verifying" | "ready" | "failed" | "unavailable"; received: number; total: number; error?: string; version?: string };
 
 const REL = "https://github.com/manyIwant/haiz/releases/download/haiz-intel-assets-v1/";
@@ -46,6 +51,13 @@ export function manifest(): Pack[] {
       pending: LITE_FILES.length ? undefined : "已在实验室测评（UIE-nano INT8，17 MB）：在 165 条测试样本上没有比规则更准，所以暂不开放下载，免得白占空间。",
     },
     {
+      id: "twin3d", name: "三维校园", what: "画境里的三维校园：建筑模型、纹理和光照数据，和以前装在安装包里的是同一批文件，一字节不改。不装时画境照常显示绘画，只是没有三维建筑。", version: TWIN.version,
+      license: "HAIZ 项目自有资源", source: `仓库 twin/assets/runtime（提交 ${TWIN.commit.slice(0, 7)}）`,
+      files: TWIN.files.map((f) => ({ path: f.path, bytes: f.bytes, sha256: f.sha256, urls: [] })), runtimeMB: 0, platforms: ["android"],
+      fallback: "不装也能用：画境显示原来的绘画和二维校园，三维建筑不出现。",
+      mirrors: TWIN_MIRRORS,
+    },
+    {
       id: "deep", name: "深度理解", what: "本机小语言模型，只在复杂通知、你主动要求时运行；只提出建议，必须通过校验。", version: "qwen3-0.6b-mnn-int4",
       license: "Apache-2.0", source: "Qwen3-0.6B，阿里 MNN 官方转换（taobao-mnn）",
       files: [], runtimeMB: 700, platforms: ["android"], fallback: "不装也能用：规则 + 轻量理解覆盖日常通知。",
@@ -53,6 +65,31 @@ export function manifest(): Pack[] {
     },
   ];
 }
+/** the same 82 files, from several places; jsDelivr is pinned to the commit, so its copy cannot change */
+const JSD = (host: string) => `https://${host}/gh/manyIwant/haiz@${TWIN.commit}/${TWIN.sourceDir}/`;
+const TWIN_MIRRORS: Mirror[] = [
+  { id: "jsd-gcore", label: "jsDelivr（Gcore 节点）", base: JSD("gcore.jsdelivr.net") },
+  { id: "jsd-fastly", label: "jsDelivr（Fastly 节点）", base: JSD("fastly.jsdelivr.net") },
+  { id: "jsd-cdn", label: "jsDelivr", base: JSD("cdn.jsdelivr.net") },
+  { id: "site", label: "haiz.space", base: `https://haiz.space/${TWIN.sourceDir}/` },
+  { id: "release", label: "GitHub Releases", base: `https://github.com/manyIwant/haiz/releases/download/haiz-pack-twin3d-${TWIN.version}/`, flat: true },
+];
+const mirrorUrl = (m: Mirror, path: string) => m.base + (m.flat ? path.split("/").join("--") : path);
+
+/** orders mirrors by how fast each answers a small file on this network right now (failures go last,
+ *  they are still tried: a probe can fail where a download works, e.g. no CORS on release assets) */
+export async function rankMirrors(p: Pack, timeoutMs = 5000): Promise<{ mirror: Mirror; ms: number | null }[]> {
+  const probe = p.files.find((f) => f.path === "manifest.json") ?? p.files.reduce((a, b) => (a.bytes <= b.bytes ? a : b));
+  const res = await Promise.all((p.mirrors ?? []).map(async (m) => {
+    const ac = new AbortController(); const t = setTimeout(() => ac.abort(), timeoutMs); const t0 = performance.now();
+    try { const r = await fetch(mirrorUrl(m, probe.path), { signal: ac.signal, cache: "no-store" }); if (!r.ok) throw 0; const b = await r.arrayBuffer(); if (b.byteLength !== probe.bytes) throw 0; return { mirror: m, ms: Math.round(performance.now() - t0) }; }
+    catch { return { mirror: m, ms: null }; } finally { clearTimeout(t); }
+  }));
+  return res.sort((a, b) => (a.ms ?? 1e9) - (b.ms ?? 1e9));
+}
+let lastRank: { mirror: Mirror; ms: number | null }[] = [];
+export const mirrorRank = () => lastRank;
+
 /** filled from the lab's published export once UIE passes its benchmark */
 const LITE_FILES: PackFile[] = [];
 
@@ -98,6 +135,11 @@ export async function install(id: PackId): Promise<void> {
   let done = 0;
   set({ id, state: "downloading", received: 0, total });
   try {
+    if (p.mirrors?.length) {
+      lastRank = await rankMirrors(p);
+      const order = lastRank.map((r) => r.mirror);
+      for (const f of p.files) f.urls = order.map((m) => mirrorUrl(m, f.path));
+    }
     if (isNative()) {
       const h = await HaizAssets.addListener("progress", (e) => { if (e.id.startsWith(id + "/")) set({ id, state: "downloading", received: done + e.received, total }); });
       try {
@@ -111,6 +153,9 @@ export async function install(id: PackId): Promise<void> {
           done += f.bytes;
         }
       } finally { void h.remove(); }
+      // an update keeps every unchanged file (same path + sha256 → verified in place, not downloaded
+      // again); files the new version no longer lists are removed afterwards
+      await HaizAssets.prune({ dir: id, keep: p.files.map((f) => f.path) }).catch(() => {});
     } else {
       const ac = new AbortController(); aborts.set(id, ac);
       const cache = await caches.open(CACHE);

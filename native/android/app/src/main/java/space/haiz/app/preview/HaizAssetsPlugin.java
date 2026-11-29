@@ -29,7 +29,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 @CapacitorPlugin(name = "HaizAssets")
 public class HaizAssetsPlugin extends Plugin {
-    private static final String[] HOSTS = { "github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com", "haiz.space" };
+    // GitHub releases, the project site, and jsDelivr (gcore / fastly / cdn: immutable copies of the repo at a
+    // pinned commit). Any of them may be slow or blocked on a given network; the sha256 makes them interchangeable.
+    private static final String[] HOSTS = { "github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com", "haiz.space", "cdn.jsdelivr.net", "fastly.jsdelivr.net", "gcore.jsdelivr.net" };
     private final ExecutorService io = Executors.newFixedThreadPool(2);
     private final Map<String, AtomicBoolean> pauses = new ConcurrentHashMap<>();
 
@@ -125,6 +127,32 @@ public class HaizAssetsPlugin extends Plugin {
             f.delete(); part.delete();
             JSObject r = new JSObject(); r.put("freed", freed); call.resolve(r);
         } catch (Throwable e) { call.reject(String.valueOf(e.getMessage())); }
+    }
+
+    /** a pack update: delete files of that pack that the new manifest no longer lists (unchanged files stay) */
+    @PluginMethod
+    public void prune(PluginCall call) {
+        io.execute(() -> {
+            try {
+                File dir = resolve(call.getString("dir"));
+                java.util.Set<String> keep = new java.util.HashSet<>();
+                org.json.JSONArray k = call.getArray("keep");
+                for (int i = 0; i < k.length(); i++) keep.add(resolve(call.getString("dir") + "/" + k.getString(i)).getPath());
+                long freed = 0;
+                java.util.ArrayDeque<File> todo = new java.util.ArrayDeque<>();
+                if (dir.isDirectory()) todo.add(dir);
+                while (!todo.isEmpty()) {
+                    File[] l = todo.pop().listFiles();
+                    if (l == null) continue;
+                    for (File f : l) {
+                        if (f.isDirectory()) { todo.add(f); continue; }
+                        String p = f.getPath().endsWith(".part") ? f.getPath().substring(0, f.getPath().length() - 5) : f.getPath();
+                        if (!keep.contains(p)) { freed += f.length(); f.delete(); }
+                    }
+                }
+                JSObject r = new JSObject(); r.put("freed", freed); call.resolve(r);
+            } catch (Throwable e) { call.reject(String.valueOf(e.getMessage())); }
+        });
     }
 
     private static long size(File d) { long s = 0; File[] l = d.listFiles(); if (l != null) for (File f : l) s += f.isDirectory() ? size(f) : f.length(); return s; }

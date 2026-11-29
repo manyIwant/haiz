@@ -20,6 +20,8 @@ type Assets = {
   stat(o: { path: string }): Promise<{ exists: boolean; bytes: number; partial: number; abs: string }>;
   remove(o: { path: string }): Promise<{ freed: number }>;
   usage(): Promise<{ packsBytes: number; freeBytes: number; totalBytes: number }>;
+  /** removes files under packs/<dir> that are not listed in keep (a pack update keeps unchanged files) */
+  prune(o: { dir: string; keep: string[] }): Promise<{ freed: number }>;
   addListener(e: "progress", f: (p: AssetProgress) => void): Promise<PluginListenerHandle>;
 };
 export const HaizAssets = registerPlugin<Assets>("HaizAssets");

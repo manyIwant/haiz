@@ -60,11 +60,30 @@ jobs:
         run: |
           npm --prefix native/web run build
           npm --prefix native/web test
+      - name: 3D campus pack manifest is current, and the APK no longer carries the pack
+        working-directory: native
+        run: |
+          node scripts/twin-pack.mjs
+          git diff --exit-code -- web/src/services/twin-pack.ts || { echo "::error::twin-pack.ts is stale: run node native/scripts/twin-pack.mjs"; exit 1; }
       - name: Assemble www and sync Capacitor
         working-directory: native
         run: |
           node scripts/prepare-www.mjs
+          test ! -e www/painting/twin/assets/runtime || { echo "::error::twin runtime still inside the APK"; exit 1; }
+          test ! -e www/painting/lanren/assets/campus-v3/architecture.glb || { echo "::error::duplicate architecture.glb still inside the APK"; exit 1; }
+          ! ls www/assets/ort-wasm*.wasm 2>/dev/null || { echo "::error::web-only ORT wasm still inside the APK"; exit 1; }
           npx cap sync android
+      - name: 3D campus pack · probe every mirror from this runner (reachability evidence, US network)
+        shell: bash
+        run: |
+          C=$(node native/scripts/twin-pack.mjs --print | jq -r .commit)
+          for b in "https://gcore.jsdelivr.net/gh/$GITHUB_REPOSITORY@$C/twin/assets/runtime" "https://fastly.jsdelivr.net/gh/$GITHUB_REPOSITORY@$C/twin/assets/runtime" "https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@$C/twin/assets/runtime" "https://haiz.space/twin/assets/runtime"; do
+            for f in manifest.json landmark.glb; do
+              out=$(curl -sL -o /tmp/probe -w '%{http_code} %{time_total}s %{size_download}B' "$b/$f" || echo fail)
+              want=$(cd twin/assets/runtime && sha256sum "$f" | awk '{print $1}'); got=$(sha256sum /tmp/probe | awk '{print $1}')
+              echo "HAIZ_MIRROR $b/$f -> $out $([ "$want" = "$got" ] && echo sha-ok || echo sha-MISMATCH)"
+            done
+          done
       - name: Restore the original HAIZ signing key (runner only)
         env:
           KEYSTORE_BASE64: ${{ secrets.HAIZ_ANDROID_KEYSTORE_BASE64 }}
@@ -180,5 +199,17 @@ jobs:
           gh release view "$CH" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$CH" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "HAIZ experimental channel manifest" --notes "Holds haiz-experimental.json for phones that joined the experimental channel. Not an app release; never latest." --prerelease --latest=false
           gh release upload "$CH" out/haiz-experimental.json --repo "$GITHUB_REPOSITORY" --clobber
+          # the 3D campus pack: the exact files of twin/assets/runtime, flattened (a/b.png -> a--b.png) on their
+          # own prerelease, one per pack version, never latest. Unchanged versions are not uploaded again.
+          C=$(node native/scripts/twin-pack.mjs --print)
+          PV=$(echo "$C" | jq -r .version); PT="haiz-pack-twin3d-$PV"
+          if ! gh release view "$PT" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            mkdir -p out/twin3d
+            echo "$C" | jq -r '.files[].path' | while read -r f; do cp "twin/assets/runtime/$f" "out/twin3d/${f//\//--}"; done
+            (cd out/twin3d && sha256sum * > ../twin3d-SHA256SUMS.txt)
+            gh release create "$PT" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "HAIZ resource pack · 三维校园 $PV" \
+              --notes "三维校园资源包：仓库 twin/assets/runtime 的原始文件（未重新压缩、未修改），文件名中的 / 换成 --。App 逐个按 sha256 校验。不是应用发行版，永远不是 latest。" --prerelease --latest=false
+            gh release upload "$PT" out/twin3d/* out/twin3d-SHA256SUMS.txt --repo "$GITHUB_REPOSITORY"
+          fi
           # the stable channel is untouched: show it
           curl -fsSL "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/haiz-update.json" | jq '{stable_latest: .versionName, versionCode}'
