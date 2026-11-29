@@ -12,7 +12,7 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { allSamples } from "../samples/index.mjs";
+import { allSamples, blindSamples } from "../samples/index.mjs";
 import { score, summarize } from "./metrics.mjs";
 import { analyze } from "../../web/src/intel/../intake/analyze.ts";
 import { understandCore } from "../../web/src/intel/core.ts";
@@ -25,7 +25,7 @@ const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ?
 const groups = arg("groups", "A,B").split(",");
 const limit = +arg("limit", "0");
 const onlySplit = arg("split", "all");
-const samples = allSamples().filter((s) => onlySplit === "all" || s.split === onlySplit).slice(0, limit || undefined);
+const samples = (onlySplit === "blind" ? blindSamples() : allSamples()).filter((s) => onlySplit === "all" || s.split === onlySplit).slice(0, limit || undefined);
 const ctxOf = (s) => makeContext({ now: s.now, events: s.events ?? [], group: "高二（3）班" });
 
 function legacy(s) {
@@ -37,7 +37,7 @@ function legacy(s) {
 }
 
 async function runGroup(name, fn, filter = () => true) {
-  const rows = { dev: [], test: [] }, ms = [], detail = [];
+  const rows = { dev: [], test: [], blind: [] }, ms = [], detail = [];
   let failures = 0, structOk = 0, structN = 0;
   const mem0 = process.memoryUsage().rss;
   let peak = mem0;
@@ -56,11 +56,11 @@ async function runGroup(name, fn, filter = () => true) {
   }
   ms.sort((a, b) => a - b);
   const q = (p) => +ms[Math.min(ms.length - 1, Math.floor(p * ms.length))].toFixed(1);
-  return { group: name, dev: summarize(rows.dev), test: summarize(rows.test), latencyMs: { p50: q(0.5), p95: q(0.95), max: q(0.999) }, failures, structuredOutput: structN ? +(100 * structOk / structN).toFixed(1) : null, rssPeakMB: +(peak / 1048576).toFixed(0), rssDeltaMB: +((peak - mem0) / 1048576).toFixed(0), detail };
+  return { group: name, dev: summarize(rows.dev), test: summarize(rows.test), ...(rows.blind.length ? { blind: summarize(rows.blind) } : {}), latencyMs: { p50: q(0.5), p95: q(0.95), max: q(0.999) }, failures, structuredOutput: structN ? +(100 * structOk / structN).toFixed(1) : null, rssPeakMB: +(peak / 1048576).toFixed(0), rssDeltaMB: +((peak - mem0) / 1048576).toFixed(0), detail };
 }
 
 const ENV = process.env.HAIZ_BENCH_ENV;
-const out = { at: new Date().toISOString(), environment: { kind: process.env.HAIZ_BENCH_ENV ?? "desktop-node", node: process.version, platform: process.platform, arch: process.arch, cpus: (await import("node:os")).cpus().length }, samples: { total: samples.length, dev: samples.filter((s) => s.split === "dev").length, test: samples.filter((s) => s.split === "test").length }, groups: [] };
+const out = { at: new Date().toISOString(), environment: { kind: process.env.HAIZ_BENCH_ENV ?? "desktop-node", node: process.version, platform: process.platform, arch: process.arch, cpus: (await import("node:os")).cpus().length }, samples: { total: samples.length, dev: samples.filter((s) => s.split === "dev").length, test: samples.filter((s) => s.split === "test").length, blind: samples.filter((s) => s.split === "blind").length }, groups: [] };
 
 const providers = [];
 if (arg("lite")) { const { nodeLiteProvider } = await import("./providers/lite-node.mjs"); providers.push(await nodeLiteProvider(arg("lite"))); }
@@ -90,5 +90,5 @@ mkdirSync(join(here, "../results"), { recursive: true });
 writeFileSync(join(here, "../results", name + ".json"), JSON.stringify(out, null, 1));
 for (const g of out.groups) {
   console.log(`\n== ${g.group}   p50 ${g.latencyMs.p50} ms  p95 ${g.latencyMs.p95} ms  peak RSS ${g.rssPeakMB} MB  failures ${g.failures}${g.structuredOutput != null ? `  JSON ok ${g.structuredOutput}%` : ""}`);
-  for (const sp of ["dev", "test"]) { const m = g[sp]; console.log(`  ${sp.padEnd(4)} P ${m.itemPrecision} R ${m.itemRecall} kind ${m.kindAccuracy} multi ${m.multiSplitAccuracy}(${m.multiN}) time ${m.timeAccuracy} fabTime ${m.fabricatedTimeRate} fab ${m.fabricationRate} place ${m.placeAccuracy} rec ${m.recipientAccuracy} aud ${m.audienceAccuracy} irrF1 ${m.irrelevantF1} drop ${m.falseDrop} chOp ${m.changeOpAccuracy} chLink ${m.changeLinkAccuracy} chTime ${m.changeTimeAccuracy} dup ${m.duplicateLinkAccuracy}`); }
+  for (const sp of ["dev", "test", "blind"]) { const m = g[sp]; if (!m || !m.samples) continue; console.log(`  ${sp.padEnd(4)} P ${m.itemPrecision} R ${m.itemRecall} kind ${m.kindAccuracy} multi ${m.multiSplitAccuracy}(${m.multiN}) time ${m.timeAccuracy} fabTime ${m.fabricatedTimeRate} fab ${m.fabricationRate} place ${m.placeAccuracy} rec ${m.recipientAccuracy} aud ${m.audienceAccuracy} irrF1 ${m.irrelevantF1} drop ${m.falseDrop} chOp ${m.changeOpAccuracy} chLink ${m.changeLinkAccuracy} chTime ${m.changeTimeAccuracy} dup ${m.duplicateLinkAccuracy}`); }
 }

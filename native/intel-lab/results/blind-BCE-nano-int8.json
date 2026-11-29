@@ -1,0 +1,1821 @@
+{
+ "at": "2026-11-29T04:19:20.273Z",
+ "environment": {
+  "kind": "desktop-node",
+  "node": "v22.23.5",
+  "platform": "linux",
+  "arch": "x64",
+  "cpus": 4
+ },
+ "samples": {
+  "total": 48,
+  "dev": 0,
+  "test": 0,
+  "blind": 48
+ },
+ "groups": [
+  {
+   "group": "B · Core v2 规则 + 关系引擎",
+   "dev": {
+    "samples": 0,
+    "itemPrecision": null,
+    "itemRecall": null,
+    "kindAccuracy": null,
+    "multiSplitAccuracy": null,
+    "multiN": 0,
+    "timeAccuracy": null,
+    "timeN": 0,
+    "fabricatedTimeRate": null,
+    "nullTimeN": 0,
+    "placeAccuracy": null,
+    "fabricatedPlaceRate": null,
+    "recipientAccuracy": null,
+    "fabricatedRecipientRate": null,
+    "audienceAccuracy": null,
+    "fabricatedAudienceRate": null,
+    "fabricationRate": null,
+    "irrelevantF1": 0,
+    "falseDrop": 0,
+    "changeOpAccuracy": null,
+    "changeLinkAccuracy": null,
+    "changeTimeAccuracy": null,
+    "changeN": 0,
+    "duplicateLinkAccuracy": null
+   },
+   "test": {
+    "samples": 0,
+    "itemPrecision": null,
+    "itemRecall": null,
+    "kindAccuracy": null,
+    "multiSplitAccuracy": null,
+    "multiN": 0,
+    "timeAccuracy": null,
+    "timeN": 0,
+    "fabricatedTimeRate": null,
+    "nullTimeN": 0,
+    "placeAccuracy": null,
+    "fabricatedPlaceRate": null,
+    "recipientAccuracy": null,
+    "fabricatedRecipientRate": null,
+    "audienceAccuracy": null,
+    "fabricatedAudienceRate": null,
+    "fabricationRate": null,
+    "irrelevantF1": 0,
+    "falseDrop": 0,
+    "changeOpAccuracy": null,
+    "changeLinkAccuracy": null,
+    "changeTimeAccuracy": null,
+    "changeN": 0,
+    "duplicateLinkAccuracy": null
+   },
+   "blind": {
+    "samples": 48,
+    "itemPrecision": 77.8,
+    "itemRecall": 80,
+    "kindAccuracy": 89.3,
+    "multiSplitAccuracy": 33.3,
+    "multiN": 6,
+    "timeAccuracy": 84.6,
+    "timeN": 26,
+    "fabricatedTimeRate": 50,
+    "nullTimeN": 2,
+    "placeAccuracy": 75,
+    "fabricatedPlaceRate": 0,
+    "recipientAccuracy": 33.3,
+    "fabricatedRecipientRate": 0,
+    "audienceAccuracy": 25,
+    "fabricatedAudienceRate": 0,
+    "fabricationRate": 2.1,
+    "irrelevantF1": 78.6,
+    "falseDrop": 3,
+    "changeOpAccuracy": 80,
+    "changeLinkAccuracy": 100,
+    "changeTimeAccuracy": 100,
+    "changeN": 10,
+    "duplicateLinkAccuracy": null
+   },
+   "latencyMs": {
+    "p50": 0.3,
+    "p95": 1.3,
+    "max": 4.7
+   },
+   "failures": 0,
+   "structuredOutput": null,
+   "rssPeakMB": 148,
+   "rssDeltaMB": 2,
+   "detail": [
+    {
+     "id": "b001",
+     "split": "blind",
+     "ms": 4.7,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b002",
+     "split": "blind",
+     "ms": 1.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b003",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b004",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b005",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b006",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b007",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b008",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b009",
+     "split": "blind",
+     "ms": 0.4,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b010",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b011",
+     "split": "blind",
+     "ms": 3.7,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b012",
+     "split": "blind",
+     "ms": 1.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b013",
+     "split": "blind",
+     "ms": 0.9,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b014",
+     "split": "blind",
+     "ms": 0.6,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b015",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b016",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [
+      "化学作业"
+     ],
+     "extras": [],
+     "tp": 0,
+     "gold": 1
+    },
+    {
+     "id": "b017",
+     "split": "blind",
+     "ms": 0.7,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "升旗"
+     ],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b018",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b019",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b020",
+     "split": "blind",
+     "ms": 0.4,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b021",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b022",
+     "split": "blind",
+     "ms": 0.5,
+     "tier": "core",
+     "misses": [
+      "返校"
+     ],
+     "extras": [],
+     "tp": 0,
+     "gold": 1
+    },
+    {
+     "id": "b023",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b024",
+     "split": "blind",
+     "ms": 0.9,
+     "tier": "core",
+     "misses": [
+      "午休"
+     ],
+     "extras": [],
+     "tp": 0,
+     "gold": 1
+    },
+    {
+     "id": "b025",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [
+      "听力"
+     ],
+     "extras": [],
+     "tp": 1,
+     "gold": 2
+    },
+    {
+     "id": "b026",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [
+      "导学案"
+     ],
+     "extras": [],
+     "tp": 2,
+     "gold": 3
+    },
+    {
+     "id": "b027",
+     "split": "blind",
+     "ms": 0.5,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "b028",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [
+      "实验册"
+     ],
+     "extras": [],
+     "tp": 2,
+     "gold": 3
+    },
+    {
+     "id": "b029",
+     "split": "blind",
+     "ms": 0.4,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "每组准备一个五分钟的小品"
+     ],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "b030",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "b031",
+     "split": "blind",
+     "ms": 0.6,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b032",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b033",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b034",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b035",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b036",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "竞赛 · 可以不交这次的周记"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b037",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b038",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b039",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "没有作业"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b040",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b041",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "期末考试时间还没定"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b042",
+     "split": "blind",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b043",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b044",
+     "split": "blind",
+     "ms": 0.6,
+     "tier": "core",
+     "misses": [
+      "年级大会"
+     ],
+     "extras": [],
+     "tp": 0,
+     "gold": 1
+    },
+    {
+     "id": "b045",
+     "split": "blind",
+     "ms": 0.8,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "各位同学：本周日（11月29日）晚自习前",
+      "组长统一"
+     ],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b046",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "参演同学提前15分钟到场"
+     ],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b047",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b048",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    }
+   ]
+  },
+  {
+   "group": "C · Core + Lite 抽取（每条都跑）",
+   "dev": {
+    "samples": 0,
+    "itemPrecision": null,
+    "itemRecall": null,
+    "kindAccuracy": null,
+    "multiSplitAccuracy": null,
+    "multiN": 0,
+    "timeAccuracy": null,
+    "timeN": 0,
+    "fabricatedTimeRate": null,
+    "nullTimeN": 0,
+    "placeAccuracy": null,
+    "fabricatedPlaceRate": null,
+    "recipientAccuracy": null,
+    "fabricatedRecipientRate": null,
+    "audienceAccuracy": null,
+    "fabricatedAudienceRate": null,
+    "fabricationRate": null,
+    "irrelevantF1": 0,
+    "falseDrop": 0,
+    "changeOpAccuracy": null,
+    "changeLinkAccuracy": null,
+    "changeTimeAccuracy": null,
+    "changeN": 0,
+    "duplicateLinkAccuracy": null
+   },
+   "test": {
+    "samples": 0,
+    "itemPrecision": null,
+    "itemRecall": null,
+    "kindAccuracy": null,
+    "multiSplitAccuracy": null,
+    "multiN": 0,
+    "timeAccuracy": null,
+    "timeN": 0,
+    "fabricatedTimeRate": null,
+    "nullTimeN": 0,
+    "placeAccuracy": null,
+    "fabricatedPlaceRate": null,
+    "recipientAccuracy": null,
+    "fabricatedRecipientRate": null,
+    "audienceAccuracy": null,
+    "fabricatedAudienceRate": null,
+    "fabricationRate": null,
+    "irrelevantF1": 0,
+    "falseDrop": 0,
+    "changeOpAccuracy": null,
+    "changeLinkAccuracy": null,
+    "changeTimeAccuracy": null,
+    "changeN": 0,
+    "duplicateLinkAccuracy": null
+   },
+   "blind": {
+    "samples": 48,
+    "itemPrecision": 77.8,
+    "itemRecall": 80,
+    "kindAccuracy": 89.3,
+    "multiSplitAccuracy": 33.3,
+    "multiN": 6,
+    "timeAccuracy": 84.6,
+    "timeN": 26,
+    "fabricatedTimeRate": 50,
+    "nullTimeN": 2,
+    "placeAccuracy": 75,
+    "fabricatedPlaceRate": 0,
+    "recipientAccuracy": 33.3,
+    "fabricatedRecipientRate": 0,
+    "audienceAccuracy": 25,
+    "fabricatedAudienceRate": 0,
+    "fabricationRate": 2.1,
+    "irrelevantF1": 78.6,
+    "falseDrop": 3,
+    "changeOpAccuracy": 80,
+    "changeLinkAccuracy": 100,
+    "changeTimeAccuracy": 100,
+    "changeN": 10,
+    "duplicateLinkAccuracy": null
+   },
+   "latencyMs": {
+    "p50": 8.5,
+    "p95": 14.7,
+    "max": 20.2
+   },
+   "failures": 0,
+   "structuredOutput": null,
+   "rssPeakMB": 163,
+   "rssDeltaMB": 15,
+   "detail": [
+    {
+     "id": "b001",
+     "split": "blind",
+     "ms": 10.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b002",
+     "split": "blind",
+     "ms": 14.7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b003",
+     "split": "blind",
+     "ms": 8.7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b004",
+     "split": "blind",
+     "ms": 4.8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b005",
+     "split": "blind",
+     "ms": 5.8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b006",
+     "split": "blind",
+     "ms": 8.5,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b007",
+     "split": "blind",
+     "ms": 5.9,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b008",
+     "split": "blind",
+     "ms": 5.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b009",
+     "split": "blind",
+     "ms": 6.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b010",
+     "split": "blind",
+     "ms": 5.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b011",
+     "split": "blind",
+     "ms": 8.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b012",
+     "split": "blind",
+     "ms": 9.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b013",
+     "split": "blind",
+     "ms": 8.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b014",
+     "split": "blind",
+     "ms": 8.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b015",
+     "split": "blind",
+     "ms": 8.5,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b016",
+     "split": "blind",
+     "ms": 7.8,
+     "tier": "lite",
+     "misses": [
+      "化学作业"
+     ],
+     "extras": [],
+     "tp": 0,
+     "gold": 1
+    },
+    {
+     "id": "b017",
+     "split": "blind",
+     "ms": 7.8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [
+      "升旗"
+     ],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b018",
+     "split": "blind",
+     "ms": 9.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b019",
+     "split": "blind",
+     "ms": 7.8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b020",
+     "split": "blind",
+     "ms": 9,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b021",
+     "split": "blind",
+     "ms": 8.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b022",
+     "split": "blind",
+     "ms": 7.9,
+     "tier": "lite",
+     "misses": [
+      "返校"
+     ],
+     "extras": [],
+     "tp": 0,
+     "gold": 1
+    },
+    {
+     "id": "b023",
+     "split": "blind",
+     "ms": 7.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b024",
+     "split": "blind",
+     "ms": 9.4,
+     "tier": "lite",
+     "misses": [
+      "午休"
+     ],
+     "extras": [],
+     "tp": 0,
+     "gold": 1
+    },
+    {
+     "id": "b025",
+     "split": "blind",
+     "ms": 10.3,
+     "tier": "lite",
+     "misses": [
+      "听力"
+     ],
+     "extras": [],
+     "tp": 1,
+     "gold": 2
+    },
+    {
+     "id": "b026",
+     "split": "blind",
+     "ms": 12.1,
+     "tier": "lite",
+     "misses": [
+      "导学案"
+     ],
+     "extras": [],
+     "tp": 2,
+     "gold": 3
+    },
+    {
+     "id": "b027",
+     "split": "blind",
+     "ms": 14.9,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "b028",
+     "split": "blind",
+     "ms": 11.6,
+     "tier": "lite",
+     "misses": [
+      "实验册"
+     ],
+     "extras": [],
+     "tp": 2,
+     "gold": 3
+    },
+    {
+     "id": "b029",
+     "split": "blind",
+     "ms": 12.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [
+      "每组准备一个五分钟的小品"
+     ],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "b030",
+     "split": "blind",
+     "ms": 12.7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "b031",
+     "split": "blind",
+     "ms": 7.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b032",
+     "split": "blind",
+     "ms": 8.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b033",
+     "split": "blind",
+     "ms": 7.9,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b034",
+     "split": "blind",
+     "ms": 7.8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b035",
+     "split": "blind",
+     "ms": 5.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b036",
+     "split": "blind",
+     "ms": 9.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [
+      "竞赛 · 可以不交这次的周记"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b037",
+     "split": "blind",
+     "ms": 7.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b038",
+     "split": "blind",
+     "ms": 5.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b039",
+     "split": "blind",
+     "ms": 7.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [
+      "没有作业"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b040",
+     "split": "blind",
+     "ms": 5.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b041",
+     "split": "blind",
+     "ms": 8.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [
+      "期末考试时间还没定"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b042",
+     "split": "blind",
+     "ms": 6.7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b043",
+     "split": "blind",
+     "ms": 9.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b044",
+     "split": "blind",
+     "ms": 9.2,
+     "tier": "lite",
+     "misses": [
+      "年级大会"
+     ],
+     "extras": [],
+     "tp": 0,
+     "gold": 1
+    },
+    {
+     "id": "b045",
+     "split": "blind",
+     "ms": 20.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [
+      "各位同学：本周日（11月29日）晚自习前",
+      "组长统一"
+     ],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b046",
+     "split": "blind",
+     "ms": 13.9,
+     "tier": "lite",
+     "misses": [],
+     "extras": [
+      "参演同学提前15分钟到场"
+     ],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b047",
+     "split": "blind",
+     "ms": 8.8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b048",
+     "split": "blind",
+     "ms": 12,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    }
+   ]
+  },
+  {
+   "group": "E · 混合分流（UIE (model.onnx, 17.1 MB)）",
+   "dev": {
+    "samples": 0,
+    "itemPrecision": null,
+    "itemRecall": null,
+    "kindAccuracy": null,
+    "multiSplitAccuracy": null,
+    "multiN": 0,
+    "timeAccuracy": null,
+    "timeN": 0,
+    "fabricatedTimeRate": null,
+    "nullTimeN": 0,
+    "placeAccuracy": null,
+    "fabricatedPlaceRate": null,
+    "recipientAccuracy": null,
+    "fabricatedRecipientRate": null,
+    "audienceAccuracy": null,
+    "fabricatedAudienceRate": null,
+    "fabricationRate": null,
+    "irrelevantF1": 0,
+    "falseDrop": 0,
+    "changeOpAccuracy": null,
+    "changeLinkAccuracy": null,
+    "changeTimeAccuracy": null,
+    "changeN": 0,
+    "duplicateLinkAccuracy": null
+   },
+   "test": {
+    "samples": 0,
+    "itemPrecision": null,
+    "itemRecall": null,
+    "kindAccuracy": null,
+    "multiSplitAccuracy": null,
+    "multiN": 0,
+    "timeAccuracy": null,
+    "timeN": 0,
+    "fabricatedTimeRate": null,
+    "nullTimeN": 0,
+    "placeAccuracy": null,
+    "fabricatedPlaceRate": null,
+    "recipientAccuracy": null,
+    "fabricatedRecipientRate": null,
+    "audienceAccuracy": null,
+    "fabricatedAudienceRate": null,
+    "fabricationRate": null,
+    "irrelevantF1": 0,
+    "falseDrop": 0,
+    "changeOpAccuracy": null,
+    "changeLinkAccuracy": null,
+    "changeTimeAccuracy": null,
+    "changeN": 0,
+    "duplicateLinkAccuracy": null
+   },
+   "blind": {
+    "samples": 48,
+    "itemPrecision": 77.8,
+    "itemRecall": 80,
+    "kindAccuracy": 89.3,
+    "multiSplitAccuracy": 33.3,
+    "multiN": 6,
+    "timeAccuracy": 84.6,
+    "timeN": 26,
+    "fabricatedTimeRate": 50,
+    "nullTimeN": 2,
+    "placeAccuracy": 75,
+    "fabricatedPlaceRate": 0,
+    "recipientAccuracy": 33.3,
+    "fabricatedRecipientRate": 0,
+    "audienceAccuracy": 25,
+    "fabricatedAudienceRate": 0,
+    "fabricationRate": 2.1,
+    "irrelevantF1": 78.6,
+    "falseDrop": 3,
+    "changeOpAccuracy": 80,
+    "changeLinkAccuracy": 100,
+    "changeTimeAccuracy": 100,
+    "changeN": 10,
+    "duplicateLinkAccuracy": null
+   },
+   "latencyMs": {
+    "p50": 0.2,
+    "p95": 9.1,
+    "max": 9.7
+   },
+   "failures": 0,
+   "structuredOutput": null,
+   "rssPeakMB": 164,
+   "rssDeltaMB": 1,
+   "detail": [
+    {
+     "id": "b001",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b002",
+     "split": "blind",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b003",
+     "split": "blind",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b004",
+     "split": "blind",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b005",
+     "split": "blind",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b006",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b007",
+     "split": "blind",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b008",
+     "split": "blind",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b009",
+     "split": "blind",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b010",
+     "split": "blind",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b011",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b012",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b013",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b014",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b015",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b016",
+     "split": "blind",
+     "ms": 9.1,
+     "tier": "lite",
+     "misses": [
+      "化学作业"
+     ],
+     "extras": [],
+     "tp": 0,
+     "gold": 1
+    },
+    {
+     "id": "b017",
+     "split": "blind",
+     "ms": 8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [
+      "升旗"
+     ],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b018",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b019",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b020",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b021",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b022",
+     "split": "blind",
+     "ms": 0,
+     "tier": "core",
+     "misses": [
+      "返校"
+     ],
+     "extras": [],
+     "tp": 0,
+     "gold": 1
+    },
+    {
+     "id": "b023",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b024",
+     "split": "blind",
+     "ms": 9,
+     "tier": "lite",
+     "misses": [
+      "午休"
+     ],
+     "extras": [],
+     "tp": 0,
+     "gold": 1
+    },
+    {
+     "id": "b025",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [
+      "听力"
+     ],
+     "extras": [],
+     "tp": 1,
+     "gold": 2
+    },
+    {
+     "id": "b026",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [
+      "导学案"
+     ],
+     "extras": [],
+     "tp": 2,
+     "gold": 3
+    },
+    {
+     "id": "b027",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "b028",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [
+      "实验册"
+     ],
+     "extras": [],
+     "tp": 2,
+     "gold": 3
+    },
+    {
+     "id": "b029",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "每组准备一个五分钟的小品"
+     ],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "b030",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "b031",
+     "split": "blind",
+     "ms": 6.9,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b032",
+     "split": "blind",
+     "ms": 8.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b033",
+     "split": "blind",
+     "ms": 8.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b034",
+     "split": "blind",
+     "ms": 8.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b035",
+     "split": "blind",
+     "ms": 6.1,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b036",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "竞赛 · 可以不交这次的周记"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b037",
+     "split": "blind",
+     "ms": 7.5,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b038",
+     "split": "blind",
+     "ms": 6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b039",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "没有作业"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b040",
+     "split": "blind",
+     "ms": 6.1,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b041",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "期末考试时间还没定"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b042",
+     "split": "blind",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "b043",
+     "split": "blind",
+     "ms": 9.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b044",
+     "split": "blind",
+     "ms": 9.7,
+     "tier": "lite",
+     "misses": [
+      "年级大会"
+     ],
+     "extras": [],
+     "tp": 0,
+     "gold": 1
+    },
+    {
+     "id": "b045",
+     "split": "blind",
+     "ms": 0.4,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "各位同学：本周日（11月29日）晚自习前",
+      "组长统一"
+     ],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b046",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "参演同学提前15分钟到场"
+     ],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b047",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "b048",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    }
+   ]
+  }
+ ]
+}

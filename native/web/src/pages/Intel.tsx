@@ -198,7 +198,8 @@ function Dict() {
 /* ------------------------------------------------------------ bench */
 const envName = (e: any) => (typeof e === "string" ? e : e?.kind === "desktop-node" ? `桌面 Node（${e.arch}，${e.cpus} 核）` : e?.kind ?? "?");
 function Bench() {
-  const rows = (results as any).rows as any[];
+  const all = (results as any).rows as any[];
+  const rows = all.filter((r) => !r.blind), blind = all.filter((r) => r.blind);
   const M: [string, string][] = [["itemRecall", "召回"], ["itemPrecision", "精确"], ["multiSplitAccuracy", "多事项拆分"], ["timeAccuracy", "时间"], ["fabricationRate", "编造率"], ["changeLinkAccuracy", "变更关联"], ["irrelevantF1", "闲聊识别 F1"]];
   return (
     <Section kicker="Bench" title="测评结果">
@@ -209,6 +210,15 @@ function Bench() {
           <tbody>{rows.map((r, i) => <tr key={i}><th>{r.group}</th>{M.map(([k]) => <td key={k}>{r.test?.[k] ?? "—"}</td>)}<td>{r.latencyMs ? `${r.latencyMs.p50} / ${r.latencyMs.p95} ms` : "—"}</td><td>{envName(r.env)}</td></tr>)}</tbody>
         </table>
       </div>
+      {blind.length > 0 && <>
+        <p className="ib-hint">盲测集：48 条在规则定稿之后才写、写完先标好答案再跑的新通知。上面的测试集在调规则时看过，所以偏乐观；这一行才是更接近真实的数字。</p>
+        <div className="bench-wrap">
+          <table className="bench">
+            <thead><tr><th>组（盲测）</th>{M.map(([, n]) => <th key={n}>{n}</th>)}<th>p50 / p95</th><th>环境</th></tr></thead>
+            <tbody>{blind.map((r, i) => <tr key={i}><th>{r.group}</th>{M.map(([k]) => <td key={k}>{r.blind?.[k] ?? "—"}</td>)}<td>{r.latencyMs ? `${r.latencyMs.p50} / ${r.latencyMs.p95} ms` : "—"}</td><td>{envName(r.env)}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </>}
       <p className="pk-meta">生成于 {(results as any).generatedAt?.slice(0, 16).replace("T", " ")}。</p>
     </Section>
   );

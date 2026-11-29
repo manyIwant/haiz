@@ -110,6 +110,19 @@ jobs:
           fi
           (cd out && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt)
           rm -f "$HOME/.config/haiz-android/signing.properties" "$RUNNER_TEMP/haiz-release.jks"
+      - name: APK size breakdown (for the size audit)
+        if: steps.apk.outputs.signed == 'true'
+        shell: bash
+        run: |
+          python3 - out/HAIZ-Android.apk <<'PY'
+          import zipfile, sys, collections
+          z = zipfile.ZipFile(sys.argv[1]); c = collections.Counter(); u = collections.Counter()
+          for i in z.infolist():
+              p = i.filename.split('/'); k = '/'.join(p[:4]) if p[0] == 'assets' else '/'.join(p[:2])
+              c[k] += i.compress_size; u[k] += i.file_size
+          print('HAIZ_SIZE total compressed %.1f MB' % (sum(c.values()) / 1e6))
+          for k, v in c.most_common(20): print('HAIZ_SIZE %7.1f MB  raw %7.1f MB  %s' % (v / 1e6, u[k] / 1e6, k))
+          PY
       - name: Enable KVM
         shell: bash
         run: |

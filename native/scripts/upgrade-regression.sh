@@ -9,9 +9,29 @@ set -euo pipefail
 OLD="$1"; NEW="$2"; PKG=space.haiz.app.preview
 log() { echo "[upgrade] $*" | tee -a upgrade-report.txt; }
 adb wait-for-device
+# the emulator reports "device" before the package manager is ready; a 120 MB streamed install then drops
+# the connection ("error: closed"). Wait for boot + pm, push the file, install from the device side, retry.
+wait_ready() {
+  adb wait-for-device
+  for _ in $(seq 1 120); do [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]] && adb shell pm path android >/dev/null 2>&1 && return 0; sleep 5; done
+  log "FAIL: emulator never became ready"; exit 1
+}
+install_apk() { # $1 apk, $2 extra pm flags
+  for n in 1 2 3; do
+    wait_ready
+    if adb push "$1" /data/local/tmp/haiz.apk >/dev/null && out=$(adb shell pm install $2 /data/local/tmp/haiz.apk 2>&1); then
+      echo "$out" | tee -a upgrade-report.txt; adb shell rm -f /data/local/tmp/haiz.apk || true
+      echo "$out" | grep -q Success && return 0
+    fi
+    log "install attempt $n failed: ${out:-adb dropped}"; sleep 15
+  done
+  return 1
+}
+wait_ready
+sleep 20
 log "abi: $(adb shell getprop ro.product.cpu.abilist | tr -d '\r')"
 adb uninstall "$PKG" >/dev/null 2>&1 || true
-adb install "$OLD" | tee -a upgrade-report.txt
+install_apk "$OLD" "" || { log "FAIL: baseline install failed"; exit 1; }
 launch() { adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep "$1"; }
 launch 25
 adb shell pidof "$PKG" >/dev/null || { log "FAIL: baseline did not start"; exit 1; }
@@ -23,7 +43,7 @@ log "baseline: $OLDV $FIRST"
 adb shell am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT "周一交物理实验报告" "$PKG/.MainActivity" >/dev/null 2>&1 || true
 sleep 3
 adb logcat -c
-adb install -r "$NEW" | tee -a upgrade-report.txt | grep -q Success || { log "FAIL: in-place install rejected"; exit 1; }
+install_apk "$NEW" "-r" || { log "FAIL: in-place install rejected"; exit 1; }
 FIRST2=$(adb shell dumpsys package "$PKG" | grep -m1 firstInstallTime | tr -d '\r ')
 NEWV=$(adb shell dumpsys package "$PKG" | grep -m1 versionCode | tr -d '\r' | awk '{print $1}')
 log "upgraded: $NEWV $FIRST2"

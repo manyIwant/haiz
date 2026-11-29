@@ -43,7 +43,7 @@ export function manifest(): Pack[] {
       id: "lite", name: "轻量理解", what: "帮规则补全时间、地点、提交对象和适用对象，INT8 量化，几十 MB。", version: "uie-nano-int8",
       license: "Apache-2.0", source: "PaddleNLP UIE-nano，导出为 ONNX 后 INT8 动态量化",
       files: LITE_FILES, runtimeMB: 120, platforms: ["android", "web"], fallback: "不装也能用：只用规则理解，复杂通知会多几处需要你确认。",
-      pending: LITE_FILES.length ? undefined : "模型文件正在实验室里导出和测评，测评通过后才会开放下载。",
+      pending: LITE_FILES.length ? undefined : "已在实验室测评（UIE-nano INT8，17 MB）：在 165 条测试样本上没有比规则更准，所以暂不开放下载，免得白占空间。",
     },
     {
       id: "deep", name: "深度理解", what: "本机小语言模型，只在复杂通知、你主动要求时运行；只提出建议，必须通过校验。", version: "qwen3-0.6b-mnn-int4",
