@@ -75,6 +75,12 @@ export function merge(core: Understanding, raw: unknown, ctx: Context, tier: "li
       if (host.when) host.missing = host.missing.filter((x) => x !== "when");
       if (host.place) host.missing = host.missing.filter((x) => x !== "place");
       for (const s of m.steps) if (!host.steps.some((h) => h.text === s.text)) host.steps.push(s);
+    } else if (core.changes.some((c) => c.span.s < m.span.e && m.span.s < c.span.e)) {
+      // the words already read as a change to an existing 事项 (改到 / 取消 / 推迟): not a new item
+      v.rejected.push(`「${m.title}」是对已有事项的变更，不另建事项`);
+    } else if (tier === "lite" && core.irrelevant) {
+      // an extractive model cannot overrule 「not a task」 on its own; Deep (with reasons) may
+      v.rejected.push(`「${m.title}」：规则判断为闲聊，Lite 不单独新建`);
     } else items.push({ ...m, confidence: 0.55 });
   }
   const changes = [...core.changes];

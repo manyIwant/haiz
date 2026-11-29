@@ -24,9 +24,9 @@ shutil.copy(vocab, os.path.join(out, "vocab.txt"))
 fp32 = os.path.join(out, "model.fp32.onnx")
 rc = os.system(f"paddle2onnx --model_dir {d} --model_filename {base}.pdmodel --params_filename {base}.pdiparams --save_file {fp32} --opset_version 13 --enable_onnx_checker True")
 assert rc == 0 and os.path.exists(fp32), "paddle2onnx failed"
-from onnxruntime.quantization import quantize_dynamic, QuantType
 q = os.path.join(out, "model.onnx")
-quantize_dynamic(fp32, q, weight_type=QuantType.QInt8)
+rc = os.system(f"{sys.executable} {os.path.dirname(os.path.abspath(__file__))}/fold_quantize.py {fp32} {fp32} {q}")
+assert rc == 0 and os.path.exists(q), "fold / quantize failed"
 def sha(p):
     h = hashlib.sha256()
     with open(p, "rb") as f:
