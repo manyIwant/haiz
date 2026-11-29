@@ -1,0 +1,10 @@
+{
+  "note": "Round 3 encoder lab. split=all evaluates on the spent sets only. Set final=true exactly once, after the systems are frozen, to run blind set 3.",
+  "final": false,
+  "models": [
+    { "repo": "hfl/rbt3", "epochs": 4, "lr": 5e-5 },
+    { "repo": "huawei-noah/TinyBERT_4L_zh", "epochs": 5, "lr": 8e-5 },
+    { "repo": "uer/chinese_roberta_L-4_H-256", "epochs": 6, "lr": 1e-4 },
+    { "repo": "uer/chinese_roberta_L-2_H-128", "epochs": 8, "lr": 2e-4 }
+  ]
+}

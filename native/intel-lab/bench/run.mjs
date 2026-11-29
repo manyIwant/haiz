@@ -70,6 +70,23 @@ if (arg("deep")) { const { nodeDeepProvider } = await import("./providers/deep-n
 
 for (const g of groups) {
   if (g === "A") out.groups.push(await runGroup("A · 现有规则 (Native 003)", async (s) => legacy(s)));
+  if (g === "F" || g === "G") {
+    // round 3: Core with a learned clause model. F = the light char-gram model (ml.ts); G = an encoder, replayed
+    // from the lab's predictions.json (--enc-replay <file>, --enc-name <label>)
+    const { setClauseModel } = await import("../../web/src/intel/core.ts");
+    let model, label;
+    if (g === "F") { const { clauseRole } = await import("../../web/src/intel/ml.ts"); model = clauseRole; label = "F · Core v2.1 + 轻量分类器 (char n-gram, int8)"; }
+    else {
+      const file = arg("enc-replay"); if (!file) continue;
+      const P = JSON.parse((await import("node:fs")).readFileSync(file, "utf8")); let miss = 0;
+      model = (t, p) => { const v = P[`${p}\u0001${t}`]; if (!v) { miss++; return { role: "item", p: 0, probs: [] }; } return { role: v[0], p: v[1], probs: v[2] }; };
+      label = `G · Core v2.1 + ${arg("enc-name", "encoder")}`;
+      process.on("exit", () => miss && console.log(`[replay] ${miss} clauses had no prediction`));
+    }
+    setClauseModel(model);
+    out.groups.push(await runGroup(label, async (s) => { const c = ctxOf(s); return relate(understandCore(s.text, c), c); }));
+    setClauseModel(null);
+  }
   if (g === "B") out.groups.push(await runGroup("B · Core v2 规则 + 关系引擎", async (s) => { const c = ctxOf(s); return relate(understandCore(s.text, c), c); }));
   if (g === "C" && providers.find((p) => p.tier === "lite")) { setProviders(providers.filter((p) => p.tier === "lite")); out.groups.push(await runGroup("C · Core + Lite 抽取（每条都跑）", async (s) => understand(s.text, ctxOf(s), { force: "lite" }))); }
   if (g === "D" && providers.find((p) => p.tier === "deep")) {

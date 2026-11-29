@@ -1,0 +1,22 @@
+// Round 3 · choose ML_T for Core + light model on the spent sets (dev, test, blind 1, blind 2). Never blind 3.
+import { allSamples, blindSamples, blind2Samples } from "../samples/index.mjs";
+import { score, summarize } from "../bench/metrics.mjs";
+import { understandCore, setClauseModel } from "../../web/src/intel/core.ts";
+import { clauseRole } from "../../web/src/intel/ml.ts";
+import { relate } from "../../web/src/intel/relation.ts";
+import { makeContext } from "../../web/src/intel/context.ts";
+const sets = { devtest: allSamples(), blind1: blindSamples(), blind2: blind2Samples() };
+const run = (S) => summarize(S.map((s) => { const c = makeContext({ now: s.now, events: s.events ?? [], group: "高二（3）班" }); return score(s, relate(understandCore(s.text, c), c)); }));
+const fmt = (m) => `P ${m.itemPrecision} R ${m.itemRecall} irr ${m.irrelevantF1} chOp ${m.changeOpAccuracy} link ${m.changeLinkAccuracy}`;
+setClauseModel(null);
+const base = Object.fromEntries(Object.entries(sets).map(([k, S]) => [k, run(S)]));
+console.log("rules only   ", Object.entries(base).map(([k, m]) => `${k}: ${fmt(m)}`).join(" | "));
+const grid = [];
+for (const none of [0.6, 0.7, 0.8, 0.9, 1.1]) for (const item of [0.6, 0.7, 0.8, 0.9, 1.1]) for (const op of [0.6, 0.75, 0.9, 1.1]) for (const attach of [0.7, 0.85, 1.1]) {
+  setClauseModel(clauseRole, { none, item, op, attach });
+  const r = Object.fromEntries(Object.entries(sets).map(([k, S]) => [k, run(S)]));
+  const obj = ["devtest", "blind1", "blind2"].reduce((a, k) => a + r[k].itemPrecision + r[k].itemRecall + r[k].irrelevantF1 + (r[k].changeOpAccuracy ?? 0) - (base[k].itemPrecision + base[k].itemRecall + base[k].irrelevantF1 + (base[k].changeOpAccuracy ?? 0)), 0);
+  grid.push({ t: { none, item, op, attach }, obj: +obj.toFixed(1), r });
+}
+grid.sort((a, b) => b.obj - a.obj);
+for (const g of grid.slice(0, 5)) console.log(JSON.stringify(g.t), "gain", g.obj, "|", Object.entries(g.r).map(([k, m]) => `${k}: ${fmt(m)}`).join(" | "));

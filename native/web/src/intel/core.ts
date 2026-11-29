@@ -8,6 +8,7 @@
  * place or a teacher's requirement it did not read.
  */
 import { readTime, type TimeHit } from "./time";
+import type { RoleGuess } from "./ml";
 import type { Candidate, ChangeOp, ChangeProposal, Context, Field, ItemKind, Span, Step, TargetRef, Understanding, Unresolved } from "./types";
 
 /* ------------------------------------------------------------------ vocab */
@@ -344,6 +345,32 @@ function followUp(text: string, ctx: Context): ChangeProposal | null {
   return ch;
 }
 
+/* ------------------------------------------------------------------ rules + a learned clause model */
+/**
+ * Round 3: a clause model (the light char-gram model in ml.ts, or an encoder in the lab) may overrule the
+ * rules in four narrow places where blind sets showed the rules are weak, and only when it is confident:
+ * a "task" it reads as nothing to do (negation, 不补课), a "filler" it reads as an item (verbless notices),
+ * a change whose kind it reads differently (撤回 vs 取消, 免交 vs 补充), and a task it reads as a detail
+ * of the item before it. Off unless set; thresholds are chosen on the spent sets, never on a blind set.
+ */
+type ClauseModel = (text: string, prev: string) => RoleGuess;
+let clauseModel: ClauseModel | null = null;
+export const ML_T = { none: 0.8, item: 0.8, op: 0.75, attach: 0.85 };
+export function setClauseModel(m: ClauseModel | null, t?: Partial<typeof ML_T>) { clauseModel = m; if (t) Object.assign(ML_T, t); }
+function mlRole(r: ReturnType<typeof roleOf>, c: Clause, prev: string, hasCur: boolean): ReturnType<typeof roleOf> & { attach?: boolean } {
+  if (!clauseModel) return r;
+  const g = clauseModel(c.text, prev);
+  if (r.role === "task" && g.role === "none" && g.p >= ML_T.none) return { role: "filler" };
+  if (r.role === "filler" && g.role === "item" && g.p >= ML_T.item) return { role: "task" };
+  if (r.role === "task" && g.role === "attach" && g.p >= ML_T.attach && hasCur) return { ...r, attach: true };
+  if ((r.role === "change" || r.role === "exempt") && g.p >= ML_T.op && g.role !== (r.role === "exempt" ? "exempt" : r.op)) {
+    if (g.role === "exempt") { const m = /^(.{1,12}?(?:同学|学生|人|队员|生))/.exec(c.text) ?? Object.assign([c.text, c.text], { index: 0, input: c.text }) as RegExpExecArray; return { role: "exempt", m }; }
+    if (g.role === "reschedule" || g.role === "cancel" || g.role === "retract") return { role: "change", op: g.role, m: r.m ?? (Object.assign([""], { index: 0, input: c.text }) as RegExpExecArray) };
+    if (g.role === "amend") return { role: "modifier" };
+  }
+  return r;
+}
+
 /* ------------------------------------------------------------------ main */
 export function irrelevance(text: string): string | null {
   const t = clean(text);
@@ -377,7 +404,9 @@ export function understandCore(raw: string, ctx: Context): Understanding {
   const modifiers: { c: Clause; afterIdx: number }[] = [];
   for (const c of cs) {
     if (c.sent !== lastSent) { carry = headerTime ? { time: headerTime } : {}; lastSent = c.sent; }
-    const r = roleOf(c, ctx);
+    const prevText = cs.indexOf(c) > 0 ? cs[cs.indexOf(c) - 1].text : "";
+    const r = mlRole(roleOf(c, ctx), c, prevText, !!cur && cur.c.sent === c.sent);
+    if (r.attach && cur) { cur.extra.push(c); continue; }
     if (r.role === "time") {
       const th = readTime(c.text, ctx)!;
       const sh = shiftTime(th, c);
