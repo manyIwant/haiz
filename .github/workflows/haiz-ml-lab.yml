@@ -42,6 +42,7 @@ jobs:
         run: |
           npm ci --prefix ../web --ignore-scripts
           node --import ../web/tests/register.mjs bench/run.mjs --groups B,F --split ${{ needs.plan.outputs.split }} --out ml-BF-${{ needs.plan.outputs.split }}
+          [ "${{ needs.plan.outputs.split }}" = "all" ] && node --import ../web/tests/register.mjs ml/tune-light.mjs | grep -E "rules only|HAIZ_TUNE" | head -4
           node -e 'const r=require("./results/ml-BF-${{ needs.plan.outputs.split }}.json");for(const g of r.groups){g.misses=g.detail.filter(d=>d.misses.length||d.extras.length).map(d=>[d.id,d.misses,d.extras]);delete g.detail}console.log("HAIZ_RESULT_JSON "+JSON.stringify(r))'
 
   encoder:
@@ -76,5 +77,7 @@ jobs:
       - name: Bench G (Core + this encoder, replayed) on ${{ needs.plan.outputs.split }}
         working-directory: native/intel-lab
         run: |
-          node --import ../web/tests/register.mjs bench/run.mjs --groups G --split ${{ needs.plan.outputs.split }} --enc-replay ../../enc/predictions.json --enc-name "${{ matrix.model.repo }} (INT8)" --out ml-G
+          T=$(jq -c --arg r "${{ matrix.model.repo }}" '.models[] | select(.repo == $r) | .t // empty' ml/ci.json)
+          node --import ../web/tests/register.mjs bench/run.mjs --groups G --split ${{ needs.plan.outputs.split }} --enc-replay ../../enc/predictions.json --enc-name "${{ matrix.model.repo }} (INT8)" --out ml-G ${T:+--ml-t "$T"}
+          [ "${{ needs.plan.outputs.split }}" = "all" ] && node --import ../web/tests/register.mjs ml/tune-light.mjs --enc-replay ../../enc/predictions.json | grep -E "rules only|HAIZ_TUNE" | head -4
           node -e 'const r=require("./results/ml-G.json");for(const g of r.groups){g.misses=g.detail.filter(d=>d.misses.length||d.extras.length).map(d=>[d.id,d.misses,d.extras]);delete g.detail}console.log("HAIZ_RESULT_JSON "+JSON.stringify(r))'

@@ -15,8 +15,13 @@ os.makedirs(out, exist_ok=True)
 torch.manual_seed(0); np.random.seed(0)
 rows = [json.loads(l) for l in open("ml/data/clauses.jsonl")]
 tr = [r for r in rows if r["split"] == "train"]; vg = [r for r in rows if r["split"] == "val-gen"]; va = [r for r in rows if r["split"] == "val"]
-tok = AutoTokenizer.from_pretrained(repo)
-model = AutoModelForSequenceClassification.from_pretrained(repo, num_labels=len(ROLES))
+try:
+    tok = AutoTokenizer.from_pretrained(repo)
+    model = AutoModelForSequenceClassification.from_pretrained(repo, num_labels=len(ROLES))
+except ValueError:  # e.g. TinyBERT_4L_zh: a BERT checkpoint whose config.json has no model_type
+    from transformers import BertTokenizer, BertForSequenceClassification
+    tok = BertTokenizer.from_pretrained(repo)
+    model = BertForSequenceClassification.from_pretrained(repo, num_labels=len(ROLES))
 params = sum(p.numel() for p in model.parameters())
 def enc(rs):
     return tok([r["prev"] or "无" for r in rs], [r["text"] for r in rs], truncation=True, max_length=64, padding="max_length", return_tensors="pt")

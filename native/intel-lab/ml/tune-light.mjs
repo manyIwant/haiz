@@ -1,8 +1,12 @@
-// Round 3 · choose ML_T for Core + light model on the spent sets (dev, test, blind 1, blind 2). Never blind 3.
+// Round 3 · choose ML_T for Core + a clause model (light by default, or --enc-replay <predictions.json>) on the spent sets (dev, test, blind 1, blind 2). Never blind 3.
 import { allSamples, blindSamples, blind2Samples } from "../samples/index.mjs";
 import { score, summarize } from "../bench/metrics.mjs";
 import { understandCore, setClauseModel } from "../../web/src/intel/core.ts";
-import { clauseRole } from "../../web/src/intel/ml.ts";
+import { clauseRole as light } from "../../web/src/intel/ml.ts";
+import { readFileSync } from "node:fs";
+const ai = process.argv.indexOf("--enc-replay");
+let clauseRole = light;
+if (ai > 0) { const P = JSON.parse(readFileSync(process.argv[ai + 1], "utf8")); clauseRole = (t, p) => { const v = P[`${p}\u0001${t}`]; return v ? { role: v[0], p: v[1], probs: v[2] } : { role: "item", p: 0, probs: [] }; }; }
 import { relate } from "../../web/src/intel/relation.ts";
 import { makeContext } from "../../web/src/intel/context.ts";
 const sets = { devtest: allSamples(), blind1: blindSamples(), blind2: blind2Samples() };
@@ -19,4 +23,4 @@ for (const none of [0.6, 0.7, 0.8, 0.9, 1.1]) for (const item of [0.6, 0.7, 0.8,
   grid.push({ t: { none, item, op, attach }, obj: +obj.toFixed(1), r });
 }
 grid.sort((a, b) => b.obj - a.obj);
-for (const g of grid.slice(0, 5)) console.log(JSON.stringify(g.t), "gain", g.obj, "|", Object.entries(g.r).map(([k, m]) => `${k}: ${fmt(m)}`).join(" | "));
+for (const g of grid.slice(0, 5)) console.log("HAIZ_TUNE", JSON.stringify(g.t), "gain", g.obj, "|", Object.entries(g.r).map(([k, m]) => `${k}: ${fmt(m)}`).join(" | "));

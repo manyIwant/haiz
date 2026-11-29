@@ -355,7 +355,7 @@ function followUp(text: string, ctx: Context): ChangeProposal | null {
  */
 type ClauseModel = (text: string, prev: string) => RoleGuess;
 let clauseModel: ClauseModel | null = null;
-export const ML_T = { none: 0.8, item: 0.8, op: 0.75, attach: 0.85 };
+export const ML_T = { none: 0.6, item: 0.7, op: 0.75, attach: 0.85 }; // chosen by ml/tune-light.mjs on the spent sets
 export function setClauseModel(m: ClauseModel | null, t?: Partial<typeof ML_T>) { clauseModel = m; if (t) Object.assign(ML_T, t); }
 function mlRole(r: ReturnType<typeof roleOf>, c: Clause, prev: string, hasCur: boolean): ReturnType<typeof roleOf> & { attach?: boolean } {
   if (!clauseModel) return r;

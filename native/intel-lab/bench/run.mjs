@@ -83,7 +83,7 @@ for (const g of groups) {
       label = `G · Core v2.1 + ${arg("enc-name", "encoder")}`;
       process.on("exit", () => miss && console.log(`[replay] ${miss} clauses had no prediction`));
     }
-    setClauseModel(model);
+    setClauseModel(model, arg("ml-t") ? JSON.parse(arg("ml-t")) : undefined);
     out.groups.push(await runGroup(label, async (s) => { const c = ctxOf(s); return relate(understandCore(s.text, c), c); }));
     setClauseModel(null);
   }
