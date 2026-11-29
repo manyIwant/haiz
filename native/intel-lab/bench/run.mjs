@@ -12,7 +12,7 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { allSamples, blindSamples } from "../samples/index.mjs";
+import { allSamples, blindSamples, blind2Samples } from "../samples/index.mjs";
 import { score, summarize } from "./metrics.mjs";
 import { analyze } from "../../web/src/intel/../intake/analyze.ts";
 import { understandCore } from "../../web/src/intel/core.ts";
@@ -25,7 +25,7 @@ const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ?
 const groups = arg("groups", "A,B").split(",");
 const limit = +arg("limit", "0");
 const onlySplit = arg("split", "all");
-const samples = (onlySplit === "blind" ? blindSamples() : allSamples()).filter((s) => onlySplit === "all" || s.split === onlySplit).slice(0, limit || undefined);
+const samples = (onlySplit === "blind2" ? blind2Samples() : onlySplit === "blind" ? blindSamples() : allSamples()).filter((s) => onlySplit === "all" || s.split === onlySplit).slice(0, limit || undefined);
 const ctxOf = (s) => makeContext({ now: s.now, events: s.events ?? [], group: "高二（3）班" });
 
 function legacy(s) {
