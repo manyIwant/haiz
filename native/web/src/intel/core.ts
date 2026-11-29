@@ -412,7 +412,7 @@ export function understandCore(raw: string, ctx: Context): Understanding {
       // 「考完交实验册」 after an exam is its own thing to hand in, due at the exam
       if (cont && cur && /(?:交|提交|上交)/.test(c.text) && EXAM_RE.test(cur.c.text) && !/(?:交|提交)/.test(cur.c.text)) {
         const ct = readTime(cur.c.text, ctx);
-        const due = ct ? shiftTime(ct, cur.c) : cur.carry.time;
+        const due: TimeHit | undefined = ct ? shiftTime(ct, cur.c) : cur.carry.time;
         flush();
         cur = { c, extra: [], carry: { ...carry, ...(due ? { time: due } : {}) }, steps: [] };
         carry = headerTime ? { time: headerTime } : {};

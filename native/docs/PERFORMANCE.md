@@ -27,6 +27,49 @@ A desktop Chromium run with the same viewport shows no difference with or withou
 
 **Changed in 004 from this report's page:** the "连续专注天数" streak number on #/me is gone (the brief forbids streaks). It now counts items done.
 
+## Round 2: finding the slow frames without giving up the glass
+
+The glass stays as it is. Nothing in this round replaces a blur with a flat material. What changed is that the phone can now say where the time goes.
+
+**Changed in exp.2**
+
+- **Frame timing by stage.** `HaizNative.frames()` now splits every native frame (FrameMetrics) by stage, each with p50, p95 and max:
+  - UI draw;
+  - sync (layer texture uploads);
+  - **command issue** (where the WebView's compositor and raster run on the RenderThread);
+  - swap;
+  - input, animation and layout;
+  - unknown delay.
+
+  The S10 report only had the total. This split tells raster cost (command issue) apart from texture uploads (sync).
+- **The hidden keyboard sheet no longer keeps a 22 px backdrop blur alive while closed.** The blur drops 0.42 s after the sheet has slid out, and returns the instant it opens, so nothing visible changes. A `visibility: hidden` element with a backdrop filter can still cost the compositor a backdrop pass.
+
+**慢帧诊断 (perf panel, about 50 seconds, one tap).** The panel scrolls the current page at a fixed 1,400 px/s for 5 s in each phase. Each phase removes **one** suspect, temporarily, and then puts it back:
+
+| Phase | What is off for those 5 s |
+|---|---|
+| base | nothing |
+| no-glass | every backdrop filter (dock, theme switch and knob, sheets) |
+| no-shadow | large box shadows |
+| no-svgfx | SVG lighting filters |
+| no-blend | mix-blend overlays (`.lit::after`) |
+| no-preraster | WebView offscreen pre-raster (native setting, A/B) |
+| idle | no scrolling: the floor |
+| base-again | nothing, to check that thermal state did not drift |
+
+It saves `haiz-frame-diag-*.json` and shows, for each phase, the p95 of command issue, sync and total.
+
+**How to read it.**
+
+- **If one phase drops command-issue p95 far below base,** that suspect is the cause. The fix then targets that one thing while keeping its look. For example, for glass:
+  - blur a smaller, cached layer;
+  - reduce the blur radius at DPR 3 only while a scroll is moving, then restore it;
+  - promote the blurred element to its own layer, so the backdrop is not re-rastered.
+- **If sync dominates,** the problem is layer re-uploads: large layers that change every frame.
+- **If base and base-again differ a lot,** the phone was throttling, and the run should be repeated cool.
+
+**Needed from you:** on the S10, open #/me, then 性能面板 → 慢帧诊断. Send the saved JSON. A desktop Chromium run shows no difference between phases, so only the phone can settle this.
+
 ## Measured
 
 | Path | Where measured | p50 | p95 | Memory |

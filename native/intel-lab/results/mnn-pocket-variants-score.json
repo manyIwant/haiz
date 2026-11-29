@@ -1,0 +1,35 @@
+[
+ {
+  "variant": "V0",
+  "n": 141,
+  "precision": 62.5,
+  "recall": 3.5,
+  "kind": 80.0,
+  "emptyAnswers": 133,
+  "copiedFewShot": 0,
+  "irrelevantF1": 23.4,
+  "validParse": 136,
+  "p50ms": 873
+ },
+ {
+  "variant": "V1",
+  "n": 141,
+  "precision": 37.7,
+  "recall": 54.9,
+  "kind": 62.8,
+  "emptyAnswers": 13,
+  "copiedFewShot": 58,
+  "irrelevantF1": 5.9,
+  "validParse": 141,
+  "p50ms": 576
+ },
+ {
+  "variant": "V2",
+  "n": 141,
+  "saidYes": 140,
+  "taskRecall": 100.0,
+  "chatterCaught": "1/21",
+  "accuracy": 85.8,
+  "p50ms": 224
+ }
+]

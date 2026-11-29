@@ -1,0 +1,29 @@
+{
+ "model": "char 1-3 gram logistic regression",
+ "features": 4637,
+ "sizeKB": 18,
+ "trainedOn": "dev+test (330)",
+ "blind1": {
+  "classifierIrrF1": 92.3,
+  "coreIrrF1": 92.9,
+  "classifierAcc": 95.8,
+  "coreAcc": 95.8,
+  "wrong": [
+   "明天不用带课本",
+   "听说下周可能要月考？"
+  ]
+ },
+ "blind2": {
+  "classifierIrrF1": 80.0,
+  "coreIrrF1": 82.8,
+  "classifierAcc": 91.7,
+  "coreAcc": 91.7,
+  "wrong": [
+   "本周六不补课，大家在家好好休息",
+   "这次周测不用带计算器",
+   "期中考试具体安排还没出来，出来了第一时间通知大家",
+   "好像下周要体检，但还不确定",
+   "上一条通知作废"
+  ]
+ }
+}

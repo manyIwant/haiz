@@ -213,7 +213,7 @@ function Bench() {
         </table>
       </div>
       {blind.length > 0 && <>
-        <p className="ib-hint">盲测集：48 条在规则定稿之后才写、写完先标好答案再跑的新通知。上面的测试集在调规则时看过，所以偏乐观；这一行才是更接近真实的数字。</p>
+        <p className="ib-hint">盲测集：在规则定稿之前写好并标好答案的新通知，定稿后只跑一次。盲测集 1（48 条）在第二轮调规则时已经用过；盲测集 2（60 条）在第二轮改规则之前封存（sha256 记录在案），v2.1 定稿后只跑了一次，是目前最可信的数字。上面的测试集在调规则时看过，所以偏乐观。</p>
         <div className="bench-wrap">
           <table className="bench">
             <thead><tr><th>组（盲测）</th>{M.map(([, n]) => <th key={n}>{n}</th>)}<th>p50 / p95</th><th>环境</th></tr></thead>

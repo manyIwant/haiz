@@ -25,7 +25,7 @@ const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ?
 const groups = arg("groups", "A,B").split(",");
 const limit = +arg("limit", "0");
 const onlySplit = arg("split", "all");
-const samples = (onlySplit === "blind2" ? blind2Samples() : onlySplit === "blind" ? blindSamples() : allSamples()).filter((s) => onlySplit === "all" || s.split === onlySplit).slice(0, limit || undefined);
+const samples = (onlySplit === "blind2" ? blind2Samples() : onlySplit === "blind" ? blindSamples() : allSamples()).filter((s) => onlySplit === "all" || onlySplit === "blind2" || s.split === onlySplit).slice(0, limit || undefined);
 const ctxOf = (s) => makeContext({ now: s.now, events: s.events ?? [], group: "高二（3）班" });
 
 function legacy(s) {

@@ -2,6 +2,105 @@
 
 Every number here was produced by `native/intel-lab` (`bench/run.mjs`), and the raw results are in `native/intel-lab/results/`. Nothing is simulated: a group that could not run is marked as not run.
 
+## Round 2 (Core v2.1, MNN analysis, a small classifier)
+
+### Blind set 2: the only number to quote
+
+60 new messages (`samples/blind2.mjs`), written and labelled before any round-2 rule change and sealed: sha256 `13218cb2…d3b495`, sealed 2026-11-29 07:00 UTC (`results/blind2.seal.json`). The rules were then tuned on dev and on blind set 1 (now spent), frozen in commit `3a47eb6`, and blind set 2 was run **once**. Nothing changed after that run.
+
+| Group | Precision | Recall | Kind | Multi-item | Time | Irrelevant F1 | Change op | Change link |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| A · Native 003 rules | 70.0 | 58.3 | 64.3 | 0 / 9 | 68.0 | 47.1 | 0 | — |
+| B · Core v2 (round 1, frozen) | 70.6 | 75.0 | 69.4 | 4 / 9 | 80.6 | 69.0 | 50.0 | 81.8 |
+| **B · Core v2.1 (round 2)** | **78.4** | **83.3** | 70.0 | 4 / 9 | 80.0 | **82.8** | **62.5** | **100** |
+
+Raw results: `results/blind2-AB-core20.json`, `results/blind2-B-core21.json`.
+
+For contrast, the sets the rules were tuned on now read: dev P 100 / R 99.3, test P 97.9 / R 100, blind set 1 P 94.4 / R 97.1. **Those numbers are tuned, not measured.** The gap down to 78 / 83 on blind set 2 is the honest size of the overfit.
+
+**What round 2 changed** (`intel/core.ts`, each with a unit test in `tests/intel.test.mjs`):
+
+- **Multi-item lists.** 「今晚作业：数学卷子一张，物理导学案第12页，英语背单词」 is split into one item per subject. 「考完交实验册」 after an exam becomes its own item, due at the exam.
+- **Negation and uncertainty.** 「这周末没有作业」「期末考试时间还没定」「听说下周可能要月考」 are dropped. 「照常进行」 is information, not a task.
+- **Notices with no task verb.** 「住校生周日七点前返校」「七点二十到校」「这周六补周三的课」「下周一开始午休时间改为…」 are items.
+- **A new thing plus a cancellation.** In 「大扫除取消，改成周二下午开年级大会」 the cancellation links to 大扫除, and the meeting becomes a new item. A change can no longer point at an item said later in the same message.
+- **Follow-ups across messages.** A short message such as 「补充一下：实验报告要手写」「刚才说的作文，记得写上名字」「作文字数800字以上」 becomes an amend proposal on the arrangement it names. A new task in the same breath (「另外周一带量角器」) stays a new item.
+- **Noise.** Salutations (「各位同学：」), 「组长统一交给学习委员」, 「提前15分钟到场」 and 「考场安排见附件」 attach to their item instead of becoming items.
+
+**Where blind set 2 says Core v2.1 is still weak** (read after the single run, not fixed; it goes to a new blind set 3):
+
+- **Negation phrased as a change.** 「本周六不补课」 and 「这次周测不用带计算器」 became items.
+- **No-verb notices with a tail.** 「住宿生周日18:30前返校签到」, 「篮球队在体育馆集训」 and 「在礼堂看电影」 were dropped, because 集训 and 看电影 are not in the vocabulary.
+- **Change kinds.**
+  - 「上一条通知作废」 read as a cancel, but it is a retraction.
+  - 「已经报名的同学这次不用再填表」 read as an amend, but it is an exemption.
+  - 「化学小测推迟一周」 has a relative shift that Core cannot resolve.
+  - 「家长会时间改为下午三点」 got the wrong day: it keeps the original day, and Core put it on today.
+- **Bare follow-ups.** 「记得写上班级和姓名」 and 「测验范围是第三、四章」 name no arrangement, so nothing could be linked. Requirements such as 「交的时候按学号排好」 still become extra items.
+- **Kind accuracy** stays at 70 %.
+
+### Why MNN-Pocket-0.3B returned empty answers
+
+Four causes, three of them on our side:
+
+1. **The runner.** pymnn's `response()` takes only a string. Our first runner passed a message list; pymnn rejected it, and the fallback sent one raw concatenated string with no chat template.
+2. **A Qwen3-only switch.** `/no_think` was left in the prompt for a model that does not know it.
+3. **The prompt.** It was a long JSON schema whose **last example was the empty answer** `{"items":[],"changes":[]}`.
+4. **The model itself.** It has no zero-shot competence on this task.
+
+Same 141 test-split messages, greedy decoding, runner fixed (`mnn/variants.py`, scored by `mnn/score.py`, raw output in `results/mnn-pocket-variants.json`):
+
+| Variant | What the model must write | Precision | Recall | Irrelevant F1 | Empty answers | Copied the example | p50 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| V0 original JSON prompt, fixed runner | full JSON | 62.5 | 3.5 | 23.4 | 133 / 141 | 0 | 873 ms |
+| V1 one line per item, `类型\|事项\|时间原文`, two examples | 3 short fields | 37.7 | 54.9 | 5.9 | 13 / 141 | 58 | 576 ms |
+| V2 yes/no 「是否要求学生做事」 | one character | — | 100 (task recall) | chatter caught 1 / 21 | — | — | 224 ms |
+
+- A simpler output moves the model from "always empty" to "copies the example": 计算器 and 数学测验 came straight from the few-shot lines 58 times.
+- As a classifier, it says 是 to 140 of 141 messages.
+- **Prompting does not rescue a 0.3B model here.** Core v2 on the same messages: P 91.5 / R 90.2.
+
+### Qwen3-0.6B under MNN
+
+- With `precision: normal`, it still writes "!!!!" on this x86 runner.
+- With `memory: normal`, it crashes on load (segfault).
+- The fault is in the int4 x86 path, not in the model.
+- The same weights through ONNX Runtime did answer (group D below), worse than Core.
+- Judging MNN needs the phone's ARM backend.
+
+### A small dedicated classifier
+
+Task-or-chatter is the one decision where a learned model could add something, so this was tried at the smallest scale: a character 1–3-gram logistic regression.
+
+- **Size:** 4,637 features, about 18 KB of weights.
+- **Training:** dev + test only (`mnn/classifier.py`, `results/classifier-charlr.json`).
+
+| | Accuracy, blind 1 | Accuracy, blind 2 | Irrelevant F1, blind 2 |
+|---|---:|---:|---:|
+| Core v2.1 rules | 95.8 | 91.7 | 82.8 |
+| char-gram classifier | 95.8 | 91.7 | 80.0 |
+
+- **It ties with Core, but makes different mistakes.** It misses negation (「不补课」「还没出来」「还不确定」). Core misses verbless notices.
+- **A combination looks promising, but cannot be scored on blind set 2.** That set has now been looked at, so it goes to blind set 3.
+
+### Fine-tuning: the path that is left
+
+The evidence points one way:
+
+- the 0.3B–0.6B models fail at zero-shot and few-shot;
+- a tiny classifier already matches the rules on the hard yes/no decision.
+
+The next model step is **task-specific training, not a larger general model**. In order:
+
+1. **Grow the labelled set.** 378 messages now; aim for about 2,000, written in the style of the sealed sets.
+2. **Fine-tune a small Chinese encoder** as a classifier and span tagger, and quantize it to INT8 under ONNX Runtime, which the app already has. Candidates:
+   - RBT3 / TinyBERT-zh, about 15 MB;
+   - the UIE-nano backbone we already ship tooling for.
+3. **LoRA on Pocket-0.3B** with the line format V1 (MNN has `create_lora` / `apply_lora`). Only if step 2 leaves a gap.
+4. **Gate every step on blind set 3**, written before training.
+
+None of this is in the app. Core v2.1 stays the default engine.
+
 ## Samples
 
 | Set | Size | How it was used |
@@ -14,7 +113,7 @@ All messages are fictional campus notices and chat lines. There are no real stud
 
 ## Results
 
-### Blind set (48): the most honest numbers
+### Blind set 1 (48): round 1 numbers (this set is now spent)
 
 | Group | Precision | Recall | Kind | Multi-item split | Time | Irrelevant F1 | Change op / link | p50 latency |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
