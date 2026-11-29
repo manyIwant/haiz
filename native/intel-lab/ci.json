@@ -1,8 +1,20 @@
 {
-  "comment": "Switches for the Intelligence Lab workflow (workflow_dispatch only works from main, so jobs read this file). publishAssets uploads exported models to the haiz-intel-assets prerelease (never marked latest).",
-  "publishAssets": true,
-  "uie": ["uie-nano", "uie-micro"],
-  "mnn": ["taobao-mnn/MNN-Pocket-0.3B-MNN", "taobao-mnn/Qwen3-0.6B-MNN"],
-  "onnxDeep": ["onnx-community/Qwen3-0.6B-ONNX"],
-  "deepSplit": "test+routed"
+ "comment": "Switches for the Intelligence Lab workflow (workflow_dispatch only works from main, so jobs read this file). publishAssets uploads exported models to the haiz-intel-assets prerelease (never marked latest).",
+ "publishAssets": true,
+ "uie": [
+  "uie-nano",
+  "uie-micro"
+ ],
+ "mnn": [
+  "taobao-mnn/MNN-Pocket-0.3B-MNN",
+  "taobao-mnn/Qwen3-0.6B-MNN"
+ ],
+ "onnxDeep": [
+  "onnx-community/Qwen3-0.6B-ONNX"
+ ],
+ "deepSplit": "test+routed",
+ "mnnPublish": [
+  "taobao-mnn/Qwen3-0.6B-MNN",
+  "taobao-mnn/MNN-Pocket-0.3B-MNN"
+ ]
 }

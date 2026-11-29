@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: haiz-intel-lab-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   HAIZ_BENCH_ENV: ci-desktop-x86 (GitHub-hosted ubuntu runner, CPU only)
@@ -50,7 +50,7 @@ jobs:
       - name: Install PaddleNLP export toolchain
         run: |
           python -m pip install --upgrade pip
-          pip install "paddlepaddle==2.6.2" "paddlenlp==2.8.1" "paddle2onnx==1.3.1" "onnx==1.16.2" "onnxruntime==1.20.1" "numpy<2" "huggingface_hub==0.23.5"
+          pip install "paddlepaddle==2.6.2" "paddlenlp==2.8.1" "paddle2onnx==1.3.1" "onnx==1.16.2" "onnxruntime==1.20.1" "numpy<2" "huggingface_hub==0.23.5" "aistudio-sdk==0.2.6"
       - name: Export UIE models to ONNX (+ INT8)
         run: |
           for m in $(jq -r '.uie[]' native/intel-lab/ci.json); do
@@ -131,7 +131,10 @@ jobs:
         with: { node-version: '22' }
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: pip install "MNN==3.6.2" "huggingface_hub==0.36.0"
+      - run: |
+          pip install "MNN==3.6.2" "huggingface_hub==0.36.0"
+          python native/intel-lab/runners/clear_execstack.py $(python -c 'import glob,site;print(" ".join(glob.glob(site.getsitepackages()[0]+"/_mnncengine*.so")))')
+          python -c 'import MNN.llm; print("[mnn] import ok")'
       - name: Prompts
         working-directory: native/intel-lab
         run: |
@@ -155,6 +158,18 @@ jobs:
           done
           node -e 'const fs=require("fs");for(const f of fs.readdirSync("results").filter(f=>f.startsWith("ci-deep"))){const r=JSON.parse(fs.readFileSync("results/"+f));for(const g of r.groups){g.misses=g.detail.filter(d=>d.misses.length||d.extras.length).slice(0,30);delete g.detail}console.log("HAIZ_RESULT_JSON "+JSON.stringify({file:f,...r}))}'
           for f in ../../out-*.jsonl; do [ -f "$f" ] && { echo "== $f"; head -c 3000 "$f"; echo; }; done; true
+      - name: Publish MNN model files for the Deep pack (prerelease, never latest)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [ "$(jq -r .publishAssets native/intel-lab/ci.json)" = "true" ] || { echo "publishAssets is off"; exit 0; }
+          TAG=haiz-intel-assets-v1
+          for r in $(jq -r '.mnnPublish[]?' native/intel-lab/ci.json); do
+            n=$(basename "$r"); d="models/$n"; [ -d "$d" ] || continue
+            mkdir -p "pub-$n"
+            for f in "$d"/*; do b=$(basename "$f"); case "$b" in .gitattributes|README*|*.md) continue;; esac; cp "$f" "pub-$n/$n--$b"; done
+            (cd "pub-$n" && sha256sum * > "../$n--SHA256SUMS.txt" && ls -l)
+            gh release upload "$TAG" pub-$n/* "$n--SHA256SUMS.txt" --clobber
+          done
       - uses: actions/upload-artifact@v4
         with: { name: intel-deep-mnn, path: "native/intel-lab/results/\nout-*.jsonl\ntime-*.txt" }
 
