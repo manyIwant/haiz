@@ -58,8 +58,25 @@ function bumpWeb(p: Partial<WebDiag>) {
 }
 export function resetWebDiag() { try { localStorage.removeItem(WEB_DIAG); } catch { /* private */ } }
 
-/** import a batch into the current identity; returns how many new items awaited confirmation */
-export function importEntries(entries: { id?: string; source: string; group: string; text: string; at: number }[], count = false): number {
+/** Native 004 · notifications go through HAIZ Capture (multi-item reading, changes, dedupe across sources) */
+export async function importEntries(entries: { id?: string; source: string; group: string; text: string; at: number }[], count = false): Promise<number> {
+  if (!getState().identity) return 0;
+  const { ingest } = await import("../services/capture");
+  let added = 0, notTask = 0, duplicate = 0;
+  for (const e of [...entries].sort((a, b) => a.at - b.at)) {
+    const src = (["wechat", "qq", "tim", "dingtalk", "chaoxing", "share", "paste"].includes(e.source) ? e.source : "share") as SourceKey;
+    const split = src === "share" || src === "paste" ? { sender: "", body: e.text.trim() } : splitNotification(e.text);
+    const before = getState().raws.length;
+    const r = await ingest({ source: src, group: e.group, sender: split.sender, text: split.body, at: e.at });
+    if (r && !r.result?.irrelevant) added++;
+    else if (!r && getState().raws.length === before && getState().raws.some((x) => similarText(x.text, split.body))) duplicate++;
+    else notTask++;
+  }
+  if (count) bumpWeb({ imported: entries.length, added, notTask, duplicate, merged: 0, lastAt: Date.now() });
+  return added;
+}
+/** Native 002/003 path, kept for its tests */
+export function importEntriesLegacy(entries: { id?: string; source: string; group: string; text: string; at: number }[], count = false): number {
   if (!getState().identity) return 0;
   let items = getState().inbox;
   let added = 0, notTask = 0, duplicate = 0, merged = 0;
@@ -83,7 +100,7 @@ async function pullNative(announce: boolean) {
   try {
     const { entries } = await HaizIntake.entries();
     if (!entries.length) return;
-    const n = importEntries(entries, true);
+    const n = await importEntries(entries, true);
     await HaizIntake.ack({ ids: entries.map((e) => e.id) });
     if (announce && n) toast(n === 1 ? "收件：1 条班群通知待确认" : `收件：${n} 条班群通知待确认`, { tone: "lit" });
   } catch (e) { console.warn("[intake] import failed", e); }

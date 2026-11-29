@@ -83,6 +83,45 @@ jobs:
             gh release upload "$TAG" "$m-int8.onnx" "$m-vocab.txt" "$m-export.json" --clobber
           done
 
+  assets-ocr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install "huggingface_hub==0.36.0" "onnxruntime==1.20.1" "numpy<2"
+      - name: Fetch PP-OCR mobile ONNX (det / rec / keys)
+        run: |
+          python native/intel-lab/runners/fetch_ocr.py ocr
+          python - <<'PY'
+          import json, onnxruntime as ort
+          f = json.load(open("ocr/ocr.json"))
+          for k in ("det", "rec"):
+              if k in f:
+                  s = ort.InferenceSession(f[k]["local"])
+                  meta = s.get_modelmeta().custom_metadata_map
+                  print(k, [(i.name, i.shape) for i in s.get_inputs()], [(o.name, o.shape) for o in s.get_outputs()], {m: (v[:80] if isinstance(v, str) else v) for m, v in meta.items()})
+                  if "character" in meta and "keys" not in f:
+                      open("ocr/keys-from-meta.txt", "w").write(meta["character"])
+          PY
+      - name: Publish OCR files (prerelease, never latest)
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          [ "$(jq -r .publishAssets native/intel-lab/ci.json)" = "true" ] || { echo "publishAssets is off"; exit 0; }
+          TAG=haiz-intel-assets-v1
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --latest=false --title "HAIZ Intelligence assets v1 (models, not an app release)" --notes "Model files for HAIZ asset packs. Not an app update; never marked latest."
+          python - <<'PY'
+          import json, shutil, os
+          f = json.load(open("ocr/ocr.json"))
+          for k, v in f.items():
+              ext = ".txt" if k == "keys" else ".onnx"
+              shutil.copy(v["local"], f"ppocr-v4-mobile-{k}{ext}")
+          if os.path.exists("ocr/keys-from-meta.txt") and "keys" not in f: shutil.copy("ocr/keys-from-meta.txt", "ppocr-v4-mobile-keys.txt")
+          json.dump(f, open("ppocr-v4-mobile.json", "w"), ensure_ascii=False, indent=1)
+          PY
+          gh release upload "$TAG" ppocr-v4-mobile-* --clobber
+
   deep-mnn:
     runs-on: ubuntu-latest
     timeout-minutes: 150

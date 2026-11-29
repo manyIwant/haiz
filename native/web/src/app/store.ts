@@ -8,6 +8,10 @@ import { clock } from "../kernel/motion";
 import { TASKS, NOTICES, EVENTS, type Task, type Notice, type Event } from "../data/demo";
 import type { InboxItem, IntakeConfig } from "../intake/types";
 import type { Identity } from "../identity/repo";
+import { DEFAULT_PROFILE, type CampusItem, type Profile, type RawMessage } from "../domain/model";
+import type { LexiconEntry } from "../intel/types";
+import { projectEvents, projectTasks } from "../domain/views";
+import { complete, manual } from "../domain/ops";
 
 export type Theme = "system" | "light" | "dark";
 export type Role = "student" | "teacher";
@@ -42,6 +46,14 @@ export type State = {
   inbox: InboxItem[];
   inboxPending: number;
   intake: IntakeConfig;
+  /** Native 004 · the one item list (todo, calendar and Today all read it), raw messages, campus dictionary, profile */
+  items: CampusItem[];
+  raws: RawMessage[];
+  rawsPending: number;
+  lexicon: LexiconEntry[];
+  profile: Profile;
+  /** device-level: may Lite / Deep run when installed */
+  intelPrefs: { lite: boolean; deep: boolean };
 };
 
 const pref = (k: string, d: any) => {
@@ -72,6 +84,12 @@ let state: State = {
   inbox: [],
   inboxPending: 0,
   intake: { enabled: false, groups: [], sources: {} },
+  items: [],
+  raws: [],
+  rawsPending: 0,
+  lexicon: [],
+  profile: DEFAULT_PROFILE,
+  intelPrefs: pref("intelPrefs", { lite: true, deep: false }),
 };
 const subs = new Set<() => void>();
 const emit = () => subs.forEach((f) => f());
@@ -81,6 +99,9 @@ export function setState(p: Partial<State> | ((s: State) => Partial<State>)) {
   const patch = typeof p === "function" ? p(state) : p;
   state = { ...state, ...patch };
   if ("inbox" in patch) state.inboxPending = state.inbox.filter((i) => i.status === "pending").length;
+  if ("items" in patch && !("tasks" in patch)) { const n = new Date(); state.tasks = projectTasks(state.items, n); state.events = projectEvents(state.items, n); }
+  if ("raws" in patch) state.rawsPending = state.raws.filter((r) => !r.settled && r.result && !r.result.irrelevant).length;
+  if ("intelPrefs" in patch) save("intelPrefs", state.intelPrefs);
   if ("theme" in patch) { save("theme", state.theme); sweepTheme(); }
   if ("intensity" in patch) { save("intensity", state.intensity); clock.setIntensity(state.intensity); applyMotionVars(); }
   if ("role" in patch) save("role", state.role);
@@ -148,12 +169,16 @@ export function toast(text: string, o: Omit<Toast, "id" | "text"> = {}) {
   setTimeout(() => setState((s) => ({ toasts: s.toasts.filter((x) => x.id !== t.id) })), 2600 / Math.max(0.1, clock.scale));
 }
 export function toggleTask(id: string) {
+  const it = state.items.find((i) => i.id === id);
+  if (it) { setState((s) => ({ items: s.items.map((i) => (i.id === id ? complete(i, i.status !== "done") : i)) })); return; }
   setState((s) => ({ tasks: s.tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t)) }));
 }
 export function addTask(title: string, subject = "日常") {
+  if (state.identity) { const it = manual(title, { subject }); setState((s) => ({ items: [it, ...s.items] })); return; }
   const t: Task = { id: "u" + Date.now(), title, subject, due: "今天", note: "", done: false, mine: true };
   setState((s) => ({ tasks: [t, ...s.tasks] }));
 }
+export function updateItem(id: string, f: (i: CampusItem) => CampusItem) { setState((s) => ({ items: s.items.map((i) => (i.id === id ? f(i) : i)) })); }
 export function readNotice(id: string) {
   setState((s) => ({ notices: s.notices.map((n) => (n.id === id ? { ...n, unread: false } : n)) }));
 }
