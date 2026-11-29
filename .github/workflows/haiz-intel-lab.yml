@@ -18,6 +18,8 @@ concurrency:
 
 env:
   HAIZ_BENCH_ENV: ci-desktop-x86 (GitHub-hosted ubuntu runner, CPU only)
+  ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+  npm_config_onnxruntime_node_install_cuda: skip
 
 jobs:
   core:
@@ -48,7 +50,7 @@ jobs:
       - name: Install PaddleNLP export toolchain
         run: |
           python -m pip install --upgrade pip
-          pip install "paddlepaddle==2.6.2" "paddlenlp==2.8.1" "paddle2onnx==1.3.1" "onnx==1.16.2" "onnxruntime==1.20.1" "numpy<2"
+          pip install "paddlepaddle==2.6.2" "paddlenlp==2.8.1" "paddle2onnx==1.3.1" "onnx==1.16.2" "onnxruntime==1.20.1" "numpy<2" "huggingface_hub==0.23.5"
       - name: Export UIE models to ONNX (+ INT8)
         run: |
           for m in $(jq -r '.uie[]' native/intel-lab/ci.json); do
@@ -101,9 +103,9 @@ jobs:
           for r in $(jq -r '.mnn[]' native/intel-lab/ci.json); do
             n=$(basename "$r")
             python native/intel-lab/runners/fetch_hf.py "$r" "models/$n" || { echo "::warning::fetch $r failed"; continue; }
-            /usr/bin/time -v python native/intel-lab/runners/mnn_run.py "models/$n" prompts.jsonl "out-$n.jsonl" 4 2> "time-$n.txt" || echo "::warning::run $r failed"
-            grep -E "Maximum resident|Elapsed" "time-$n.txt" || true
-            tail -5 "time-$n.txt"
+            ls -la "models/$n"; cat "models/$n/config.json" || true
+            /usr/bin/time -v -o "time-$n.txt" python native/intel-lab/runners/mnn_run.py "models/$n" prompts.jsonl "out-$n.jsonl" 4 2>&1 | tail -40 || echo "::warning::run $r failed"
+            grep -E "Maximum resident|Elapsed|Exit" "time-$n.txt" || true
           done
       - name: Score (D alone, E hybrid with this model)
         working-directory: native/intel-lab
@@ -113,7 +115,7 @@ jobs:
             node --import ../web/tests/register.mjs bench/run.mjs --groups D,E --deep-replay "../../out-$n.jsonl" --deep-id "$n (MNN 3.6.2)" --out "ci-deep-$n" || true
           done
           node -e 'const fs=require("fs");for(const f of fs.readdirSync("results").filter(f=>f.startsWith("ci-deep"))){const r=JSON.parse(fs.readFileSync("results/"+f));for(const g of r.groups){g.misses=g.detail.filter(d=>d.misses.length||d.extras.length).slice(0,30);delete g.detail}console.log("HAIZ_RESULT_JSON "+JSON.stringify({file:f,...r}))}'
-          for f in ../../out-*.jsonl; do echo "== $f"; head -c 3000 "$f"; echo; done
+          for f in ../../out-*.jsonl; do [ -f "$f" ] && { echo "== $f"; head -c 3000 "$f"; echo; }; done; true
       - uses: actions/upload-artifact@v4
         with: { name: intel-deep-mnn, path: "native/intel-lab/results/\nout-*.jsonl\ntime-*.txt" }
 
@@ -131,9 +133,8 @@ jobs:
           npm install --no-save @huggingface/transformers@3.8.1
           for r in $(jq -r '.onnxDeep[]' ci.json); do
             n=$(basename "$r")
-            /usr/bin/time -v node --import ../web/tests/register.mjs bench/run.mjs --groups D --deep "$r" --split test --limit 60 --out "ci-onnx-$n" 2> "../../time-onnx-$n.txt" || echo "::warning::$r failed"
-            grep -E "Maximum resident|Elapsed" "../../time-onnx-$n.txt" || true
-            tail -30 "../../time-onnx-$n.txt" | grep -v "^\s" || true
+            /usr/bin/time -v -o "../../time-onnx-$n.txt" node --import ../web/tests/register.mjs bench/run.mjs --groups D --deep "$r" --split test --limit 60 --out "ci-onnx-$n" 2>&1 | tail -40 || echo "::warning::$r failed"
+            grep -E "Maximum resident|Elapsed|Exit" "../../time-onnx-$n.txt" || true
           done
           node -e 'const fs=require("fs");for(const f of fs.readdirSync("results").filter(f=>f.startsWith("ci-onnx"))){const r=JSON.parse(fs.readFileSync("results/"+f));for(const g of r.groups){g.misses=g.detail.filter(d=>d.misses.length||d.extras.length).slice(0,30);delete g.detail}console.log("HAIZ_RESULT_JSON "+JSON.stringify({file:f,...r}))}'
           du -sh ~/.cache/huggingface node_modules/@huggingface/transformers/.cache 2>/dev/null || true
