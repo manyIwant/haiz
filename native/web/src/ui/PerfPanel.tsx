@@ -26,6 +26,7 @@ import { clock } from "../kernel/motion";
 import { homoStats } from "../three/homologous";
 import { HaizNative, isNative, saveText, type DeviceInfo, type NativeFrames } from "../platform/native";
 import { MAT, setMat } from "./material";
+import { runFrameDiag, diagBusy, PHASES, type PhaseResult } from "./frameDiag";
 import "./perf.css";
 
 type Win = { fps: number; p50: number; p95: number; worst: number; dropped: number; long: number; longMs: number };
@@ -38,6 +39,13 @@ export function PerfPanel() {
   const log = useRef<{ t: number; win: Win; route: string; heap: number; nodes: number; homo: typeof homoStats; active: number; mat: string; native?: NativeFrames }[]>([]);
   const [mat, setMatS] = useState(() => [...MAT].join(","));
   const [nf, setNf] = useState<NativeFrames | null>(null);
+  const [diag, setDiag] = useState<{ step: number; results?: PhaseResult[]; file?: string } | null>(null);
+  const diagnose = async () => {
+    setSmall(true); // the panel itself out of the way while it measures
+    setDiag({ step: 0 });
+    const r = await runFrameDiag((i) => setDiag({ step: i }));
+    setSmall(false); setDiag({ step: PHASES.length, results: r.results, file: r.file });
+  };
   const started = useRef(Date.now());
   const all = useRef({ frames: 0, dropped: 0, long: 0, longMs: 0, worst: 0 });
 
@@ -85,7 +93,7 @@ export function PerfPanel() {
       setW(win);
       const entry = { t: Date.now(), win, route: location.hash, heap: (performance as any).memory?.usedJSHeapSize / 1048576 || 0, nodes: document.getElementsByTagName("*").length, homo: { ...homoStats }, active: (clock as any).telemetry?.active ?? 0, mat: [...MAT].join(","), native: undefined as NativeFrames | undefined };
       log.current.push(entry);
-      if (isNative()) HaizNative.frames().then((f) => { entry.native = f; setNf(f); }).catch(() => {});
+      if (isNative() && !diagBusy()) HaizNative.frames().then((f) => { entry.native = f; setNf(f); }).catch(() => {});
       if (log.current.length > 600) log.current.shift();
       frames = []; longs = 0; longMs = 0;
     }, 1000);
@@ -137,7 +145,12 @@ export function PerfPanel() {
           ))}
           <small>阴影与遮罩切换后重新打开页面生效；玻璃区域立即生效。</small>
         </details>
+        {diag?.results && <table className="perf-diag"><thead><tr><th>阶段</th><th>帧</th><th>issue p95</th><th>sync p95</th><th>总 p95</th></tr></thead><tbody>
+          {diag.results.map((r) => <tr key={r.id}><td>{r.label}</td><td>{r.native?.frames ?? "—"}</td><td>{r.native?.stages?.commandIssue.p95?.toFixed(0) ?? "—"}</td><td>{r.native?.stages?.sync.p95?.toFixed(0) ?? "—"}</td><td>{r.native?.total.p95?.toFixed(0) ?? r.rafP95}</td></tr>)}
+        </tbody></table>}
+        {diag?.file && <small className="perf-note">已保存：{diag.file}</small>}
         <div className="perf-a">
+          <button type="button" disabled={!!diag && !diag.results} onClick={() => void diagnose()}>{diag && !diag.results ? `诊断中 ${diag.step + 1}/${PHASES.length}…` : "慢帧诊断（约 50 秒）"}</button>
           <button type="button" onClick={exportReport}>导出报告</button>
           <button type="button" onClick={() => setState({ perfPanel: false })}>关闭</button>
         </div>

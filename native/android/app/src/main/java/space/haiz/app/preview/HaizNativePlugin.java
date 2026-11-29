@@ -64,7 +64,15 @@ public class HaizNativePlugin extends Plugin {
                     long gpu = Build.VERSION.SDK_INT >= 31 ? m.getMetric(android.view.FrameMetrics.GPU_DURATION) : -1;
                     long draw = m.getMetric(android.view.FrameMetrics.DRAW_DURATION) + m.getMetric(android.view.FrameMetrics.SYNC_DURATION) + m.getMetric(android.view.FrameMetrics.COMMAND_ISSUE_DURATION) + m.getMetric(android.view.FrameMetrics.SWAP_BUFFERS_DURATION);
                     long deadline = Build.VERSION.SDK_INT >= 31 ? m.getMetric(android.view.FrameMetrics.DEADLINE) : -1;
-                    synchronized (fmLock) { if (fm.size() < 4000) fm.add(new long[] { total, gpu, draw, deadline, dropped }); }
+                    // Native 004 · the stages separately: UI-thread draw (record), sync (UI → RenderThread, includes
+                    // bitmap uploads), command issue (where the WebView's DrawFn, i.e. Chromium's compositor and GPU
+                    // raster calls, actually runs) and swap; plus input / animation / layout and unattributed delay
+                    long[] st = {
+                        m.getMetric(android.view.FrameMetrics.DRAW_DURATION), m.getMetric(android.view.FrameMetrics.SYNC_DURATION),
+                        m.getMetric(android.view.FrameMetrics.COMMAND_ISSUE_DURATION), m.getMetric(android.view.FrameMetrics.SWAP_BUFFERS_DURATION),
+                        m.getMetric(android.view.FrameMetrics.INPUT_HANDLING_DURATION) + m.getMetric(android.view.FrameMetrics.ANIMATION_DURATION) + m.getMetric(android.view.FrameMetrics.LAYOUT_MEASURE_DURATION),
+                        m.getMetric(android.view.FrameMetrics.UNKNOWN_DELAY_DURATION) };
+                    synchronized (fmLock) { if (fm.size() < 4000) fm.add(new long[] { total, gpu, draw, deadline, dropped, st[0], st[1], st[2], st[3], st[4], st[5] }); }
                 };
                 getActivity().getWindow().addOnFrameMetricsAvailableListener(fmListener, new android.os.Handler(fmThread.getLooper()));
             }
@@ -83,6 +91,18 @@ public class HaizNativePlugin extends Plugin {
     }
 
     /** frames since the last call: count, jank, and p50 / p95 / max of total, GPU and render-thread time (ms) */
+    /** diagnostics only: switch the WebView's offscreen pre-raster (MainActivity turns it on) for an A/B run */
+    @PluginMethod public void webSetting(PluginCall call) {
+        Boolean pre = call.getBoolean("offscreenPreRaster");
+        getActivity().runOnUiThread(() -> {
+            android.webkit.WebView web = getBridge().getWebView();
+            if (pre != null && Build.VERSION.SDK_INT >= 23) web.getSettings().setOffscreenPreRaster(pre);
+            JSObject r = new JSObject(); r.put("offscreenPreRaster", Build.VERSION.SDK_INT >= 23 && web.getSettings().getOffscreenPreRaster());
+            r.put("layerType", web.getLayerType());
+            call.resolve(r);
+        });
+    }
+
     @PluginMethod public void frames(PluginCall call) {
         java.util.ArrayList<long[]> got;
         synchronized (fmLock) { got = new java.util.ArrayList<>(fm); fm.clear(); }
@@ -105,6 +125,10 @@ public class HaizNativePlugin extends Plugin {
         o.put("droppedReported", skipped);
         o.put("total", pct(total, total.length));
         o.put("renderThread", pct(draw, draw.length));
+        String[] names = { "uiDraw", "sync", "commandIssue", "swap", "uiInputAnimLayout", "unknownDelay" };
+        JSObject stages = new JSObject();
+        for (int k = 0; k < names.length; k++) { long[] v = new long[got.size()]; for (int i = 0; i < got.size(); i++) v[i] = got.get(i)[5 + k]; stages.put(names[k], pct(v, v.length)); }
+        o.put("stages", stages);
         if (ng > 0) o.put("gpu", pct(gpu, ng));
         call.resolve(o);
     }

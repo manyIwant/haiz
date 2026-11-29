@@ -63,8 +63,7 @@ jobs:
       - name: 3D campus pack manifest is current, and the APK no longer carries the pack
         working-directory: native
         run: |
-          node scripts/twin-pack.mjs
-          git diff --exit-code -- web/src/services/twin-pack.ts || { echo "::error::twin-pack.ts is stale: run node native/scripts/twin-pack.mjs"; exit 1; }
+          node scripts/twin-pack.mjs --check
       - name: Assemble www and sync Capacitor
         working-directory: native
         run: |

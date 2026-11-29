@@ -18,10 +18,12 @@ type NativeShell = {
   frameStart(): Promise<void>;
   frameStop(): Promise<void>;
   frames(): Promise<NativeFrames>;
+  /** diagnostics: WebView offscreen pre-raster on / off */
+  webSetting(o: { offscreenPreRaster?: boolean }): Promise<{ offscreenPreRaster: boolean; layerType: number }>;
 };
 type Pct = { p50?: number; p95?: number; max?: number };
 /** Android FrameMetrics since the last call (ms) — the app window's real frames, GPU time on Android 12+ */
-export type NativeFrames = { frames: number; jank: number; droppedReported: number; total: Pct; renderThread: Pct; gpu?: Pct };
+export type NativeFrames = { frames: number; jank: number; droppedReported: number; total: Pct; renderThread: Pct; gpu?: Pct; stages?: Record<"uiDraw" | "sync" | "commandIssue" | "swap" | "uiInputAnimLayout" | "unknownDelay", Pct> };
 export const HaizNative = registerPlugin<NativeShell>("HaizNative");
 
 export type UpdaterProgress = { received: number; total: number; bytesPerSecond: number };

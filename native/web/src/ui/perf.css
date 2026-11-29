@@ -16,3 +16,7 @@
 .perf-a button { flex: 1; appearance: none; border: 0; border-radius: 8px; padding: 7px 0; background: rgba(255, 255, 255, .1); color: inherit; font: inherit; }
 .perf-x { margin: 4px 4px 8px; } .perf-x summary { opacity: .75; cursor: pointer; }
 .perf-x label { display: flex; gap: 6px; align-items: center; padding: 3px 0; } .perf-x small { display: block; opacity: .55; margin-top: 2px; }
+.perf-diag { width: 100%; border-collapse: collapse; font: 11px/1.4 ui-monospace, monospace; margin: 6px 0; }
+.perf-diag th, .perf-diag td { text-align: right; padding: 1px 4px; white-space: nowrap; }
+.perf-diag th:first-child, .perf-diag td:first-child { text-align: left; }
+.perf-note { display: block; font-size: 11px; opacity: .7; overflow-wrap: anywhere; }
