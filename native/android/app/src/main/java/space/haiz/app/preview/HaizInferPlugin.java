@@ -185,7 +185,7 @@ public class HaizInferPlugin extends Plugin {
 
     @PluginMethod
     public void info(PluginCall call) {
-        worker.execute(() -> {
+        worker.execute(() -> { try {
             sweep();
             ActivityManager am = (ActivityManager) getContext().getSystemService(Context.ACTIVITY_SERVICE);
             ActivityManager.MemoryInfo mi = new ActivityManager.MemoryInfo();
@@ -201,7 +201,7 @@ public class HaizInferPlugin extends Plugin {
             if (Build.VERSION.SDK_INT >= 29) thermal = ((PowerManager) getContext().getSystemService(Context.POWER_SERVICE)).getCurrentThermalStatus();
             r.put("thermal", thermal);
             call.resolve(r);
-        });
+        } catch (Throwable e) { call.reject(String.valueOf(e.getMessage())); } });
     }
 
     /** the system is short of memory: drop every model, they reload on next use */
