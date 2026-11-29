@@ -195,8 +195,9 @@ function buildItem(c: Clause, ctx: Context, carry: { time?: TimeHit; audience?: 
   }
   const materials: Field<string>[] = [];
   for (const m of t.matchAll(BRING_OBJ)) {
-    const v = m[1].replace(/^(?:好|上|着)/, "");
-    if (v.length >= 1 && !/^(?:一下|好了|东西)$/.test(v)) materials.push({ value: v, origin: "explicit", evidence: sp(c, m.index! + m[0].indexOf(m[1]), m.index! + m[0].indexOf(m[1]) + m[1].length) });
+    const lead = /^(?:好|上|着)/.exec(m[1])?.[0].length ?? 0;
+    const at = m.index! + m[0].indexOf(m[1]) + lead;
+    for (const x of splitThings(m[1].slice(lead), at)) materials.push({ value: x.v, origin: "explicit", evidence: sp(c, x.s, x.e) });
   }
   // dictionary things (数学小本) without a meaning are asked about
   for (const e of ctx.lexicon) if (e.kind === "thing" && !e.value && t.includes(e.term)) unresolved.push({ term: e.term, span: sp(c, t.indexOf(e.term), t.indexOf(e.term) + e.term.length), hint: `「${e.term}」指的是什么？确认一次就记住` });
@@ -375,7 +376,7 @@ export function understandCore(raw: string, ctx: Context): Understanding {
           item.when = { ...item.when, value: { ...item.when.value, start: st, precision: "minute", label: item.when.value.label + " " + th.span.text } };
         }
       }
-      for (const m of x.text.matchAll(BRING_OBJ)) { if (/^(?:记得|别忘了?|并|都|请|统一|要)?(?:带上|带好|携带|带|穿|戴)/.test(x.text)) { const off = m.index! + m[0].indexOf(m[1]); item.materials.push({ value: m[1].replace(/^(?:好|上|着)/, ""), origin: "explicit", evidence: { s: x.s + off, e: x.s + off + m[1].length, text: m[1] } }); } }
+      for (const m of x.text.matchAll(BRING_OBJ)) { if (/^(?:记得|别忘了?|并|都|请|统一|要)?(?:带上|带好|携带|带|穿|戴)/.test(x.text)) { const off = m.index! + m[0].indexOf(m[1]); const lead = /^(?:好|上|着)/.exec(m[1])?.[0].length ?? 0; for (const y of splitThings(m[1].slice(lead), off + lead)) item.materials.push({ value: y.v, origin: "explicit", evidence: { s: x.s + y.s, e: x.s + y.e, text: y.v } }); } }
     }
     if (item.when) item.missing = item.missing.filter((m) => m !== "when");
     if (item.place) item.missing = item.missing.filter((m) => m !== "place");
@@ -420,5 +421,18 @@ export function understandCore(raw: string, ctx: Context): Understanding {
   // dedupe unresolved by term
   out.unresolved = out.unresolved.filter((u, i, a) => a.findIndex((x) => x.term === u.term) === i);
   out.ms = (typeof performance !== "undefined" ? performance.now() : Date.now()) - t0;
+  return out;
+}
+
+/** 「计算器和草稿纸」 → two things, each with its own place in the text */
+function splitThings(v: string, at: number): { v: string; s: number; e: number }[] {
+  const out: { v: string; s: number; e: number }[] = [];
+  const re = /[^和、及与跟,，/]+/g;
+  for (const m of v.matchAll(re)) {
+    const w = m[0].trim();
+    if (!w || /^(?:一下|好了|东西|等)$/.test(w)) continue;
+    const s = at + m.index! + m[0].indexOf(w);
+    out.push({ v: w, s, e: s + w.length });
+  }
   return out;
 }

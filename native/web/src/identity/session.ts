@@ -25,6 +25,9 @@ export async function restoreLastIdentity(): Promise<Identity | null> {
 }
 
 let saving = false;
+/** when this identity was last open before now: Today's summary of what happened while away counts from here */
+export let prevSeenAt = 0;
+
 export async function activate(id: string): Promise<Identity | null> {
   const l = await loadIdentity(id);
   if (!l) return null;
@@ -48,7 +51,8 @@ export async function activate(id: string): Promise<Identity | null> {
   const profile = { ...DEFAULT_PROFILE, ...(l.profile ?? {}) };
   let items = l.items, raws = l.raws;
   if (!items) { const m = migrateLegacy({ tasks: l.data.tasks, events: l.data.events, inbox: l.inbox }, contextNow()); items = m.items; raws = [...m.raws, ...raws]; }
-  setState({ items: sweepArchive(items), raws, lexicon: l.lexicon, profile });
+  prevSeenAt = profile.lastSeenAt;
+  setState({ items: sweepArchive(items), raws, lexicon: l.lexicon, profile: { ...profile, lastSeenAt: Date.now() } });
   await markUsed(id);
   snapshot = sig();
   if (!l.items) void persistNow();
