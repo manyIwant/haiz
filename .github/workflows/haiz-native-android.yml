@@ -83,7 +83,7 @@ jobs:
           chmod 600 "$HOME/.config/haiz-android/signing.properties"
       - name: Gradle assembleRelease + unit tests
         working-directory: native/android
-        run: ./gradlew --no-daemon assembleRelease testReleaseUnitTest assembleDebugAndroidTest
+        run: ./gradlew --no-daemon :app:assembleRelease :app:testReleaseUnitTest :app:assembleDebugAndroidTest
       - name: Verify package, version and signing certificate
         id: apk
         shell: bash
@@ -126,7 +126,7 @@ jobs:
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           timeout 300 bash -c 'adb wait-for-device; until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == "1" ]]; do sleep 3; done'
           adb shell input keyevent 82
-          ./gradlew --no-daemon connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=space.haiz.app.preview.HaizUpdateFileProviderTest
+          ./gradlew --no-daemon :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=space.haiz.app.preview.HaizUpdateFileProviderTest
       - uses: actions/upload-artifact@v4
         with:
           name: haiz-android-${{ steps.v.outputs.name }}-${{ github.run_number }}
