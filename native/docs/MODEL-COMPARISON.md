@@ -2,6 +2,16 @@
 
 Every number here was produced by `native/intel-lab` (`bench/run.mjs`), and the raw results are in `native/intel-lab/results/`. Nothing is simulated: a group that could not run is marked as not run.
 
+## Round 3: HAIZ's own clause models
+
+See `ML-RESEARCH.md`. On blind set 3 (80 messages, sealed first, run once), Core v2.1 plus a fine-tuned Chinese encoder beat the rules alone:
+
+| | Precision | Recall | Irrelevant F1 |
+|---|---:|---:|---:|
+| Rules alone | 78.9 | 83.3 | 78.9 |
+| + 3.3 MB RoBERTa L2-H128 | 84.5 | 90.7 | 92.3 |
+| + 38.7 MB RBT3 | 87.7 | 92.6 | 95.0 |
+
 ## Round 2 (Core v2.1, MNN analysis, a small classifier)
 
 ### Blind set 2: the only number to quote
