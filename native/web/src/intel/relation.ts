@@ -53,7 +53,9 @@ export function relate(u: Understanding, ctx: Context): Understanding {
   ];
   for (const ch of u.changes) {
     if (ch.target.inMessageItem) { ch.match = { eventId: ch.target.inMessageItem, score: 5, why: ["同一条消息里刚说的事项"] }; continue; }
-    const scored = pool.map((e) => ({ e, ...scoreTarget(ch, e, ctx) })).filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
+    // a change can point at an item said earlier in this message, never at one said after it
+    const later = new Set(u.items.filter((i) => i.span.s > ch.span.s).map((i) => i.id));
+    const scored = pool.filter((e) => !later.has(e.id)).map((e) => ({ e, ...scoreTarget(ch, e, ctx) })).filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
     const best = scored[0], second = scored[1];
     const vague = !ch.target.subject && !ch.target.keywords.some((k) => k.length >= 2) && !ch.target.oldWhen;
     const need = vague ? 3 : 4;

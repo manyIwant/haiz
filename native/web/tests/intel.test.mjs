@@ -79,3 +79,34 @@ test("OCR: the reduced (arg-max) decode equals the full decode", async () => {
   assert.equal(ctc(p, T, C, keys).text, "二三 一");
   if (argmaxLast) assert.deepEqual([...argmaxLast({ name: "x", dims: [1, T, C], data: p }).argmax], [...idx]);
 });
+
+// Round 2 weak spots (written against the dev split and the spent blind set 1, never blind set 2)
+test("nothing to do, nothing decided yet: no item", () => {
+  for (const t of ["这周末没有作业，好好休息", "期末考试时间还没定，定了再通知", "听说下周可能要月考"]) assert.equal(understandCore(t, ctx()).irrelevant, true, t);
+});
+test("a list under a label splits into one item per subject", () => {
+  const u = understandCore("今晚作业：数学卷子一张，物理导学案第12页，英语背单词Unit5。", ctx());
+  assert.deepEqual(u.items.map((i) => i.subject?.value), ["数学", "物理", "英语"]);
+});
+test("a notice with no task verb is still an item", () => {
+  const u = understandCore("住校生周日晚上七点前返校", ctx());
+  assert.equal(u.items.length, 1);
+  assert.equal(u.items[0].when.value.start, "2026-11-29T19:00");
+});
+test("a cancellation and its replacement in one message: one change, one new item", () => {
+  const c = ctx([{ id: "e10", title: "大扫除", start: "2026-12-01T15:20" }]);
+  const u = relate(understandCore("大扫除取消，改成周二下午开年级大会", c), c);
+  assert.equal(u.changes.length, 1);
+  assert.equal(u.changes[0].op, "cancel");
+  assert.equal(u.changes[0].match?.eventId, "e10");
+  assert.equal(u.items.length, 1);
+  assert.match(u.items[0].title, /年级大会/);
+});
+test("a short follow-up adds to what is already on the list", () => {
+  const c = ctx([{ id: "e1", title: "物理实验报告", subject: "物理", start: "2026-12-02T23:59" }]);
+  const u = relate(understandCore("补充一下：实验报告要手写", c), c);
+  assert.equal(u.items.length, 0);
+  assert.equal(u.changes[0].op, "amend");
+  assert.equal(u.changes[0].match?.eventId, "e1");
+  assert.equal(relate(understandCore("另外周一带量角器", c), c).items[0].kind, "bring", "a new thing in a follow-up stays a new item");
+});

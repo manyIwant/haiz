@@ -13,13 +13,19 @@ import type { Candidate, ChangeOp, ChangeProposal, Context, Field, ItemKind, Spa
 /* ------------------------------------------------------------------ vocab */
 export const SUBJECTS = ["语文", "数学", "英语", "物理", "化学", "生物", "历史", "地理", "政治", "道法", "信息技术", "信息", "通用技术", "体育", "音乐", "美术", "心理"];
 const SUBJECT_SHORT: [RegExp, string][] = [[/(?<![一-龥])数(?=卷|练|作业|学案)/, "数学"], [/(?<![一-龥])英(?=语|卷|作业|听写)/, "英语"], [/(?<![一-龥])物(?=理|卷)/, "物理"], [/(?<![一-龥])化(?=学|卷)/, "化学"], [/(?<![一-龥])生(?=物|卷)/, "生物"], [/(?<![一-龥])语(?=文|卷)/, "语文"], [/[Uu]nit\s?\d|English|单词|作文.*英/, "英语"]];
-const TASK_VERB = /(发到|发给|发送|发群|收(?!到|好|下)|上交|提交|交给|交到|交至|交|完成|做完|做到|做|写完|写|背诵|背|默写|听写|预习|复习|订正|抄写|抄|整理|准备|带上|带好|携带|带|穿|填写|填|报名|签字|签名|缴纳|缴|集合|参加|开会|打印|上传|阅读|朗读|读|练习|考试|测验|小测|周测|月考|期中考|期末考|模考|考|排练|训练|值日|打扫|领取|领|回复|接龙|投票|登记|核对|观看|到场|报到|去)/;
-const EXAM_RE = /(考试|测验|小测|周测|月考|期中|期末|模考|联考|听写|默写|抽背|抽查|考(?!虑|察))/;
-const HOMEWORK_RE = /(赏析|小卷|周报|答题卡|作业|练习册|习题|试卷|卷子|报告(?!厅)|学案|导学案|背诵|背|预习|复习|订正|抄写|第\s*\d+\s*[页题课]|P\s?\d+|作文|周记|笔记|课本|单词|错题|阅读|朗读|练习|题)/;
+const TASK_VERB = /(发到|发给|发送|发群|收(?!到|好|下)|上交|提交|交给|交到|交至|交|完成|做完|做到|做|写完|写|背诵|背|默写|听写|预习|复习|订正|抄写|抄|整理|准备|带上|带好|携带|带|穿|填写|填|报名|签字|签名|缴纳|缴|集合|参加|开会|打印|上传|阅读|朗读|读|练习|考试|测试|测验|小测|周测|月考|期中考|期末考|模考|考|排练|训练|值日|打扫|领取|领|回复|接龙|投票|登记|核对|观看|到场|报到|去)/;
+const EXAM_RE = /(考试|测试(?!题)|测验|小测|周测|月考|期中|期末|模考|联考|听写|默写|抽背|抽查|考(?!虑|察))/;
+const HOMEWORK_RE = /(提纲|小论文|论文|手抄报|读后感|观后感|赏析|小卷|周报|答题卡|作业|练习册|习题|试卷|卷子|报告(?!厅)|学案|导学案|背诵|背|预习|复习|订正|抄写|第\s*\d+\s*[页题课]|P\s?\d+|作文|周记|笔记|课本|单词|错题|阅读|朗读|练习|题)/;
 const BRING_RE = /^(?:记得|请|都)?(?:带上|带好|携带|带|穿|戴)/;
 const EVENT_RE = /(大会|会议|开会|集会|排队|集合|参加|开会|活动|讲座|排练|训练|比赛|班会|升旗|体检|大扫除|值日|观看|报到|彩排|演出|研学|社团|家长会|典礼|仪式|运动会|拍照|合影)/;
 const DEADLINE_RE = /(报名|填写|填表|缴费|缴纳|上交|提交|交表|签字|签名|回执|接龙|投票|登记|上传|领取)/;
-const ARRANGE_RE = /(放假|返校|停课|调课|上课|晚自习|早读|补课|开学|离校|放学)/;
+const ARRANGE_RE = /(放假|返校|到校|到班|停课|调课|上课|晚自习|早读|补课|补[^，。]{0,4}的课|开学|离校|放学|作息|午休|还书|借书)/;
+/** a notice that says there is nothing to do, or that nothing is decided yet (round 2) */
+const NOTHING_RE = /(?:没有|没|无)(?:任何)?(?:作业|任务|考试|测验|安排)(?!本|单|题)|(?:还没|尚未|没有|未)(?:定|确定|通知|出来)|待定|定了再(?:通知|说)|(?:听说|好像|据说|可能)[^，。]{0,6}(?:要|会)/;
+/** a salutation that opens a teacher's notice: 「各位同学：」 */
+const SALUTE_RE = /^(?:【[^】]{1,8}】)?\s*(?:@所有人|各位同学|同学们|各位家长|家长们|大家好?|亲爱的同学们)\s*[:：，,]\s*/;
+/** a label that heads a list: 「化学作业：」「今晚作业：」 */
+const LIST_HEAD = /^(?:(?:今晚|今天|今日|明天|周末|本周|假期|寒假|暑假)?的?(?:语文|数学|英语|物理|化学|生物|历史|地理|政治|道法)?(?:作业|任务|要求)|(?:语文|数学|英语|物理|化学|生物|历史|地理|政治|道法|信息技术|通用技术))\s*[:：]/;
 const CHATTER = /(哈哈|hhh|233|笑死|表情包|狗头|好家伙|绝了|牛啊|太难了吧|有没有人|谁有|借我|拼单|外卖|奶茶|游戏|开黑)/i;
 const ACK = /^(?:收到|好的?|嗯+|ok|OK|1|\+1|谢谢(?:老师)?|辛苦了?|明白|知道了|好嘞|了解)[!！。.~～]*$/;
 const QUESTION = /[?？]\s*$|(?:吗|呢|么)[?？]?\s*$/;
@@ -30,6 +36,8 @@ const CHANGE_RES: [ChangeOp, RegExp][] = [
   ["cancel", /((?:不|停)上(?=晚自习|晚修|早读|课|体育|自习)|取消了?|不考了|不考|暂停|停了|不上了|不用交了|不用做了|不做了|作废|不举行了?|延期另行通知|不去了)/],
   ["retract", /(撤回|撤销|发错了|请忽略|忽略上一条|上一条作废|以下面为准|以此为准)/],
 ];
+/** 「参加竞赛的同学可以不交这次的周记」: one group is let off something already on the list */
+const EXEMPT_GROUP = /^((?:参加|报名(?:了)?|选(?:了)?|入选)[一-龥A-Za-z0-9]{0,8}?的(?:同学|学生|人|队员)们?|[一-龥]{1,6}(?:队|社|团)(?:的)?(?:同学|成员|队员)们?|住校生|走读生)(?:就|都)?(?:可以|可)?(?:不用|不必|无需|不需要|免|不)(?:交|做|写|参加|来|考)/;
 const EXEMPT_RE = /((?:已经|已)[一-龥]{0,4}?(?:交|做|完成|报名|填|签)[过了]*的(?:同学|人)?)(?:就|可以)?(?:不用|无需|不需要|不必)再?(?:交|做|报|填|签|来)?了?/;
 const REF_PAST = /^(?:之前|上次|刚才|昨天|前面|早上|原先|原来|原定|本来)?(?:说|通知|发|讲|布置|安排)?的?/;
 const REQ_RE = /([\u4e00-\u9fa5A-Za-z0-9]{1,12}(?:就行|即可|就可以|就好)$|(?:见附件|详见|具体以|以[\u4e00-\u9fa5]{1,8}为准)[\u4e00-\u9fa5]{0,10}|(?:不用|不需要|无需|不必|不要|别)(?:再)?[一-龥A-Za-z0-9]{1,10}|(?:手写|打印|电子版|纸质版|A4|黑笔|铅笔|装订|写上?名字|写好名字|写学号)[一-龥]{0,6}(?:即可|就行|就可以|也行)?|(?:统一用|统一|必须用|要用|用)[一-龥A-Za-z0-9]{1,8}(?:写|做|答|装订|交)|(?:只需|只要)[一-龥A-Za-z0-9]{1,10})/;
@@ -66,8 +74,10 @@ export function clauses(text: string): Clause[] {
       for (const c of part.split(/(?<=[，,、](?![\d]))/)) {
         const raw = c;
         const lead = raw.length - raw.replace(/^[\s，,、]+/, "").length;
-        const t = raw.replace(/^[\s，,、]+/, "").replace(/[\s，,、。！!；;?？:：]+$/, "");
-        if (t) out.push({ s: pBase + off + lead, e: pBase + off + lead + t.length, text: t, sent });
+        let t = raw.replace(/^[\s，,、]+/, "").replace(/[\s，,、。！!；;?？:：]+$/, "");
+        const sal = SALUTE_RE.exec(t)?.[0].length ?? 0;
+        t = t.slice(sal);
+        if (t) out.push({ s: pBase + off + lead + sal, e: pBase + off + lead + sal + t.length, text: t, sent });
         off += raw.length;
       }
       sent++;
@@ -118,12 +128,13 @@ function titleOf(text: string, cut: Span[], c: Clause): string {
   for (const x of loc) t = t.slice(0, x.s) + "\u0000".repeat(x.e - x.s) + t.slice(x.e);
   t = t.replace(/\u0000+/g, "");
   t = t.replace(/^\s*(?:\d{1,2}[.、)）]|[①②③④⑤⑥⑦⑧⑨⑩])\s*/, "").replace(/^(语文|数学|英语|物理|化学|生物|历史|地理|政治)\s*[:：]\s*/, "$1");
-  t = t.replace(/^(?:@所有人|各位同学|同学们|大家|请大家|请各位|请|麻烦|记得|务必|一定要|都|要|需要|统一|今天|明天)+[，,：:\s]*/g, "");
+  t = t.replace(/^(?:另外|还有|补充|@所有人|各位同学|同学们|大家|请大家|请各位|请|麻烦|记得|务必|一定要|都|要|需要|统一|今天|明天)+[，,：:\s]*/g, "");
   const ba = /^把(.{1,14}?)(交给|交到|交至|发给|送到|上交)(.*)$/.exec(t);
   if (ba) t = "交" + ba[1] + (ba[3] && !RECIPIENT_TAIL.test(ba[3]) ? ba[3] : "");
   t = t.replace(/(?:交给|交到|交至|发给)(?:各科|各)?(?:课代表|学委|学习委员|班长|组长|老师|班主任|[\u4e00-\u9fa5]{1,3}老师)$/, "");
-  t = t.replace(/^先/, "");
-  t = t.replace(/^(?:在|于|到)?(?:的)?/, "").replace(/(?:哦|啊|呀|哈|吧|啦|喔|了)+$/, "").replace(/[，,：:\s]+$/g, "").trim();
+  t = t.replace(/^先/, "").replace(/^(?:改成|改为)(?=[一-龥])/, "");
+  if (t.replace(/^(?:在|于|到)?(?:的)?/, "").length >= 2) t = t.replace(/^(?:在|于|到)?(?:的)?/, "");
+  t = t.replace(/(?:哦|啊|呀|哈|吧|啦|喔|了)+$/, "").replace(/[，,：:\s]+$/g, "").trim();
   return t.length > 26 ? t.slice(0, 25) + "…" : t || text.slice(0, 20);
 }
 
@@ -134,21 +145,38 @@ const NEG_TASK = /(?:不用|无需|不需要|不必)(?:再)?(?:做|交|写|带|�
 function roleOf(c: Clause, ctx: Context): { role: Role; op?: ChangeOp; m?: RegExpExecArray } {
   const t = c.text;
   if (INJECTION.test(t)) return { role: "filler" };
-  const ex = EXEMPT_RE.exec(t);
+  const ex = EXEMPT_RE.exec(t) ?? EXEMPT_GROUP.exec(t);
   if (ex) return { role: "exempt", m: ex };
-  for (const [op, re] of CHANGE_RES) { const m = re.exec(t); if (m) return { role: "change", op, m }; }
+  for (const [op, re] of CHANGE_RES) {
+    const m = re.exec(t);
+    if (!m) continue;
+    // 「下周一开始午休时间改为12:30到13:30」 announces a new timetable, not a change to one item
+    if (op === "reschedule" && /(?:开始|起)[^，。]{0,4}(?:作息|午休|放学|到校|上学|早读|晚自习|上课|课间操)(?:时间)?$/.test(t.slice(0, m.index))) return { role: "task" };
+    return { role: "change", op, m };
+  }
+  // 「这周末没有作业」「期末考试时间还没定」: nothing to do, or nothing decided yet
+  if (NOTHING_RE.test(t) || /照常(?:进行|上课|举行|上)/.test(t)) return { role: "filler" };
+  if (/^(?:地点|地址)\s*[:：]?/.test(t)) return { role: "filler" };
+  // 「提前15分钟到场」「组长统一交给学习委员」「要升旗」 qualify the item before them
+  if (/^(?:[一-龥]{0,6}(?:同学|学生|人员|队员|成员))?(?:请|需|须|要|都)?提前\s*[\d一二三四五六七八九十]+\s*分钟/.test(t) || /^(?:各组)?(?:组长|课代表|班长|学委|学习委员|班委)(?:们)?(?:统一|再|汇总后?|收齐后?)/.test(t) || /^(?:要|因为要|有)[一-龥]{1,3}$/.test(t)) return { role: "modifier" };
   const time = readTime(t, ctx);
+  // 「周日晚上七点前返校」「这周六补周三的课」: the arrangement word sits inside the time phrase
+  if (time && (/(?:返校|到校|到班|离校)$/.test(t) || /补[^，。]{0,4}的?课/.test(t))) return { role: "task" };
   const aud = AUDIENCE_RE.exec(t);
   const rest = t.replace(time?.span.text ?? "\u0001", "").replace(aud?.[0] ?? "\u0001", "").replace(/[，,\s]/g, "");
-  if (aud && aud.index === 0 && rest.length <= 2) return { role: "audience" };
+  if (aud && aud.index === 0 && rest.length <= 2 && !ARRANGE_RE.test(rest) && !TASK_VERB.test(rest)) return { role: "audience" };
   const rest2 = rest.replace(/^(?:之前|以前|前|截止|为止|的时候|时)/, "");
+  // 「本周日晚自习前」 is a time, not an arrangement
+  if (time && /^(?:晚自习|早读|午休|放学|上课|下课|晚修)(?:前|之前|以前|后|之后|开始前|结束前)$/.test(rest)) return { role: "time" };
   if (time && rest2.length <= 2 && !ARRANGE_RE.test(rest2) && !EVENT_RE.test(rest2) && !EXAM_RE.test(rest2)) return { role: "time" };
   if (NEG_TASK.test(t) && !TASK_VERB.test(t.replace(NEG_TASK, ""))) return { role: "modifier", m: NEG_TASK.exec(t)! };
-  if (/^(?:语文|数学|英语|物理|化学|生物|历史|地理|政治|道法|信息技术|通用技术)\s*[:：]/.test(t)) return { role: "task" };
+  if (LIST_HEAD.test(t)) return { role: "task" };
+  // 「物理导学案第12页」「英语背单词Unit5」 inside a list: a subject plus a piece of homework is an item
+  if (subjectOf(t)?.at === 0 && HOMEWORK_RE.test(t.slice(2))) return { role: "task" };
   if (/^\s*(?:\d{1,2}[.、)）]|[①②③④⑤⑥⑦⑧⑨⑩])/.test(t) && (HOMEWORK_RE.test(t) || EXAM_RE.test(t) || EVENT_RE.test(t) || TASK_VERB.test(t))) return { role: "task" };
   const hasTask = TASK_VERB.test(t) || EXAM_RE.test(t) || (ARRANGE_RE.test(t) && !!time) || EVENT_RE.test(t) || (/(作业|作文|报告|练习册|学案|试卷|周记|小卷|周报)/.test(t) && !!time);
   const req = REQ_RE.exec(t);
-  if (req && (req.index <= 2 || !hasTask) && !/(?:不用|无需|不需要)(?:来|去)/.test(t)) return { role: "modifier", m: req };
+  if (req && (req.index <= 2 || !hasTask || /(?:见附件|详见|以[一-龥]{1,8}为准)/.test(req[0])) && !/(?:不用|无需|不需要)(?:来|去)/.test(t)) return { role: "modifier", m: req };
   if (hasTask) return { role: "task" };
   if (/^(?:注意|另外|补充|备注|ps|PS)[:：]?/.test(t)) return { role: "modifier" };
   return { role: "filler" };
@@ -289,6 +317,33 @@ function buildChange(c: Clause, ctx: Context, op: ChangeOp, m: RegExpExecArray, 
   return { change: ch, unresolved };
 }
 
+/* ------------------------------------------------------------------ follow-ups across messages */
+const FOLLOW = /^(?:再?补充(?:一下|说明|一点)?|另外|还有|ps|PS|刚才(?:说|发|布置)的|上面(?:那个|说的|发的)?|之前(?:说|布置|发)的|前面(?:说|发)的)[:：，,\s]*/;
+const REQISH = /(?:记得|要|需要|必须|请|统一)(?:附上|用|写|标|注明|手写|打印|装订|双面|单面)|字数|字以上|字以内|不少于|不超过|以内/;
+/**
+ * 「补充一下：实验报告要手写」「刚才说的作文，记得写上名字」「作文字数800字以上」: one short message that adds a
+ * detail to something already on the list. Only when it names that thing (a keyword or subject of a known
+ * arrangement) and says nothing new to do; otherwise the normal path reads it.
+ */
+function followUp(text: string, ctx: Context): ChangeProposal | null {
+  if (!ctx.events.length || /[。！!\n；;]./.test(text.replace(/[。！!；;\s]+$/, ""))) return null;
+  const fm = FOLLOW.exec(text);
+  const body = fm ? text.slice(fm[0].length) : text;
+  if (!body || INJECTION.test(body)) return null;
+  const target = targetFrom(body, ctx);
+  const known = ctx.events.find((e) => e.status !== "cancelled" && (target.keywords.some((k) => k.length >= 2 && e.title.includes(k)) || (!!target.subject && (e.subject === target.subject || e.title.includes(target.subject)) && target.keywords.some((k) => e.title.includes(k)))));
+  if (!known) return null;
+  const time = readTime(body, ctx);
+  if (!fm && (!REQISH.test(body) && !REQ_RE.test(body) || time)) return null;
+  // a new thing to do in the same breath (「另外周一带量角器」) is not a follow-up
+  if (BRING_RE.test(body) || (EXAM_RE.test(body) && !target.keywords.some((k) => EXAM_RE.test(k)))) return null;
+  target.explicitPast = target.explicitPast || !!fm;
+  const at = fm ? fm[0].length : 0;
+  const ch: ChangeProposal = { id: uid("ch"), op: "amend", target, amend: { value: body, origin: "explicit", evidence: { s: at, e: text.length, text: body } }, span: { s: 0, e: text.length, text }, requiresConfirm: true };
+  if (time && /(?:前|之前|截止|交|完成)/.test(body)) { ch.op = "reschedule"; ch.newWhen = time.field; }
+  return ch;
+}
+
 /* ------------------------------------------------------------------ main */
 export function irrelevance(text: string): string | null {
   const t = clean(text);
@@ -306,6 +361,8 @@ export function understandCore(raw: string, ctx: Context): Understanding {
   const out: Understanding = { text, irrelevant: false, items: [], changes: [], unresolved: [], tier: "core", wants: "core", routeWhy: [], ms: 0 };
   const why = irrelevance(text);
   if (why) { out.irrelevant = true; out.irrelevantWhy = why; out.ms = (typeof performance !== "undefined" ? performance.now() : Date.now()) - t0; return out; }
+  const fu = followUp(text, ctx);
+  if (fu) { out.changes.push(fu); out.ms = (typeof performance !== "undefined" ? performance.now() : Date.now()) - t0; return out; }
   const cs = clauses(text);
   let carry: { time?: TimeHit; audience?: Field<string> } = {};
   let cur: { c: Clause; extra: Clause[]; carry: typeof carry; steps: Clause[] } | null = null;
@@ -331,6 +388,18 @@ export function understandCore(raw: string, ctx: Context): Understanding {
       continue;
     }
     if (r.role === "audience") { const am = AUDIENCE_RE.exec(c.text)!; carry = { ...carry, audience: { value: am[1], origin: "explicit", evidence: sp(c, am.index + am[0].indexOf(am[1]), am.index + am[0].indexOf(am[1]) + am[1].length) } }; continue; }
+    // 「大扫除取消，改成周二下午开年级大会」: what replaces a cancelled thing is a new item
+    if (r.role === "change" && r.op === "reschedule" && r.m!.index! <= 1) {
+      const prevCh = pendingChanges[pendingChanges.length - 1];
+      const after = c.text.slice(r.m!.index! + r.m![0].length);
+      const afterBody = after.replace(readTime(after, ctx)?.span.text ?? "\u0001", "");
+      if (prevCh && prevCh.op === "cancel" && prevCh.c.sent === c.sent && (EVENT_RE.test(afterBody) || EXAM_RE.test(afterBody) || TASK_VERB.test(afterBody))) {
+        flush();
+        cur = { c, extra: [], carry: { ...carry }, steps: [] };
+        carry = headerTime ? { time: headerTime } : {};
+        continue;
+      }
+    }
     if (r.role === "change") { pendingChanges.push({ c, op: r.op!, m: r.m!, afterIdx: built.length + (cur ? 1 : 0) }); continue; }
     if (r.role === "exempt") { exemptions.push({ c, m: r.m!, afterIdx: built.length + (cur ? 1 : 0) }); continue; }
     if (r.role === "modifier") {
@@ -339,7 +408,16 @@ export function understandCore(raw: string, ctx: Context): Understanding {
     }
     if (r.role === "task") {
       const cont = (/^(?:并且?|然后|再|接着|之后|最后|同时|顺便)/.test(c.text) || /^[\u4e00-\u9fa5]{1,3}完(?:后|了)?(?:记得|要|请)?/.test(c.text) || /^(?:结束后|完了)/.test(c.text)) && cur && !subjectOf(c.text) && !readTime(c.text, ctx);
-      const check = /^(?:[一-龥]{0,4})?(?:抽查|检查|收|批改|讲评)/.test(c.text) && cur && !subjectOf(c.text);
+      const check = /^(?:[一-龥]{0,4})?(?:抽查|检查|收|批改|讲评)/.test(c.text.replace(readTime(c.text, ctx)?.span.text ?? "\u0001", "")) && cur && !subjectOf(c.text);
+      // 「考完交实验册」 after an exam is its own thing to hand in, due at the exam
+      if (cont && cur && /(?:交|提交|上交)/.test(c.text) && EXAM_RE.test(cur.c.text) && !/(?:交|提交)/.test(cur.c.text)) {
+        const ct = readTime(cur.c.text, ctx);
+        const due = ct ? shiftTime(ct, cur.c) : cur.carry.time;
+        flush();
+        cur = { c, extra: [], carry: { ...carry, ...(due ? { time: due } : {}) }, steps: [] };
+        carry = headerTime ? { time: headerTime } : {};
+        continue;
+      }
       if (cont && cur) { cur.steps.push(c); continue; }
       // 「全体同学参加」「交给班主任」「七点在操场排队」 complete the item before them
       if (cur && cur.c.sent === c.sent && !subjectOf(c.text)) {
@@ -351,7 +429,7 @@ export function understandCore(raw: string, ctx: Context): Understanding {
           || (dateless && curTime && curTime.field.value.precision === "day" && !HOMEWORK_RE.test(c.text))) { cur.extra.push(c); continue; }
       }
       if (check && cur) { const th = readTime(c.text, ctx); if (th && !readTime(cur.c.text, ctx) && !cur.carry.time) cur.carry = { ...cur.carry, time: shiftTime(th, c) }; cur.extra.push(c); continue; }
-      if (cur && cur.c.sent === c.sent && /^(?:记得|别忘了?|并|都|请|统一|要)?(?:带上|带好|携带|带|穿|戴)/.test(c.text) && !readTime(c.text, ctx) && !subjectOf(c.text)) { cur.extra.push(c); continue; }
+      if (cur && cur.c.sent === c.sent && /^(?:每组|每人|每个人|每位同学)?(?:记得|别忘了?|并|都|请|统一|要)?(?:带上|带好|携带|带|穿|戴)/.test(c.text) && !readTime(c.text, ctx) && !subjectOf(c.text)) { cur.extra.push(c); continue; }
       flush();
       cur = { c, extra: [], carry: { ...carry }, steps: [] };
       carry = headerTime ? { time: headerTime } : {};
