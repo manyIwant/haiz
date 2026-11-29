@@ -10,7 +10,8 @@
  * text reads worse than in full PaddleOCR.
  */
 export type Rgba = { width: number; height: number; data: Uint8ClampedArray | Uint8Array };
-export type Run = (model: "det" | "rec", input: { data: Float32Array; dims: number[] }) => Promise<{ data: Float32Array; dims: number[] }>;
+/** rec is asked for the arg-max of the last axis (a line is ~120 × 6625 scores); a runner may ignore that and return the full scores */
+export type Run = (model: "det" | "rec", input: { data: Float32Array; dims: number[] }, o?: { reduce?: "argmax-last" }) => Promise<{ data: Float32Array; dims: number[]; argmax?: Int32Array }>;
 /** x/y/w/h: axis-aligned bounds (reading order). cx/cy/len/thick/angle: the rotated rectangle that is read. */
 export type OcrBox = { x: number; y: number; w: number; h: number; score: number; cx: number; cy: number; len: number; thick: number; angle: number };
 export type OcrLine = { text: string; conf: number; box: OcrBox };
@@ -110,6 +111,17 @@ export function ctc(probs: Float32Array, T: number, C: number, keys: string[]) {
   return { text, conf: n ? conf / n : 0 };
 }
 
+/** CTC decode from per-step arg-max / max (what the reduced runner returns) */
+export function ctcArg(idx: Int32Array, val: Float32Array, C: number, keys: string[]) {
+  let text = "", prev = -1, conf = 0, n = 0;
+  for (let t = 0; t < idx.length; t++) {
+    const best = idx[t];
+    if (best !== 0 && best !== prev) { text += best - 1 < keys.length ? keys[best - 1] : " "; conf += val[t]; n++; }
+    prev = best;
+  }
+  return { text, conf: n ? conf / n : 0 };
+}
+
 /** reading order: rows by vertical overlap, then left to right; same-row pieces join with a space only between Latin/digits */
 export function arrange(lines: OcrLine[]): string {
   const rows: OcrLine[][] = [];
@@ -132,9 +144,8 @@ export async function recognize(img: Rgba, run: Run, keys: string[], o: { maxSid
   const t1 = now();
   const lines: OcrLine[] = [];
   for (const b of boxes) {
-    const r = await run("rec", recInput(img, b));
-    const [, T, C] = r.dims;
-    const d = ctc(r.data, T, C, keys);
+    const r = await run("rec", recInput(img, b), { reduce: "argmax-last" });
+    const d = r.argmax ? ctcArg(r.argmax, r.data, keys.length + 2, keys) : ctc(r.data, r.dims[1], r.dims[2], keys);
     if (d.text.trim() && d.conf >= (o.minConf ?? 0.5)) lines.push({ text: d.text.trim(), conf: d.conf, box: b });
   }
   const t2 = now();

@@ -67,3 +67,15 @@ test("OCR: a tilted text bar is boxed along its axis", () => {
   assert.ok(Math.abs(box.angle - a) < 0.03, `angle ${box.angle}`);
   assert.ok(box.len > 80 && box.thick < 30);
 });
+
+test("OCR: the reduced (arg-max) decode equals the full decode", async () => {
+  const { ctcArg } = await import("../src/intel/ocr/ppocr.ts");
+  const { argmaxLast } = await import("../src/services/ort.ts").catch(() => ({}));
+  const keys = ["一", "二", "三"], C = 5, T = 9;
+  const p = new Float32Array(T * C); [2, 2, 0, 3, 4, 0, 1, 1, 0].forEach((c, t) => { for (let k = 0; k < C; k++) p[t * C + k] = k === c ? 0.8 : 0.05; });
+  const idx = new Int32Array(T), val = new Float32Array(T);
+  for (let t = 0; t < T; t++) { let b = 0; for (let c = 1; c < C; c++) if (p[t * C + c] > p[t * C + b]) b = c; idx[t] = b; val[t] = p[t * C + b]; }
+  assert.deepEqual(ctcArg(idx, val, C, keys), ctc(p, T, C, keys));
+  assert.equal(ctc(p, T, C, keys).text, "二三 一");
+  if (argmaxLast) assert.deepEqual([...argmaxLast({ name: "x", dims: [1, T, C], data: p }).argmax], [...idx]);
+});

@@ -41,6 +41,8 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(HaizStorePlugin.class);
         registerPlugin(HaizVoicePlugin.class);
         registerPlugin(HaizIntakePlugin.class);
+        registerPlugin(HaizInferPlugin.class);
+        registerPlugin(HaizAssetsPlugin.class);
         super.onCreate(state);
         acceptShare(getIntent());
 
@@ -160,5 +162,14 @@ public class MainActivity extends BridgeActivity {
         intent.setAction(android.content.Intent.ACTION_MAIN);
         intent.removeExtra(android.content.Intent.EXTRA_TEXT);
         if (bridge != null) bridge.getWebView().post(() -> bridge.getWebView().evaluateJavascript("location.hash='#/inbox'", null));
+    }
+
+    /** memory pressure: let go of on-device models (they reload on next use) */
+    @Override public void onTrimMemory(int level) {
+        super.onTrimMemory(level);
+        if (level >= TRIM_MEMORY_RUNNING_LOW && getBridge() != null) {
+            com.getcapacitor.PluginHandle h = getBridge().getPlugin("HaizInfer");
+            if (h != null && h.getInstance() instanceof HaizInferPlugin) ((HaizInferPlugin) h.getInstance()).trim();
+        }
     }
 }

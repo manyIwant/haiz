@@ -51,10 +51,10 @@ export async function recognizePixels(img: Rgba): Promise<OcrResult & { engine: 
   const e = await engine();
   clearTimeout(idle);
   try {
-    const r = await recognize(img, async (m, x) => {
+    const r = await recognize(img, async (m, x, o) => {
       const s = m === "det" ? e.det : e.rec;
-      const [o] = await s.run([{ name: s.inputNames[0], type: "float32", dims: x.dims, data: x.data }]);
-      return { data: o.data, dims: o.dims };
+      const [t] = await s.run([{ name: s.inputNames[0], type: "float32", dims: x.dims, data: x.data }], o);
+      return t;
     }, e.keys);
     return { ...r, engine: `PP-OCRv4 · ${e.det.engine === "native-ort" ? "本机 ONNX Runtime" : "ONNX Runtime Web"}` };
   } finally {

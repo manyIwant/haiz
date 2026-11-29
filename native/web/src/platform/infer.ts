@@ -4,7 +4,8 @@ import { registerPlugin, type PluginListenerHandle } from "@capacitor/core";
 type Infer = {
   /** loads (or reuses) a session from an app-private file; returns its input / output names */
   load(o: { key: string; path: string; threads?: number }): Promise<{ inputs: string[]; outputs: string[]; loadMs: number; pssBeforeMB: number; pssAfterMB: number }>;
-  run(o: { key: string; inputs: { name: string; type: "float32" | "int64"; dims: number[]; b64: string }[] }): Promise<{ outputs: { name: string; dims: number[]; b64: string }[]; ms: number }>;
+  /** reduce "argmax-last": each output comes back as the arg-max (argmax, int32) and max (b64) of its last axis */
+  run(o: { key: string; inputs: { name: string; type: "float32" | "int64"; dims: number[]; b64: string }[]; reduce?: "argmax-last" }): Promise<{ outputs: { name: string; dims: number[]; b64: string; argmax?: string }[]; ms: number }>;
   release(o: { key: string }): Promise<void>;
   /** runtime facts for the diagnostics page */
   info(): Promise<{ ortVersion: string; sessions: string[]; threads: number; pssMB: number; availMB: number; lowMemory: boolean; thermal: number }>;
