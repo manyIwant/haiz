@@ -24,7 +24,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };
 const groups = arg("groups", "A,B").split(",");
 const limit = +arg("limit", "0");
-const samples = allSamples().slice(0, limit || undefined);
+const onlySplit = arg("split", "all");
+const samples = allSamples().filter((s) => onlySplit === "all" || s.split === onlySplit).slice(0, limit || undefined);
 const ctxOf = (s) => makeContext({ now: s.now, events: s.events ?? [], group: "高二（3）班" });
 
 function legacy(s) {
@@ -35,12 +36,13 @@ function legacy(s) {
   return { irrelevant: false, items: [{ title: a.title, kind: map[a.kind], span: { text: s.text }, when: st ? { value: { start: st } } : undefined, place: a.where ? { value: a.where } : undefined }], changes: [] };
 }
 
-async function runGroup(name, fn) {
+async function runGroup(name, fn, filter = () => true) {
   const rows = { dev: [], test: [] }, ms = [], detail = [];
   let failures = 0, structOk = 0, structN = 0;
   const mem0 = process.memoryUsage().rss;
   let peak = mem0;
-  for (const s of samples) {
+  for (const s of samples.filter(filter)) {
+    replay?.setSample(s.id);
     const t0 = performance.now();
     let pred;
     try { pred = await fn(s); } catch (e) { failures++; pred = { irrelevant: false, items: [], changes: [], error: String(e) }; }
@@ -57,10 +59,13 @@ async function runGroup(name, fn) {
   return { group: name, dev: summarize(rows.dev), test: summarize(rows.test), latencyMs: { p50: q(0.5), p95: q(0.95), max: q(0.999) }, failures, structuredOutput: structN ? +(100 * structOk / structN).toFixed(1) : null, rssPeakMB: +(peak / 1048576).toFixed(0), rssDeltaMB: +((peak - mem0) / 1048576).toFixed(0), detail };
 }
 
+const ENV = process.env.HAIZ_BENCH_ENV;
 const out = { at: new Date().toISOString(), environment: { kind: process.env.HAIZ_BENCH_ENV ?? "desktop-node", node: process.version, platform: process.platform, arch: process.arch, cpus: (await import("node:os")).cpus().length }, samples: { total: samples.length, dev: samples.filter((s) => s.split === "dev").length, test: samples.filter((s) => s.split === "test").length }, groups: [] };
 
 const providers = [];
 if (arg("lite")) { const { nodeLiteProvider } = await import("./providers/lite-node.mjs"); providers.push(await nodeLiteProvider(arg("lite"))); }
+let replay = null;
+if (arg("deep-replay")) { const { replayProvider } = await import("./providers/replay.mjs"); replay = replayProvider(arg("deep-replay"), arg("deep-id", "replay")); providers.push(replay); console.log(`[replay] ${replay.size} outputs from ${arg("deep-replay")}`); }
 if (arg("deep")) { const { nodeDeepProvider } = await import("./providers/deep-node.mjs"); providers.push(await nodeDeepProvider(arg("deep"), { maxNew: +arg("max-new", "320") })); }
 
 for (const g of groups) {
@@ -76,7 +81,7 @@ for (const g of groups) {
       const res = await deep.run(empty.text, c, empty);
       const u = relate(merge(empty, res.raw, c, "deep"), c);
       return { ...u, struct: res.raw != null && !res.raw.__parseError, tier: "deep" };
-    }));
+    }, replay ? (s) => replay.has(s.id) : undefined));
   }
   if (g === "E") { setProviders(providers); out.groups.push(await runGroup(`E · 混合分流（${providers.map((p) => p.id).join(" + ") || "无模型"}）`, async (s) => understand(s.text, ctxOf(s), { timeoutMs: 60000 }))); }
 }

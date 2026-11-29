@@ -1,0 +1,13 @@
+{
+  "name": "haiz-intelligence-lab",
+  "private": true,
+  "type": "module",
+  "description": "HAIZ Native 004 · Intelligence Lab bench (real model inference runs in CI; see README)",
+  "scripts": {
+    "bench": "node --import ../web/tests/register.mjs bench/run.mjs",
+    "prompts": "node --import ../web/tests/register.mjs bench/dump-prompts.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "3.8.1"
+  }
+}
