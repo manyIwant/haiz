@@ -8,13 +8,19 @@
  * data: identities live in the app's SQLite database, which an update never touches.
  */
 import { HaizUpdater, isNative } from "../platform/native";
-import { describeError, manifestProblem, validateManifest, type Manifest } from "./manifest";
-export type { Manifest } from "./manifest";
+import { compatible, describeError, manifestProblem, validateManifest, type Channel, type Manifest } from "./manifest";
+import { DATA_VERSION } from "../domain/migrate";
+export type { Manifest, Channel } from "./manifest";
 
 export const MANIFEST_URLS = [
   "https://github.com/manyIwant/haiz/releases/latest/download/haiz-update.json",
   "https://haiz.space/updates/latest.json",
 ];
+/** Native 004 · the experimental channel: its own manifest on its own prerelease. Never releases/latest, never haiz.space. */
+export const EXPERIMENTAL_URLS = ["https://github.com/manyIwant/haiz/releases/download/haiz-experimental-channel/haiz-experimental.json"];
+const CH_KEY = "haiz:update:channel";
+export function getChannel(): Channel { try { return localStorage.getItem(CH_KEY) === "experimental" ? "experimental" : "stable"; } catch { return "stable"; } }
+export function setChannel(c: Channel) { try { localStorage.setItem(CH_KEY, c); localStorage.removeItem("haiz:update:checkedAt"); } catch { /* private */ } set({ phase: "idle", manifest: null, error: null }); }
 export type Phase = "idle" | "checking" | "uptodate" | "available" | "downloading" | "paused" | "verifying" | "ready" | "installing" | "error" | "unsupported";
 export type UpdState = { phase: Phase; manifest: Manifest | null; installed: { versionName: string; versionCode: number } | null; received: number; total: number; bps: number; error: string | null; attempt: number; checkedAt: number };
 
@@ -44,7 +50,9 @@ export async function check(manual = false): Promise<UpdState> {
     const me = await HaizUpdater.installed();
     set({ installed: { versionName: me.versionName, versionCode: me.versionCode } });
     let m: Manifest | null = null, lastErr = "";
-    for (const url of MANIFEST_URLS) {
+    const channel = getChannel();
+    let skipped = "";
+    for (const url of channel === "experimental" ? [...EXPERIMENTAL_URLS, ...MANIFEST_URLS] : MANIFEST_URLS) {
       try {
         const r = await HaizUpdater.fetchManifest({ url: url + "?t=" + Math.floor(Date.now() / 60000) });
         if (r.status !== 200 || !r.text) { lastErr = `网络异常：HTTP ${r.status}`; continue; }
@@ -53,12 +61,15 @@ export async function check(manual = false): Promise<UpdState> {
         const v = validateManifest(raw, me.packageId);
         if (!v.ok) { lastErr = manifestProblem(v.issues); continue; }
         const j = v.manifest;
+        const fit = compatible(j, me.versionCode, channel, DATA_VERSION);
+        if (!fit.ok) { if (j.versionCode > me.versionCode) skipped = fit.why; continue; }
         if (!m || j.versionCode > m.versionCode) m = j;
-        if (m && m.versionCode > me.versionCode) break;       // the first source that has something newer is enough
+        // stable: the first source with something newer is enough; experimental reads both and takes the newest
+        if (channel === "stable" && m && m.versionCode > me.versionCode) break;
       } catch (e) { lastErr = describeError(e); }
     }
     try { localStorage.setItem("haiz:update:checkedAt", String(Date.now())); } catch { /* private */ }
-    if (!m) { set({ phase: "error", error: manual ? `无法获取更新信息（${lastErr || "网络不可用"}）` : null, checkedAt: Date.now() }); if (!manual) set({ phase: "idle" }); return st; }
+    if (!m) { set({ phase: "error", error: manual ? (skipped || `无法获取更新信息（${lastErr || "网络不可用"}）`) : null, checkedAt: Date.now() }); if (!manual) set({ phase: "idle" }); return st; }
     if (m.versionCode <= me.versionCode) { set({ phase: "uptodate", manifest: m, checkedAt: Date.now() }); return st; }
     const local = await HaizUpdater.local({ versionCode: m.versionCode });
     set({ manifest: m, checkedAt: Date.now(), total: m.sizeBytes, received: local.complete ? m.sizeBytes : local.partial, phase: local.complete ? "ready" : local.partial > 0 ? "paused" : "available" });

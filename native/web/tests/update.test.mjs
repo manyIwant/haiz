@@ -51,3 +51,16 @@ test("live: every update source points at a valid manifest of the same version",
   }
   assert.equal(got[0], got[1], `sources disagree: ${got.join(" vs ")}`);
 });
+
+test("Native 004 · experimental manifests install only on the experimental channel and only forward", async () => {
+  const { compatible, validateManifest } = await import("../src/update/manifest.ts");
+  const base = { packageId: "space.haiz.app.preview", versionName: "1.9.0-native.004.exp1", versionCode: 2112, apkUrl: "https://github.com/x.apk", sha256: "a".repeat(64), sizeBytes: 120e6, notes: "", channel: "experimental", minUpgradeFrom: 2109, dataVersion: 4 };
+  assert.equal(validateManifest(base, "space.haiz.app.preview").ok, true);
+  assert.equal(validateManifest({ ...base, channel: "beta" }, "space.haiz.app.preview").ok, false);
+  assert.equal(compatible(base, 2111, "stable", 4).ok, false, "a stable phone never takes an experimental build");
+  assert.equal(compatible(base, 2111, "experimental", 4).ok, true);
+  assert.equal(compatible(base, 2105, "experimental", 4).ok, false, "too old to jump straight to it");
+  assert.equal(compatible({ ...base, dataVersion: 3 }, 2111, "experimental", 4).ok, false, "never a build that reads an older data format");
+  const { channel, ...stable } = base;
+  assert.equal(compatible(stable, 2111, "stable", 4).ok, true);
+});
