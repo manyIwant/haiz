@@ -51,6 +51,8 @@ export type State = {
   raws: RawMessage[];
   rawsPending: number;
   lexicon: LexiconEntry[];
+  /** Native 004 · classes this identity joined or created on the mock class server */
+  classes: { classId: string; role: "student" | "teacher"; joinedAt: number; seen: Record<string, number> }[];
   profile: Profile;
   /** device-level: may Lite / Deep run when installed */
   intelPrefs: { lite: boolean; deep: boolean };
@@ -88,6 +90,7 @@ let state: State = {
   raws: [],
   rawsPending: 0,
   lexicon: [],
+  classes: [],
   profile: DEFAULT_PROFILE,
   intelPrefs: pref("intelPrefs", { lite: true, deep: false }),
 };

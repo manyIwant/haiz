@@ -48,7 +48,7 @@ export function Teacher({ phone }: { phone: boolean }) {
   return (
     <div className="tw" data-role="teacher">
       <PageHead kicker={`Workbench · ${TEACHER.subject} · ${TEACHER.classes.join("、")}`} title="教师工作台"
-        sub={<>发布的内容会立刻出现在学生的「今日」与校园公告里。<Demo>身份与班级为虚构</Demo></>} />
+        sub={<>发布的内容会立刻出现在学生的「今日」与校园公告里。<Demo>身份与班级为虚构</Demo> 完整的班级空间（班级码、修改与撤回同步、考勤、教室屏）在 <button type="button" className="link" onClick={() => go("class")}>班级</button>。</>} />
 
       <div className={"tw-grid" + (phone ? " is-phone" : "")} data-rv>
         <section className="tw-form">

@@ -1,0 +1,33 @@
+/* 班级空间 */
+.klass-mock { margin: 0 0 8px; font-size: 12.5px; line-height: 1.6; color: var(--ink-3); }
+.klass-feed { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 0; }
+.klass-feed li { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 10px; align-items: baseline; padding: 9px 0; border-bottom: 0.5px solid var(--line-2); }
+.klass-feed li b { font-size: 14px; font-weight: 600; }
+.klass-feed li small { grid-column: 2; font-size: 12px; color: var(--ink-3); }
+.klass-feed li.is-gone b { color: var(--ink-3); text-decoration: line-through; }
+.klass-k { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px; background: var(--plate-2); color: var(--ink-2); }
+.klass-acts { grid-row: 1 / span 2; grid-column: 3; display: flex; gap: 10px; font-size: 12.5px; }
+.klass-duty { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0; font-size: 12.5px; color: var(--ink-2); }
+.klass-duty em { font-style: normal; color: var(--ink-3); margin-right: 4px; }
+.klass-form { display: grid; gap: 8px; margin-bottom: 10px; }
+.klass-form > input, .klass-form textarea, .klass-form label input, .klass-ta { width: 100%; min-width: 0; padding: 8px 12px; border-radius: 11px; border: 0; background: var(--plate); color: var(--ink); font: inherit; font-size: 14px; outline: none; resize: none; }
+.klass-form label { display: grid; grid-template-columns: 3em 1fr; gap: 8px; align-items: center; font-size: 12.5px; color: var(--ink-3); }
+.seat-map { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 5px; margin: 8px 0; }
+.seat { position: relative; display: grid; gap: 1px; padding: 6px 2px 5px; border-radius: 10px; background: var(--plate); color: var(--ink); font-size: 11.5px; line-height: 1.2; text-align: center; transition: background .2s var(--ease-lift); }
+.seat small { font-size: 9px; color: var(--ink-3); }
+.seat em { font-style: normal; font-size: 10px; color: var(--ink-3); }
+.seat--absent { background: color-mix(in srgb, var(--lanren) 22%, var(--plate)); }
+.seat--late { background: color-mix(in srgb, #c98a1c 22%, var(--plate)); }
+.seat--leave { background: color-mix(in srgb, #4f7fb8 20%, var(--plate)); }
+.klass-sum { margin: 4px 0 8px; font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .seat-map { --cols: 5 !important; } }
+.klass-board { min-height: 100dvh; padding: 32px clamp(16px, 4vw, 56px); display: grid; align-content: start; gap: 28px; background: var(--paper); color: var(--ink); }
+.klass-board header { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--font-serif); font-size: clamp(28px, 5vw, 56px); }
+.klass-board header span { font-family: var(--font-num); }
+.klass-board h2 { margin: 0 0 8px; font-size: 13px; letter-spacing: .14em; color: var(--ink-3); font-weight: 600; }
+.klass-board section p { margin: 0; font-size: clamp(20px, 3vw, 34px); }
+.klass-board ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.klass-board li { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; font-size: clamp(18px, 2.6vw, 30px); }
+.klass-board li em { font-style: normal; font-size: .6em; padding: 3px 10px; border-radius: 8px; background: var(--plate-2); align-self: center; }
+.klass-board li small { grid-column: 2; font-size: .62em; color: var(--ink-3); }
+.klass-board footer { font-size: 12px; color: var(--ink-3); }

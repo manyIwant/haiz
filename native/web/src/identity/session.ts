@@ -52,7 +52,7 @@ export async function activate(id: string): Promise<Identity | null> {
   let items = l.items, raws = l.raws;
   if (!items) { const m = migrateLegacy({ tasks: l.data.tasks, events: l.data.events, inbox: l.inbox }, contextNow()); items = m.items; raws = [...m.raws, ...raws]; }
   prevSeenAt = profile.lastSeenAt;
-  setState({ items: sweepArchive(items), raws, lexicon: l.lexicon, profile: { ...profile, lastSeenAt: Date.now() } });
+  setState({ items: sweepArchive(items), raws, lexicon: l.lexicon, classes: l.classes ?? [], profile: { ...profile, lastSeenAt: Date.now() } });
   await markUsed(id);
   snapshot = sig();
   if (!l.items) void persistNow();
@@ -66,7 +66,7 @@ export async function activate(id: string): Promise<Identity | null> {
    not by stringifying everything on every store update: the focus clock and toasts update the
    store often, and the inbox can hold a few hundred messages. */
 let snapshot: unknown[] = [];
-const sig = (): unknown[] => { const s = getState(); return [s.tasks, s.notices, s.favorites, s.theme, s.intensity, s.notify, s.railCompact, s.keyboard, s.role, s.events, s.inbox, s.intake, s.items, s.raws, s.lexicon, s.profile]; };
+const sig = (): unknown[] => { const s = getState(); return [s.tasks, s.notices, s.favorites, s.theme, s.intensity, s.notify, s.railCompact, s.keyboard, s.role, s.events, s.inbox, s.intake, s.items, s.raws, s.lexicon, s.profile, s.classes]; };
 const same = (a: unknown[], b: unknown[]) => a.length === b.length && a.every((v, i) => v === b[i]);
 let timer = 0;
 let pending: Promise<void> | null = null;
@@ -77,7 +77,7 @@ function persistNow() {
   const prefs: Prefs = { theme: s.theme, intensity: s.intensity, notify: s.notify, railCompact: s.railCompact, keyboard: s.keyboard };
   const notices: Record<string, boolean> = {};
   for (const n of s.notices) notices[n.id] = !n.unread;
-  pending = writeRecords(id, { tasks: s.tasks, notices, favorites: s.favorites, prefs, events: s.events, inbox: s.inbox, intake: s.intake, items: s.items, raws: s.raws, lexicon: s.lexicon, profile: s.profile }).catch((e) => console.warn("[identity] save failed", e)).then(() => { pending = null; });
+  pending = writeRecords(id, { tasks: s.tasks, notices, favorites: s.favorites, prefs, events: s.events, inbox: s.inbox, intake: s.intake, items: s.items, raws: s.raws, lexicon: s.lexicon, profile: s.profile, classes: s.classes }).catch((e) => console.warn("[identity] save failed", e)).then(() => { pending = null; });
   return pending;
 }
 export async function flush() { if (timer) { clearTimeout(timer); timer = 0; await persistNow(); } else if (pending) await pending; }

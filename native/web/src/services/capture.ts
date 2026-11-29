@@ -50,6 +50,11 @@ export function acceptCandidate(rawId: string, candId: string, edit: Partial<Cam
   const c = raw?.result?.items.find((i) => i.id === candId);
   if (!raw || !c || raw.decisions[candId]?.d === "accepted") return null;
   const item = fromCandidate(c, raw, edit);
+  // a class post: remember which post and version this mirrors, so revisions and withdrawals follow it
+  if (raw.source === "class" && raw.id.startsWith("cr-")) {
+    const st = getState().classes.find((k) => k.role === "student" && k.seen[raw.id.slice(3)] !== undefined);
+    if (st) item.classRef = { classId: st.classId, postId: raw.id.slice(3), version: st.seen[raw.id.slice(3)] };
+  }
   setState((s) => ({ items: [item, ...s.items], raws: s.raws.map(decide(rawId, candId, "accepted", item.id)) }));
   return item;
 }

@@ -26,10 +26,11 @@ import { PhoneRail } from "../ui/PhoneRail";
 const Rings = lazy(() => import("../pages/Rings"));
 const Tree = lazy(() => import("../pages/Tree"));
 const Wander = lazy(() => import("../pages/Wander"));
+const ClassPage = lazy(() => import("../pages/Class").then((m) => ({ default: m.ClassPage })));
 const Intel = lazy(() => import("../pages/Intel").then((m) => ({ default: m.Intel })));
 const Capture = lazy(() => import("../pages/Capture").then((m) => ({ default: m.Capture })));
 
-const PARENT: Record<string, string> = { today: "today", schedule: "today", focus: "today", growth: "me", study: "study", campus: "campus", rings: "campus", tree: "campus", wander: "campus", me: "me", teacher: "me", inbox: "today", intel: "me" };
+const PARENT: Record<string, string> = { today: "today", schedule: "today", focus: "today", growth: "me", study: "study", campus: "campus", rings: "campus", tree: "campus", wander: "campus", me: "me", teacher: "me", inbox: "today", intel: "me", class: "today" };
 
 export function App() {
   const vp = useViewport();
@@ -110,6 +111,7 @@ function PageHost({ route, phone }: { route: string; phone: boolean }) {
       case "teacher": return <Teacher phone={phone} />;
       case "inbox": return <Capture phone={phone} />;
       case "intel": return <Intel phone={phone} />;
+      case "class": return <ClassPage phone={phone} sub={sub ?? ""} />;
     }
     return <Today phone={phone} />;
   })();
