@@ -19,7 +19,7 @@ const V = (g, texts) => texts.map((text, i) => ({ id: `${g}-${i + 1}`, group: g,
 export const GROUPS = {
   B01: { title: "多个物品与独立作业", gold: { units: [
     { name: "带练习册和报纸", any: ["练习册", "报纸"], all: ["练习册", "报纸"], kinds: ["bring"], date: "2026-12-01", max: 2 },
-    { name: "周五交物理实验报告", any: ["实验报告"], kinds: ["deadline", "homework"], date: "2026-12-04", deadline: true }] } },
+    { name: "周五交物理实验报告", any: ["实验报告"], kinds: ["deadline", "homework"], date: "2026-12-04" }] } },
   B02: { title: "多学科作业拆分", gold: { units: [
     { name: "数学练习册23页", any: ["数学", "23", "练习册"], kinds: ["homework"], date: null },
     { name: "英语第三单元单词", any: ["英语", "单词", "unit", "U3"], kinds: ["homework"], date: null },

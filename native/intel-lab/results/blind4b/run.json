@@ -1,0 +1,4932 @@
+{
+ "at": "2026-11-30T04:37:10.126Z",
+ "now": "2026-11-30T20:00",
+ "model": {
+  "sha256": "de567bf632fc8c6f44adfcdc044e57ed1902555e5592694f459facc73750edf6",
+  "t": {
+   "none": 0.6,
+   "item": 0.6,
+   "op": 0.6,
+   "attach": 0.7,
+   "kind": 0.5
+  }
+ },
+ "runs": [
+  {
+   "id": "B01-1",
+   "group": "B01",
+   "variant": 1,
+   "text": "明天带数学练习册、英语报纸，物理实验报告周五提交。",
+   "clauses": [
+    {
+     "text": "明天带数学练习册",
+     "model": {
+      "role": "item",
+      "p": 0.999,
+      "kind": "bring",
+      "kp": 0.713
+     }
+    },
+    {
+     "text": "英语报纸",
+     "model": {
+      "role": "item",
+      "p": 0.993,
+      "kind": "homework",
+      "kp": 0.999
+     }
+    },
+    {
+     "text": "物理实验报告周五提交",
+     "model": {
+      "role": "item",
+      "p": 0.997,
+      "kind": "homework",
+      "kp": 1
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "bring",
+      "title": "带数学练习册",
+      "start": "2026-12-01T00:00",
+      "deadline": false,
+      "label": "明天",
+      "place": null,
+      "audience": null,
+      "materials": [
+       "数学练习册"
+      ],
+      "requirements": [],
+      "exceptions": [],
+      "span": "明天带数学练习册"
+     },
+     {
+      "kind": "homework",
+      "title": "物理实验报告提交",
+      "start": "2026-12-04T00:00",
+      "deadline": false,
+      "label": "周五",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "物理实验报告周五提交"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 2,
+     "units": 2,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "带练习册和报纸",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "allOk": false
+      },
+      {
+       "unit": "周五交物理实验报告",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [
+      "带练习册和报纸: all"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 8 ms"
+    ],
+    "items": [
+     {
+      "kind": "bring",
+      "title": "带数学练习册",
+      "start": "2026-12-01T00:00",
+      "deadline": false,
+      "label": "明天",
+      "place": null,
+      "audience": null,
+      "materials": [
+       "数学练习册"
+      ],
+      "requirements": [],
+      "exceptions": [],
+      "span": "明天带数学练习册"
+     },
+     {
+      "kind": "homework",
+      "title": "英语报纸",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "英语报纸"
+     },
+     {
+      "kind": "homework",
+      "title": "物理实验报告提交",
+      "start": "2026-12-04T00:00",
+      "deadline": false,
+      "label": "周五",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "物理实验报告周五提交"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 2,
+     "units": 2,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "带练习册和报纸",
+       "hit": true,
+       "kindOk": false,
+       "dateOk": false,
+       "allOk": true
+      },
+      {
+       "unit": "周五交物理实验报告",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [
+      "带练习册和报纸: kind",
+      "带练习册和报纸: date"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B01-2",
+   "group": "B01",
+   "variant": 2,
+   "text": "明天带数学练习册 英语报纸 物理实验报告周五交",
+   "clauses": [
+    {
+     "text": "明天带数学练习册 英语报纸 物理实验报告周五交",
+     "model": {
+      "role": "item",
+      "p": 0.999,
+      "kind": "homework",
+      "kp": 0.999
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "homework",
+      "title": "带数学练习册 英语报纸 物理实验报告周五交",
+      "start": "2026-12-01T00:00",
+      "deadline": false,
+      "label": "明天",
+      "place": null,
+      "audience": null,
+      "materials": [
+       "数学练习册"
+      ],
+      "requirements": [],
+      "exceptions": [],
+      "span": "明天带数学练习册 英语报纸 物理实验报告周五交"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 2,
+     "extras": [],
+     "merged": [
+      {
+       "item": "带数学练习册 英语报纸 物理实验报告周五交",
+       "units": [
+        "带练习册和报纸",
+        "周五交物理实验报告"
+       ]
+      }
+     ],
+     "unitRes": [
+      {
+       "unit": "带练习册和报纸",
+       "hit": true,
+       "kindOk": false,
+       "dateOk": true,
+       "allOk": true
+      },
+      {
+       "unit": "周五交物理实验报告",
+       "hit": false
+      }
+     ],
+     "fieldErr": [
+      "带练习册和报纸: kind"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 3 ms"
+    ],
+    "items": [
+     {
+      "kind": "homework",
+      "title": "带数学练习册 英语报纸 物理实验报告周五交",
+      "start": "2026-12-01T00:00",
+      "deadline": false,
+      "label": "明天",
+      "place": null,
+      "audience": null,
+      "materials": [
+       "数学练习册"
+      ],
+      "requirements": [],
+      "exceptions": [],
+      "span": "明天带数学练习册 英语报纸 物理实验报告周五交"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 2,
+     "extras": [],
+     "merged": [
+      {
+       "item": "带数学练习册 英语报纸 物理实验报告周五交",
+       "units": [
+        "带练习册和报纸",
+        "周五交物理实验报告"
+       ]
+      }
+     ],
+     "unitRes": [
+      {
+       "unit": "带练习册和报纸",
+       "hit": true,
+       "kindOk": false,
+       "dateOk": true,
+       "allOk": true
+      },
+      {
+       "unit": "周五交物理实验报告",
+       "hit": false
+      }
+     ],
+     "fieldErr": [
+      "带练习册和报纸: kind"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B01-3",
+   "group": "B01",
+   "variant": 3,
+   "text": "明天带数学练习册\n英语报纸\n物理实验报告周五交",
+   "clauses": [
+    {
+     "text": "明天带数学练习册",
+     "model": {
+      "role": "item",
+      "p": 0.999,
+      "kind": "bring",
+      "kp": 0.721
+     }
+    },
+    {
+     "text": "英语报纸",
+     "model": {
+      "role": "item",
+      "p": 0.993,
+      "kind": "homework",
+      "kp": 0.999
+     }
+    },
+    {
+     "text": "物理实验报告周五交",
+     "model": {
+      "role": "item",
+      "p": 0.997,
+      "kind": "homework",
+      "kp": 1
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "bring",
+      "title": "带数学练习册",
+      "start": "2026-12-01T00:00",
+      "deadline": false,
+      "label": "明天",
+      "place": null,
+      "audience": null,
+      "materials": [
+       "数学练习册"
+      ],
+      "requirements": [],
+      "exceptions": [],
+      "span": "明天带数学练习册"
+     },
+     {
+      "kind": "homework",
+      "title": "物理实验报告交",
+      "start": "2026-12-04T00:00",
+      "deadline": false,
+      "label": "周五",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "物理实验报告周五交"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 2,
+     "units": 2,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "带练习册和报纸",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "allOk": false
+      },
+      {
+       "unit": "周五交物理实验报告",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [
+      "带练习册和报纸: all"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 4 ms"
+    ],
+    "items": [
+     {
+      "kind": "bring",
+      "title": "带数学练习册",
+      "start": "2026-12-01T00:00",
+      "deadline": false,
+      "label": "明天",
+      "place": null,
+      "audience": null,
+      "materials": [
+       "数学练习册"
+      ],
+      "requirements": [],
+      "exceptions": [],
+      "span": "明天带数学练习册"
+     },
+     {
+      "kind": "homework",
+      "title": "英语报纸",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "英语报纸"
+     },
+     {
+      "kind": "homework",
+      "title": "物理实验报告交",
+      "start": "2026-12-04T00:00",
+      "deadline": false,
+      "label": "周五",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "物理实验报告周五交"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 2,
+     "units": 2,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "带练习册和报纸",
+       "hit": true,
+       "kindOk": false,
+       "dateOk": false,
+       "allOk": true
+      },
+      {
+       "unit": "周五交物理实验报告",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [
+      "带练习册和报纸: kind",
+      "带练习册和报纸: date"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B01-4",
+   "group": "B01",
+   "variant": 4,
+   "text": "明天带数学练习册英语报纸物理实验报告周五交",
+   "clauses": [
+    {
+     "text": "明天带数学练习册英语报纸物理实验报告周五交",
+     "model": {
+      "role": "item",
+      "p": 0.999,
+      "kind": "homework",
+      "kp": 0.999
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "homework",
+      "title": "带数学练习册英语报纸物理实验报告周五交",
+      "start": "2026-12-01T00:00",
+      "deadline": false,
+      "label": "明天",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "明天带数学练习册英语报纸物理实验报告周五交"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 2,
+     "extras": [],
+     "merged": [
+      {
+       "item": "带数学练习册英语报纸物理实验报告周五交",
+       "units": [
+        "带练习册和报纸",
+        "周五交物理实验报告"
+       ]
+      }
+     ],
+     "unitRes": [
+      {
+       "unit": "带练习册和报纸",
+       "hit": true,
+       "kindOk": false,
+       "dateOk": true,
+       "allOk": true
+      },
+      {
+       "unit": "周五交物理实验报告",
+       "hit": false
+      }
+     ],
+     "fieldErr": [
+      "带练习册和报纸: kind"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 2 ms"
+    ],
+    "items": [
+     {
+      "kind": "homework",
+      "title": "带数学练习册英语报纸物理实验报告周五交",
+      "start": "2026-12-01T00:00",
+      "deadline": false,
+      "label": "明天",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "明天带数学练习册英语报纸物理实验报告周五交"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 2,
+     "extras": [],
+     "merged": [
+      {
+       "item": "带数学练习册英语报纸物理实验报告周五交",
+       "units": [
+        "带练习册和报纸",
+        "周五交物理实验报告"
+       ]
+      }
+     ],
+     "unitRes": [
+      {
+       "unit": "带练习册和报纸",
+       "hit": true,
+       "kindOk": false,
+       "dateOk": true,
+       "allOk": true
+      },
+      {
+       "unit": "周五交物理实验报告",
+       "hit": false
+      }
+     ],
+     "fieldErr": [
+      "带练习册和报纸: kind"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B01-5",
+   "group": "B01",
+   "variant": 5,
+   "text": "明天带数学练习册+英语报纸！！物理实验报告周五交哈",
+   "clauses": [
+    {
+     "text": "明天带数学练习册+英语报纸",
+     "model": {
+      "role": "item",
+      "p": 0.999,
+      "kind": "homework",
+      "kp": 0.966
+     }
+    },
+    {
+     "text": "物理实验报告周五交哈",
+     "model": {
+      "role": "item",
+      "p": 0.956,
+      "kind": "homework",
+      "kp": 0.998
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "bring",
+      "title": "带数学练习册+英语报纸",
+      "start": "2026-12-01T00:00",
+      "deadline": false,
+      "label": "明天",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "明天带数学练习册+英语报纸"
+     },
+     {
+      "kind": "homework",
+      "title": "物理实验报告交",
+      "start": "2026-12-04T00:00",
+      "deadline": false,
+      "label": "周五",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "物理实验报告周五交哈"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 2,
+     "units": 2,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "带练习册和报纸",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "allOk": true
+      },
+      {
+       "unit": "周五交物理实验报告",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 4 ms"
+    ],
+    "items": [
+     {
+      "kind": "homework",
+      "title": "带数学练习册+英语报纸",
+      "start": "2026-12-01T00:00",
+      "deadline": false,
+      "label": "明天",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "明天带数学练习册+英语报纸"
+     },
+     {
+      "kind": "homework",
+      "title": "物理实验报告交",
+      "start": "2026-12-04T00:00",
+      "deadline": false,
+      "label": "周五",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "物理实验报告周五交哈"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 2,
+     "units": 2,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "带练习册和报纸",
+       "hit": true,
+       "kindOk": false,
+       "dateOk": true,
+       "allOk": true
+      },
+      {
+       "unit": "周五交物理实验报告",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [
+      "带练习册和报纸: kind"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B02-1",
+   "group": "B02",
+   "variant": 1,
+   "text": "数学完成练习册第23页，英语背诵第三单元单词，语文完成作文提纲。",
+   "clauses": [
+    {
+     "text": "数学完成练习册第23页",
+     "model": {
+      "role": "item",
+      "p": 0.999,
+      "kind": "homework",
+      "kp": 1
+     }
+    },
+    {
+     "text": "英语背诵第三单元单词",
+     "model": {
+      "role": "item",
+      "p": 0.999,
+      "kind": "homework",
+      "kp": 0.999
+     }
+    },
+    {
+     "text": "语文完成作文提纲",
+     "model": {
+      "role": "item",
+      "p": 0.998,
+      "kind": "homework",
+      "kp": 1
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "homework",
+      "title": "数学完成练习册第23页",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "数学完成练习册第23页"
+     },
+     {
+      "kind": "homework",
+      "title": "英语背诵第三单元单词",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "英语背诵第三单元单词"
+     },
+     {
+      "kind": "homework",
+      "title": "语文完成作文提纲",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "语文完成作文提纲"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 3,
+     "units": 3,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "数学练习册23页",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      },
+      {
+       "unit": "英语第三单元单词",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      },
+      {
+       "unit": "语文作文提纲",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 5 ms"
+    ],
+    "items": [
+     {
+      "kind": "homework",
+      "title": "数学完成练习册第23页",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "数学完成练习册第23页"
+     },
+     {
+      "kind": "homework",
+      "title": "英语背诵第三单元单词",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "英语背诵第三单元单词"
+     },
+     {
+      "kind": "homework",
+      "title": "语文完成作文提纲",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "语文完成作文提纲"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 3,
+     "units": 3,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "数学练习册23页",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      },
+      {
+       "unit": "英语第三单元单词",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      },
+      {
+       "unit": "语文作文提纲",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B02-2",
+   "group": "B02",
+   "variant": 2,
+   "text": "数学小本23页 英语背unit3单词 语文写作文提纲",
+   "clauses": [
+    {
+     "text": "数学小本23页 英语背unit3单词 语文写作文提纲",
+     "model": {
+      "role": "item",
+      "p": 0.999,
+      "kind": "homework",
+      "kp": 0.999
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "homework",
+      "title": "数学小本23页 英语背unit3单词 语文写作文提纲",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "数学小本23页 英语背unit3单词 语文写作文提纲"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 3,
+     "extras": [],
+     "merged": [
+      {
+       "item": "数学小本23页 英语背unit3单词 语文写作文提纲",
+       "units": [
+        "数学练习册23页",
+        "英语第三单元单词",
+        "语文作文提纲"
+       ]
+      }
+     ],
+     "unitRes": [
+      {
+       "unit": "数学练习册23页",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      },
+      {
+       "unit": "英语第三单元单词",
+       "hit": false
+      },
+      {
+       "unit": "语文作文提纲",
+       "hit": false
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 2 ms"
+    ],
+    "items": [
+     {
+      "kind": "homework",
+      "title": "数学小本23页 英语背unit3单词 语文写作文提纲",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "数学小本23页 英语背unit3单词 语文写作文提纲"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 3,
+     "extras": [],
+     "merged": [
+      {
+       "item": "数学小本23页 英语背unit3单词 语文写作文提纲",
+       "units": [
+        "数学练习册23页",
+        "英语第三单元单词",
+        "语文作文提纲"
+       ]
+      }
+     ],
+     "unitRes": [
+      {
+       "unit": "数学练习册23页",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      },
+      {
+       "unit": "英语第三单元单词",
+       "hit": false
+      },
+      {
+       "unit": "语文作文提纲",
+       "hit": false
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B02-3",
+   "group": "B02",
+   "variant": 3,
+   "text": "数学：23页练习册\n英语：unit 3单词\n语文：作文提纲",
+   "clauses": [
+    {
+     "text": "数学：23页练习册",
+     "model": {
+      "role": "item",
+      "p": 0.999,
+      "kind": "homework",
+      "kp": 1
+     }
+    },
+    {
+     "text": "英语：unit 3单词",
+     "model": {
+      "role": "item",
+      "p": 0.999,
+      "kind": "homework",
+      "kp": 1
+     }
+    },
+    {
+     "text": "语文：作文提纲",
+     "model": {
+      "role": "item",
+      "p": 0.999,
+      "kind": "homework",
+      "kp": 1
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "homework",
+      "title": "数学23页练习册",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "数学：23页练习册"
+     },
+     {
+      "kind": "homework",
+      "title": "英语unit 3单词",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "英语：unit 3单词"
+     },
+     {
+      "kind": "homework",
+      "title": "语文作文提纲",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "语文：作文提纲"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 3,
+     "units": 3,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "数学练习册23页",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      },
+      {
+       "unit": "英语第三单元单词",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      },
+      {
+       "unit": "语文作文提纲",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 5 ms"
+    ],
+    "items": [
+     {
+      "kind": "homework",
+      "title": "数学23页练习册",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "数学：23页练习册"
+     },
+     {
+      "kind": "homework",
+      "title": "英语unit 3单词",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "英语：unit 3单词"
+     },
+     {
+      "kind": "homework",
+      "title": "语文作文提纲",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "语文：作文提纲"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 3,
+     "units": 3,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "数学练习册23页",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      },
+      {
+       "unit": "英语第三单元单词",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      },
+      {
+       "unit": "语文作文提纲",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B02-4",
+   "group": "B02",
+   "variant": 4,
+   "text": "数学练习册23页英语背第三单元单词语文作文提纲",
+   "clauses": [
+    {
+     "text": "数学练习册23页英语背第三单元单词语文作文提纲",
+     "model": {
+      "role": "item",
+      "p": 0.999,
+      "kind": "homework",
+      "kp": 1
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "homework",
+      "title": "数学练习册23页英语背第三单元单词语文作文提纲",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "数学练习册23页英语背第三单元单词语文作文提纲"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 3,
+     "extras": [],
+     "merged": [
+      {
+       "item": "数学练习册23页英语背第三单元单词语文作文提纲",
+       "units": [
+        "数学练习册23页",
+        "英语第三单元单词",
+        "语文作文提纲"
+       ]
+      }
+     ],
+     "unitRes": [
+      {
+       "unit": "数学练习册23页",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      },
+      {
+       "unit": "英语第三单元单词",
+       "hit": false
+      },
+      {
+       "unit": "语文作文提纲",
+       "hit": false
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 2 ms"
+    ],
+    "items": [
+     {
+      "kind": "homework",
+      "title": "数学练习册23页英语背第三单元单词语文作文提纲",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "数学练习册23页英语背第三单元单词语文作文提纲"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 3,
+     "extras": [],
+     "merged": [
+      {
+       "item": "数学练习册23页英语背第三单元单词语文作文提纲",
+       "units": [
+        "数学练习册23页",
+        "英语第三单元单词",
+        "语文作文提纲"
+       ]
+      }
+     ],
+     "unitRes": [
+      {
+       "unit": "数学练习册23页",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      },
+      {
+       "unit": "英语第三单元单词",
+       "hit": false
+      },
+      {
+       "unit": "语文作文提纲",
+       "hit": false
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B02-5",
+   "group": "B02",
+   "variant": 5,
+   "text": "数学p23（练习册）/英语背U3单词/语文作文提纲",
+   "clauses": [
+    {
+     "text": "数学p23（练习册）/英语背U3单词/语文作文提纲",
+     "model": {
+      "role": "item",
+      "p": 0.999,
+      "kind": "homework",
+      "kp": 1
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "homework",
+      "title": "数学p23（练习册）/英语背U3单词/语文作文提纲",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "数学p23（练习册）/英语背U3单词/语文作文提纲"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 3,
+     "extras": [],
+     "merged": [
+      {
+       "item": "数学p23（练习册）/英语背U3单词/语文作文提纲",
+       "units": [
+        "数学练习册23页",
+        "英语第三单元单词",
+        "语文作文提纲"
+       ]
+      }
+     ],
+     "unitRes": [
+      {
+       "unit": "数学练习册23页",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      },
+      {
+       "unit": "英语第三单元单词",
+       "hit": false
+      },
+      {
+       "unit": "语文作文提纲",
+       "hit": false
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 2 ms"
+    ],
+    "items": [
+     {
+      "kind": "homework",
+      "title": "数学p23（练习册）/英语背U3单词/语文作文提纲",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "数学p23（练习册）/英语背U3单词/语文作文提纲"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 3,
+     "extras": [],
+     "merged": [
+      {
+       "item": "数学p23（练习册）/英语背U3单词/语文作文提纲",
+       "units": [
+        "数学练习册23页",
+        "英语第三单元单词",
+        "语文作文提纲"
+       ]
+      }
+     ],
+     "unitRes": [
+      {
+       "unit": "数学练习册23页",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      },
+      {
+       "unit": "英语第三单元单词",
+       "hit": false
+      },
+      {
+       "unit": "语文作文提纲",
+       "hit": false
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B03-1",
+   "group": "B03",
+   "variant": 1,
+   "text": "参加合唱的同学明天下午五点半到音乐教室集合。",
+   "clauses": [
+    {
+     "text": "参加合唱的同学明天下午五点半到音乐教室集合",
+     "model": {
+      "role": "item",
+      "p": 0.998,
+      "kind": "event",
+      "kp": 0.999
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "event",
+      "title": "合唱 · 音乐教室集合",
+      "start": "2026-12-01T17:30",
+      "deadline": false,
+      "label": "明天下午五点半",
+      "place": "音乐教室",
+      "audience": "参加合唱的同学",
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "参加合唱的同学明天下午五点半到音乐教室集合"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "合唱同学明天17:30音乐教室集合",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true,
+       "placeOk": true,
+       "audienceOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 2 ms"
+    ],
+    "items": [
+     {
+      "kind": "event",
+      "title": "合唱 · 音乐教室集合",
+      "start": "2026-12-01T17:30",
+      "deadline": false,
+      "label": "明天下午五点半",
+      "place": "音乐教室",
+      "audience": "参加合唱的同学",
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "参加合唱的同学明天下午五点半到音乐教室集合"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "合唱同学明天17:30音乐教室集合",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true,
+       "placeOk": true,
+       "audienceOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B03-2",
+   "group": "B03",
+   "variant": 2,
+   "text": "合唱的明天下午5点半音乐教室集合哈",
+   "clauses": [
+    {
+     "text": "合唱的明天下午5点半音乐教室集合哈",
+     "model": {
+      "role": "item",
+      "p": 0.844,
+      "kind": "event",
+      "kp": 0.997
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "event",
+      "title": "合唱的音乐教室集合",
+      "start": "2026-12-01T17:30",
+      "deadline": false,
+      "label": "明天下午5点半",
+      "place": "天下午5点半音乐教室",
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "合唱的明天下午5点半音乐教室集合哈"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "合唱同学明天17:30音乐教室集合",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true,
+       "placeOk": true,
+       "audienceOk": false
+      }
+     ],
+     "fieldErr": [
+      "合唱同学明天17:30音乐教室集合: audience"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 2 ms"
+    ],
+    "items": [
+     {
+      "kind": "event",
+      "title": "合唱的音乐教室集合",
+      "start": "2026-12-01T17:30",
+      "deadline": false,
+      "label": "明天下午5点半",
+      "place": "天下午5点半音乐教室",
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "合唱的明天下午5点半音乐教室集合哈"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "合唱同学明天17:30音乐教室集合",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true,
+       "placeOk": true,
+       "audienceOk": false
+      }
+     ],
+     "fieldErr": [
+      "合唱同学明天17:30音乐教室集合: audience"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B03-3",
+   "group": "B03",
+   "variant": 3,
+   "text": "明天17:30\n音乐教室\n合唱队的同学集合",
+   "clauses": [
+    {
+     "text": "明天17:30",
+     "model": {
+      "role": "item",
+      "p": 0.996,
+      "kind": "notice",
+      "kp": 0.989
+     }
+    },
+    {
+     "text": "音乐教室",
+     "model": {
+      "role": "attach",
+      "p": 0.996,
+      "kind": "notice",
+      "kp": 0.433
+     }
+    },
+    {
+     "text": "合唱队的同学集合",
+     "model": {
+      "role": "item",
+      "p": 0.912,
+      "kind": "event",
+      "kp": 0.994
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "event",
+      "title": "集合",
+      "start": "2026-12-01T17:30",
+      "deadline": false,
+      "label": "明天17:30",
+      "place": null,
+      "audience": "合唱队的同学",
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "合唱队的同学集合"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "合唱同学明天17:30音乐教室集合",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true,
+       "placeOk": false,
+       "audienceOk": true
+      }
+     ],
+     "fieldErr": [
+      "合唱同学明天17:30音乐教室集合: place"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 4 ms"
+    ],
+    "items": [
+     {
+      "kind": "event",
+      "title": "集合",
+      "start": "2026-12-01T17:30",
+      "deadline": false,
+      "label": "明天17:30",
+      "place": null,
+      "audience": "合唱队的同学",
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "合唱队的同学集合"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "合唱同学明天17:30音乐教室集合",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true,
+       "placeOk": false,
+       "audienceOk": true
+      }
+     ],
+     "fieldErr": [
+      "合唱同学明天17:30音乐教室集合: place"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B03-4",
+   "group": "B03",
+   "variant": 4,
+   "text": "参加合唱的明天下午五点半音乐教室集合",
+   "clauses": [
+    {
+     "text": "参加合唱的明天下午五点半音乐教室集合",
+     "model": {
+      "role": "item",
+      "p": 0.998,
+      "kind": "event",
+      "kp": 0.999
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "event",
+      "title": "参加合唱的音乐教室集合",
+      "start": "2026-12-01T17:30",
+      "deadline": false,
+      "label": "明天下午五点半",
+      "place": "天下午五点半音乐教室",
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "参加合唱的明天下午五点半音乐教室集合"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "合唱同学明天17:30音乐教室集合",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true,
+       "placeOk": true,
+       "audienceOk": false
+      }
+     ],
+     "fieldErr": [
+      "合唱同学明天17:30音乐教室集合: audience"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 2 ms"
+    ],
+    "items": [
+     {
+      "kind": "event",
+      "title": "参加合唱的音乐教室集合",
+      "start": "2026-12-01T17:30",
+      "deadline": false,
+      "label": "明天下午五点半",
+      "place": "天下午五点半音乐教室",
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "参加合唱的明天下午五点半音乐教室集合"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "合唱同学明天17:30音乐教室集合",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true,
+       "placeOk": true,
+       "audienceOk": false
+      }
+     ],
+     "fieldErr": [
+      "合唱同学明天17:30音乐教室集合: audience"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B03-5",
+   "group": "B03",
+   "variant": 5,
+   "text": "@合唱队 明天下午5：30 音乐教室集合！！",
+   "clauses": [
+    {
+     "text": "@合唱队 明天下午5：30 音乐教室集合",
+     "model": {
+      "role": "item",
+      "p": 0.999,
+      "kind": "event",
+      "kp": 0.999
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "event",
+      "title": "@合唱队  音乐教室集合",
+      "start": "2026-12-01T17:30",
+      "deadline": false,
+      "label": "明天下午5：30",
+      "place": "音乐教室",
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "@合唱队 明天下午5：30 音乐教室集合"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "合唱同学明天17:30音乐教室集合",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true,
+       "placeOk": true,
+       "audienceOk": false
+      }
+     ],
+     "fieldErr": [
+      "合唱同学明天17:30音乐教室集合: audience"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 2 ms"
+    ],
+    "items": [
+     {
+      "kind": "event",
+      "title": "@合唱队  音乐教室集合",
+      "start": "2026-12-01T17:30",
+      "deadline": false,
+      "label": "明天下午5：30",
+      "place": "音乐教室",
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "@合唱队 明天下午5：30 音乐教室集合"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "合唱同学明天17:30音乐教室集合",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true,
+       "placeOk": true,
+       "audienceOk": false
+      }
+     ],
+     "fieldErr": [
+      "合唱同学明天17:30音乐教室集合: audience"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B04-1",
+   "group": "B04",
+   "variant": 1,
+   "text": "已经提交实验报告的同学无需重复提交，其余同学周五前交齐。",
+   "clauses": [
+    {
+     "text": "已经提交实验报告的同学无需重复提交",
+     "model": {
+      "role": "exempt",
+      "p": 0.998,
+      "kind": "deadline",
+      "kp": 0.976
+     }
+    },
+    {
+     "text": "其余同学周五前交齐",
+     "model": {
+      "role": "attach",
+      "p": 0.965,
+      "kind": "deadline",
+      "kp": 0.995
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "deadline",
+      "title": "无需重复提交",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": "已经提交实验报告的同学",
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "已经提交实验报告的同学无需重复提交"
+     },
+     {
+      "kind": "deadline",
+      "title": "其余同学交齐",
+      "start": "2026-12-04T23:59",
+      "deadline": true,
+      "label": "周五前",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "其余同学周五前交齐"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 1,
+     "extras": [
+      "其余同学交齐"
+     ],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "未交者周五前交实验报告",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": false,
+       "deadlineOk": false
+      }
+     ],
+     "fieldErr": [
+      "未交者周五前交实验报告: date",
+      "未交者周五前交实验报告: deadline"
+     ],
+     "changeOk": null,
+     "exemptOk": false,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 5 ms"
+    ],
+    "items": [
+     {
+      "kind": "deadline",
+      "title": "无需重复提交",
+      "start": "2026-12-04T23:59",
+      "deadline": true,
+      "label": "周五前",
+      "place": null,
+      "audience": "已经提交实验报告的同学",
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "已经提交实验报告的同学无需重复提交"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "未交者周五前交实验报告",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "deadlineOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": false,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B04-2",
+   "group": "B04",
+   "variant": 2,
+   "text": "交过实验报告的就不用再交了 没交的周五前交",
+   "clauses": [
+    {
+     "text": "交过实验报告的就不用再交了 没交的周五前交",
+     "model": {
+      "role": "exempt",
+      "p": 0.616,
+      "kind": "deadline",
+      "kp": 0.677
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "homework",
+      "title": "交过实验报告的就不用，交了 没交的周",
+      "start": "2026-12-04T23:59",
+      "deadline": true,
+      "label": "周五前",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "交过实验报告的就不用再交了 没交的周五前交"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "未交者周五前交实验报告",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "deadlineOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": false,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 3 ms"
+    ],
+    "items": [
+     {
+      "kind": "deadline",
+      "title": "交过实验报告的就不用，交了 没交的周",
+      "start": "2026-12-04T23:59",
+      "deadline": true,
+      "label": "周五前",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "交过实验报告的就不用再交了 没交的周五前交"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "未交者周五前交实验报告",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "deadlineOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": false,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B04-3",
+   "group": "B04",
+   "variant": 3,
+   "text": "实验报告\n交过的不用管\n没交的周五前交齐",
+   "clauses": [
+    {
+     "text": "实验报告",
+     "model": {
+      "role": "item",
+      "p": 0.956,
+      "kind": "homework",
+      "kp": 0.999
+     }
+    },
+    {
+     "text": "交过的不用管",
+     "model": {
+      "role": "amend",
+      "p": 0.605,
+      "kind": "homework",
+      "kp": 0.448
+     }
+    },
+    {
+     "text": "没交的周五前交齐",
+     "model": {
+      "role": "item",
+      "p": 0.363,
+      "kind": "deadline",
+      "kp": 0.991
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "deadline",
+      "title": "交过的不用管",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "交过的不用管"
+     },
+     {
+      "kind": "deadline",
+      "title": "没交的交齐",
+      "start": "2026-12-04T23:59",
+      "deadline": true,
+      "label": "周五前",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "没交的周五前交齐"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 1,
+     "extras": [
+      "没交的交齐"
+     ],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "未交者周五前交实验报告",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": false,
+       "deadlineOk": false
+      }
+     ],
+     "fieldErr": [
+      "未交者周五前交实验报告: date",
+      "未交者周五前交实验报告: deadline"
+     ],
+     "changeOk": null,
+     "exemptOk": false,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 4 ms"
+    ],
+    "items": [
+     {
+      "kind": "homework",
+      "title": "实验报告",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "实验报告"
+     },
+     {
+      "kind": "deadline",
+      "title": "交过的不用管",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "交过的不用管"
+     },
+     {
+      "kind": "deadline",
+      "title": "没交的交齐",
+      "start": "2026-12-04T23:59",
+      "deadline": true,
+      "label": "周五前",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "没交的周五前交齐"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 1,
+     "extras": [
+      "交过的不用管",
+      "没交的交齐"
+     ],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "未交者周五前交实验报告",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": false,
+       "deadlineOk": false
+      }
+     ],
+     "fieldErr": [
+      "未交者周五前交实验报告: date",
+      "未交者周五前交实验报告: deadline"
+     ],
+     "changeOk": null,
+     "exemptOk": false,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B04-4",
+   "group": "B04",
+   "variant": 4,
+   "text": "实验报告已经交过的不用重复交没交的周五之前交齐",
+   "clauses": [
+    {
+     "text": "实验报告已经交过的不用重复交没交的周五之前交齐",
+     "model": {
+      "role": "exempt",
+      "p": 0.981,
+      "kind": "deadline",
+      "kp": 0.984
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [],
+    "changes": [
+     {
+      "op": "exempt",
+      "target": "实验报告不用重复交没交的周五之前交齐",
+      "match": null,
+      "audience": "已经交过的",
+      "span": "实验报告已经交过的不用重复交没交的周五之前交齐"
+     }
+    ],
+    "score": {
+     "ok": false,
+     "tp": 0,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "未交者周五前交实验报告",
+       "hit": false
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": true,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 3 ms"
+    ],
+    "items": [],
+    "changes": [
+     {
+      "op": "exempt",
+      "target": "实验报告不用重复交没交的周五之前交齐",
+      "match": null,
+      "audience": "已经交过的",
+      "span": "实验报告已经交过的不用重复交没交的周五之前交齐"
+     }
+    ],
+    "score": {
+     "ok": false,
+     "tp": 0,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "未交者周五前交实验报告",
+       "hit": false
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": true,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B04-5",
+   "group": "B04",
+   "variant": 5,
+   "text": "实验报告交过的不用再交哈！！剩下的周五前交",
+   "clauses": [
+    {
+     "text": "实验报告交过的不用再交哈",
+     "model": {
+      "role": "exempt",
+      "p": 0.871,
+      "kind": "deadline",
+      "kp": 0.329
+     }
+    },
+    {
+     "text": "剩下的周五前交",
+     "model": {
+      "role": "attach",
+      "p": 0.784,
+      "kind": "deadline",
+      "kp": 0.986
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "homework",
+      "title": "实验报告交过的不用，交",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "实验报告交过的不用再交哈"
+     },
+     {
+      "kind": "deadline",
+      "title": "剩下的交",
+      "start": "2026-12-04T23:59",
+      "deadline": true,
+      "label": "周五前",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "剩下的周五前交"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 1,
+     "extras": [
+      "剩下的交"
+     ],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "未交者周五前交实验报告",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": false,
+       "deadlineOk": false
+      }
+     ],
+     "fieldErr": [
+      "未交者周五前交实验报告: date",
+      "未交者周五前交实验报告: deadline"
+     ],
+     "changeOk": null,
+     "exemptOk": false,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 3 ms"
+    ],
+    "items": [
+     {
+      "kind": "homework",
+      "title": "实验报告交过的不用，交",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "实验报告交过的不用再交哈"
+     },
+     {
+      "kind": "deadline",
+      "title": "剩下的交",
+      "start": "2026-12-04T23:59",
+      "deadline": true,
+      "label": "周五前",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "剩下的周五前交"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 1,
+     "extras": [
+      "剩下的交"
+     ],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "未交者周五前交实验报告",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": false,
+       "deadlineOk": false
+      }
+     ],
+     "fieldErr": [
+      "未交者周五前交实验报告: date",
+      "未交者周五前交实验报告: deadline"
+     ],
+     "changeOk": null,
+     "exemptOk": false,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B05-1",
+   "group": "B05",
+   "variant": 1,
+   "text": "明天的大扫除取消，改为下午第四节召开班会。",
+   "clauses": [
+    {
+     "text": "明天的大扫除取消",
+     "model": {
+      "role": "cancel",
+      "p": 1,
+      "kind": "event",
+      "kp": 0.499
+     }
+    },
+    {
+     "text": "改为下午第四节召开班会",
+     "model": {
+      "role": "item",
+      "p": 0.998,
+      "kind": "event",
+      "kp": 0.997
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "event",
+      "title": "召开班会",
+      "start": "2026-12-01T10:30",
+      "deadline": false,
+      "label": "下午第四节",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "改为下午第四节召开班会"
+     }
+    ],
+    "changes": [
+     {
+      "op": "cancel",
+      "target": "明天的大扫除",
+      "match": "e-dsc",
+      "audience": null,
+      "span": "明天的大扫除取消"
+     }
+    ],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "明天下午第四节班会",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": true,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 4 ms"
+    ],
+    "items": [
+     {
+      "kind": "event",
+      "title": "召开班会",
+      "start": "2026-12-01T10:30",
+      "deadline": false,
+      "label": "下午第四节",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "改为下午第四节召开班会"
+     }
+    ],
+    "changes": [
+     {
+      "op": "cancel",
+      "target": "明天的大扫除",
+      "match": "e-dsc",
+      "audience": null,
+      "span": "明天的大扫除取消"
+     }
+    ],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "明天下午第四节班会",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": true,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B05-2",
+   "group": "B05",
+   "variant": 2,
+   "text": "明天不大扫除了 改成下午第四节开班会",
+   "clauses": [
+    {
+     "text": "明天不大扫除了 改成下午第四节开班会",
+     "model": {
+      "role": "item",
+      "p": 0.993,
+      "kind": "event",
+      "kp": 0.997
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [],
+    "changes": [
+     {
+      "op": "reschedule",
+      "target": "明天不大扫除了 ",
+      "match": "e-dsc",
+      "audience": null,
+      "span": "明天不大扫除了 改成下午第四节开班会"
+     }
+    ],
+    "score": {
+     "ok": false,
+     "tp": 0,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "明天下午第四节班会",
+       "hit": false
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": false,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 2 ms"
+    ],
+    "items": [],
+    "changes": [
+     {
+      "op": "reschedule",
+      "target": "明天不大扫除了 ",
+      "match": "e-dsc",
+      "audience": null,
+      "span": "明天不大扫除了 改成下午第四节开班会"
+     }
+    ],
+    "score": {
+     "ok": false,
+     "tp": 0,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "明天下午第四节班会",
+       "hit": false
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": false,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B05-3",
+   "group": "B05",
+   "variant": 3,
+   "text": "明天大扫除取消\n下午第4节开班会",
+   "clauses": [
+    {
+     "text": "明天大扫除取消",
+     "model": {
+      "role": "cancel",
+      "p": 0.999,
+      "kind": "event",
+      "kp": 0.543
+     }
+    },
+    {
+     "text": "下午第4节开班会",
+     "model": {
+      "role": "item",
+      "p": 0.999,
+      "kind": "event",
+      "kp": 0.998
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "event",
+      "title": "开班会",
+      "start": "2026-12-01T10:30",
+      "deadline": false,
+      "label": "下午第4节",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "下午第4节开班会"
+     }
+    ],
+    "changes": [
+     {
+      "op": "cancel",
+      "target": "明天大扫除",
+      "match": "e-dsc",
+      "audience": null,
+      "span": "明天大扫除取消"
+     }
+    ],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "明天下午第四节班会",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": true,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 3 ms"
+    ],
+    "items": [
+     {
+      "kind": "event",
+      "title": "开班会",
+      "start": "2026-12-01T10:30",
+      "deadline": false,
+      "label": "下午第4节",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "下午第4节开班会"
+     }
+    ],
+    "changes": [
+     {
+      "op": "cancel",
+      "target": "明天大扫除",
+      "match": "e-dsc",
+      "audience": null,
+      "span": "明天大扫除取消"
+     }
+    ],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "明天下午第四节班会",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": true,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B05-4",
+   "group": "B05",
+   "variant": 4,
+   "text": "明天大扫除取消改下午第四节开班会",
+   "clauses": [
+    {
+     "text": "明天大扫除取消改下午第四节开班会",
+     "model": {
+      "role": "item",
+      "p": 0.87,
+      "kind": "event",
+      "kp": 0.992
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [],
+    "changes": [
+     {
+      "op": "cancel",
+      "target": "明天大扫除",
+      "match": "e-dsc",
+      "audience": null,
+      "span": "明天大扫除取消改下午第四节开班会"
+     }
+    ],
+    "score": {
+     "ok": false,
+     "tp": 0,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "明天下午第四节班会",
+       "hit": false
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": true,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 2 ms"
+    ],
+    "items": [],
+    "changes": [
+     {
+      "op": "cancel",
+      "target": "明天大扫除",
+      "match": "e-dsc",
+      "audience": null,
+      "span": "明天大扫除取消改下午第四节开班会"
+     }
+    ],
+    "score": {
+     "ok": false,
+     "tp": 0,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "明天下午第四节班会",
+       "hit": false
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": true,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B05-5",
+   "group": "B05",
+   "variant": 5,
+   "text": "大扫除取消❗明天下午第4节班会",
+   "clauses": [
+    {
+     "text": "大扫除取消❗明天下午第4节班会",
+     "model": {
+      "role": "cancel",
+      "p": 0.919,
+      "kind": "event",
+      "kp": 0.977
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [],
+    "changes": [
+     {
+      "op": "cancel",
+      "target": "大扫除",
+      "match": "e-dsc",
+      "audience": null,
+      "span": "大扫除取消❗明天下午第4节班会"
+     }
+    ],
+    "score": {
+     "ok": false,
+     "tp": 0,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "明天下午第四节班会",
+       "hit": false
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": true,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 2 ms"
+    ],
+    "items": [],
+    "changes": [
+     {
+      "op": "cancel",
+      "target": "大扫除",
+      "match": "e-dsc",
+      "audience": null,
+      "span": "大扫除取消❗明天下午第4节班会"
+     }
+    ],
+    "score": {
+     "ok": false,
+     "tp": 0,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "明天下午第四节班会",
+       "hit": false
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": true,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B06-1",
+   "group": "B06",
+   "variant": 1,
+   "text": "听说下周可能要进行数学考试，是真的吗？",
+   "clauses": [
+    {
+     "text": "听说下周可能要进行数学考试",
+     "model": {
+      "role": "none",
+      "p": 0.999,
+      "kind": "event",
+      "kp": 0.266
+     }
+    },
+    {
+     "text": "是真的吗",
+     "model": {
+      "role": "none",
+      "p": 0.999,
+      "kind": "event",
+      "kp": 0.277
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": true,
+    "why": "提问，不是通知",
+    "items": [],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 0,
+     "units": 0,
+     "extras": [],
+     "merged": [],
+     "unitRes": [],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": true
+    }
+   },
+   "model": {
+    "irrelevant": true,
+    "why": [
+     "clause 参与判断，用时 3 ms"
+    ],
+    "items": [],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 0,
+     "units": 0,
+     "extras": [],
+     "merged": [],
+     "unitRes": [],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": true
+    }
+   }
+  },
+  {
+   "id": "B06-2",
+   "group": "B06",
+   "variant": 2,
+   "text": "听说下周可能要考数学真的假的",
+   "clauses": [
+    {
+     "text": "听说下周可能要考数学真的假的",
+     "model": {
+      "role": "none",
+      "p": 0.997,
+      "kind": "bring",
+      "kp": 0.214
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": true,
+    "why": "没有需要做的事或安排变化",
+    "items": [],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 0,
+     "units": 0,
+     "extras": [],
+     "merged": [],
+     "unitRes": [],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": true
+    }
+   },
+   "model": {
+    "irrelevant": true,
+    "why": [
+     "clause 参与判断，用时 2 ms"
+    ],
+    "items": [],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 0,
+     "units": 0,
+     "extras": [],
+     "merged": [],
+     "unitRes": [],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": true
+    }
+   }
+  },
+  {
+   "id": "B06-3",
+   "group": "B06",
+   "variant": 3,
+   "text": "下周可能考数学？？\n真的假的",
+   "clauses": [
+    {
+     "text": "下周可能考数学",
+     "model": {
+      "role": "none",
+      "p": 1,
+      "kind": "exam",
+      "kp": 0.697
+     }
+    },
+    {
+     "text": "真的假的",
+     "model": {
+      "role": "none",
+      "p": 0.99,
+      "kind": "notice",
+      "kp": 0.274
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "exam",
+      "title": "可能考数学",
+      "start": "2026-12-07T00:00",
+      "deadline": false,
+      "label": "下周",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "下周可能考数学"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 0,
+     "units": 0,
+     "extras": [
+      "可能考数学"
+     ],
+     "merged": [],
+     "unitRes": [],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": false
+    }
+   },
+   "model": {
+    "irrelevant": true,
+    "why": [
+     "clause 参与判断，用时 2 ms"
+    ],
+    "items": [],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 0,
+     "units": 0,
+     "extras": [],
+     "merged": [],
+     "unitRes": [],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": true
+    }
+   }
+  },
+  {
+   "id": "B06-4",
+   "group": "B06",
+   "variant": 4,
+   "text": "听说下周可能要考数学是真的吗",
+   "clauses": [
+    {
+     "text": "听说下周可能要考数学是真的吗",
+     "model": {
+      "role": "none",
+      "p": 0.999,
+      "kind": "event",
+      "kp": 0.309
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": true,
+    "why": "提问，不是通知",
+    "items": [],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 0,
+     "units": 0,
+     "extras": [],
+     "merged": [],
+     "unitRes": [],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": true
+    }
+   },
+   "model": {
+    "irrelevant": true,
+    "why": [
+     "clause 参与判断，用时 2 ms"
+    ],
+    "items": [],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 0,
+     "units": 0,
+     "extras": [],
+     "merged": [],
+     "unitRes": [],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": true
+    }
+   }
+  },
+  {
+   "id": "B06-5",
+   "group": "B06",
+   "variant": 5,
+   "text": "听说下周可能考数学诶...真的假的啊😂",
+   "clauses": [
+    {
+     "text": "听说下周可能考数学诶...真的假的啊😂",
+     "model": {
+      "role": "none",
+      "p": 0.999,
+      "kind": "exam",
+      "kp": 0.289
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "exam",
+      "title": "听说可能考数学诶...真的假的啊😂",
+      "start": "2026-12-07T00:00",
+      "deadline": false,
+      "label": "下周",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "听说下周可能考数学诶...真的假的啊😂"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 0,
+     "units": 0,
+     "extras": [
+      "听说可能考数学诶...真的假的啊😂"
+     ],
+     "merged": [],
+     "unitRes": [],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": false
+    }
+   },
+   "model": {
+    "irrelevant": true,
+    "why": [
+     "clause 参与判断，用时 2 ms"
+    ],
+    "items": [],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 0,
+     "units": 0,
+     "extras": [],
+     "merged": [],
+     "unitRes": [],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": true
+    }
+   }
+  },
+  {
+   "id": "B07-1",
+   "group": "B07",
+   "variant": 1,
+   "text": "周五提交研究性学习报告，每组一份，封面注明所有组员姓名，并附上资料来源。",
+   "clauses": [
+    {
+     "text": "周五提交研究性学习报告",
+     "model": {
+      "role": "item",
+      "p": 0.997,
+      "kind": "homework",
+      "kp": 1
+     }
+    },
+    {
+     "text": "每组一份",
+     "model": {
+      "role": "attach",
+      "p": 1,
+      "kind": "event",
+      "kp": 0.282
+     }
+    },
+    {
+     "text": "封面注明所有组员姓名",
+     "model": {
+      "role": "none",
+      "p": 0.992,
+      "kind": "deadline",
+      "kp": 0.57
+     }
+    },
+    {
+     "text": "并附上资料来源",
+     "model": {
+      "role": "none",
+      "p": 0.925,
+      "kind": "homework",
+      "kp": 0.485
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "homework",
+      "title": "提交研究性学习报告",
+      "start": "2026-12-04T00:00",
+      "deadline": false,
+      "label": "周五",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "周五提交研究性学习报告"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "周五交研究性学习报告（含要求）",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 6 ms"
+    ],
+    "items": [
+     {
+      "kind": "homework",
+      "title": "提交研究性学习报告",
+      "start": "2026-12-04T00:00",
+      "deadline": false,
+      "label": "周五",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "周五提交研究性学习报告"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "周五交研究性学习报告（含要求）",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B07-2",
+   "group": "B07",
+   "variant": 2,
+   "text": "研究性学习报告周五交 每组一份 封面写组员名字 资料来源也要附上",
+   "clauses": [
+    {
+     "text": "研究性学习报告周五交 每组一份 封面写组员名字 资料来源也要附上",
+     "model": {
+      "role": "item",
+      "p": 0.958,
+      "kind": "homework",
+      "kp": 0.598
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "homework",
+      "title": "研究性学习报告交 每组一份 封面写组员名字 资料来…",
+      "start": "2026-12-04T00:00",
+      "deadline": false,
+      "label": "周五",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "研究性学习报告周五交 每组一份 封面写组员名字 资料来源也要附上"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "周五交研究性学习报告（含要求）",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 3 ms"
+    ],
+    "items": [
+     {
+      "kind": "homework",
+      "title": "研究性学习报告交 每组一份 封面写组员名字 资料来…",
+      "start": "2026-12-04T00:00",
+      "deadline": false,
+      "label": "周五",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "研究性学习报告周五交 每组一份 封面写组员名字 资料来源也要附上"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "周五交研究性学习报告（含要求）",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B07-3",
+   "group": "B07",
+   "variant": 3,
+   "text": "研究性学习报告\n周五交\n每组一份\n封面写组员名字\n附资料来源",
+   "clauses": [
+    {
+     "text": "研究性学习报告",
+     "model": {
+      "role": "item",
+      "p": 0.992,
+      "kind": "homework",
+      "kp": 1
+     }
+    },
+    {
+     "text": "周五交",
+     "model": {
+      "role": "attach",
+      "p": 0.972,
+      "kind": "homework",
+      "kp": 0.584
+     }
+    },
+    {
+     "text": "每组一份",
+     "model": {
+      "role": "attach",
+      "p": 1,
+      "kind": "notice",
+      "kp": 0.352
+     }
+    },
+    {
+     "text": "封面写组员名字",
+     "model": {
+      "role": "amend",
+      "p": 0.61,
+      "kind": "homework",
+      "kp": 0.251
+     }
+    },
+    {
+     "text": "附资料来源",
+     "model": {
+      "role": "attach",
+      "p": 0.728,
+      "kind": "homework",
+      "kp": 0.696
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "notice",
+      "title": "封面写组员名字",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "封面写组员名字"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 0,
+     "units": 1,
+     "extras": [
+      "封面写组员名字"
+     ],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "周五交研究性学习报告（含要求）",
+       "hit": false
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 5 ms"
+    ],
+    "items": [
+     {
+      "kind": "homework",
+      "title": "研究性学习报告",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "研究性学习报告"
+     },
+     {
+      "kind": "notice",
+      "title": "封面写组员名字",
+      "start": null,
+      "deadline": false,
+      "label": null,
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "封面写组员名字"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 1,
+     "extras": [
+      "封面写组员名字"
+     ],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "周五交研究性学习报告（含要求）",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": false
+      }
+     ],
+     "fieldErr": [
+      "周五交研究性学习报告（含要求）: date"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B07-4",
+   "group": "B07",
+   "variant": 4,
+   "text": "周五交研究性学习报告每组一份封面写全组名字附资料来源",
+   "clauses": [
+    {
+     "text": "周五交研究性学习报告每组一份封面写全组名字附资料来源",
+     "model": {
+      "role": "item",
+      "p": 0.997,
+      "kind": "homework",
+      "kp": 0.987
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "homework",
+      "title": "交研究性学习报告每组一份封面写全组名字附资料来源",
+      "start": "2026-12-04T00:00",
+      "deadline": false,
+      "label": "周五",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "周五交研究性学习报告每组一份封面写全组名字附资料来源"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "周五交研究性学习报告（含要求）",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 3 ms"
+    ],
+    "items": [
+     {
+      "kind": "homework",
+      "title": "交研究性学习报告每组一份封面写全组名字附资料来源",
+      "start": "2026-12-04T00:00",
+      "deadline": false,
+      "label": "周五",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "周五交研究性学习报告每组一份封面写全组名字附资料来源"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "周五交研究性学习报告（含要求）",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B07-5",
+   "group": "B07",
+   "variant": 5,
+   "text": "周五交研究性学习报告（一组一份！！）封面组员姓名+资料来源",
+   "clauses": [
+    {
+     "text": "周五交研究性学习报告（一组一份",
+     "model": {
+      "role": "item",
+      "p": 0.995,
+      "kind": "homework",
+      "kp": 0.998
+     }
+    },
+    {
+     "text": "）封面组员姓名+资料来源",
+     "model": {
+      "role": "attach",
+      "p": 0.727,
+      "kind": "homework",
+      "kp": 0.624
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "homework",
+      "title": "交研究性学习报告（一组一份",
+      "start": "2026-12-04T00:00",
+      "deadline": false,
+      "label": "周五",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "周五交研究性学习报告（一组一份"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "周五交研究性学习报告（含要求）",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 5 ms"
+    ],
+    "items": [
+     {
+      "kind": "homework",
+      "title": "交研究性学习报告（一组一份",
+      "start": "2026-12-04T00:00",
+      "deadline": false,
+      "label": "周五",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "周五交研究性学习报告（一组一份"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 1,
+     "units": 1,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "周五交研究性学习报告（含要求）",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B08-1",
+   "group": "B08",
+   "variant": 1,
+   "text": "明天上午七点二十分到校，十二点前提交英语作文，下午四点半在操场集合。",
+   "clauses": [
+    {
+     "text": "明天上午七点二十分到校",
+     "model": {
+      "role": "item",
+      "p": 0.997,
+      "kind": "notice",
+      "kp": 1
+     }
+    },
+    {
+     "text": "十二点前提交英语作文",
+     "model": {
+      "role": "item",
+      "p": 0.999,
+      "kind": "homework",
+      "kp": 0.999
+     }
+    },
+    {
+     "text": "下午四点半在操场集合",
+     "model": {
+      "role": "item",
+      "p": 0.978,
+      "kind": "event",
+      "kp": 1
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "notice",
+      "title": "到校",
+      "start": "2026-12-01T07:20",
+      "deadline": false,
+      "label": "明天上午七点二十分",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "明天上午七点二十分到校"
+     },
+     {
+      "kind": "homework",
+      "title": "提交英语作文",
+      "start": "2026-12-01T12:00",
+      "deadline": true,
+      "label": "十二点前",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "十二点前提交英语作文"
+     },
+     {
+      "kind": "event",
+      "title": "操场集合",
+      "start": "2026-12-01T16:30",
+      "deadline": false,
+      "label": "下午四点半",
+      "place": "操场",
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "下午四点半在操场集合"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 3,
+     "units": 3,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "明天7:20到校",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true
+      },
+      {
+       "unit": "明天12:00前交英语作文",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true,
+       "deadlineOk": true
+      },
+      {
+       "unit": "明天16:30操场集合",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true,
+       "placeOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 5 ms"
+    ],
+    "items": [
+     {
+      "kind": "notice",
+      "title": "到校",
+      "start": "2026-12-01T07:20",
+      "deadline": false,
+      "label": "明天上午七点二十分",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "明天上午七点二十分到校"
+     },
+     {
+      "kind": "homework",
+      "title": "提交英语作文",
+      "start": "2026-12-01T12:00",
+      "deadline": true,
+      "label": "十二点前",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "十二点前提交英语作文"
+     },
+     {
+      "kind": "event",
+      "title": "操场集合",
+      "start": "2026-12-01T16:30",
+      "deadline": false,
+      "label": "下午四点半",
+      "place": "操场",
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "下午四点半在操场集合"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 3,
+     "units": 3,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "明天7:20到校",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true
+      },
+      {
+       "unit": "明天12:00前交英语作文",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true,
+       "deadlineOk": true
+      },
+      {
+       "unit": "明天16:30操场集合",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true,
+       "placeOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B08-2",
+   "group": "B08",
+   "variant": 2,
+   "text": "明早7点20到校 中午12点前交英语作文 下午4点半操场集合",
+   "clauses": [
+    {
+     "text": "明早7点20到校 中午12点前交英语作文 下午4点半操场集合",
+     "model": {
+      "role": "item",
+      "p": 1,
+      "kind": "homework",
+      "kp": 0.569
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "homework",
+      "title": "校 中午12点前交英语作文 下午4点半操场集合",
+      "start": "2026-12-01T07:20",
+      "deadline": false,
+      "label": "明早7点20",
+      "place": "下午4点半操场",
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "明早7点20到校 中午12点前交英语作文 下午4点半操场集合"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 3,
+     "extras": [],
+     "merged": [
+      {
+       "item": "校 中午12点前交英语作文 下午4点半操场集合",
+       "units": [
+        "明天12:00前交英语作文",
+        "明天16:30操场集合"
+       ]
+      }
+     ],
+     "unitRes": [
+      {
+       "unit": "明天7:20到校",
+       "hit": false
+      },
+      {
+       "unit": "明天12:00前交英语作文",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": false,
+       "deadlineOk": false
+      },
+      {
+       "unit": "明天16:30操场集合",
+       "hit": false
+      }
+     ],
+     "fieldErr": [
+      "明天12:00前交英语作文: time",
+      "明天12:00前交英语作文: deadline"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 3 ms"
+    ],
+    "items": [
+     {
+      "kind": "homework",
+      "title": "校 中午12点前交英语作文 下午4点半操场集合",
+      "start": "2026-12-01T07:20",
+      "deadline": false,
+      "label": "明早7点20",
+      "place": "下午4点半操场",
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "明早7点20到校 中午12点前交英语作文 下午4点半操场集合"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 3,
+     "extras": [],
+     "merged": [
+      {
+       "item": "校 中午12点前交英语作文 下午4点半操场集合",
+       "units": [
+        "明天12:00前交英语作文",
+        "明天16:30操场集合"
+       ]
+      }
+     ],
+     "unitRes": [
+      {
+       "unit": "明天7:20到校",
+       "hit": false
+      },
+      {
+       "unit": "明天12:00前交英语作文",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": false,
+       "deadlineOk": false
+      },
+      {
+       "unit": "明天16:30操场集合",
+       "hit": false
+      }
+     ],
+     "fieldErr": [
+      "明天12:00前交英语作文: time",
+      "明天12:00前交英语作文: deadline"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B08-3",
+   "group": "B08",
+   "variant": 3,
+   "text": "明天\n7:20 到校\n12:00前 英语作文\n16:30 操场集合",
+   "clauses": [
+    {
+     "text": "明天",
+     "model": {
+      "role": "none",
+      "p": 0.961,
+      "kind": "notice",
+      "kp": 0.52
+     }
+    },
+    {
+     "text": "7:20 到校",
+     "model": {
+      "role": "item",
+      "p": 0.99,
+      "kind": "notice",
+      "kp": 1
+     }
+    },
+    {
+     "text": "12:00前 英语作文",
+     "model": {
+      "role": "item",
+      "p": 0.999,
+      "kind": "homework",
+      "kp": 0.999
+     }
+    },
+    {
+     "text": "16:30 操场集合",
+     "model": {
+      "role": "item",
+      "p": 0.925,
+      "kind": "event",
+      "kp": 0.999
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "notice",
+      "title": "到校",
+      "start": "2026-12-01T07:20",
+      "deadline": false,
+      "label": "7:20",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "7:20 到校"
+     },
+     {
+      "kind": "homework",
+      "title": "英语作文",
+      "start": "2026-12-01T12:00",
+      "deadline": true,
+      "label": "12:00前",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "12:00前 英语作文"
+     },
+     {
+      "kind": "event",
+      "title": "操场集合",
+      "start": "2026-12-01T16:30",
+      "deadline": false,
+      "label": "16:30",
+      "place": "操场",
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "16:30 操场集合"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 3,
+     "units": 3,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "明天7:20到校",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true
+      },
+      {
+       "unit": "明天12:00前交英语作文",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true,
+       "deadlineOk": true
+      },
+      {
+       "unit": "明天16:30操场集合",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true,
+       "placeOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 5 ms"
+    ],
+    "items": [
+     {
+      "kind": "notice",
+      "title": "到校",
+      "start": "2026-12-01T07:20",
+      "deadline": false,
+      "label": "7:20",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "7:20 到校"
+     },
+     {
+      "kind": "homework",
+      "title": "英语作文",
+      "start": "2026-12-01T12:00",
+      "deadline": true,
+      "label": "12:00前",
+      "place": null,
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "12:00前 英语作文"
+     },
+     {
+      "kind": "event",
+      "title": "操场集合",
+      "start": "2026-12-01T16:30",
+      "deadline": false,
+      "label": "16:30",
+      "place": "操场",
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "16:30 操场集合"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": true,
+     "tp": 3,
+     "units": 3,
+     "extras": [],
+     "merged": [],
+     "unitRes": [
+      {
+       "unit": "明天7:20到校",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true
+      },
+      {
+       "unit": "明天12:00前交英语作文",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true,
+       "deadlineOk": true
+      },
+      {
+       "unit": "明天16:30操场集合",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": true,
+       "placeOk": true
+      }
+     ],
+     "fieldErr": [],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B08-4",
+   "group": "B08",
+   "variant": 4,
+   "text": "明天早上七点二十到校中午十二点前交英语作文下午四点半操场集合",
+   "clauses": [
+    {
+     "text": "明天早上七点二十到校中午十二点前交英语作文下午四点半操场集合",
+     "model": {
+      "role": "item",
+      "p": 1,
+      "kind": "event",
+      "kp": 0.621
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "homework",
+      "title": "校中午十二点前交英语作文下午四点半操场集合",
+      "start": "2026-12-01T07:20",
+      "deadline": false,
+      "label": "明天早上七点二十",
+      "place": "语作文下午四点半操场",
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "明天早上七点二十到校中午十二点前交英语作文下午四点半操场集合"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 3,
+     "extras": [],
+     "merged": [
+      {
+       "item": "校中午十二点前交英语作文下午四点半操场集合",
+       "units": [
+        "明天12:00前交英语作文",
+        "明天16:30操场集合"
+       ]
+      }
+     ],
+     "unitRes": [
+      {
+       "unit": "明天7:20到校",
+       "hit": false
+      },
+      {
+       "unit": "明天12:00前交英语作文",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": false,
+       "deadlineOk": false
+      },
+      {
+       "unit": "明天16:30操场集合",
+       "hit": false
+      }
+     ],
+     "fieldErr": [
+      "明天12:00前交英语作文: time",
+      "明天12:00前交英语作文: deadline"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 3 ms"
+    ],
+    "items": [
+     {
+      "kind": "event",
+      "title": "校中午十二点前交英语作文下午四点半操场集合",
+      "start": "2026-12-01T07:20",
+      "deadline": false,
+      "label": "明天早上七点二十",
+      "place": "语作文下午四点半操场",
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "明天早上七点二十到校中午十二点前交英语作文下午四点半操场集合"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 3,
+     "extras": [],
+     "merged": [
+      {
+       "item": "校中午十二点前交英语作文下午四点半操场集合",
+       "units": [
+        "明天12:00前交英语作文",
+        "明天16:30操场集合"
+       ]
+      }
+     ],
+     "unitRes": [
+      {
+       "unit": "明天7:20到校",
+       "hit": false
+      },
+      {
+       "unit": "明天12:00前交英语作文",
+       "hit": true,
+       "kindOk": false,
+       "dateOk": true,
+       "timeOk": false,
+       "deadlineOk": false
+      },
+      {
+       "unit": "明天16:30操场集合",
+       "hit": false
+      }
+     ],
+     "fieldErr": [
+      "明天12:00前交英语作文: kind",
+      "明天12:00前交英语作文: time",
+      "明天12:00前交英语作文: deadline"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  },
+  {
+   "id": "B08-5",
+   "group": "B08",
+   "variant": 5,
+   "text": "明天7：20到校 / 12点前英语作文上交 / 16:30操场集合！",
+   "clauses": [
+    {
+     "text": "明天7：20到校 / 12点前英语作文上交 / 16:30操场集合",
+     "model": {
+      "role": "item",
+      "p": 1,
+      "kind": "homework",
+      "kp": 0.71
+     }
+    }
+   ],
+   "core": {
+    "irrelevant": false,
+    "why": null,
+    "items": [
+     {
+      "kind": "homework",
+      "title": "校 / 12点前英语作文上交 / 16:30操场集合",
+      "start": "2026-12-01T07:20",
+      "deadline": false,
+      "label": "明天7：20",
+      "place": "30操场",
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "明天7：20到校 / 12点前英语作文上交 / 16:30操场集合"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 3,
+     "extras": [],
+     "merged": [
+      {
+       "item": "校 / 12点前英语作文上交 / 16:30操场集合",
+       "units": [
+        "明天12:00前交英语作文",
+        "明天16:30操场集合"
+       ]
+      }
+     ],
+     "unitRes": [
+      {
+       "unit": "明天7:20到校",
+       "hit": false
+      },
+      {
+       "unit": "明天12:00前交英语作文",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": false,
+       "deadlineOk": false
+      },
+      {
+       "unit": "明天16:30操场集合",
+       "hit": false
+      }
+     ],
+     "fieldErr": [
+      "明天12:00前交英语作文: time",
+      "明天12:00前交英语作文: deadline"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   },
+   "model": {
+    "irrelevant": false,
+    "why": [
+     "clause 参与判断，用时 3 ms"
+    ],
+    "items": [
+     {
+      "kind": "homework",
+      "title": "校 / 12点前英语作文上交 / 16:30操场集合",
+      "start": "2026-12-01T07:20",
+      "deadline": false,
+      "label": "明天7：20",
+      "place": "30操场",
+      "audience": null,
+      "materials": [],
+      "requirements": [],
+      "exceptions": [],
+      "span": "明天7：20到校 / 12点前英语作文上交 / 16:30操场集合"
+     }
+    ],
+    "changes": [],
+    "score": {
+     "ok": false,
+     "tp": 1,
+     "units": 3,
+     "extras": [],
+     "merged": [
+      {
+       "item": "校 / 12点前英语作文上交 / 16:30操场集合",
+       "units": [
+        "明天12:00前交英语作文",
+        "明天16:30操场集合"
+       ]
+      }
+     ],
+     "unitRes": [
+      {
+       "unit": "明天7:20到校",
+       "hit": false
+      },
+      {
+       "unit": "明天12:00前交英语作文",
+       "hit": true,
+       "kindOk": true,
+       "dateOk": true,
+       "timeOk": false,
+       "deadlineOk": false
+      },
+      {
+       "unit": "明天16:30操场集合",
+       "hit": false
+      }
+     ],
+     "fieldErr": [
+      "明天12:00前交英语作文: time",
+      "明天12:00前交英语作文: deadline"
+     ],
+     "changeOk": null,
+     "exemptOk": null,
+     "irrOk": null
+    }
+   }
+  }
+ ]
+}
