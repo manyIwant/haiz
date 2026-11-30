@@ -1,0 +1,48 @@
+{
+ "name": "student-L2-kd",
+ "roles": [
+  "item",
+  "attach",
+  "none",
+  "reschedule",
+  "cancel",
+  "retract",
+  "amend",
+  "exempt"
+ ],
+ "kinds": [
+  "homework",
+  "exam",
+  "deadline",
+  "bring",
+  "event",
+  "notice"
+ ],
+ "maxLen": 64,
+ "inputs": [
+  "input_ids",
+  "attention_mask",
+  "token_type_ids"
+ ],
+ "outputs": [
+  "role_logits",
+  "kind_logits"
+ ],
+ "pair": "previous clause (or 无) [SEP] clause",
+ "lowercase": true,
+ "bytes": 3794747,
+ "sha256": "de567bf632fc8c6f44adfcdc044e57ed1902555e5592694f459facc73750edf6",
+ "t": {
+  "none": 0.6,
+  "item": 0.6,
+  "op": 0.6,
+  "attach": 0.7,
+  "kind": 0.5
+ },
+ "base": "hfl/minirbt-h256（2 层，词表裁剪）",
+ "teacher": "hfl/rbt3",
+ "license": "Apache-2.0",
+ "source": "https://github.com/manyIwant/haiz/releases/tag/haiz-intel-clause-r4",
+ "trainedBy": ".github/workflows/haiz-ml-student.yml (run 46341002911, commit d75437a)",
+ "thresholdsFrom": "ml/tune-light.mjs on the spent sets (dev, test, blind 1, blind 2)"
+}
