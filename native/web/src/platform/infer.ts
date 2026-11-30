@@ -2,7 +2,7 @@
 import { registerPlugin, type PluginListenerHandle } from "@capacitor/core";
 
 type Infer = {
-  /** loads (or reuses) a session from an app-private file; returns its input / output names */
+  /** loads (or reuses) a session from an app-private file, or "asset:models/…" for a model shipped in the APK; returns its input / output names */
   load(o: { key: string; path: string; threads?: number }): Promise<{ inputs: string[]; outputs: string[]; loadMs: number; pssBeforeMB: number; pssAfterMB: number }>;
   /** reduce "argmax-last": each output comes back as the arg-max (argmax, int32) and max (b64) of its last axis */
   run(o: { key: string; inputs: { name: string; type: "float32" | "int64"; dims: number[]; b64: string }[]; reduce?: "argmax-last" }): Promise<{ outputs: { name: string; dims: number[]; b64: string; argmax?: string }[]; ms: number }>;

@@ -57,7 +57,8 @@ export type State = {
   classes: { classId: string; role: "student" | "teacher"; joinedAt: number; seen: Record<string, number> }[];
   profile: Profile;
   /** device-level: may Lite / Deep run when installed */
-  intelPrefs: { lite: boolean; deep: boolean };
+  /** clause: the bundled clause model advises Core (round 4; undefined = on) */
+  intelPrefs: { lite: boolean; deep: boolean; clause?: boolean };
 };
 
 const pref = (k: string, d: any) => {

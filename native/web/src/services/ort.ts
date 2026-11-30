@@ -11,7 +11,7 @@ export type TensorIn = { name: string; type: "float32" | "int64"; dims: number[]
 /** with reduce "argmax-last": data holds the max of the last axis, argmax its index, dims drop the last axis */
 export type TensorOut = { name: string; dims: number[]; data: Float32Array; argmax?: Int32Array };
 export type RunOpts = { reduce?: "argmax-last" };
-export interface OrtSession { key: string; engine: "native-ort" | "ort-web"; inputNames: string[]; outputNames: string[]; loadMs: number; run(inputs: TensorIn[], o?: RunOpts): Promise<TensorOut[]>; release(): Promise<void> }
+export interface OrtSession { key: string; engine: "native-ort" | "ort-web"; inputNames: string[]; outputNames: string[]; loadMs: number; /** native only: process PSS around the load, MB */ pss?: { before: number; after: number }; run(inputs: TensorIn[], o?: RunOpts): Promise<TensorOut[]>; release(): Promise<void> }
 
 const b64 = (buf: ArrayBuffer) => { const u = new Uint8Array(buf); let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s); };
 const unb64 = (s: string) => { const bin = atob(s); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; };
@@ -32,7 +32,7 @@ export async function openSession(key: string, source: { path?: string; bytes?: 
   if (isNative() && source.path) {
     const r = await HaizInfer.load({ key, path: source.path, threads: o.threads ?? 2 });
     return {
-      key, engine: "native-ort", inputNames: r.inputs, outputNames: r.outputs, loadMs: performance.now() - t0,
+      key, engine: "native-ort", inputNames: r.inputs, outputNames: r.outputs, loadMs: performance.now() - t0, pss: { before: r.pssBeforeMB, after: r.pssAfterMB },
       async run(inputs, ro = {}) {
         const out = await HaizInfer.run({ key, reduce: ro.reduce, inputs: inputs.map((t) => ({ name: t.name, type: t.type, dims: t.dims, b64: b64((t.data instanceof Float32Array || t.data instanceof BigInt64Array ? t.data : t.type === "int64" ? BigInt64Array.from((t.data as number[]).map(BigInt)) : Float32Array.from(t.data as number[])).buffer as ArrayBuffer) })) });
         return out.outputs.map((x) => ({ name: x.name, dims: x.dims, data: new Float32Array(unb64(x.b64)), argmax: x.argmax ? new Int32Array(unb64(x.argmax)) : undefined }));

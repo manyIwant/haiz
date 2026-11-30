@@ -5,7 +5,8 @@
  * the browser uses ONNX Runtime Web / Transformers.js, Android uses the native ORT plugin, tests use
  * fixtures. A provider failing, timing out or being absent just leaves the Core result.
  */
-import { understandCore } from "./core";
+import { understandCore, clauses, clean, setClauseModel, ML_T } from "./core";
+import type { RoleGuess } from "./ml";
 import { relate } from "./relation";
 import { route } from "./router";
 import { checkSpans, validateModelOutput } from "./validate";
@@ -28,14 +29,48 @@ let providers: SemanticProvider[] = [];
 export const setProviders = (p: SemanticProvider[]) => { providers = p; };
 export const getProviders = () => providers;
 
+/**
+ * Round 4 · an optional clause model (bundled encoder). Its guesses for every clause are computed first,
+ * then Core runs with them as advice. Failing or slow (over `timeoutMs`), Core runs alone.
+ */
+export interface ClauseGuesser { id: string; enabled(): boolean; guess(pairs: { prev: string; text: string }[]): Promise<RoleGuess[]>; thresholds?(): Partial<typeof ML_T> | undefined }
+let clauseGuesser: ClauseGuesser | null = null;
+export const setClauseGuesser = (g: ClauseGuesser | null) => { clauseGuesser = g; };
+export const getClauseGuesser = () => clauseGuesser;
+
+/** Core with the clause model's advice when it is on; `why` notes what happened */
+export async function coreWithModel(text: string, ctx: Context, why: string[] = [], timeoutMs = 1500): Promise<Understanding> {
+  const g = clauseGuesser;
+  if (!g || !g.enabled()) return understandCore(text, ctx);
+  const cs = clauses(clean(text));
+  const pairs = cs.map((c, i) => ({ prev: i ? cs[i - 1].text : "", text: c.text }));
+  const t0 = performance.now();
+  let guesses: RoleGuess[];
+  try {
+    guesses = await Promise.race([g.guess(pairs), new Promise<never>((_, rej) => setTimeout(() => rej(new Error("超时")), timeoutMs))]);
+  } catch (e) {
+    why.push(`子句模型未完成（${(e as Error).message}），使用规则结果`);
+    return understandCore(text, ctx);
+  }
+  const map = new Map(pairs.map((p, i) => [p.prev + "\u0001" + p.text, guesses[i]]));
+  const saved = { ...ML_T };
+  setClauseModel((t, p) => map.get(p + "\u0001" + t) ?? { role: "item", p: 0, probs: [] }, g.thresholds?.());
+  try {
+    const u = understandCore(text, ctx);
+    why.push(`${g.id} 参与判断，用时 ${Math.round(performance.now() - t0)} ms`);
+    return u;
+  } finally { setClauseModel(null, saved); }
+}
+
 export type Options = { source?: "notice" | "paste" | "ocr" | "share"; budget?: Budget; force?: Tier; timeoutMs?: number; signal?: AbortSignal };
 
 export async function understand(text: string, ctx: Context, o: Options = {}): Promise<Understanding> {
   const t0 = performance.now();
-  let u = understandCore(text, ctx);
+  const mlWhy: string[] = [];
+  let u = await coreWithModel(text, ctx, mlWhy);
   const r = route(u, o.source);
   u.wants = o.force ?? r.wants;
-  u.routeWhy = r.why;
+  u.routeWhy = [...mlWhy, ...r.why];
   const budget = o.budget ?? { allowLite: true, allowDeep: true };
   const order: ("lite" | "deep")[] = u.wants === "deep" ? ["deep", "lite"] : u.wants === "lite" ? ["lite"] : [];
   for (const tier of order) {

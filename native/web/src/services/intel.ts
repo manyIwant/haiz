@@ -6,7 +6,8 @@
 import { getState } from "../app/store";
 import { WEEK } from "../data/demo";
 import { defaultSchedule, mergeLexicon } from "../intel/lexicon";
-import { understand as engineUnderstand, getProviders } from "../intel/engine";
+import { understand as engineUnderstand, getProviders, setClauseGuesser } from "../intel/engine";
+import { clauseMeta, guessClauses, releaseClauseModel } from "../intel/clause";
 import type { Context, KnownEvent, Understanding } from "../intel/types";
 import "./lite";
 import { refresh as refreshPacks } from "./assets";
@@ -26,6 +27,18 @@ export function contextNow(o: { group?: string; sender?: string; now?: Date } = 
   return { now: o.now ?? new Date(), schedule: sched, lexicon: mergeLexicon(s.lexicon), events, memberships: prof.memberships, group: o.group, sender: o.sender };
 }
 
+/* ---------------- round 4 · the bundled clause model ---------------- */
+export const clauseOn = () => getState().intelPrefs.clause !== false;
+if (typeof window !== "undefined") void clauseMeta().then((m) => {
+  if (!m) return;
+  setClauseGuesser({
+    id: `子句模型（${(m.bytes / 1048576).toFixed(1)} MB）`,
+    enabled: () => clauseOn() && !lowMemory && thermal < 3,
+    guess: guessClauses,
+    thresholds: () => m.t,
+  });
+});
+
 /* ---------------- resource governor ---------------- */
 let lastTouch = 0;
 let lowMemory = false, thermal = 0;
@@ -33,7 +46,7 @@ if (typeof window !== "undefined") {
   addEventListener("pointerdown", () => { lastTouch = performance.now(); }, { capture: true, passive: true });
   addEventListener("pointermove", (e) => { if ((e as PointerEvent).buttons) lastTouch = performance.now(); }, { capture: true, passive: true });
 }
-export function setDeviceState(p: { lowMemory?: boolean; thermal?: number }) { if (p.lowMemory !== undefined) lowMemory = p.lowMemory; if (p.thermal !== undefined) thermal = p.thermal; }
+export function setDeviceState(p: { lowMemory?: boolean; thermal?: number }) { if (p.lowMemory !== undefined) lowMemory = p.lowMemory; if (p.thermal !== undefined) thermal = p.thermal; if (lowMemory) void releaseClauseModel(); }
 export function budget() {
   const prefs = getState().intelPrefs;
   if (typeof document !== "undefined" && document.hidden) return { allowLite: false, allowDeep: false, reason: "应用在后台" };

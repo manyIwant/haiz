@@ -14,19 +14,23 @@ import { manifest, packState, onPacks, install, pause, remove, refresh, usage, p
 import { ocrStatus, recognizeImage } from "../services/ocr";
 import { liteProvider } from "../services/lite";
 import { contextNow, budget } from "../services/intel";
-import { understandCore } from "../intel/core";
+import { understandCore, clauses as coreClauses, clean as coreClean } from "../intel/core";
 import { relate } from "../intel/relation";
 import { merge, getProviders } from "../intel/engine";
 import { fmtTime } from "../intel/time";
 import { BUILTIN_LEXICON } from "../intel/lexicon";
 import { ITEM_KIND_LABEL, CHANGE_LABEL, type Understanding, type LexiconEntry } from "../intel/types";
-import { isNative } from "../platform/native";
+import { isNative, saveText } from "../platform/native";
+import { clauseMeta, loadClauseModel, releaseClauseModel, guessClauses, type ClauseMeta } from "../intel/clause";
+import { coreWithModel } from "../intel/engine";
+import { CLAUSE_BENCH_MSGS } from "../intel/clause-bench";
+import { clauseOn } from "../services/intel";
 import { HaizInfer } from "../platform/infer";
 import results from "../intel/lab-results.json";
 import "./inbox.css";
 import "./capture.css";
 
-type Tab = "packs" | "try" | "dict" | "bench" | "diag";
+type Tab = "packs" | "model" | "try" | "dict" | "bench" | "diag";
 const usePacks = () => useSyncExternalStore(onPacks, () => manifest().map((p) => packState(p.id).state + packState(p.id).received).join("|"));
 
 export function Intel(_p: { phone: boolean }) {
@@ -36,8 +40,9 @@ export function Intel(_p: { phone: boolean }) {
     <div className="inbox intel">
       <PageHead kicker="Intelligence · 智能与资源" title="智能与资源"
         sub={<>规则引擎随应用内置，不下载任何模型也能用。轻量理解和文字识别是可选资源包，只在你点下载、看过大小之后才下载；全部在本机运行，不上传。</>} />
-      <Segmented<Tab> value={tab} onChange={setTab} size="sm" label="分页" options={[{ id: "packs", label: "资源包" }, { id: "try", label: "试一试" }, { id: "dict", label: "词典" }, { id: "bench", label: "测评" }, { id: "diag", label: "诊断" }]} />
+      <Segmented<Tab> value={tab} onChange={setTab} size="sm" label="分页" options={[{ id: "packs", label: "资源包" }, { id: "model", label: "专用模型" }, { id: "try", label: "试一试" }, { id: "dict", label: "词典" }, { id: "bench", label: "测评" }, { id: "diag", label: "诊断" }]} />
       {tab === "packs" && <Packs />}
+      {tab === "model" && <ClauseLab />}
       {tab === "try" && <Try />}
       {tab === "dict" && <Dict />}
       {tab === "bench" && <Bench />}
@@ -222,6 +227,93 @@ function Bench() {
         </div>
       </>}
       <p className="pk-meta">生成于 {(results as any).generatedAt?.slice(0, 16).replace("T", " ")}。</p>
+    </Section>
+  );
+}
+
+/* ------------------------------------------------------------ the bundled clause model + one-tap device test */
+const pct = (a: number[], q: number) => { if (!a.length) return 0; const b = [...a].sort((x, y) => x - y); return +b[Math.min(b.length - 1, Math.floor(q * b.length))].toFixed(2); };
+type ClauseReport = Record<string, any>;
+function ClauseLab() {
+  const prefs = useStore((s) => s.intelPrefs);
+  const [meta, setMeta] = useState<ClauseMeta | null | undefined>(undefined);
+  const [busy, setBusy] = useState("");
+  const [rep, setRep] = useState<ClauseReport | null>(null);
+  useEffect(() => { void clauseMeta().then(setMeta); }, []);
+  const run = async () => {
+    if (busy) return;
+    const r: ClauseReport = { kind: "haiz-clause-bench", at: new Date().toISOString(), native: isNative(), ua: navigator.userAgent, model: meta, messages: CLAUSE_BENCH_MSGS.length };
+    try {
+      setBusy("冷启动加载…");
+      await releaseClauseModel();
+      if (isNative()) r.before = await HaizInfer.info().catch(() => null);
+      const t0 = performance.now();
+      const l = await loadClauseModel();
+      r.load = { wallMs: +(performance.now() - t0).toFixed(1), sessionMs: +l.loadMs.toFixed(1), engine: l.sess.engine, pssBeforeMB: l.pssBeforeMB, pssAfterMB: l.pssAfterMB };
+      setBusy("预热…");
+      for (const m of CLAUSE_BENCH_MSGS.slice(0, 3)) await coreWithModel(m, contextNow(), [], 10000);
+      const perMsg: number[] = [], perClause: number[] = [], core: number[] = [], both: number[] = [];
+      const diffs: any[] = [];
+      let clausesN = 0;
+      for (let round = 0; round < 3; round++) {
+        for (const [i, m] of CLAUSE_BENCH_MSGS.entries()) {
+          setBusy(`第 ${round + 1}/3 轮 · ${i + 1}/${CLAUSE_BENCH_MSGS.length}`);
+          const ctx = contextNow();
+          const cs = coreClauses(coreClean(m));
+          const pairs = cs.map((c, k) => ({ prev: k ? cs[k - 1].text : "", text: c.text }));
+          let t = performance.now(); await guessClauses(pairs); const g = performance.now() - t;
+          perMsg.push(g); perClause.push(g / Math.max(1, pairs.length)); if (round === 0) clausesN += pairs.length;
+          t = performance.now(); const a = understandCore(m, ctx); core.push(performance.now() - t);
+          t = performance.now(); const b = await coreWithModel(m, ctx, [], 10000); both.push(performance.now() - t);
+          if (round === 0) {
+            const sig = (u: Understanding) => u.irrelevant ? "（无事项）" : [...u.items.map((x) => `${ITEM_KIND_LABEL[x.kind]}·${x.title}`), ...u.changes.map((c) => `${CHANGE_LABEL[c.op] ?? c.op}`)].join(" | ");
+            const sa = sig(a), sb = sig(b);
+            if (sa !== sb) diffs.push({ text: m, rules: sa, withModel: sb });
+          }
+          await new Promise((res) => setTimeout(res, 0));
+        }
+      }
+      r.latency = {
+        modelPerMessageMs: { p50: pct(perMsg, 0.5), p95: pct(perMsg, 0.95), max: pct(perMsg, 1) },
+        modelPerClauseMs: { p50: pct(perClause, 0.5), p95: pct(perClause, 0.95) },
+        coreOnlyMs: { p50: pct(core, 0.5), p95: pct(core, 0.95) },
+        corePlusModelMs: { p50: pct(both, 0.5), p95: pct(both, 0.95) },
+        clausesPerMessage: +(clausesN / CLAUSE_BENCH_MSGS.length).toFixed(2), runs: perMsg.length,
+      };
+      r.changedReadings = { n: diffs.length, of: CLAUSE_BENCH_MSGS.length, examples: diffs.slice(0, 20) };
+      if (isNative()) r.after = await HaizInfer.info().catch(() => null);
+      r.jsHeapMB = (performance as any).memory ? Math.round((performance as any).memory.usedJSHeapSize / 1048576) : null;
+    } catch (e) { r.error = String((e as Error)?.message ?? e); }
+    setRep(r); setBusy("");
+  };
+  const save = async () => { if (!rep) return; try { const where = await saveText(`haiz-clause-bench-${Date.now()}.json`, JSON.stringify(rep, null, 1)); toast(`已保存：${where}`); } catch (e) { toast(`未保存：${(e as Error).message}`); } };
+  const L = rep?.latency;
+  return (
+    <Section kicker="Clause model" title="专用模型">
+      {meta === undefined ? <p className="ib-hint">读取中…</p> : meta === null ? <p className="ib-hint">这个版本没有内置专用模型，只用规则引擎。</p> : <>
+        <p className="ib-hint">HAIZ 自己训练的子句模型，随应用内置（{(meta.bytes / 1048576).toFixed(1)} MB），不需要下载。它读每个子句和它前一句，判断是新事项、补充说明、变更还是闲聊，并给出事项类型；规则引擎仍然做主，模型只在把握足够大时纠正规则。全部在本机运行，不联网。</p>
+        <dl className="ib-diag-dl">
+          <dt>模型</dt><dd>{meta.name}（{meta.base ?? "hfl/minirbt-h256 派生"}，{meta.license ?? "Apache-2.0"}）</dd>
+          <dt>校验</dt><dd>sha256 {meta.sha256.slice(0, 12)}…</dd>
+        </dl>
+        <div className="set-row"><div><b>让专用模型参与判断</b><small>关闭后只用规则。内存紧张或手机过热时会自动停用。</small></div><Switch checked={prefs.clause !== false} onChange={(v) => setState({ intelPrefs: { ...prefs, clause: v } })} label="专用模型" /></div>
+        <p className="ib-hint">一键真机测试：冷启动加载模型，再把 {CLAUSE_BENCH_MSGS.length} 条内置示例通知各跑三轮，记录加载时间、每条耗时、内存变化，以及模型改变了几条规则判断。示例是训练用句子，只测速度和内存，不代表准确率。测试约需半分钟，期间可以看到进度。</p>
+        <button type="button" className="ib-pill" onClick={run} disabled={!!busy}>{busy || "一键真机测试"}</button>
+        {rep && <>
+          {rep.error ? <p className="ib-hint">测试未完成：{rep.error}</p> : <dl className="ib-diag-dl">
+            <dt>引擎</dt><dd>{rep.load?.engine === "native-ort" ? `原生 ONNX Runtime ${rep.after?.ortVersion ?? ""}` : "ONNX Runtime Web"}{clauseOn() ? "" : "（开关已关，测试仍会运行模型）"}</dd>
+            <dt>冷启动加载</dt><dd>{rep.load?.wallMs} ms{rep.load?.pssAfterMB != null ? `，内存 ${Math.round(rep.load.pssBeforeMB)} → ${Math.round(rep.load.pssAfterMB)} MB` : ""}</dd>
+            <dt>每条消息（模型）</dt><dd>p50 {L.modelPerMessageMs.p50} ms · p95 {L.modelPerMessageMs.p95} ms（平均 {L.clausesPerMessage} 个子句）</dd>
+            <dt>每个子句</dt><dd>p50 {L.modelPerClauseMs.p50} ms · p95 {L.modelPerClauseMs.p95} ms</dd>
+            <dt>规则 / 规则+模型</dt><dd>{L.coreOnlyMs.p50} ms / {L.corePlusModelMs.p50} ms（p50）</dd>
+            {rep.after?.pssMB != null && <><dt>测试后进程内存</dt><dd>{Math.round(rep.after.pssMB)} MB（可用 {Math.round(rep.after.availMB)} MB）</dd></>}
+            <dt>改变的判断</dt><dd>{rep.changedReadings.n} / {rep.changedReadings.of} 条</dd>
+          </dl>}
+          {rep.changedReadings?.examples?.length > 0 && <div className="bench-wrap"><table className="bench"><thead><tr><th>通知</th><th>只用规则</th><th>规则 + 模型</th></tr></thead>
+            <tbody>{rep.changedReadings.examples.map((d: any, i: number) => <tr key={i}><td>{d.text}</td><td>{d.rules}</td><td>{d.withModel}</td></tr>)}</tbody></table></div>}
+          <button type="button" className="ib-pill" onClick={save}>保存测试报告（JSON）</button>
+        </>}
+      </>}
     </Section>
   );
 }
