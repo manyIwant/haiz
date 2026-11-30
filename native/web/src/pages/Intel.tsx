@@ -21,7 +21,7 @@ import { fmtTime } from "../intel/time";
 import { BUILTIN_LEXICON } from "../intel/lexicon";
 import { ITEM_KIND_LABEL, CHANGE_LABEL, type Understanding, type LexiconEntry } from "../intel/types";
 import { isNative, saveText } from "../platform/native";
-import { clauseMeta, loadClauseModel, releaseClauseModel, guessClauses, type ClauseMeta } from "../intel/clause";
+import { clauseMeta, loadClauseModel, releaseClauseModel, guessClauses, type ClauseMeta, guessBoundary } from "../intel/clause";
 import { coreWithModel } from "../intel/engine";
 import { CLAUSE_BENCH_MSGS } from "../intel/clause-bench";
 import { clauseOn } from "../services/intel";
@@ -252,7 +252,8 @@ function ClauseLab() {
       r.load = { wallMs: +(performance.now() - t0).toFixed(1), sessionMs: +l.loadMs.toFixed(1), engine: l.sess.engine, pssBeforeMB: l.pssBeforeMB, pssAfterMB: l.pssAfterMB };
       setBusy("预热…");
       for (const m of CLAUSE_BENCH_MSGS.slice(0, 3)) await coreWithModel(m, contextNow(), [], 10000);
-      const perMsg: number[] = [], perClause: number[] = [], core: number[] = [], both: number[] = [];
+      const perMsg: number[] = [], perClause: number[] = [], core: number[] = [], both: number[] = [], bnd: number[] = [];
+      const hasBoundary = !!l.meta.outputs?.includes("boundary_logits");
       const diffs: any[] = [];
       let clausesN = 0;
       for (let round = 0; round < 3; round++) {
@@ -261,7 +262,9 @@ function ClauseLab() {
           const ctx = contextNow();
           const cs = coreClauses(coreClean(m));
           const pairs = cs.map((c, k) => ({ prev: k ? cs[k - 1].text : "", text: c.text }));
-          let t = performance.now(); await guessClauses(pairs); const g = performance.now() - t;
+          let t = performance.now();
+          if (hasBoundary) { await guessBoundary(coreClean(m)); bnd.push(performance.now() - t); t = performance.now(); }
+          await guessClauses(pairs); const g = performance.now() - t;
           perMsg.push(g); perClause.push(g / Math.max(1, pairs.length)); if (round === 0) clausesN += pairs.length;
           t = performance.now(); const a = understandCore(m, ctx); core.push(performance.now() - t);
           t = performance.now(); const b = await coreWithModel(m, ctx, [], 10000); both.push(performance.now() - t);
@@ -276,6 +279,7 @@ function ClauseLab() {
       r.latency = {
         modelPerMessageMs: { p50: pct(perMsg, 0.5), p95: pct(perMsg, 0.95), max: pct(perMsg, 1) },
         modelPerClauseMs: { p50: pct(perClause, 0.5), p95: pct(perClause, 0.95) },
+        ...(hasBoundary ? { boundaryPerMessageMs: { p50: pct(bnd, 0.5), p95: pct(bnd, 0.95), max: pct(bnd, 1) } } : {}),
         coreOnlyMs: { p50: pct(core, 0.5), p95: pct(core, 0.95) },
         corePlusModelMs: { p50: pct(both, 0.5), p95: pct(both, 0.95) },
         clausesPerMessage: +(clausesN / CLAUSE_BENCH_MSGS.length).toFixed(2), runs: perMsg.length,
@@ -291,7 +295,7 @@ function ClauseLab() {
   return (
     <Section kicker="Clause model" title="专用模型">
       {meta === undefined ? <p className="ib-hint">读取中…</p> : meta === null ? <p className="ib-hint">这个版本没有内置专用模型，只用规则引擎。</p> : <>
-        <p className="ib-hint">HAIZ 自己训练的子句模型，随应用内置（{(meta.bytes / 1048576).toFixed(1)} MB），不需要下载。它读每个子句和它前一句，判断是新事项、补充说明、变更还是闲聊，并给出事项类型；规则引擎仍然做主，模型只在把握足够大时纠正规则。全部在本机运行，不联网。</p>
+        <p className="ib-hint">HAIZ 自己训练的子句模型，随应用内置（{(meta.bytes / 1048576).toFixed(1)} MB），不需要下载。{meta.outputs?.includes("boundary_logits") ? "它先通读整条消息，找出每件事从哪里开始（不只看标点、空格和换行），再读每个子句和它前一句，" : "它读每个子句和它前一句，"}判断是新事项、补充说明、变更还是闲聊，并给出事项类型；规则引擎仍然做主，模型只在把握足够大时纠正规则。全部在本机运行，不联网。</p>
         <dl className="ib-diag-dl">
           <dt>模型</dt><dd>{meta.name}（{meta.base ?? "hfl/minirbt-h256 派生"}，{meta.license ?? "Apache-2.0"}）</dd>
           <dt>校验</dt><dd>sha256 {meta.sha256.slice(0, 12)}…</dd>
@@ -304,6 +308,7 @@ function ClauseLab() {
             <dt>引擎</dt><dd>{rep.load?.engine === "native-ort" ? `原生 ONNX Runtime ${rep.after?.ortVersion ?? ""}` : "ONNX Runtime Web"}{clauseOn() ? "" : "（开关已关，测试仍会运行模型）"}</dd>
             <dt>冷启动加载</dt><dd>{rep.load?.wallMs} ms{rep.load?.pssAfterMB != null ? `，内存 ${Math.round(rep.load.pssBeforeMB)} → ${Math.round(rep.load.pssAfterMB)} MB` : ""}</dd>
             <dt>每条消息（模型）</dt><dd>p50 {L.modelPerMessageMs.p50} ms · p95 {L.modelPerMessageMs.p95} ms（平均 {L.clausesPerMessage} 个子句）</dd>
+            {L.boundaryPerMessageMs && <><dt>每条消息（语义边界）</dt><dd>p50 {L.boundaryPerMessageMs.p50} ms · p95 {L.boundaryPerMessageMs.p95} ms</dd></>}
             <dt>每个子句</dt><dd>p50 {L.modelPerClauseMs.p50} ms · p95 {L.modelPerClauseMs.p95} ms</dd>
             <dt>规则 / 规则+模型</dt><dd>{L.coreOnlyMs.p50} ms / {L.corePlusModelMs.p50} ms（p50）</dd>
             {rep.after?.pssMB != null && <><dt>测试后进程内存</dt><dd>{Math.round(rep.after.pssMB)} MB（可用 {Math.round(rep.after.availMB)} MB）</dd></>}
