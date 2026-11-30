@@ -71,6 +71,8 @@ const CHANGE = {
   amend: [(x) => `补充一下：${x}${pick(["要手写", "用黑笔", "附上过程", "写上名字"])}`, (x) => `刚才说的${x}，${pick(["交电子版就行", "做一面就可以", "不用抄题"])}`, (x) => `${x}${pick(["地点换到", "改在"])}${P()}`, (x) => `另外，${x}${pick(["要带学生证", "要穿校服", "不要迟到"])}`],
   exempt: [(x) => `${pick(["已经交过的同学", "参加竞赛的同学", "校队同学", "请假的同学"])}${pick(["不用", "可以不", "无需"])}${pick(["交", "参加", "做"])}${x}`],
 };
+export const POOLS = { SUBJ, HW, EXAMS, EVENTS, DEADLINES, BRING, DAYS, CLOCK, PLACES, WHO, GROUPS, CHAT, NONE_INFO, GREET };
+export { CHANGE, ITEM, ATTACH };
 const THINGS = () => { const s = pick(SUBJ); return pick([`${s}${pick(EXAMS)}`, `${s}${pick(HW[s])}`, pick(EVENTS), pick(DEADLINES)]); };
 
 function message() {

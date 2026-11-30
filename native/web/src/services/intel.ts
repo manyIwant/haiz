@@ -7,7 +7,7 @@ import { getState } from "../app/store";
 import { WEEK } from "../data/demo";
 import { defaultSchedule, mergeLexicon } from "../intel/lexicon";
 import { understand as engineUnderstand, getProviders, setClauseGuesser } from "../intel/engine";
-import { clauseMeta, guessClauses, releaseClauseModel } from "../intel/clause";
+import { clauseMeta, guessClauses, guessBoundary, releaseClauseModel } from "../intel/clause";
 import type { Context, KnownEvent, Understanding } from "../intel/types";
 import "./lite";
 import { refresh as refreshPacks } from "./assets";
@@ -35,7 +35,9 @@ if (typeof window !== "undefined") void clauseMeta().then((m) => {
     id: `子句模型（${(m.bytes / 1048576).toFixed(1)} MB）`,
     enabled: () => clauseOn() && !lowMemory && thermal < 3,
     guess: guessClauses,
-    thresholds: () => m.t,
+    thresholds: () => ({ ...m.t, ...(m.tBoundary ? { split: m.tBoundary } : {}) }),
+    // round 5 · a model with a boundary head also re-cuts the message before its clauses are judged
+    ...(m.outputs?.includes("boundary_logits") ? { boundary: guessBoundary } : {}),
   });
 });
 

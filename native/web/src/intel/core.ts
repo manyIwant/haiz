@@ -56,7 +56,7 @@ const uid = (() => { let n = 0; return (p: string) => `${p}${(++n).toString(36)}
 export function clean(text: string): string {
   return String(text ?? "").replace(/[​-‍﻿]/g, "").replace(/\r\n?/g, "\n").replace(/[ \t　]+/g, " ").replace(/\n{2,}/g, "\n").trim();
 }
-type Clause = { s: number; e: number; text: string; sent: number };
+export type Clause = { s: number; e: number; text: string; sent: number };
 /** sentences, then comma clauses; numbered lists become their own sentences */
 export function clauses(text: string): Clause[] {
   const out: Clause[] = [];
@@ -86,6 +86,66 @@ export function clauses(text: string): Clause[] {
     void base;
   }
   return out;
+}
+/**
+ * Round 5 · Semantic Boundary. `pb[k]` is the boundary model's P(a new unit starts at offset k) for every
+ * offset that begins a token (NaN elsewhere). Three routes:
+ *   rules  Core's punctuation clauses as they are
+ *   model  only the model's boundaries (punctuation ignored, except that 。！？；/line ends start a new sentence)
+ *   joint  Core's clauses, split again where the model is sure a unit starts inside one (tSplit), and merged
+ *          where Core split only at a line break or space and the model is sure no unit starts there (tMerge)
+ * A split never cuts inside a run of letters or digits and never leaves a piece shorter than two characters.
+ */
+const EDGE_CH = "[\\s/／+＋~～❗❕!！…·|｜、，,。；;:：\\p{Extended_Pictographic}\\uFE0F]+";
+const EDGE_L = new RegExp("^" + EDGE_CH, "u"), EDGE_R = new RegExp(EDGE_CH + "$", "u");
+function piece(text: string, s: number, e: number, sent: number): Clause | null {
+  const raw = text.slice(s, e);
+  const lead = raw.length - raw.replace(EDGE_L, "").length;
+  const body = raw.slice(lead).replace(EDGE_R, "");
+  if (!body) return null;
+  return { s: s + lead, e: s + lead + body.length, text: body.replace(/\n/g, " "), sent };
+}
+const okCut = (text: string, k: number) => !(/[A-Za-z0-9]/.test(text[k - 1] ?? "") && /[A-Za-z0-9]/.test(text[k] ?? ""));
+export type SplitMode = "rules" | "model" | "joint";
+export function resplit(text: string, cs: Clause[], pb: ArrayLike<number>, tSplit = 0.5, tMerge = 0.15, mode: SplitMode = "joint"): { cs: Clause[]; splits: number; merges: number } {
+  const P = (k: number) => (k >= 0 && k < pb.length ? pb[k] : NaN);
+  if (mode === "rules") return { cs, splits: 0, merges: 0 };
+  if (mode === "model") {
+    const cuts = [0];
+    for (let k = 1; k < text.length; k++) if (P(k) >= tSplit && okCut(text, k)) cuts.push(k);
+    cuts.push(text.length);
+    const out: Clause[] = [];
+    let sent = 0;
+    for (let i = 0; i + 1 < cuts.length; i++) {
+      const c = piece(text, cuts[i], cuts[i + 1], sent);
+      if (c) { if (out.length && /[。！!？?；;\n]/.test(text.slice(out[out.length - 1].e, c.s))) c.sent = ++sent; out.push(c); }
+    }
+    return { cs: out, splits: cuts.length - 2, merges: 0 };
+  }
+  let splits = 0, merges = 0;
+  const split: Clause[] = [];
+  for (const c of cs) {
+    const cuts: number[] = [];
+    for (let k = c.s + 2; k <= c.e - 2; k++) if (P(k) >= tSplit && okCut(text, k) && k - (cuts[cuts.length - 1] ?? c.s) >= 2) cuts.push(k);
+    if (!cuts.length) { split.push(c); continue; }
+    const bounds = [c.s, ...cuts, c.e], parts: Clause[] = [];
+    for (let i = 0; i + 1 < bounds.length; i++) { const x = piece(text, bounds[i], bounds[i + 1], c.sent); if (x) parts.push(x); }
+    if (parts.length < 2 || parts.some((x) => x.text.length < 2)) { split.push(c); continue; }
+    splits += parts.length - 1;
+    split.push(...parts);
+  }
+  const out: Clause[] = [];
+  for (const c of split) {
+    const last = out[out.length - 1];
+    const gap = last ? text.slice(last.e, c.s) : "";
+    if (last && /^[ \t\n]+$/.test(gap) && /\n/.test(gap) && P(c.s) < tMerge) {
+      out[out.length - 1] = { s: last.s, e: c.e, text: text.slice(last.s, c.e).replace(/\n/g, " "), sent: last.sent };
+      merges++;
+      continue;
+    }
+    out.push(c);
+  }
+  return { cs: out, splits, merges };
 }
 const sp = (c: Clause, s: number, e: number): Span => ({ s: c.s + s, e: c.s + e, text: c.text.slice(s, e) });
 const fieldIn = <T,>(c: Clause, m: RegExpExecArray | null, g: number, value?: T, origin: Field<T>["origin"] = "explicit"): Field<T> | undefined => {
@@ -134,7 +194,9 @@ function titleOf(text: string, cut: Span[], c: Clause): string {
   if (ba) t = "交" + ba[1] + (ba[3] && !RECIPIENT_TAIL.test(ba[3]) ? ba[3] : "");
   t = t.replace(/(?:交给|交到|交至|发给)(?:各科|各)?(?:课代表|学委|学习委员|班长|组长|老师|班主任|[\u4e00-\u9fa5]{1,3}老师)$/, "");
   t = t.replace(/^先/, "").replace(/^(?:改成|改为)(?=[一-龥])/, "");
-  if (t.replace(/^(?:在|于|到)?(?:的)?/, "").length >= 2) t = t.replace(/^(?:在|于|到)?(?:的)?/, "");
+  // 「到操场集合」 → 「操场集合」, but 「到校」「到班」「到齐」 are the verb itself (「7点20到校」)
+  const LEAD = /^(?:在|于|到(?![校班场齐岗位]))?(?:的)?/;
+  if (t.replace(LEAD, "").length >= 2) t = t.replace(LEAD, "");
   t = t.replace(/(?:哦|啊|呀|哈|吧|啦|喔|了)+$/, "").replace(/[，,：:\s]+$/g, "").trim();
   return t.length > 26 ? t.slice(0, 25) + "…" : t || text.slice(0, 20);
 }
@@ -356,7 +418,7 @@ function followUp(text: string, ctx: Context): ChangeProposal | null {
  */
 type ClauseModel = (text: string, prev: string) => RoleGuess;
 let clauseModel: ClauseModel | null = null;
-export const ML_T = { none: 0.6, item: 0.7, op: 0.75, attach: 0.85, kind: 1.1 }; // chosen by ml/tune-light.mjs on the spent sets
+export const ML_T = { none: 0.6, item: 0.7, op: 0.75, attach: 0.85, kind: 1.1, exempt: 0.8, split: 0.5, merge: 0.15 }; // chosen by ml/tune-light.mjs on the spent sets
 export function setClauseModel(m: ClauseModel | null, t?: Partial<typeof ML_T>) { clauseModel = m; if (t) Object.assign(ML_T, t); }
 /** the clause model's guess for each clause of the message being read (round 4: also its item kind) */
 const mlGuess = new WeakMap<Clause, RoleGuess>();
@@ -367,6 +429,12 @@ function mlRole(r: ReturnType<typeof roleOf>, c: Clause, prev: string, hasCur: b
   if (r.role === "task" && g.role === "none" && g.p >= ML_T.none) return { role: "filler" };
   if (r.role === "filler" && g.role === "item" && g.p >= ML_T.item) return { role: "task" };
   if (r.role === "task" && g.role === "attach" && g.p >= ML_T.attach && hasCur) return { ...r, attach: true };
+  // round 5 · the rules read 「交过的不用再交」 as a new task; the model may turn it into an exemption, but only
+  // with the words to back it (a let-off word and who it is for), said as a fact (no question, rumour or condition)
+  if (r.role === "task" && g.role === "exempt" && g.p >= ML_T.exempt && hasCur && EXEMPT_CUE.test(c.text) && EXEMPT_WHO.test(c.text) && !UNCERTAIN.test(c.text)) {
+    const m = EXEMPT_WHO.exec(c.text)!;
+    return { role: "exempt", m: Object.assign([m[0], m[0]], { index: m.index, input: c.text }) as RegExpExecArray };
+  }
   if ((r.role === "change" || r.role === "exempt") && g.p >= ML_T.op && g.role !== (r.role === "exempt" ? "exempt" : r.op)) {
     if (g.role === "exempt") { const m = /^(.{1,12}?(?:同学|学生|人|队员|生))/.exec(c.text) ?? Object.assign([c.text, c.text], { index: 0, input: c.text }) as RegExpExecArray; return { role: "exempt", m }; }
     if (g.role === "reschedule" || g.role === "cancel" || g.role === "retract") return { role: "change", op: g.role, m: r.m ?? (Object.assign([""], { index: 0, input: c.text }) as RegExpExecArray) };
@@ -375,6 +443,9 @@ function mlRole(r: ReturnType<typeof roleOf>, c: Clause, prev: string, hasCur: b
   return r;
 }
 
+const EXEMPT_CUE = /(?:不用|不必|无需|不需要|免|可以不|别再|不要再)/;
+const EXEMPT_WHO = /^(?:[一-龥A-Za-z0-9]{0,10}?(?:过|了)的(?:同学|人|学生)?|[一-龥A-Za-z0-9]{1,10}?的(?:同学|人|学生|队员)们?|[一-龥]{1,6}(?:队|社|团|组|生))/;
+const UNCERTAIN = /(?:吗|？|\?|可能|好像|听说|是不是|要是|如果|估计|应该吧)/;
 /* ------------------------------------------------------------------ main */
 export function irrelevance(text: string): string | null {
   const t = clean(text);
@@ -386,7 +457,7 @@ export function irrelevance(text: string): string | null {
   return null;
 }
 
-export function understandCore(raw: string, ctx: Context): Understanding {
+export function understandCore(raw: string, ctx: Context, given?: Clause[]): Understanding {
   const t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
   const text = clean(raw);
   const out: Understanding = { text, irrelevant: false, items: [], changes: [], unresolved: [], tier: "core", wants: "core", routeWhy: [], ms: 0 };
@@ -394,7 +465,7 @@ export function understandCore(raw: string, ctx: Context): Understanding {
   if (why) { out.irrelevant = true; out.irrelevantWhy = why; out.ms = (typeof performance !== "undefined" ? performance.now() : Date.now()) - t0; return out; }
   const fu = followUp(text, ctx);
   if (fu) { out.changes.push(fu); out.ms = (typeof performance !== "undefined" ? performance.now() : Date.now()) - t0; return out; }
-  const cs = clauses(text);
+  const cs = given ?? clauses(text);
   let carry: { time?: TimeHit; audience?: Field<string> } = {};
   let cur: { c: Clause; extra: Clause[]; carry: typeof carry; steps: Clause[] } | null = null;
   const built: { c: Clause; extra: Clause[]; carry: typeof carry; steps: Clause[] }[] = [];

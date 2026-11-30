@@ -12,6 +12,8 @@ export type UieRunner = (x: UieInputs) => Promise<{ start: Float32Array | number
 
 export class WordPiece {
   private vocab = new Map<string, number>();
+  /** the id of one vocabulary entry, if it has one */
+  piece(w: string): number | undefined { return this.vocab.get(w); }
   cls: number; sep: number; unk: number; pad: number;
   constructor(vocabText: string) {
     vocabText.split(/\r?\n/).forEach((w, i) => { if (w !== "" && !this.vocab.has(w)) this.vocab.set(w, i); });

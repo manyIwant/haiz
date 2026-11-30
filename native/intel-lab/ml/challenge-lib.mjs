@@ -9,10 +9,11 @@ import { coreWithModel, setClauseGuesser } from "../../web/src/intel/engine.ts";
 import { relate } from "../../web/src/intel/relation.ts";
 import { makeContext } from "../../web/src/intel/context.ts";
 import { WordPiece } from "../../web/src/intel/lite/uie.ts";
-import { encodeBatch } from "../../web/src/intel/clause-encode.ts";
+import { encodeBatch, encodeWindows } from "../../web/src/intel/clause-encode.ts";
 import { ROLES, KINDS } from "../../web/src/intel/ml.ts";
 
-const D = new URL("../../web/public/models/clause/", import.meta.url).pathname;
+// HAIZ_CLAUSE_DIR picks another model directory (round 5 candidates); the default is the bundled exp.3 model
+const D = process.env.HAIZ_CLAUSE_DIR ? process.env.HAIZ_CLAUSE_DIR.replace(/\/?$/, "/") : new URL("../../web/public/models/clause/", import.meta.url).pathname;
 const meta = JSON.parse(readFileSync(D + "clause-model.json", "utf8"));
 const req = createRequire(new URL("../../web/package.json", import.meta.url));
 const ort = await import(req.resolve("onnxruntime-web"));
@@ -29,9 +30,22 @@ export async function guess(pairs) {
     return { role: ROLES[bi], p: p[bi], probs: p, kind: KINDS[bk], kp: k[bk] };
   });
 }
+/** round 5 · the boundary head, exactly as clause.ts guessBoundary reads it */
+export async function boundary(text) {
+  const out = new Float32Array(text.length + 1).fill(NaN);
+  if (!meta.outputs?.includes("boundary_logits") || !text.trim()) return out;
+  const { batch: b, windows, starts } = encodeWindows(tok, text, meta.boundaryMaxLen ?? 128);
+  if (!starts.length) return out;
+  const T = (d) => new ort.Tensor("int64", d, [b.n, b.len]);
+  const o = await sess.run({ input_ids: T(b.ids), attention_mask: T(b.mask), token_type_ids: T(b.types) });
+  const B = o.boundary_logits.data;
+  windows.forEach((w, r) => { for (let k = w.from; k < w.to; k++) { if (r > 0 && k < w.from + 16) continue; const q = (r * b.len + (k - w.from + 1)) * 2; out[starts[k]] = 1 / (1 + Math.exp(B[q] - B[q + 1])); } });
+  return out;
+}
 export let on = false;
 export const setOn = (v) => { on = v; };
-setClauseGuesser({ id: "clause", enabled: () => on, guess, thresholds: () => meta.t });
+export const thresholds = () => ({ ...meta.t, ...(meta.tBoundary ? { split: meta.tBoundary } : {}) });
+setClauseGuesser({ id: "clause", enabled: () => on, guess, thresholds, ...(meta.outputs?.includes("boundary_logits") ? { boundary } : {}) });
 
 const day = (s) => (s ? s.slice(0, 10) : null), hm = (s) => (s && s.length > 10 ? s.slice(11, 16) : null);
 export const view = (u) => ({

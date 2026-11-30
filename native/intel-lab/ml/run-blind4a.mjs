@@ -5,6 +5,11 @@ import { writeFileSync } from "node:fs";
 import { CASES, NOW as NOW_A } from "../samples/blind4a.mjs";
 import * as B from "../samples/blind4b-r2.mjs";
 import { setOn, view, score, coreWithModel, relate, makeContext, clauses, clean, guess, meta } from "./challenge-lib.mjs";
+import { setSplitMode } from "../../web/src/intel/engine.ts";
+// round 5 · regression use: HAIZ_CLAUSE_DIR picks the model, HAIZ_SPLIT the split route, HAIZ_OUT the output file
+// (the frozen exp.3 report used the defaults: bundled model, results/blind4a/run.json)
+if (process.env.HAIZ_SPLIT) setSplitMode(process.env.HAIZ_SPLIT);
+const OUT = process.env.HAIZ_OUT ?? "../results/blind4a/run.json";
 
 const PLACE = /(大厅|教室|楼|室|馆|场|门口)/;
 function apply(events, v, at) {
@@ -53,7 +58,7 @@ for (const m of B.MESSAGES) {
   }
   out.B.push(row);
 }
-writeFileSync(new URL("../results/blind4a/run.json", import.meta.url), JSON.stringify(out, null, 1));
+writeFileSync(new URL(OUT, import.meta.url), JSON.stringify(out, null, 1));
 for (const sys of ["core", "model"]) console.log("4-A", sys, out.A.filter((r) => r[sys].pass).length, "/ 32");
 for (const sys of ["core", "model"]) for (const k of ["original", "corrected"]) console.log("4-B rerun", sys, k, out.B.filter((r) => r[sys][k].ok).length, "/ 40");
 for (const r of out.A) console.log(r.id, r.core.pass ? "✓" : "✗", r.model.pass ? "✓" : "✗", "| core:", r.core.why, "| model:", r.model.why);

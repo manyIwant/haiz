@@ -1,0 +1,108 @@
+name: HAIZ ML Lab · Semantic Boundary models (round 5)
+
+# Native 004 round 5. Trains the RBT3 teacher with three heads (role, item kind, boundary), distils it into a small minirbt-h256 student
+# (Apache-2.0 weights only), exports ONNX INT8, checks the app's TypeScript tokenizer against the training one,
+# replays every model inside Core in the bench (thresholds chosen on the spent sets), and, when
+# ml/r5.json has "publish": true, attaches the models to a separate prerelease (not the app channel).
+# Nothing here touches main, the stable manifest, the site or the experimental app releases.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['native/intel-lab/ml/r5.json', '.github/workflows/haiz-ml-r5.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: haiz-ml-r5-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  student:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Install CPU-only training stack
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.5.1"
+          pip install "transformers==4.46.3" "onnx==1.17.0" "onnxruntime==1.20.1" "numpy<2" "huggingface_hub==0.26.5" "protobuf<5"
+      - name: Data (roles + kinds, unlabelled pairs) and the pairs the bench asks about (spent sets + blind 3)
+        working-directory: native/intel-lab
+        run: |
+          npm ci --prefix ../web --ignore-scripts
+          node --import ../web/tests/register.mjs ml/export-data.mjs
+          node --import ../web/tests/register.mjs ml/export-predict.mjs --final
+      - name: Model cards (resolved commit and license of each base model)
+        run: |
+          for r in $(jq -r '.teacher, .student' native/intel-lab/ml/r5.json); do
+            python -c "from huggingface_hub import HfApi; i=HfApi().model_info('$r'); print('HAIZ_MODEL_CARD', '$r', i.sha, (i.card_data or {}).get('license') if i.card_data else None)"
+          done
+      - name: Train teacher and students, export ONNX INT8, measure
+        working-directory: native/intel-lab
+        run: |
+          C=ml/r5.json
+          python ml/train_r5.py ../../stu --teacher "$(jq -r .teacher $C)" --student "$(jq -r .student $C)" --layers "$(jq -r .layers $C)" \
+            --teacher-epochs "$(jq -r .teacherEpochs $C)" --student-epochs "$(jq -r .studentEpochs $C)" --student-lr "$(jq -r .studentLr $C)" --modes "$(jq -r .modes $C)" --beta "$(jq -r .beta $C)"
+      - name: The app's TypeScript encoder against the training tokenizer
+        working-directory: native/intel-lab
+        run: |
+          for d in ../../stu/*/; do
+            node --import ../web/tests/register.mjs ml/tok-parity.mjs "$d/vocab.txt" /tmp/ts.jsonl
+            python ml/tok_parity.py "$d/vocab.txt" /tmp/ts.jsonl | sed "s|^|$(basename $d) |"
+          done
+      - name: Bench each model inside Core (thresholds tuned on spent sets, then blind 3 as a spent second look)
+        working-directory: native/intel-lab
+        run: |
+          for d in ../../stu/*/; do
+            n=$(basename $d)
+            node --import ../web/tests/register.mjs ml/tune-light.mjs --enc-replay "$d/predictions.json" | tee /tmp/tune.txt | grep -E "rules only|HAIZ_TUNE" | head -6
+            T=$(grep -m1 HAIZ_TUNE_KIND /tmp/tune.txt | sed -E 's/^HAIZ_TUNE_KIND (\{[^}]*\}).*/\1/')
+            echo "HAIZ_T $n $T"
+            jq --argjson t "$T" '. + {t: $t}' "$d/clause-model.json" > /tmp/m.json && mv /tmp/m.json "$d/clause-model.json"
+            for sp in all blind3; do
+              node --import ../web/tests/register.mjs bench/run.mjs --groups G --split $sp --enc-replay "$d/predictions.json" --enc-name "$n (INT8)" --out "st-$n-$sp" --ml-t "$T" > /dev/null
+              node -e 'const r=require("./results/st-'$n'-'$sp'.json");for(const g of r.groups){g.misses=g.detail.filter(d=>d.misses.length||d.extras.length).map(d=>[d.id,d.misses,d.extras]);delete g.detail}console.log("HAIZ_RESULT_JSON '$sp' "+JSON.stringify(r))'
+            done
+          done
+          node --import ../web/tests/register.mjs bench/run.mjs --groups B --split blind3 --out st-rules-blind3 > /dev/null
+          node -e 'const r=require("./results/st-rules-blind3.json");for(const g of r.groups){delete g.detail}console.log("HAIZ_RESULT_JSON blind3 "+JSON.stringify(r))'
+      - name: Three ways to cut a message (rules, boundary model, joint) on the sealed new set, end to end
+        working-directory: native/web
+        run: |
+          for d in ../../stu/student-*/; do
+            echo "== $(basename $d)"
+            HAIZ_CLAUSE_DIR="$d" TZ=Asia/Shanghai node --import ./tests/register.mjs ../intel-lab/ml/run-boundary.mjs "routes-$(basename $d)" | sed "s|^|HAIZ_ROUTES $(basename $d) |"
+          done
+      - name: Publish the models to a separate prerelease
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          C=native/intel-lab/ml/r5.json
+          [ "$(jq -r .publish $C)" = "true" ] || { echo "publish is off"; exit 0; }
+          TAG=$(jq -r .tag $C)
+          mkdir -p /tmp/rel
+          for d in stu/*/; do n=$(basename $d); [ -f "$d/model.onnx" ] || continue
+            cp "$d/model.onnx" "/tmp/rel/$n.onnx"; cp "$d/vocab.txt" "/tmp/rel/$n.vocab.txt"; cp "$d/clause-model.json" "/tmp/rel/$n.json"; cp "$d/report.json" "/tmp/rel/$n.report.json"; done
+          cp stu/reports.json /tmp/rel/reports.json 2>/dev/null || true
+          (cd /tmp/rel && sha256sum * > SHA256SUMS && cat SHA256SUMS)
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" --title "HAIZ Intelligence clause models · round 5 Semantic Boundary (lab assets)" \
+            --notes "Lab assets for HAIZ Native 004 round 5: clause models with a boundary head (role + item kind + unit boundary). Teacher hfl/rbt3 and students derived from hfl/minirbt-h256, both Apache-2.0. Not an app release."
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" /tmp/rel/* --clobber
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: haiz-r5
+          path: |
+            stu/*/report.json
+            stu/*/clause-model.json
+            native/intel-lab/results/st-*.json
+            native/intel-lab/results/r5/*.json

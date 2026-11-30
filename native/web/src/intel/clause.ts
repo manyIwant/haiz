@@ -8,12 +8,12 @@
  * advises Core's rules (see core.ts `mlRole`). Nothing leaves the device.
  */
 import { WordPiece } from "./lite/uie";
-import { encodeBatch } from "./clause-encode";
+import { encodeBatch, encodeWindows } from "./clause-encode";
 import { ROLES, KINDS, type RoleGuess } from "./ml";
 import { openSession, type OrtSession } from "../services/ort";
 import { isNative } from "../platform/native";
 
-export type ClauseMeta = { name: string; roles: string[]; kinds: string[]; maxLen: number; bytes: number; sha256: string; t?: Record<string, number>; license?: string; base?: string };
+export type ClauseMeta = { name: string; roles: string[]; kinds: string[]; maxLen: number; bytes: number; sha256: string; t?: Record<string, number>; license?: string; base?: string; outputs?: string[]; boundaryMaxLen?: number; tBoundary?: number };
 const DIR = "models/clause/";
 type Loaded = { sess: OrtSession; tok: WordPiece; meta: ClauseMeta; loadMs: number; pssBeforeMB?: number; pssAfterMB?: number };
 let loaded: Promise<Loaded> | null = null;
@@ -57,4 +57,29 @@ export async function guessClauses(pairs: { prev: string; text: string }[]): Pro
     if (K) { const kp = softmax(K.data, r * KINDS.length, KINDS.length); let bk = 0; for (let k = 1; k < kp.length; k++) if (kp[k] > kp[bk]) bk = k; g.kind = KINDS[bk]; g.kp = kp[bk]; }
     return g;
   });
+}
+
+/**
+ * Round 5 · the boundary head: the whole message in one pass (long ones in overlapping windows). Returns, for
+ * every UTF-16 offset of `text` where a token begins, P(a new unit starts here); NaN elsewhere. A model
+ * without the head (round 4) gives all NaN, which leaves Core's own clauses unchanged.
+ */
+export async function guessBoundary(text: string): Promise<Float32Array> {
+  const out = new Float32Array(text.length + 1).fill(NaN);
+  const { sess, tok, meta } = await loadClauseModel();
+  if (!meta.outputs?.includes("boundary_logits") || !text.trim()) return out;
+  const { batch: b, windows, starts } = encodeWindows(tok, text, meta.boundaryMaxLen ?? 128);
+  if (!starts.length) return out;
+  const dims = [b.n, b.len];
+  const res = await sess.run([{ name: "input_ids", type: "int64", dims, data: b.ids }, { name: "attention_mask", type: "int64", dims, data: b.mask }, { name: "token_type_ids", type: "int64", dims, data: b.types }]);
+  const B = res.find((x) => x.name === "boundary_logits");
+  if (!B) return out;
+  windows.forEach((w, r) => {
+    for (let k = w.from; k < w.to; k++) {
+      if (r > 0 && k < w.from + 16) continue; // the earlier window saw this token with more context before it
+      const o = (r * b.len + (k - w.from + 1)) * 2;
+      out[starts[k]] = 1 / (1 + Math.exp(B.data[o] - B.data[o + 1]));
+    }
+  });
+  return out;
 }

@@ -1,0 +1,14 @@
+{
+  "note": "Round 5 · Semantic Boundary: the RBT3 teacher and a 2-layer minirbt-h256 student, each with three heads (clause role, item kind, unit boundary over the whole message). Same size class as exp.3 (no extra layers). Editing this file runs .github/workflows/haiz-ml-r5.yml. Thresholds are chosen on validation and spent sets; the sealed new set (samples/boundary-new.mjs) is only scored, never tuned on.",
+  "teacher": "hfl/rbt3",
+  "student": "hfl/minirbt-h256",
+  "layers": "2",
+  "modes": "hard,kd",
+  "teacherEpochs": 3,
+  "studentEpochs": 10,
+  "studentLr": 0.0002,
+  "beta": 1.0,
+  "publish": true,
+  "tag": "haiz-intel-clause-r5",
+  "run": 1
+}
