@@ -39,7 +39,10 @@ export function featurize(text: string, prev: string): number[] {
   return [...new Set(f.map((x) => fnv(x) % B))].sort((a, b) => a - b);
 }
 
-export type RoleGuess = { role: MlRole; p: number; probs: number[] };
+export const KINDS = ["homework", "exam", "deadline", "bring", "event", "notice"] as const;
+export type MlKind = (typeof KINDS)[number];
+/** kind / kp: the item kind and its probability, from models with a kind head (round 4 encoders) */
+export type RoleGuess = { role: MlRole; p: number; probs: number[]; kind?: MlKind; kp?: number };
 export function clauseRole(text: string, prev = ""): RoleGuess {
   const idx = featurize(text, prev);
   const w = weights(), K = ROLES.length, v = 1 / Math.sqrt(idx.length);

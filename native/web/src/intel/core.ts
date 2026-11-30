@@ -109,7 +109,7 @@ export function subjectOf(t: string, ctx?: Context): { value: string; at: number
   return null;
 }
 
-function kindOf(t: string, hasTime: boolean): ItemKind {
+export function kindOf(t: string, hasTime: boolean): ItemKind {
   const body = t;
   if (BRING_RE.test(body) && !/(交|提交|完成|做)/.test(body)) return "bring";
   if (EXAM_RE.test(body) && !/(交|提交|订正|讲评)/.test(body)) return "exam";
@@ -251,7 +251,8 @@ function buildItem(c: Clause, ctx: Context, carry: { time?: TimeHit; audience?: 
       off = i + p.length;
     }
   }
-  const kind = kindOf(titleOf(t, cut, c), !!when);
+  const mg = clauseModel ? mlGuess.get(c) : undefined;
+  const kind = mg?.kind && (mg.kp ?? 0) >= ML_T.kind ? mg.kind : kindOf(titleOf(t, cut, c), !!when);
   // HAIZ's own suggestions, clearly labelled, only where they save a step
   if (kind === "exam" && steps.length === 0) steps.push({ id: uid("st"), text: `复习${subjectF?.value ?? ""}${scope?.value ? "（" + scope.value + "）" : ""}`, origin: "haiz" });
   if (materials.length >= 2 && kind !== "bring") steps.push({ id: uid("st"), text: "前一晚备齐：" + materials.map((m) => m.value).join("、"), origin: "haiz" });
@@ -355,11 +356,14 @@ function followUp(text: string, ctx: Context): ChangeProposal | null {
  */
 type ClauseModel = (text: string, prev: string) => RoleGuess;
 let clauseModel: ClauseModel | null = null;
-export const ML_T = { none: 0.6, item: 0.7, op: 0.75, attach: 0.85 }; // chosen by ml/tune-light.mjs on the spent sets
+export const ML_T = { none: 0.6, item: 0.7, op: 0.75, attach: 0.85, kind: 1.1 }; // chosen by ml/tune-light.mjs on the spent sets
 export function setClauseModel(m: ClauseModel | null, t?: Partial<typeof ML_T>) { clauseModel = m; if (t) Object.assign(ML_T, t); }
+/** the clause model's guess for each clause of the message being read (round 4: also its item kind) */
+const mlGuess = new WeakMap<Clause, RoleGuess>();
 function mlRole(r: ReturnType<typeof roleOf>, c: Clause, prev: string, hasCur: boolean): ReturnType<typeof roleOf> & { attach?: boolean } {
   if (!clauseModel) return r;
   const g = clauseModel(c.text, prev);
+  mlGuess.set(c, g);
   if (r.role === "task" && g.role === "none" && g.p >= ML_T.none) return { role: "filler" };
   if (r.role === "filler" && g.role === "item" && g.p >= ML_T.item) return { role: "task" };
   if (r.role === "task" && g.role === "attach" && g.p >= ML_T.attach && hasCur) return { ...r, attach: true };

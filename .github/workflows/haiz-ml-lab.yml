@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v4
       - id: p
         run: |
-          echo "models=$(jq -c '.models' native/intel-lab/ml/ci.json)" >> "$GITHUB_OUTPUT"
+          if [ "$(jq -r '.runEncoders // true' native/intel-lab/ml/ci.json)" = "true" ]; then echo "models=$(jq -c '.models' native/intel-lab/ml/ci.json)" >> "$GITHUB_OUTPUT"; else echo "models=[]" >> "$GITHUB_OUTPUT"; fi
           if [ "$(jq -r .final native/intel-lab/ml/ci.json)" = "true" ]; then echo "split=blind3" >> "$GITHUB_OUTPUT"; else echo "split=all" >> "$GITHUB_OUTPUT"; fi
 
   rules:
@@ -47,6 +47,7 @@ jobs:
 
   encoder:
     needs: plan
+    if: ${{ needs.plan.outputs.models != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:

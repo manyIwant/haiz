@@ -1,6 +1,8 @@
 {
   "note": "Round 3 encoder lab. split=all evaluates on the spent sets only. Set final=true exactly once, after the systems are frozen, to run blind set 3.",
   "final": false,
+  "runEncoders": false,
+  "runEncodersNote": "round 4: the round-3 encoders (incl. the unlicensed uer weights) are no longer retrained on every push; see ml/student.json",
   "models": [
     {
       "repo": "hfl/rbt3",

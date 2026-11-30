@@ -79,7 +79,7 @@ for (const g of groups) {
     else {
       const file = arg("enc-replay"); if (!file) continue;
       const P = JSON.parse((await import("node:fs")).readFileSync(file, "utf8")); let miss = 0;
-      model = (t, p) => { const v = P[`${p}\u0001${t}`]; if (!v) { miss++; return { role: "item", p: 0, probs: [] }; } return { role: v[0], p: v[1], probs: v[2] }; };
+      model = (t, p) => { const v = P[`${p}\u0001${t}`]; if (!v) { miss++; return { role: "item", p: 0, probs: [] }; } return { role: v[0], p: v[1], probs: v[2], kind: v[3], kp: v[4] }; };
       label = `G · Core v2.1 + ${arg("enc-name", "encoder")}`;
       process.on("exit", () => miss && console.log(`[replay] ${miss} clauses had no prediction`));
     }

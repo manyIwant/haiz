@@ -37,23 +37,24 @@ const GREET = ["各位同学：", "同学们好，", "@所有人", "【通知】
 const D = () => pick(DAYS), T = () => pick(CLOCK), P = () => pick(PLACES), W = () => pick(WHO), G = () => pick(GROUPS);
 
 /** one clause per role, in many shapes */
+/** [kind, template]: kinds follow the gold conventions of the labelled sets (集合 event, 返校 notice, 背/预习 homework) */
 const ITEM = [
-  () => { const s = pick(SUBJ); return `${D()}交${s}${pick(HW[s])}`; },
-  () => { const s = pick(SUBJ); return `${s}：${pick(HW[s])}`; },
-  () => { const s = pick(SUBJ); return `${D()}${maybe(0.5) ? T() : ""}${s}${pick(EXAMS)}`; },
-  () => `${D()}${T()}在${P()}${pick(["开", "举行", "进行", "参加"])}${pick(EVENTS)}`,
-  () => `${D()}之前${pick(["交", "填好", "提交", "上交"])}${pick(DEADLINES)}`,
-  () => `${D()}记得带${pick(BRING)}`,
-  () => `${G()}${D()}${T()}到${P()}集合`,
-  () => `请${pick(["大家", "各位同学", "同学们"])}${D()}前完成${pick(DEADLINES)}`,
-  () => { const s = pick(SUBJ); return `${s}${pick(HW[s])}${D()}检查`; },
-  () => `${G()}${D()}${T()}${pick(["训练", "排练", "集训", "开会"])}`,
-  () => `${D()}${T()}${pick(["返校", "到校", "到班"])}`,
-  () => `${D()}起${pick(["执行冬季作息", "晚自习延长半小时", "午休改为一小时", "早读提前十分钟"])}`,
-  () => `${D()}${pick(["全天", "上午", "下午"])}${pick(["期中考试", "模拟考", "联考", "体检", "消防演练", "运动会"])}`,
-  () => { const s = pick(SUBJ); return `把${s}${pick(HW[s])}交给${W()}`; },
-  () => `${D()}${T()}${pick(["观看", "收看"])}${pick(["安全教育直播", "开学典礼回放", "防溺水视频"])}`,
-  () => `今晚${pick(["背", "复习", "预习", "完成"])}${pick(["第三单元", "课文第二段", "单词表", "第五章"])}`,
+  () => { const s = pick(SUBJ); return ["homework", `${D()}交${s}${pick(HW[s])}`]; },
+  () => { const s = pick(SUBJ); return ["homework", `${s}：${pick(HW[s])}`]; },
+  () => { const s = pick(SUBJ); return ["exam", `${D()}${maybe(0.5) ? T() : ""}${s}${pick(EXAMS)}`]; },
+  () => ["event", `${D()}${T()}在${P()}${pick(["开", "举行", "进行", "参加"])}${pick(EVENTS)}`],
+  () => ["deadline", `${D()}之前${pick(["交", "填好", "提交", "上交"])}${pick(DEADLINES)}`],
+  () => ["bring", `${D()}记得带${pick(BRING)}`],
+  () => ["event", `${G()}${D()}${T()}到${P()}集合`],
+  () => ["deadline", `请${pick(["大家", "各位同学", "同学们"])}${D()}前完成${pick(DEADLINES)}`],
+  () => { const s = pick(SUBJ); return ["homework", `${s}${pick(HW[s])}${D()}检查`]; },
+  () => ["event", `${G()}${D()}${T()}${pick(["训练", "排练", "集训", "开会"])}`],
+  () => ["notice", `${D()}${T()}${pick(["返校", "到校", "到班"])}`],
+  () => ["notice", `${D()}起${pick(["执行冬季作息", "晚自习延长半小时", "午休改为一小时", "早读提前十分钟"])}`],
+  () => { const e = pick(["期中考试", "模拟考", "联考", "体检", "消防演练", "运动会"]); return [/考/.test(e) ? "exam" : "event", `${D()}${pick(["全天", "上午", "下午"])}${e}`]; },
+  () => { const s = pick(SUBJ); return ["homework", `把${s}${pick(HW[s])}交给${W()}`]; },
+  () => ["event", `${D()}${T()}${pick(["观看", "收看"])}${pick(["安全教育直播", "开学典礼回放", "防溺水视频"])}`],
+  () => ["homework", `今晚${pick(["背", "复习", "预习", "完成"])}${pick(["第三单元", "课文第二段", "单词表", "第五章"])}`],
 ];
 const ATTACH = [
   () => `交给${W()}`, () => `交到${P()}`, () => `地点在${P()}`, () => `在${P()}`,
@@ -74,26 +75,26 @@ const THINGS = () => { const s = pick(SUBJ); return pick([`${s}${pick(EXAMS)}`, 
 
 function message() {
   const r = rnd(), cl = [];
-  const add = (text, role) => cl.push({ text, role });
+  const add = (text, role, kind) => cl.push(kind ? { text, role, kind } : { text, role });
   if (r < 0.14) { add(pick(CHAT), "none"); if (maybe(0.2)) add(pick(CHAT), "none"); }
   else if (r < 0.26) { add(pick(NONE_INFO), "none"); if (maybe(0.3)) add(pick(["好好休息", "大家放松", "定了再说", "等通知"]), "none"); }
-  else if (r < 0.40) { const op = pick(["reschedule", "reschedule", "cancel", "cancel", "retract", "amend", "amend", "exempt"]); add(pick(CHANGE[op])(THINGS()), op); if (op === "cancel" && maybe(0.4)) add(`改成${pick(ITEM)()}`, "item"); else if (maybe(0.25)) add(pick(ITEM)(), "item"); }
+  else if (r < 0.40) { const op = pick(["reschedule", "reschedule", "cancel", "cancel", "retract", "amend", "amend", "exempt"]); add(pick(CHANGE[op])(THINGS()), op); if (op === "cancel" && maybe(0.4)) { const [k, t] = pick(ITEM)(); add(`改成${t}`, "item", k); } else if (maybe(0.25)) { const [k, t] = pick(ITEM)(); add(t, "item", k); } }
   else {
     if (maybe(0.15)) add(pick(GREET).replace(/[：:，,]$/, ""), "none");
     const n = 1 + (maybe(0.45) ? 1 : 0) + (maybe(0.2) ? 1 : 0);
-    for (let i = 0; i < n; i++) { add(pick(ITEM)(), "item"); if (maybe(0.45)) add(pick(ATTACH)(), "attach"); }
+    for (let i = 0; i < n; i++) { const [k, t] = pick(ITEM)(); add(t, "item", k); if (maybe(0.45)) add(pick(ATTACH)(), "attach"); }
     if (maybe(0.12)) add(pick(NONE_INFO), "none");
   }
   return cl;
 }
 
-export function generatedTrain(n = 2400) {
-  seed = 20261129;
+export function generatedTrain(n = 2400, s0 = 20261129) {
+  seed = s0;
   const out = [];
   for (let i = 0; i < n; i++) {
     const cl = message();
     const sep = pick(["，", "，", "；", "。", "\n"]);
-    out.push({ id: `t${i}`, source: "generated", text: cl.map((c) => c.text).join(sep), clauses: cl });
+    out.push({ id: `${s0 === 20261129 ? "t" : "u" + s0 + "-"}${i}`, source: "generated", text: cl.map((c) => c.text).join(sep), clauses: cl });
   }
   return out;
 }
@@ -109,12 +110,13 @@ export function alignedFrom(samples, clauses) {
   return samples.map((s) => {
     const cs = clauses(s.text).map((c) => c.text);
     const items = s.gold.irrelevant ? [] : (s.gold.items ?? []).map((g) => g[1]);
+    const kinds = s.gold.irrelevant ? [] : (s.gold.items ?? []).map((g) => g[0]);
     const ops = s.gold.irrelevant ? [] : (s.gold.changes ?? []).map((g) => g[0]);
     let seen = false, opi = 0;
     const out = cs.map((t) => {
       if (s.gold.irrelevant) return { text: t, role: "none" };
       const k = items.findIndex((key) => key && t.includes(key));
-      if (k >= 0) { items[k] = null; seen = true; return { text: t, role: "item" }; }
+      if (k >= 0) { items[k] = null; seen = true; return { text: t, role: "item", kind: kinds[k] }; }
       if (opi < ops.length && CUE.test(t)) return { text: t, role: ops[opi++] };
       return { text: t, role: seen ? "attach" : (ops.length && opi < ops.length ? ops[opi++] : "none") };
     });

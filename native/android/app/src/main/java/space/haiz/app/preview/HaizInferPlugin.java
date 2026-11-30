@@ -34,7 +34,8 @@ import org.json.JSONObject;
  *
  * Runs on one background thread at background priority with at most two intra-op threads, so the
  * WebView's RenderThread and the 90 Hz compositor keep their big cores. Sessions load only from
- * files inside the app's own packs directory (verified by HaizAssets) and are released after a
+ * files inside the app's own packs directory (verified by HaizAssets), or from a model shipped inside
+ * the APK under public/models/ ("asset:models/…", read-only, round 4), and are released after a
  * minute without use or when the system reports memory pressure. Nothing leaves the phone.
  *
  * Tensors cross the bridge as base64. `reduce: "argmax-last"` returns only the arg-max and max of
@@ -74,15 +75,32 @@ public class HaizInferPlugin extends Plugin {
         if (s != null) try { s.close(); } catch (Exception ignored) { }
     }
 
+    private byte[] readAsset(String name) throws java.io.IOException {
+        try (java.io.InputStream in = getContext().getAssets().open(name); java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream(1 << 20)) {
+            byte[] buf = new byte[1 << 16];
+            for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
+            return out.toByteArray();
+        }
+    }
+
     @PluginMethod
     public void load(PluginCall call) {
         String key = call.getString("key"), path = call.getString("path");
         int th = Math.max(1, Math.min(2, call.getInt("threads", 2)));
         worker.execute(() -> {
             try {
-                File f = new File(path).getCanonicalFile();
-                if (!f.getPath().startsWith(packsDir().getCanonicalPath() + File.separator)) throw new SecurityException("only files inside the packs directory can be loaded");
-                if (!f.isFile()) throw new IllegalStateException("model file missing");
+                byte[] bundled = null;
+                File f = null;
+                if (path != null && path.startsWith("asset:")) {
+                    // a model shipped in the APK: only under public/models/, no parent references
+                    String rel = path.substring(6);
+                    if (!rel.startsWith("models/") || rel.contains("..") || rel.contains("//")) throw new SecurityException("only bundled models under models/ can be loaded");
+                    if (!sessions.containsKey(key)) bundled = readAsset("public/" + rel);
+                } else {
+                    f = new File(path).getCanonicalFile();
+                    if (!f.getPath().startsWith(packsDir().getCanonicalPath() + File.separator)) throw new SecurityException("only files inside the packs directory can be loaded");
+                    if (!f.isFile()) throw new IllegalStateException("model file missing");
+                }
                 sweep();
                 double before = pssMB();
                 long t0 = System.nanoTime();
@@ -93,7 +111,7 @@ public class HaizInferPlugin extends Plugin {
                     o.setIntraOpNumThreads(th);
                     o.setInterOpNumThreads(1);
                     o.setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT);
-                    s = env.createSession(f.getPath(), o);
+                    s = bundled != null ? env.createSession(bundled, o) : env.createSession(f.getPath(), o);
                     sessions.put(key, s);
                     threads = th;
                 }
