@@ -1,0 +1,16 @@
+{
+ "file": "samples/blind4a.mjs",
+ "sha256": "f8fea5bbfbc2319a58f3bd920579aab2e3e27349a7e2b6ab950fb43856534090",
+ "rerun4b": {
+  "file": "samples/blind4b-r2.mjs",
+  "sha256": "43868da05ad2bad0a416ec2157307618f6187ec2202c0fa3fce7f054f353abf2"
+ },
+ "cases": 32,
+ "messages": 47,
+ "sealedAt": "2026-11-30T23:02:58.617Z",
+ "frozen": {
+  "core": "web/src unchanged since 23ee29c (exp.3)",
+  "model": "de567bf632fc8c6f44adfcdc044e57ed1902555e5592694f459facc73750edf6"
+ },
+ "label": "challenge set: external author who had seen earlier failures"
+}
