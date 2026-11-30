@@ -11,6 +11,9 @@ export async function withinBudget(task, ms, label, parent) {
   });
   try {
     return await Promise.race([Promise.resolve().then(() => task(controller.signal)), stopped]);
+  } catch (error) {
+    controller.abort(error);
+    throw error;
   } finally {
     clearTimeout(timer);
     parent?.removeEventListener('abort', abort);
