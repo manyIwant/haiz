@@ -25,6 +25,8 @@ export function addTeachingGallery(model) {
         if(n===6)continue;
         if(n>0){
           box(plaster,(a+b)/2,y+.45,edge,width,.90,.22);
+          // Raised pale coping catches sunlight above the recessed grey parapet.
+          box(coping,(a+b)/2,y+.925,edge,width,.055,.29);
           box(metal,(a+b)/2,y+1.09,edge,width,.045,.045);
         }
         for(let i=0;i<=bays;i++){
@@ -32,7 +34,17 @@ export function addTeachingGallery(model) {
           box(n<2?stone:coping,x,y+h/2,edge,n<2?.49:.32,h,n<2?.55:.38);
           if(i<bays&&n>0)box(metal,x+width/bays/2,y+1.0,edge,.035,.18,.035);
         }
-        if(n===1)box(stone,(a+b)/2,floor(2)-.18,edge,width,.42,.62);
+        if(n===1){
+          // The 2013 courtyard photograph shows a projecting dark cornice
+          // and a narrower shadow line at the heads of the stone piers.
+          const beamTop=floor(2);
+          box(stone,(a+b)/2,beamTop-.31,edge,width,.59,.64);
+          box(0x515454,(a+b)/2,beamTop-.035,edge,width,.11,.84);
+          for(let i=0;i<=bays;i++){
+            const x=a+.17+i*(width-.34)/bays;
+            box(stone,x,beamTop-.67,edge,.64,.17,.67);
+          }
+        }
       }
     }
   }
