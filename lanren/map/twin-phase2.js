@@ -1,6 +1,7 @@
 // Replace old campus meshes with a single rigidly registered atelier edition.
 import * as THREE from 'three';
 import { atelierEnabled,loadAtelierPart,placeAtelierPart,trimForecourt,terrainSampler } from './atelier.js';
+import {addTeachingGallery,loadFuchengDetails} from './fucheng.js';
 const BUILDINGS=[
  {part:'yihao',id:'yihao'},{part:'erhao',id:'erhao',aliases:['corr_w12','corr_e12']},
  {part:'science',id:'kexue'},{part:'south_classrooms',id:'sanhao',aliases:['sihao','corr_34']},
@@ -16,7 +17,7 @@ function install(entry,model,frame,aliases){
   root.updateWorldMatrix(true,true);
   return {part:model.userData.haizAtelierPart,source:model.userData.haizAtelierPart==='gate'?'phase2':'atelier'};
 }
-export async function upgradeCampusLandmarks(entries,geo,scene,hulls){
+export async function upgradeCampusLandmarks(entries,geo,scene,hulls,decks){
   const extra=new THREE.Group();extra.name='ATELIER_precinct';scene.add(extra);
   const status={edition:'atelier',applied:[],skipped:[],suppressed:[]};
   if(!atelierEnabled()){status.skipped.push('disabled');return {status,extra,terrainAt:()=>geo.frame.ground+.02};}
@@ -25,6 +26,7 @@ export async function upgradeCampusLandmarks(entries,geo,scene,hulls){
   const work=async job=>{
     try{
       const model=await loadAtelierPart(job.part);
+      if(job.part==='yihao')addTeachingGallery(model);
       if(job.id){
         status.applied.push(install(byId.get(job.id),model,geo.frame,job.aliases||[]));
         for(const id of job.aliases||[]){const e=byId.get(id);if(!e)continue;e.root.clear();e.root.userData.haizTwinSuppressed=true;e.root.visible=false;status.suppressed.push(id);}
@@ -38,6 +40,7 @@ export async function upgradeCampusLandmarks(entries,geo,scene,hulls){
   };
   let next=0;const n=matchMedia('(pointer: coarse) and (max-width: 760px)').matches?2:3;
   await Promise.all(Array.from({length:n},async()=>{while(next<jobs.length)await work(jobs[next++]);}));
+  await loadFuchengDetails(entries,geo,extra,hulls,decks);
   status.applied.sort((a,b)=>a.part.localeCompare(b.part));status.skipped.sort();
   const forecourt=extra.children.find(o=>o.userData.haizAtelierPart==='forecourt');
   return {status,extra,terrainAt:forecourt?terrainSampler(forecourt,geo.frame.ground):()=>geo.frame.ground+.02};

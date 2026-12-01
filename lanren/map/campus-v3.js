@@ -74,7 +74,7 @@ export async function loadCampusV3(geo, buildings) {
   // The same upgrade path is used by chapter 04/05/06 and both 入画 worlds.
   // Keep the V3 fallback and all its existing camera/collision/deck anchors.
   const { upgradeCampusLandmarks } = await import('./twin-phase2.js');
-  const atlas = await upgradeCampusLandmarks(entries, geo, scene, hulls);
+  const atlas = await upgradeCampusLandmarks(entries, geo, scene, hulls, decks);
   const twin = atlas.status;
   if (twin.applied.length) {
     for (const e of entries) {
