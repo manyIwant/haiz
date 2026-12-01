@@ -15,7 +15,11 @@
     "three/addons/": "./lanren/vendor/three/addons/"
   } }
   </script>
-  <script type="module" src="lanren/painted-lab/main.js?v=1"></script>
+  <script type="module">
+  import { prepareAssetMirror } from './assets/js/asset-source.js?v=1';
+  await prepareAssetMirror();
+  await import('./lanren/painted-lab/main.js?v=1');
+</script>
 </head>
 <body data-stage="loading" data-mode="split">
   <canvas id="pl-canvas" tabindex="0" aria-label="三维场景：绘画校园。拖动环顾，滚轮或双指缩放，右键或 Shift 拖动平移"></canvas>

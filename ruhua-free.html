@@ -19,7 +19,11 @@
     "./lanren/ruhua-stroll/grass.js": "./lanren/ruhua-stroll/grass.js?v=ground-20261124-r2"
   } }
   </script>
-  <script type="module" src="lanren/free/main.js?v=1"></script>
+  <script type="module">
+  import { prepareAssetMirror } from './assets/js/asset-source.js?v=1';
+  await prepareAssetMirror();
+  await import('./lanren/free/main.js?v=1');
+</script>
   <link rel="stylesheet" href="assets/css/thread.css?v=1">
   <script defer src="assets/js/thread.js?v=1"></script>
 </head>

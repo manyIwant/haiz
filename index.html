@@ -22,7 +22,11 @@
   "three/addons/": "./lanren/vendor/three/addons/"
 } }
 </script>
-<script type="module" src="lanren/js/home.js?v=3"></script>
+<script type="module">
+  import { prepareAssetMirror } from './assets/js/asset-source.js?v=1';
+  await prepareAssetMirror();
+  await import('./lanren/js/home.js?v=3');
+</script>
 </head>
 <body class="home">
 <div class="stage" aria-hidden="true">
