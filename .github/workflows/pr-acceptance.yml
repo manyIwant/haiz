@@ -64,6 +64,9 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Install ${{ matrix.engine }}
         run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Verify the public asset mirror worker
+        if: matrix.engine == 'chromium'
+        run: node tests/workbuddy-assets-browser.cjs
       - name: Browser acceptance suites
         # The chromium leg also proves the checker still catches broken pages and runs the 年轮
         # phone/no-WebGL checks; the webkit leg is the iOS rendering engine on Linux (not a real iPhone).

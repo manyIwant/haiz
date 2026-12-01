@@ -17,7 +17,11 @@
     "./lanren/ruhua-stroll/grass.js": "./lanren/ruhua-stroll/grass.js?v=ground-20261124-r2"
   } }
   </script>
-  <script type="module" src="lanren/ruhua/main.js?v=1"></script>
+  <script type="module">
+  import { prepareAssetMirror } from './assets/js/asset-source.js?v=2';
+  await prepareAssetMirror();
+  await import('./lanren/ruhua/main.js?v=1');
+</script>
 </head>
 <body data-stage="loading">
   <canvas id="rh-canvas" aria-label="三维场景：第六幕回望榄仁树，可在画布上作画，之后用 WASD 或左手摇杆在绘画校园里漫步"></canvas>
