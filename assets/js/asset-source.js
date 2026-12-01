@@ -1,6 +1,11 @@
 // Asset-only service worker; keep the site working if registration fails.
 export async function prepareAssetMirror() {
-  if (!('serviceWorker' in navigator) || !window.isSecureContext || new URL(location.href).searchParams.get('assets')==='origin') return false;
+  const page = new URL(location.href);
+  const mode = page.searchParams.get('assets');
+  // Local regression runs must be deterministic and not depend on an external mirror.
+  // Dedicated browser acceptance explicitly opts in with ?assets=mirror.
+  if (!('serviceWorker' in navigator) || !window.isSecureContext || mode==='origin' ||
+      (mode!=='mirror' && ['localhost','127.0.0.1','[::1]'].includes(page.hostname))) return false;
   const sw=navigator.serviceWorker;
   const url=new URL('../../haiz-asset-sw.js',import.meta.url);
   const scope=new URL('./',url);
