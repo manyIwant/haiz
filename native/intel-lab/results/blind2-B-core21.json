@@ -1,0 +1,747 @@
+{
+ "at": "2026-11-29T07:07:16.580Z",
+ "environment": {
+  "kind": "desktop-node",
+  "node": "v22.23.5",
+  "platform": "linux",
+  "arch": "x64",
+  "cpus": 4
+ },
+ "samples": {
+  "total": 60,
+  "dev": 0,
+  "test": 0,
+  "blind": 60
+ },
+ "groups": [
+  {
+   "group": "B · Core v2 规则 + 关系引擎",
+   "dev": {
+    "samples": 0,
+    "itemPrecision": null,
+    "itemRecall": null,
+    "kindAccuracy": null,
+    "multiSplitAccuracy": null,
+    "multiN": 0,
+    "timeAccuracy": null,
+    "timeN": 0,
+    "fabricatedTimeRate": null,
+    "nullTimeN": 0,
+    "placeAccuracy": null,
+    "fabricatedPlaceRate": null,
+    "recipientAccuracy": null,
+    "fabricatedRecipientRate": null,
+    "audienceAccuracy": null,
+    "fabricatedAudienceRate": null,
+    "fabricationRate": null,
+    "irrelevantF1": 0,
+    "falseDrop": 0,
+    "changeOpAccuracy": null,
+    "changeLinkAccuracy": null,
+    "changeTimeAccuracy": null,
+    "changeN": 0,
+    "duplicateLinkAccuracy": null
+   },
+   "test": {
+    "samples": 0,
+    "itemPrecision": null,
+    "itemRecall": null,
+    "kindAccuracy": null,
+    "multiSplitAccuracy": null,
+    "multiN": 0,
+    "timeAccuracy": null,
+    "timeN": 0,
+    "fabricatedTimeRate": null,
+    "nullTimeN": 0,
+    "placeAccuracy": null,
+    "fabricatedPlaceRate": null,
+    "recipientAccuracy": null,
+    "fabricatedRecipientRate": null,
+    "audienceAccuracy": null,
+    "fabricatedAudienceRate": null,
+    "fabricationRate": null,
+    "irrelevantF1": 0,
+    "falseDrop": 0,
+    "changeOpAccuracy": null,
+    "changeLinkAccuracy": null,
+    "changeTimeAccuracy": null,
+    "changeN": 0,
+    "duplicateLinkAccuracy": null
+   },
+   "blind": {
+    "samples": 60,
+    "itemPrecision": 78.4,
+    "itemRecall": 83.3,
+    "kindAccuracy": 70,
+    "multiSplitAccuracy": 44.4,
+    "multiN": 9,
+    "timeAccuracy": 80,
+    "timeN": 35,
+    "fabricatedTimeRate": 80,
+    "nullTimeN": 5,
+    "placeAccuracy": 100,
+    "fabricatedPlaceRate": 2.9,
+    "recipientAccuracy": 0,
+    "fabricatedRecipientRate": 0,
+    "audienceAccuracy": 28.6,
+    "fabricatedAudienceRate": 0,
+    "fabricationRate": 6.5,
+    "irrelevantF1": 82.8,
+    "falseDrop": 3,
+    "changeOpAccuracy": 62.5,
+    "changeLinkAccuracy": 100,
+    "changeTimeAccuracy": 66.7,
+    "changeN": 16,
+    "duplicateLinkAccuracy": null
+   },
+   "latencyMs": {
+    "p50": 0.2,
+    "p95": 1.6,
+    "max": 5.5
+   },
+   "failures": 0,
+   "structuredOutput": null,
+   "rssPeakMB": 92,
+   "rssDeltaMB": 4,
+   "detail": [
+    {
+     "id": "c001",
+     "split": "blind",
+     "ms": 5.5,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c002",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c003",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c004",
+     "split": "blind",
+     "ms": 0.4,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c005",
+     "split": "blind",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c006",
+     "split": "blind",
+     "ms": 0.4,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c007",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c008",
+     "split": "blind",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c009",
+     "split": "blind",
+     "ms": 3.4,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "不补课"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c010",
+     "split": "blind",
+     "ms": 1.6,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "这次周测不用带计算器"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c011",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c012",
+     "split": "blind",
+     "ms": 0.5,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c013",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c014",
+     "split": "blind",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c015",
+     "split": "blind",
+     "ms": 0.5,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c016",
+     "split": "blind",
+     "ms": 0.4,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c017",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c018",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c019",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c020",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [
+      "返校"
+     ],
+     "extras": [],
+     "tp": 0,
+     "gold": 1
+    },
+    {
+     "id": "c021",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c022",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [
+      "集训"
+     ],
+     "extras": [],
+     "tp": 0,
+     "gold": 1
+    },
+    {
+     "id": "c023",
+     "split": "blind",
+     "ms": 0.6,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "c024",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [
+      "饭卡",
+      "2B铅笔"
+     ],
+     "extras": [],
+     "tp": 1,
+     "gold": 3
+    },
+    {
+     "id": "c025",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "c026",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "c027",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [
+      "默写单词"
+     ],
+     "extras": [],
+     "tp": 1,
+     "gold": 2
+    },
+    {
+     "id": "c028",
+     "split": "blind",
+     "ms": 0.6,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "周日晚自习交给课代表"
+     ],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "c029",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [
+      "地形简图"
+     ],
+     "extras": [],
+     "tp": 1,
+     "gold": 2
+    },
+    {
+     "id": "c030",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "c031",
+     "split": "blind",
+     "ms": 1.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c032",
+     "split": "blind",
+     "ms": 1.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c033",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c034",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c035",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c036",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "化学小测推迟一周"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c037",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c038",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c039",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c040",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c041",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c042",
+     "split": "blind",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c043",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "交的时候按学号排好"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c044",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "写上班级和姓名"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c045",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "测验范围是第三"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c046",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c047",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c048",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c049",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c050",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c051",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c052",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "上课前交"
+     ],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c053",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c054",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c055",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [
+      "看电影"
+     ],
+     "extras": [],
+     "tp": 0,
+     "gold": 1
+    },
+    {
+     "id": "c056",
+     "split": "blind",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [
+      "视力检查"
+     ],
+     "extras": [],
+     "tp": 1,
+     "gold": 2
+    },
+    {
+     "id": "c057",
+     "split": "blind",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "c058",
+     "split": "blind",
+     "ms": 0.5,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "通知：后"
+     ],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c059",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "没写完的补交"
+     ],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "c060",
+     "split": "blind",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "不得携带手机"
+     ],
+     "tp": 1,
+     "gold": 1
+    }
+   ]
+  }
+ ]
+}

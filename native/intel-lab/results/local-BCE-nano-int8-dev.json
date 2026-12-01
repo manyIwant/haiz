@@ -1,0 +1,5177 @@
+{
+ "at": "2026-11-29T04:09:16.278Z",
+ "environment": {
+  "kind": "desktop-node",
+  "node": "v22.23.5",
+  "platform": "linux",
+  "arch": "x64",
+  "cpus": 4
+ },
+ "samples": {
+  "total": 165,
+  "dev": 165,
+  "test": 0
+ },
+ "groups": [
+  {
+   "group": "B · Core v2 规则 + 关系引擎",
+   "dev": {
+    "samples": 165,
+    "itemPrecision": 99.3,
+    "itemRecall": 99.3,
+    "kindAccuracy": 92.7,
+    "multiSplitAccuracy": 95,
+    "multiN": 20,
+    "timeAccuracy": 100,
+    "timeN": 115,
+    "fabricatedTimeRate": 0,
+    "nullTimeN": 35,
+    "placeAccuracy": 96.7,
+    "fabricatedPlaceRate": 0.8,
+    "recipientAccuracy": 96.9,
+    "fabricatedRecipientRate": 0,
+    "audienceAccuracy": 75,
+    "fabricatedAudienceRate": 0,
+    "fabricationRate": 0.4,
+    "irrelevantF1": 100,
+    "falseDrop": 0,
+    "changeOpAccuracy": 100,
+    "changeLinkAccuracy": 100,
+    "changeTimeAccuracy": 100,
+    "changeN": 27,
+    "duplicateLinkAccuracy": 100
+   },
+   "test": {
+    "samples": 0,
+    "itemPrecision": null,
+    "itemRecall": null,
+    "kindAccuracy": null,
+    "multiSplitAccuracy": null,
+    "multiN": 0,
+    "timeAccuracy": null,
+    "timeN": 0,
+    "fabricatedTimeRate": null,
+    "nullTimeN": 0,
+    "placeAccuracy": null,
+    "fabricatedPlaceRate": null,
+    "recipientAccuracy": null,
+    "fabricatedRecipientRate": null,
+    "audienceAccuracy": null,
+    "fabricatedAudienceRate": null,
+    "fabricationRate": null,
+    "irrelevantF1": 0,
+    "falseDrop": 0,
+    "changeOpAccuracy": null,
+    "changeLinkAccuracy": null,
+    "changeTimeAccuracy": null,
+    "changeN": 0,
+    "duplicateLinkAccuracy": null
+   },
+   "latencyMs": {
+    "p50": 0.1,
+    "p95": 0.9,
+    "max": 16.1
+   },
+   "failures": 0,
+   "structuredOutput": null,
+   "rssPeakMB": 148,
+   "rssDeltaMB": 3,
+   "detail": [
+    {
+     "id": "h001",
+     "split": "dev",
+     "ms": 16.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "h003",
+     "split": "dev",
+     "ms": 0.9,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h005",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h007",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h009",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h011",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h013",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h015",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h017",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h019",
+     "split": "dev",
+     "ms": 1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h021",
+     "split": "dev",
+     "ms": 0.5,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h023",
+     "split": "dev",
+     "ms": 1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h025",
+     "split": "dev",
+     "ms": 1.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h027",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h029",
+     "split": "dev",
+     "ms": 0.6,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h031",
+     "split": "dev",
+     "ms": 1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "h033",
+     "split": "dev",
+     "ms": 1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "h035",
+     "split": "dev",
+     "ms": 1.2,
+     "tier": "core",
+     "misses": [
+      "领国旗"
+     ],
+     "extras": [],
+     "tp": 1,
+     "gold": 2
+    },
+    {
+     "id": "h037",
+     "split": "dev",
+     "ms": 0.9,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "h039",
+     "split": "dev",
+     "ms": 0.7,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h041",
+     "split": "dev",
+     "ms": 0.4,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "h043",
+     "split": "dev",
+     "ms": 0.5,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h045",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h047",
+     "split": "dev",
+     "ms": 0.4,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h049",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h051",
+     "split": "dev",
+     "ms": 0.4,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h053",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h055",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h057",
+     "split": "dev",
+     "ms": 0.5,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h059",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h061",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h063",
+     "split": "dev",
+     "ms": 0.4,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h065",
+     "split": "dev",
+     "ms": 3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h067",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h069",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h071",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h073",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h075",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h077",
+     "split": "dev",
+     "ms": 0.8,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h079",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h081",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h083",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h085",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h087",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h089",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h091",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h093",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h095",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h097",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "考场安排见附件"
+     ],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h099",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h101",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h103",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h105",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h107",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h109",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g01-01",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-02",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-03",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-04",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-05",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-06",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-07",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-08",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-09",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-10",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-11",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-12",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-13",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-14",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-01",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-02",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-03",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-04",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-05",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-06",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-07",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-08",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-09",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-10",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-11",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-12",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-13",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-14",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-01",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-02",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-03",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-04",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-05",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-06",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-07",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-08",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-09",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-10",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-11",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-12",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-13",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-14",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-01",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-02",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-03",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-04",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-05",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-06",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-07",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-08",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-09",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-10",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-11",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-12",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-13",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-14",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g09-01",
+     "split": "dev",
+     "ms": 0.4,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g09-02",
+     "split": "dev",
+     "ms": 0.9,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g09-03",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g09-04",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g09-05",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g09-06",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "g09-07",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "g09-08",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "g09-09",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "g09-10",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g09-11",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "g09-12",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "g09-13",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g09-14",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g11-01",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-02",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-03",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-04",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-05",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-06",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-07",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-08",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-09",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-10",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-11",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-12",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-13",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-14",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-01",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-02",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-03",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-04",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-05",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-06",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-07",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-08",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-09",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-10",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-11",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-12",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g15-01",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-02",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-03",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-04",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-05",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-06",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-07",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-08",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-09",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-10",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-11",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-12",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-13",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-14",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    }
+   ]
+  },
+  {
+   "group": "C · Core + Lite 抽取（每条都跑）",
+   "dev": {
+    "samples": 165,
+    "itemPrecision": 99.3,
+    "itemRecall": 99.3,
+    "kindAccuracy": 92.7,
+    "multiSplitAccuracy": 95,
+    "multiN": 20,
+    "timeAccuracy": 100,
+    "timeN": 115,
+    "fabricatedTimeRate": 0,
+    "nullTimeN": 35,
+    "placeAccuracy": 96.7,
+    "fabricatedPlaceRate": 0.8,
+    "recipientAccuracy": 96.9,
+    "fabricatedRecipientRate": 0,
+    "audienceAccuracy": 75,
+    "fabricatedAudienceRate": 0,
+    "fabricationRate": 0.4,
+    "irrelevantF1": 100,
+    "falseDrop": 0,
+    "changeOpAccuracy": 100,
+    "changeLinkAccuracy": 100,
+    "changeTimeAccuracy": 100,
+    "changeN": 27,
+    "duplicateLinkAccuracy": 100
+   },
+   "test": {
+    "samples": 0,
+    "itemPrecision": null,
+    "itemRecall": null,
+    "kindAccuracy": null,
+    "multiSplitAccuracy": null,
+    "multiN": 0,
+    "timeAccuracy": null,
+    "timeN": 0,
+    "fabricatedTimeRate": null,
+    "nullTimeN": 0,
+    "placeAccuracy": null,
+    "fabricatedPlaceRate": null,
+    "recipientAccuracy": null,
+    "fabricatedRecipientRate": null,
+    "audienceAccuracy": null,
+    "fabricatedAudienceRate": null,
+    "fabricationRate": null,
+    "irrelevantF1": 0,
+    "falseDrop": 0,
+    "changeOpAccuracy": null,
+    "changeLinkAccuracy": null,
+    "changeTimeAccuracy": null,
+    "changeN": 0,
+    "duplicateLinkAccuracy": null
+   },
+   "latencyMs": {
+    "p50": 8,
+    "p95": 15,
+    "max": 33.8
+   },
+   "failures": 0,
+   "structuredOutput": null,
+   "rssPeakMB": 163,
+   "rssDeltaMB": 14,
+   "detail": [
+    {
+     "id": "h001",
+     "split": "dev",
+     "ms": 33.8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "h003",
+     "split": "dev",
+     "ms": 9.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h005",
+     "split": "dev",
+     "ms": 11.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h007",
+     "split": "dev",
+     "ms": 6.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h009",
+     "split": "dev",
+     "ms": 8.7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h011",
+     "split": "dev",
+     "ms": 10,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h013",
+     "split": "dev",
+     "ms": 7.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h015",
+     "split": "dev",
+     "ms": 9.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h017",
+     "split": "dev",
+     "ms": 7.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h019",
+     "split": "dev",
+     "ms": 11.1,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h021",
+     "split": "dev",
+     "ms": 9.9,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h023",
+     "split": "dev",
+     "ms": 12.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h025",
+     "split": "dev",
+     "ms": 12.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h027",
+     "split": "dev",
+     "ms": 8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h029",
+     "split": "dev",
+     "ms": 8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h031",
+     "split": "dev",
+     "ms": 14.7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "h033",
+     "split": "dev",
+     "ms": 10.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "h035",
+     "split": "dev",
+     "ms": 11.4,
+     "tier": "lite",
+     "misses": [
+      "领国旗"
+     ],
+     "extras": [],
+     "tp": 1,
+     "gold": 2
+    },
+    {
+     "id": "h037",
+     "split": "dev",
+     "ms": 9.7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "h039",
+     "split": "dev",
+     "ms": 10.5,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h041",
+     "split": "dev",
+     "ms": 17.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "h043",
+     "split": "dev",
+     "ms": 9.9,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h045",
+     "split": "dev",
+     "ms": 7.8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h047",
+     "split": "dev",
+     "ms": 15,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h049",
+     "split": "dev",
+     "ms": 10.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h051",
+     "split": "dev",
+     "ms": 9.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h053",
+     "split": "dev",
+     "ms": 7.8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h055",
+     "split": "dev",
+     "ms": 7.8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h057",
+     "split": "dev",
+     "ms": 6.5,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h059",
+     "split": "dev",
+     "ms": 8.7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h061",
+     "split": "dev",
+     "ms": 8.1,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h063",
+     "split": "dev",
+     "ms": 9.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h065",
+     "split": "dev",
+     "ms": 10.7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h067",
+     "split": "dev",
+     "ms": 8.8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h069",
+     "split": "dev",
+     "ms": 7.7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h071",
+     "split": "dev",
+     "ms": 7.9,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h073",
+     "split": "dev",
+     "ms": 10.5,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h075",
+     "split": "dev",
+     "ms": 9.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h077",
+     "split": "dev",
+     "ms": 18.7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h079",
+     "split": "dev",
+     "ms": 16.1,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h081",
+     "split": "dev",
+     "ms": 8.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h083",
+     "split": "dev",
+     "ms": 7.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h085",
+     "split": "dev",
+     "ms": 6.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h087",
+     "split": "dev",
+     "ms": 13.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h089",
+     "split": "dev",
+     "ms": 10.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h091",
+     "split": "dev",
+     "ms": 8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h093",
+     "split": "dev",
+     "ms": 9.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h095",
+     "split": "dev",
+     "ms": 7.9,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h097",
+     "split": "dev",
+     "ms": 9.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [
+      "考场安排见附件"
+     ],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h099",
+     "split": "dev",
+     "ms": 7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h101",
+     "split": "dev",
+     "ms": 8.1,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h103",
+     "split": "dev",
+     "ms": 11.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h105",
+     "split": "dev",
+     "ms": 9.1,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h107",
+     "split": "dev",
+     "ms": 8.9,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h109",
+     "split": "dev",
+     "ms": 7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g01-01",
+     "split": "dev",
+     "ms": 8.7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-02",
+     "split": "dev",
+     "ms": 7.7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-03",
+     "split": "dev",
+     "ms": 9.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-04",
+     "split": "dev",
+     "ms": 8.8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-05",
+     "split": "dev",
+     "ms": 8.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-06",
+     "split": "dev",
+     "ms": 8.9,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-07",
+     "split": "dev",
+     "ms": 8.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-08",
+     "split": "dev",
+     "ms": 8.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-09",
+     "split": "dev",
+     "ms": 9,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-10",
+     "split": "dev",
+     "ms": 7.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-11",
+     "split": "dev",
+     "ms": 9.5,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-12",
+     "split": "dev",
+     "ms": 8.1,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-13",
+     "split": "dev",
+     "ms": 8.1,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-14",
+     "split": "dev",
+     "ms": 8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-01",
+     "split": "dev",
+     "ms": 8.9,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-02",
+     "split": "dev",
+     "ms": 8.7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-03",
+     "split": "dev",
+     "ms": 8.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-04",
+     "split": "dev",
+     "ms": 8.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-05",
+     "split": "dev",
+     "ms": 8.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-06",
+     "split": "dev",
+     "ms": 8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-07",
+     "split": "dev",
+     "ms": 11,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-08",
+     "split": "dev",
+     "ms": 8.1,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-09",
+     "split": "dev",
+     "ms": 7.8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-10",
+     "split": "dev",
+     "ms": 8.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-11",
+     "split": "dev",
+     "ms": 8.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-12",
+     "split": "dev",
+     "ms": 8.5,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-13",
+     "split": "dev",
+     "ms": 8.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-14",
+     "split": "dev",
+     "ms": 8.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-01",
+     "split": "dev",
+     "ms": 7.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-02",
+     "split": "dev",
+     "ms": 6.5,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-03",
+     "split": "dev",
+     "ms": 7.1,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-04",
+     "split": "dev",
+     "ms": 7.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-05",
+     "split": "dev",
+     "ms": 7.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-06",
+     "split": "dev",
+     "ms": 8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-07",
+     "split": "dev",
+     "ms": 6.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-08",
+     "split": "dev",
+     "ms": 8.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-09",
+     "split": "dev",
+     "ms": 7.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-10",
+     "split": "dev",
+     "ms": 7.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-11",
+     "split": "dev",
+     "ms": 7.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-12",
+     "split": "dev",
+     "ms": 7.8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-13",
+     "split": "dev",
+     "ms": 6.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-14",
+     "split": "dev",
+     "ms": 7.7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-01",
+     "split": "dev",
+     "ms": 6.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-02",
+     "split": "dev",
+     "ms": 7.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-03",
+     "split": "dev",
+     "ms": 6.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-04",
+     "split": "dev",
+     "ms": 6.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-05",
+     "split": "dev",
+     "ms": 7.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-06",
+     "split": "dev",
+     "ms": 6.5,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-07",
+     "split": "dev",
+     "ms": 7.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-08",
+     "split": "dev",
+     "ms": 8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-09",
+     "split": "dev",
+     "ms": 7.5,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-10",
+     "split": "dev",
+     "ms": 7.5,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-11",
+     "split": "dev",
+     "ms": 6.9,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-12",
+     "split": "dev",
+     "ms": 8.1,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-13",
+     "split": "dev",
+     "ms": 7.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-14",
+     "split": "dev",
+     "ms": 7.5,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g09-01",
+     "split": "dev",
+     "ms": 16.5,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g09-02",
+     "split": "dev",
+     "ms": 14.8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g09-03",
+     "split": "dev",
+     "ms": 14.5,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g09-04",
+     "split": "dev",
+     "ms": 15.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g09-05",
+     "split": "dev",
+     "ms": 16,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g09-06",
+     "split": "dev",
+     "ms": 12.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "g09-07",
+     "split": "dev",
+     "ms": 13.1,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "g09-08",
+     "split": "dev",
+     "ms": 11.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "g09-09",
+     "split": "dev",
+     "ms": 12.5,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "g09-10",
+     "split": "dev",
+     "ms": 14.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g09-11",
+     "split": "dev",
+     "ms": 11.8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "g09-12",
+     "split": "dev",
+     "ms": 12,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "g09-13",
+     "split": "dev",
+     "ms": 15.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g09-14",
+     "split": "dev",
+     "ms": 15,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g11-01",
+     "split": "dev",
+     "ms": 8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-02",
+     "split": "dev",
+     "ms": 5.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-03",
+     "split": "dev",
+     "ms": 6.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-04",
+     "split": "dev",
+     "ms": 7.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-05",
+     "split": "dev",
+     "ms": 6.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-06",
+     "split": "dev",
+     "ms": 6.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-07",
+     "split": "dev",
+     "ms": 6.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-08",
+     "split": "dev",
+     "ms": 6.8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-09",
+     "split": "dev",
+     "ms": 7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-10",
+     "split": "dev",
+     "ms": 6.5,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-11",
+     "split": "dev",
+     "ms": 7.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-12",
+     "split": "dev",
+     "ms": 6.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-13",
+     "split": "dev",
+     "ms": 6.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-14",
+     "split": "dev",
+     "ms": 7.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-01",
+     "split": "dev",
+     "ms": 5.5,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-02",
+     "split": "dev",
+     "ms": 5.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-03",
+     "split": "dev",
+     "ms": 4.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-04",
+     "split": "dev",
+     "ms": 7.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-05",
+     "split": "dev",
+     "ms": 6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-06",
+     "split": "dev",
+     "ms": 5.1,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-07",
+     "split": "dev",
+     "ms": 9,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-08",
+     "split": "dev",
+     "ms": 4.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-09",
+     "split": "dev",
+     "ms": 5.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-10",
+     "split": "dev",
+     "ms": 6.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-11",
+     "split": "dev",
+     "ms": 5.7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-12",
+     "split": "dev",
+     "ms": 4.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g15-01",
+     "split": "dev",
+     "ms": 7.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-02",
+     "split": "dev",
+     "ms": 7.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-03",
+     "split": "dev",
+     "ms": 7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-04",
+     "split": "dev",
+     "ms": 7.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-05",
+     "split": "dev",
+     "ms": 6.7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-06",
+     "split": "dev",
+     "ms": 7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-07",
+     "split": "dev",
+     "ms": 6.8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-08",
+     "split": "dev",
+     "ms": 7.6,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-09",
+     "split": "dev",
+     "ms": 6.9,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-10",
+     "split": "dev",
+     "ms": 7.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-11",
+     "split": "dev",
+     "ms": 6.8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-12",
+     "split": "dev",
+     "ms": 7.5,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-13",
+     "split": "dev",
+     "ms": 7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-14",
+     "split": "dev",
+     "ms": 7.9,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    }
+   ]
+  },
+  {
+   "group": "E · 混合分流（UIE (model.onnx, 17.1 MB)）",
+   "dev": {
+    "samples": 165,
+    "itemPrecision": 99.3,
+    "itemRecall": 99.3,
+    "kindAccuracy": 92.7,
+    "multiSplitAccuracy": 95,
+    "multiN": 20,
+    "timeAccuracy": 100,
+    "timeN": 115,
+    "fabricatedTimeRate": 0,
+    "nullTimeN": 35,
+    "placeAccuracy": 96.7,
+    "fabricatedPlaceRate": 0.8,
+    "recipientAccuracy": 96.9,
+    "fabricatedRecipientRate": 0,
+    "audienceAccuracy": 75,
+    "fabricatedAudienceRate": 0,
+    "fabricationRate": 0.4,
+    "irrelevantF1": 100,
+    "falseDrop": 0,
+    "changeOpAccuracy": 100,
+    "changeLinkAccuracy": 100,
+    "changeTimeAccuracy": 100,
+    "changeN": 27,
+    "duplicateLinkAccuracy": 100
+   },
+   "test": {
+    "samples": 0,
+    "itemPrecision": null,
+    "itemRecall": null,
+    "kindAccuracy": null,
+    "multiSplitAccuracy": null,
+    "multiN": 0,
+    "timeAccuracy": null,
+    "timeN": 0,
+    "fabricatedTimeRate": null,
+    "nullTimeN": 0,
+    "placeAccuracy": null,
+    "fabricatedPlaceRate": null,
+    "recipientAccuracy": null,
+    "fabricatedRecipientRate": null,
+    "audienceAccuracy": null,
+    "fabricatedAudienceRate": null,
+    "fabricationRate": null,
+    "irrelevantF1": 0,
+    "falseDrop": 0,
+    "changeOpAccuracy": null,
+    "changeLinkAccuracy": null,
+    "changeTimeAccuracy": null,
+    "changeN": 0,
+    "duplicateLinkAccuracy": null
+   },
+   "latencyMs": {
+    "p50": 0.1,
+    "p95": 8.2,
+    "max": 26.1
+   },
+   "failures": 0,
+   "structuredOutput": null,
+   "rssPeakMB": 176,
+   "rssDeltaMB": 14,
+   "detail": [
+    {
+     "id": "h001",
+     "split": "dev",
+     "ms": 26.1,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "h003",
+     "split": "dev",
+     "ms": 7.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h005",
+     "split": "dev",
+     "ms": 6.7,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h007",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h009",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h011",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h013",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h015",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h017",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h019",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h021",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h023",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h025",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h027",
+     "split": "dev",
+     "ms": 7.1,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h029",
+     "split": "dev",
+     "ms": 7.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h031",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "h033",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "h035",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [
+      "领国旗"
+     ],
+     "extras": [],
+     "tp": 1,
+     "gold": 2
+    },
+    {
+     "id": "h037",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "h039",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h041",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "h043",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h045",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h047",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h049",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h051",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h053",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h055",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h057",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h059",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h061",
+     "split": "dev",
+     "ms": 9.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h063",
+     "split": "dev",
+     "ms": 9,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h065",
+     "split": "dev",
+     "ms": 9.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h067",
+     "split": "dev",
+     "ms": 7.8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h069",
+     "split": "dev",
+     "ms": 6.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h071",
+     "split": "dev",
+     "ms": 6.8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h073",
+     "split": "dev",
+     "ms": 9,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h075",
+     "split": "dev",
+     "ms": 7.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h077",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h079",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h081",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h083",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h085",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h087",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h089",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h091",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h093",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h095",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h097",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [
+      "考场安排见附件"
+     ],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h099",
+     "split": "dev",
+     "ms": 7.1,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h101",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h103",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h105",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h107",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "h109",
+     "split": "dev",
+     "ms": 6.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g01-01",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-02",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-03",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-04",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-05",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-06",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-07",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-08",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-09",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-10",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-11",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-12",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-13",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g01-14",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-01",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-02",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-03",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-04",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-05",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-06",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-07",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-08",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-09",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-10",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-11",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-12",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-13",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g03-14",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-01",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-02",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-03",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-04",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-05",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-06",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-07",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-08",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-09",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-10",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-11",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-12",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-13",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g05-14",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-01",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-02",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-03",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-04",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-05",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-06",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-07",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-08",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-09",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-10",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-11",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-12",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-13",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g07-14",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g09-01",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g09-02",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g09-03",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g09-04",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g09-05",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g09-06",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "g09-07",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "g09-08",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "g09-09",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "g09-10",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g09-11",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "g09-12",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 2,
+     "gold": 2
+    },
+    {
+     "id": "g09-13",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g09-14",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 3,
+     "gold": 3
+    },
+    {
+     "id": "g11-01",
+     "split": "dev",
+     "ms": 8,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-02",
+     "split": "dev",
+     "ms": 7.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-03",
+     "split": "dev",
+     "ms": 7.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-04",
+     "split": "dev",
+     "ms": 8.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-05",
+     "split": "dev",
+     "ms": 7.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-06",
+     "split": "dev",
+     "ms": 7.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-07",
+     "split": "dev",
+     "ms": 7.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-08",
+     "split": "dev",
+     "ms": 7.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-09",
+     "split": "dev",
+     "ms": 8.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-10",
+     "split": "dev",
+     "ms": 7.3,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-11",
+     "split": "dev",
+     "ms": 8.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-12",
+     "split": "dev",
+     "ms": 7.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-13",
+     "split": "dev",
+     "ms": 7.4,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g11-14",
+     "split": "dev",
+     "ms": 8.2,
+     "tier": "lite",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-01",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-02",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-03",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-04",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-05",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-06",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-07",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-08",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-09",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-10",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-11",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g13-12",
+     "split": "dev",
+     "ms": 0,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "g15-01",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-02",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-03",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-04",
+     "split": "dev",
+     "ms": 0.3,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-05",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-06",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-07",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-08",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-09",
+     "split": "dev",
+     "ms": 0.1,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-10",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-11",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-12",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-13",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    },
+    {
+     "id": "g15-14",
+     "split": "dev",
+     "ms": 0.2,
+     "tier": "core",
+     "misses": [],
+     "extras": [],
+     "tp": 1,
+     "gold": 1
+    }
+   ]
+  }
+ ]
+}

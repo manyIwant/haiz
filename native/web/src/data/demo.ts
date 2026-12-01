@@ -151,3 +151,5 @@ export function applyIdentityData(d: IdentityData) {
   TEACHER = d.teacher ?? { ...SAMPLE.TEACHER };
   WEEK = d.week; TASKS = d.tasks; NOTES = d.notes; EVENTS = d.events; GROWTH = d.growth;
 }
+/** Native 004 · a confirmed timetable import replaces the identity's week (the caller persists it) */
+export function setWeek(w: Course[][]) { WEEK = w; }

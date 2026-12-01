@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5177",
     "fonts": "node scripts/fonts.mjs",
-    "build": "node scripts/clean.mjs && node scripts/fonts.mjs && tsc --noEmit && vite build && node scripts/postbuild.mjs",
+    "build": "node scripts/clean.mjs && node scripts/fonts.mjs && node scripts/ort.mjs && tsc --noEmit && vite build && node scripts/postbuild.mjs",
     "preview": "vite preview --port 5178",
     "verify": "node scripts/verify.mjs",
     "test": "node --import ./tests/register.mjs --test \"tests/*.test.mjs\""
@@ -25,6 +25,7 @@
     "@types/three": "^0.170.0",
     "d3-contour": "^4.0.2",
     "jsh_rime": "^2.0.2",
+    "onnxruntime-web": "^1.24.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "sql.js": "^1.13.0",

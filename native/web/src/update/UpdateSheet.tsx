@@ -5,7 +5,9 @@
 import { useEffect, useState } from "react";
 import { setState } from "../app/store";
 import { LiquidTags } from "../ui/LiquidTags";
-import { check, download, pause, install, discard, getUpdate, onUpdate, fmtBytes, type UpdState } from "./updater";
+import { check, download, pause, install, discard, getUpdate, onUpdate, fmtBytes, getChannel, setChannel, type UpdState, type Channel } from "./updater";
+import { exportBackup } from "../identity/repo";
+import { saveText } from "../platform/native";
 import { pushBack } from "../platform/native";
 import "./update.css";
 
@@ -19,6 +21,8 @@ export function UpdateSheet() {
   useEffect(() => { if (s.phase === "idle" || s.phase === "error" && !s.manifest) void check(true); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
   useEffect(() => pushBack(close), []);
 
+  const [ch, setCh] = useState<Channel>(getChannel());
+  const switchTo = (c: Channel) => { setChannel(c); setCh(c); void check(true); };
   const m = s.manifest;
   const step = STEP[s.phase] ?? 0;
   const frac = s.phase === "checking" ? 0.5 : s.phase === "downloading" || s.phase === "paused" ? (s.total ? s.received / s.total : 0) : s.phase === "verifying" ? 0.6 : s.phase === "installing" ? 0.5 : 0;
@@ -45,6 +49,18 @@ export function UpdateSheet() {
           {s.phase === "available" && m && <span>大小 {fmtBytes(m.sizeBytes)}{m.publishedAt ? ` · 发布于 ${m.publishedAt.slice(0, 10)}` : ""}</span>}
           {s.phase === "uptodate" && <span>{s.checkedAt ? `刚刚检查过 · ${new Date(s.checkedAt).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })}` : ""}</span>}
           {s.error && <span className="upd-err">{s.error}</span>}
+        </div>
+
+        <div className="upd-ch">
+          <div className="upd-ch-r">
+            <span>更新通道</span>
+            <span className="upd-ch-seg" role="radiogroup" aria-label="更新通道">
+              <button type="button" role="radio" aria-checked={ch === "stable"} className={ch === "stable" ? "is-on" : ""} onClick={() => switchTo("stable")}>稳定版</button>
+              <button type="button" role="radio" aria-checked={ch === "experimental"} className={ch === "experimental" ? "is-on" : ""} onClick={() => switchTo("experimental")}>实验版</button>
+            </span>
+          </div>
+          {ch === "experimental" && <p>实验版先给愿意试新功能的同学，可能有问题。同一个包名和签名，覆盖安装保留数据；安装前建议先 <button type="button" className="link" onClick={async () => { const b = await exportBackup(); await saveText(`haiz-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(b)); }}>备份身份与数据</button>。Android 不允许降级：退出实验通道后，要等版本号更高的稳定版发布才会再次更新。</p>}
+          {m?.channel === "experimental" && s.phase !== "uptodate" && <p className="upd-exp">这是实验版 {m.versionName}</p>}
         </div>
 
         {m && s.phase !== "uptodate" && m.notes && <div className="upd-notes">{m.notes.split(/\n+/).map((l, i) => <p key={i}>{l}</p>)}</div>}

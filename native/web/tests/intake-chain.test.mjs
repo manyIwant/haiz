@@ -32,31 +32,40 @@ test("the switch turns on before any group is chosen (the 002 deadlock)", async 
   assert.equal(getState().intake.enabled, true, "choosing a group keeps it on");
 });
 
-test("queued notices are recognised, chatter is dropped, repeats merge across groups", () => {
-  const n = inbox.importEntries([
+test("queued notices are recognised, chatter is dropped, repeats merge across groups", async () => {
+  const n = await inbox.importEntries([
     { id: "a", source: "wechat", group: "高二（3）班家校群", text: "王老师: 请大家周五18:00前在学习通提交物理实验报告", at: now - 60000 },
     { id: "b", source: "wechat", group: "高二（3）班家校群", text: "李同学: 收到", at: now - 50000 },
     { id: "c", source: "wechat", group: "高二年级群", text: "王老师: 请大家周五18:00前在学习通提交物理实验报告", at: now - 40000 },
   ], true);
   assert.equal(n, 1);
-  const items = getState().inbox;
-  assert.equal(items.length, 1);
-  assert.equal(items[0].status, "pending");
-  assert.deepEqual(items[0].also, ["高二年级群"]);
+  // Native 004: messages land in 收件 as raw messages with what HAIZ read; nothing is a task yet
+  const raws = getState().raws;
+  assert.equal(raws.length, 1);
+  assert.equal(raws[0].settled, false);
+  assert.equal(raws[0].sender, "王老师");
+  assert.deepEqual(raws[0].also.map((a) => a.group), ["高二年级群"]);
+  assert.equal(raws[0].result.items.length, 1);
+  assert.equal(raws[0].result.items[0].recipient, undefined);
   const d = inbox.webDiag();
   assert.equal(d.imported, 3); assert.equal(d.added, 1); assert.equal(d.notTask, 1); assert.equal(d.merged, 1);
   assert.ok(!JSON.stringify(d).includes("收到"), "diagnostics hold no text");
 });
 
-test("nothing becomes a task or an event until it is confirmed, then both are linked", () => {
-  const id = getState().inbox[0].id;
+test("nothing becomes a task or an event until it is confirmed, then both are linked", async () => {
+  const cap = await import("../src/services/capture.ts");
+  const raw = getState().raws[0];
+  assert.equal(getState().items.length, 0);
   assert.equal(getState().tasks.length, 0);
-  inbox.confirmAsTask(id);
+  const it = cap.acceptCandidate(raw.id, raw.result.items[0].id);
+  assert.ok(it);
+  assert.equal(getState().items.length, 1);
+  // one item, projected into both the todo list and the schedule, traceable to its message
   assert.equal(getState().tasks.length, 1);
-  assert.match(getState().tasks[0].note, /高二（3）班家校群/);
-  inbox.confirmAsEvent(id);
+  assert.equal(getState().tasks[0].id, it.id);
   assert.equal(getState().events.length, 1);
-  const it = getState().inbox[0];
-  assert.equal(it.status, "confirmed");
-  assert.ok(it.linked.taskId && it.linked.eventId);
+  assert.equal(it.sources[0].rawId, raw.id);
+  assert.equal(it.sources[0].group, "高二（3）班家校群");
+  assert.equal(getState().raws[0].decisions[raw.result.items[0].id].itemId, it.id);
+  assert.equal(getState().raws[0].settled, true);
 });

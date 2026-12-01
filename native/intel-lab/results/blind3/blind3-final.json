@@ -1,0 +1,961 @@
+{
+ "_encoders": {
+  "uer/chinese_roberta_L-4_H-256": {
+   "repo": "uer/chinese_roberta_L-4_H-256",
+   "params": 8767752,
+   "epochs": 6,
+   "lr": 0.0001,
+   "trainSeconds": 359,
+   "eval": [
+    {
+     "set": "val-gen",
+     "n": 504,
+     "acc": 100.0,
+     "macroF1": 100.0
+    },
+    {
+     "set": "val (blind 2, aligned)",
+     "n": 100,
+     "acc": 85.0,
+     "macroF1": 87.3
+    }
+   ],
+   "int8": {
+    "bytes": 8971084,
+    "fp32Bytes": 35162902,
+    "valAcc": 86.0,
+    "latencyMsP50": 1.02,
+    "latencyMsP95": 1.47,
+    "threads": 1
+   },
+   "peakRssMB": 965
+  },
+  "hfl/rbt3": {
+   "repo": "hfl/rbt3",
+   "params": 38482952,
+   "epochs": 4,
+   "lr": 5e-05,
+   "trainSeconds": 1164,
+   "eval": [
+    {
+     "set": "val-gen",
+     "n": 504,
+     "acc": 100.0,
+     "macroF1": 100.0
+    },
+    {
+     "set": "val (blind 2, aligned)",
+     "n": 100,
+     "acc": 84.0,
+     "macroF1": 85.2
+    }
+   ],
+   "int8": {
+    "bytes": 38704768,
+    "fp32Bytes": 154003466,
+    "valAcc": 86.0,
+    "latencyMsP50": 4.33,
+    "latencyMsP95": 6.52,
+    "threads": 1
+   },
+   "peakRssMB": 1884
+  },
+  "huawei-noah/TinyBERT_4L_zh": {
+   "repo": "huawei-noah/TinyBERT_4L_zh",
+   "params": 11421824,
+   "epochs": 5,
+   "lr": 8e-05,
+   "trainSeconds": 261,
+   "eval": [
+    {
+     "set": "val-gen",
+     "n": 504,
+     "acc": 100.0,
+     "macroF1": 100.0
+    },
+    {
+     "set": "val (blind 2, aligned)",
+     "n": 100,
+     "acc": 84.0,
+     "macroF1": 86.5
+    }
+   ],
+   "int8": {
+    "bytes": 11633821,
+    "fp32Bytes": 45779190,
+    "valAcc": 81.0,
+    "latencyMsP50": 0.72,
+    "latencyMsP95": 1.01,
+    "threads": 1
+   },
+   "peakRssMB": 1079
+  },
+  "uer/chinese_roberta_L-2_H-128": {
+   "repo": "uer/chinese_roberta_L-2_H-128",
+   "params": 3184520,
+   "epochs": 8,
+   "lr": 0.0002,
+   "trainSeconds": 79,
+   "eval": [
+    {
+     "set": "val-gen",
+     "n": 504,
+     "acc": 100.0,
+     "macroF1": 100.0
+    },
+    {
+     "set": "val (blind 2, aligned)",
+     "n": 100,
+     "acc": 82.0,
+     "macroF1": 81.4
+    }
+   ],
+   "int8": {
+    "bytes": 3284638,
+    "fp32Bytes": 12789421,
+    "valAcc": 82.0,
+    "latencyMsP50": 0.17,
+    "latencyMsP95": 0.24,
+    "threads": 1
+   },
+   "peakRssMB": 653
+  }
+ },
+ "G · Core v2.1 + uer/chinese_roberta_L-4_H-256 (INT8)": {
+  "blind": {
+   "samples": 80,
+   "itemPrecision": 83.3,
+   "itemRecall": 92.6,
+   "kindAccuracy": 80,
+   "multiSplitAccuracy": 80,
+   "multiN": 10,
+   "timeAccuracy": 90.7,
+   "timeN": 43,
+   "fabricatedTimeRate": 28.6,
+   "nullTimeN": 7,
+   "placeAccuracy": 88.9,
+   "fabricatedPlaceRate": 0,
+   "recipientAccuracy": 50,
+   "fabricatedRecipientRate": 0,
+   "audienceAccuracy": 50,
+   "fabricatedAudienceRate": 0,
+   "fabricationRate": 2.1,
+   "irrelevantF1": 89.5,
+   "falseDrop": 0,
+   "changeOpAccuracy": 80,
+   "changeLinkAccuracy": 100,
+   "changeTimeAccuracy": 100,
+   "changeN": 20,
+   "duplicateLinkAccuracy": null
+  },
+  "latencyMs": {
+   "p50": 0.3,
+   "p95": 2,
+   "max": 8.3
+  },
+  "misses": [
+   [
+    "d009",
+    [],
+    [
+     "求一份化学笔记"
+    ]
+   ],
+   [
+    "d013",
+    [],
+    [
+     "不用来"
+    ]
+   ],
+   [
+    "d023",
+    [
+     "消防演练"
+    ],
+    [
+     "起停课"
+    ]
+   ],
+   [
+    "d030",
+    [],
+    [
+     "发到群里"
+    ]
+   ],
+   [
+    "d046",
+    [
+     "集合"
+    ],
+    []
+   ],
+   [
+    "d054",
+    [
+     "周记"
+    ],
+    []
+   ],
+   [
+    "d060",
+    [],
+    [
+     "不用重复提交"
+    ]
+   ],
+   [
+    "d064",
+    [],
+    [
+     "这周可以不参加跑操"
+    ]
+   ],
+   [
+    "d068",
+    [
+     "读后感"
+    ],
+    []
+   ],
+   [
+    "d074",
+    [],
+    [
+     "家长会请家长带笔记本"
+    ]
+   ],
+   [
+    "d077",
+    [],
+    [
+     "@所有人 周日晚自习前"
+    ]
+   ],
+   [
+    "d079",
+    [],
+    [
+     "有发热症状及时告知班主任"
+    ]
+   ],
+   [
+    "d080",
+    [],
+    [
+     "通知"
+    ]
+   ]
+  ]
+ },
+ "G · Core v2.1 + hfl/rbt3 (INT8)": {
+  "blind": {
+   "samples": 80,
+   "itemPrecision": 87.7,
+   "itemRecall": 92.6,
+   "kindAccuracy": 78,
+   "multiSplitAccuracy": 70,
+   "multiN": 10,
+   "timeAccuracy": 88.4,
+   "timeN": 43,
+   "fabricatedTimeRate": 28.6,
+   "nullTimeN": 7,
+   "placeAccuracy": 88.9,
+   "fabricatedPlaceRate": 0,
+   "recipientAccuracy": 50,
+   "fabricatedRecipientRate": 0,
+   "audienceAccuracy": 50,
+   "fabricatedAudienceRate": 0,
+   "fabricationRate": 2.1,
+   "irrelevantF1": 95,
+   "falseDrop": 0,
+   "changeOpAccuracy": 80,
+   "changeLinkAccuracy": 100,
+   "changeTimeAccuracy": 100,
+   "changeN": 20,
+   "duplicateLinkAccuracy": null
+  },
+  "latencyMs": {
+   "p50": 0.3,
+   "p95": 2.8,
+   "max": 8.9
+  },
+  "misses": [
+   [
+    "d013",
+    [],
+    [
+     "不用来"
+    ]
+   ],
+   [
+    "d023",
+    [],
+    [
+     "起停课"
+    ]
+   ],
+   [
+    "d030",
+    [],
+    [
+     "发到群里"
+    ]
+   ],
+   [
+    "d046",
+    [
+     "集合"
+    ],
+    []
+   ],
+   [
+    "d050",
+    [
+     "默写"
+    ],
+    []
+   ],
+   [
+    "d054",
+    [
+     "周记"
+    ],
+    []
+   ],
+   [
+    "d060",
+    [],
+    [
+     "不用重复提交"
+    ]
+   ],
+   [
+    "d064",
+    [],
+    [
+     "这周可以不参加跑操"
+    ]
+   ],
+   [
+    "d068",
+    [
+     "读后感"
+    ],
+    []
+   ],
+   [
+    "d074",
+    [],
+    [
+     "家长会请家长带笔记本"
+    ]
+   ],
+   [
+    "d080",
+    [],
+    [
+     "通知"
+    ]
+   ]
+  ]
+ },
+ "G · Core v2.1 + huawei-noah/TinyBERT_4L_zh (INT8)": {
+  "blind": {
+   "samples": 80,
+   "itemPrecision": 82.8,
+   "itemRecall": 88.9,
+   "kindAccuracy": 79.2,
+   "multiSplitAccuracy": 60,
+   "multiN": 10,
+   "timeAccuracy": 90.5,
+   "timeN": 42,
+   "fabricatedTimeRate": 33.3,
+   "nullTimeN": 6,
+   "placeAccuracy": 88.9,
+   "fabricatedPlaceRate": 0,
+   "recipientAccuracy": 50,
+   "fabricatedRecipientRate": 0,
+   "audienceAccuracy": 50,
+   "fabricatedAudienceRate": 0,
+   "fabricationRate": 2.2,
+   "irrelevantF1": 89.5,
+   "falseDrop": 0,
+   "changeOpAccuracy": 80,
+   "changeLinkAccuracy": 100,
+   "changeTimeAccuracy": 100,
+   "changeN": 20,
+   "duplicateLinkAccuracy": null
+  },
+  "latencyMs": {
+   "p50": 0.2,
+   "p95": 1.8,
+   "max": 5.3
+  },
+  "misses": [
+   [
+    "d013",
+    [],
+    [
+     "不用来"
+    ]
+   ],
+   [
+    "d016",
+    [],
+    [
+     "运动会的具体日期学校还在商量"
+    ]
+   ],
+   [
+    "d023",
+    [
+     "消防演练"
+    ],
+    [
+     "起停课"
+    ]
+   ],
+   [
+    "d030",
+    [],
+    [
+     "发到群里"
+    ]
+   ],
+   [
+    "d045",
+    [
+     "卷子"
+    ],
+    []
+   ],
+   [
+    "d046",
+    [
+     "集合"
+    ],
+    []
+   ],
+   [
+    "d050",
+    [
+     "默写"
+    ],
+    []
+   ],
+   [
+    "d054",
+    [
+     "周记"
+    ],
+    []
+   ],
+   [
+    "d060",
+    [],
+    [
+     "不用重复提交"
+    ]
+   ],
+   [
+    "d064",
+    [],
+    [
+     "这周可以不参加跑操"
+    ]
+   ],
+   [
+    "d068",
+    [
+     "读后感"
+    ],
+    []
+   ],
+   [
+    "d074",
+    [],
+    [
+     "家长会请家长带笔记本"
+    ]
+   ],
+   [
+    "d077",
+    [],
+    [
+     "@所有人 周日晚自习前"
+    ]
+   ],
+   [
+    "d079",
+    [],
+    [
+     "有发热症状及时告知班主任"
+    ]
+   ],
+   [
+    "d080",
+    [],
+    [
+     "通知"
+    ]
+   ]
+  ]
+ },
+ "B · Core v2 规则 + 关系引擎": {
+  "blind": {
+   "samples": 80,
+   "itemPrecision": 78.9,
+   "itemRecall": 83.3,
+   "kindAccuracy": 88.9,
+   "multiSplitAccuracy": 50,
+   "multiN": 10,
+   "timeAccuracy": 89.5,
+   "timeN": 38,
+   "fabricatedTimeRate": 28.6,
+   "nullTimeN": 7,
+   "placeAccuracy": 100,
+   "fabricatedPlaceRate": 0,
+   "recipientAccuracy": 50,
+   "fabricatedRecipientRate": 0,
+   "audienceAccuracy": 40,
+   "fabricatedAudienceRate": 0,
+   "fabricationRate": 2.3,
+   "irrelevantF1": 78.9,
+   "falseDrop": 2,
+   "changeOpAccuracy": 75,
+   "changeLinkAccuracy": 100,
+   "changeTimeAccuracy": 100,
+   "changeN": 20,
+   "duplicateLinkAccuracy": null
+  },
+  "latencyMs": {
+   "p50": 0.2,
+   "p95": 1.3,
+   "max": 23.1
+  },
+  "misses": [
+   [
+    "d007",
+    [],
+    [
+     "几点到校来着"
+    ]
+   ],
+   [
+    "d013",
+    [],
+    [
+     "不用来"
+    ]
+   ],
+   [
+    "d014",
+    [],
+    [
+     "这次月考不排名次"
+    ]
+   ],
+   [
+    "d015",
+    [],
+    [
+     "作业暂时没有"
+    ]
+   ],
+   [
+    "d016",
+    [],
+    [
+     "运动会的具体日期学校还在商量"
+    ]
+   ],
+   [
+    "d023",
+    [
+     "消防演练"
+    ],
+    [
+     "起停课"
+    ]
+   ],
+   [
+    "d028",
+    [],
+    [
+     "按考场座位表入座"
+    ]
+   ],
+   [
+    "d030",
+    [],
+    [
+     "发到群里"
+    ]
+   ],
+   [
+    "d039",
+    [
+     "集训"
+    ],
+    []
+   ],
+   [
+    "d046",
+    [
+     "集合"
+    ],
+    []
+   ],
+   [
+    "d047",
+    [
+     "家长开放日"
+    ],
+    []
+   ],
+   [
+    "d051",
+    [
+     "1000米",
+     "800米"
+    ],
+    []
+   ],
+   [
+    "d052",
+    [
+     "上车"
+    ],
+    []
+   ],
+   [
+    "d054",
+    [
+     "周记"
+    ],
+    []
+   ],
+   [
+    "d060",
+    [],
+    [
+     "不用重复提交"
+    ]
+   ],
+   [
+    "d064",
+    [],
+    [
+     "这周可以不参加跑操"
+    ]
+   ],
+   [
+    "d068",
+    [
+     "读后感"
+    ],
+    []
+   ],
+   [
+    "d074",
+    [],
+    [
+     "家长会请家长带笔记本"
+    ]
+   ],
+   [
+    "d077",
+    [],
+    [
+     "@所有人 周日晚自习前"
+    ]
+   ]
+  ]
+ },
+ "F · Core v2.1 + 轻量分类器 (char n-gram, int8)": {
+  "blind": {
+   "samples": 80,
+   "itemPrecision": 79,
+   "itemRecall": 90.7,
+   "kindAccuracy": 81.6,
+   "multiSplitAccuracy": 70,
+   "multiN": 10,
+   "timeAccuracy": 90.5,
+   "timeN": 42,
+   "fabricatedTimeRate": 28.6,
+   "nullTimeN": 7,
+   "placeAccuracy": 88.9,
+   "fabricatedPlaceRate": 0,
+   "recipientAccuracy": 50,
+   "fabricatedRecipientRate": 0,
+   "audienceAccuracy": 42.9,
+   "fabricatedAudienceRate": 0,
+   "fabricationRate": 2.1,
+   "irrelevantF1": 83.3,
+   "falseDrop": 0,
+   "changeOpAccuracy": 75,
+   "changeLinkAccuracy": 100,
+   "changeTimeAccuracy": 100,
+   "changeN": 20,
+   "duplicateLinkAccuracy": null
+  },
+  "latencyMs": {
+   "p50": 0.1,
+   "p95": 0.4,
+   "max": 1.9
+  },
+  "misses": [
+   [
+    "d007",
+    [],
+    [
+     "几点到校来着"
+    ]
+   ],
+   [
+    "d013",
+    [],
+    [
+     "不用来"
+    ]
+   ],
+   [
+    "d014",
+    [],
+    [
+     "这次月考不排名次"
+    ]
+   ],
+   [
+    "d015",
+    [],
+    [
+     "作业暂时没有"
+    ]
+   ],
+   [
+    "d016",
+    [],
+    [
+     "运动会的具体日期学校还在商量"
+    ]
+   ],
+   [
+    "d023",
+    [
+     "消防演练"
+    ],
+    [
+     "起停课"
+    ]
+   ],
+   [
+    "d028",
+    [],
+    [
+     "按考场座位表入座"
+    ]
+   ],
+   [
+    "d030",
+    [],
+    [
+     "发到群里"
+    ]
+   ],
+   [
+    "d046",
+    [
+     "集合"
+    ],
+    []
+   ],
+   [
+    "d051",
+    [
+     "800米"
+    ],
+    []
+   ],
+   [
+    "d054",
+    [
+     "周记"
+    ],
+    []
+   ],
+   [
+    "d060",
+    [],
+    [
+     "不用重复提交"
+    ]
+   ],
+   [
+    "d064",
+    [],
+    [
+     "这周可以不参加跑操"
+    ]
+   ],
+   [
+    "d068",
+    [
+     "读后感"
+    ],
+    []
+   ],
+   [
+    "d074",
+    [],
+    [
+     "家长会请家长带笔记本"
+    ]
+   ],
+   [
+    "d077",
+    [],
+    [
+     "@所有人 周日晚自习前"
+    ]
+   ],
+   [
+    "d080",
+    [],
+    [
+     "通知"
+    ]
+   ]
+  ]
+ },
+ "G · Core v2.1 + uer/chinese_roberta_L-2_H-128 (INT8)": {
+  "blind": {
+   "samples": 80,
+   "itemPrecision": 84.5,
+   "itemRecall": 90.7,
+   "kindAccuracy": 79.6,
+   "multiSplitAccuracy": 70,
+   "multiN": 10,
+   "timeAccuracy": 90.5,
+   "timeN": 42,
+   "fabricatedTimeRate": 28.6,
+   "nullTimeN": 7,
+   "placeAccuracy": 77.8,
+   "fabricatedPlaceRate": 0,
+   "recipientAccuracy": 50,
+   "fabricatedRecipientRate": 0,
+   "audienceAccuracy": 50,
+   "fabricatedAudienceRate": 0,
+   "fabricationRate": 2.1,
+   "irrelevantF1": 92.3,
+   "falseDrop": 0,
+   "changeOpAccuracy": 80,
+   "changeLinkAccuracy": 100,
+   "changeTimeAccuracy": 100,
+   "changeN": 20,
+   "duplicateLinkAccuracy": null
+  },
+  "latencyMs": {
+   "p50": 0.2,
+   "p95": 1.2,
+   "max": 6.1
+  },
+  "misses": [
+   [
+    "d013",
+    [],
+    [
+     "不用来"
+    ]
+   ],
+   [
+    "d023",
+    [
+     "消防演练"
+    ],
+    [
+     "起停课"
+    ]
+   ],
+   [
+    "d030",
+    [],
+    [
+     "发到群里"
+    ]
+   ],
+   [
+    "d046",
+    [
+     "集合"
+    ],
+    []
+   ],
+   [
+    "d050",
+    [
+     "默写"
+    ],
+    []
+   ],
+   [
+    "d054",
+    [
+     "周记"
+    ],
+    []
+   ],
+   [
+    "d060",
+    [],
+    [
+     "不用重复提交"
+    ]
+   ],
+   [
+    "d064",
+    [],
+    [
+     "这周可以不参加跑操"
+    ]
+   ],
+   [
+    "d068",
+    [
+     "读后感"
+    ],
+    []
+   ],
+   [
+    "d074",
+    [],
+    [
+     "家长会请家长带笔记本"
+    ]
+   ],
+   [
+    "d078",
+    [],
+    [
+     "参赛同学在田径场检录"
+    ]
+   ],
+   [
+    "d079",
+    [],
+    [
+     "有发热症状及时告知班主任"
+    ]
+   ],
+   [
+    "d080",
+    [],
+    [
+     "通知"
+    ]
+   ]
+  ]
+ }
+}

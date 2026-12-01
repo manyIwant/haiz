@@ -1,0 +1,315 @@
+{
+ "file": "ci-onnx-Qwen3-0.6B-ONNX.json",
+ "at": "2026-11-29T03:48:40.440Z",
+ "environment": {
+  "kind": "ci-desktop-x86 (GitHub-hosted ubuntu runner, CPU only)",
+  "node": "v22.23.5",
+  "platform": "linux",
+  "arch": "x64",
+  "cpus": 4
+ },
+ "samples": {
+  "total": 60,
+  "dev": 0,
+  "test": 60
+ },
+ "groups": [
+  {
+   "group": "D · 端侧语言模型（单独，经校验）",
+   "dev": {
+    "samples": 0,
+    "itemPrecision": null,
+    "itemRecall": null,
+    "kindAccuracy": null,
+    "multiSplitAccuracy": null,
+    "multiN": 0,
+    "timeAccuracy": null,
+    "timeN": 0,
+    "fabricatedTimeRate": null,
+    "nullTimeN": 0,
+    "placeAccuracy": null,
+    "fabricatedPlaceRate": null,
+    "recipientAccuracy": null,
+    "fabricatedRecipientRate": null,
+    "audienceAccuracy": null,
+    "fabricatedAudienceRate": null,
+    "fabricationRate": null,
+    "irrelevantF1": 0,
+    "falseDrop": 0,
+    "changeOpAccuracy": null,
+    "changeLinkAccuracy": null,
+    "changeTimeAccuracy": null,
+    "changeN": 0,
+    "duplicateLinkAccuracy": null
+   },
+   "test": {
+    "samples": 60,
+    "itemPrecision": 70.9,
+    "itemRecall": 88.6,
+    "kindAccuracy": 33.3,
+    "multiSplitAccuracy": 0,
+    "multiN": 2,
+    "timeAccuracy": 0,
+    "timeN": 37,
+    "fabricatedTimeRate": 0,
+    "nullTimeN": 2,
+    "placeAccuracy": 100,
+    "fabricatedPlaceRate": 0,
+    "recipientAccuracy": 100,
+    "fabricatedRecipientRate": 19.4,
+    "audienceAccuracy": 0,
+    "fabricatedAudienceRate": 0,
+    "fabricationRate": 9.8,
+    "irrelevantF1": 28.6,
+    "falseDrop": 3,
+    "changeOpAccuracy": 20,
+    "changeLinkAccuracy": 0,
+    "changeTimeAccuracy": 0,
+    "changeN": 10,
+    "duplicateLinkAccuracy": 0
+   },
+   "latencyMs": {
+    "p50": 13539.3,
+    "p95": 21197.3,
+    "max": 33999.4
+   },
+   "failures": 0,
+   "structuredOutput": 100,
+   "rssPeakMB": 3763,
+   "rssDeltaMB": 1118,
+   "misses": [
+    {
+     "id": "h008",
+     "split": "test",
+     "ms": 10397.1,
+     "tier": "deep",
+     "misses": [],
+     "extras": [
+      "简短事项"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h012",
+     "split": "test",
+     "ms": 9581.7,
+     "tier": "deep",
+     "misses": [],
+     "extras": [
+      "晚霞"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h014",
+     "split": "test",
+     "ms": 14409.1,
+     "tier": "deep",
+     "misses": [],
+     "extras": [
+      "晚上一起开黑"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h016",
+     "split": "test",
+     "ms": 14212,
+     "tier": "deep",
+     "misses": [],
+     "extras": [
+      "辛苦了"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h028",
+     "split": "test",
+     "ms": 12671.1,
+     "tier": "deep",
+     "misses": [],
+     "extras": [
+      "体育课"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h040",
+     "split": "test",
+     "ms": 13013.2,
+     "tier": "deep",
+     "misses": [
+      "到校"
+     ],
+     "extras": [],
+     "tp": 1,
+     "gold": 2
+    },
+    {
+     "id": "h062",
+     "split": "test",
+     "ms": 13027.9,
+     "tier": "deep",
+     "misses": [],
+     "extras": [
+      "体育课可以穿运动鞋"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h064",
+     "split": "test",
+     "ms": 11875.9,
+     "tier": "deep",
+     "misses": [
+      "上课"
+     ],
+     "extras": [
+      "选了地理的同学"
+     ],
+     "tp": 0,
+     "gold": 1
+    },
+    {
+     "id": "h068",
+     "split": "test",
+     "ms": 33999.4,
+     "tier": "deep",
+     "misses": [],
+     "extras": [
+      "班会"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h070",
+     "split": "test",
+     "ms": 18367.5,
+     "tier": "deep",
+     "misses": [],
+     "extras": [
+      "化学实验课"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h072",
+     "split": "test",
+     "ms": 14300.5,
+     "tier": "deep",
+     "misses": [],
+     "extras": [
+      "数学周测"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h074",
+     "split": "test",
+     "ms": 12263.6,
+     "tier": "deep",
+     "misses": [],
+     "extras": [
+      "生物练习"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h076",
+     "split": "test",
+     "ms": 21197.3,
+     "tier": "deep",
+     "misses": [
+      "周测",
+      "到班"
+     ],
+     "extras": [],
+     "tp": 1,
+     "gold": 3
+    },
+    {
+     "id": "h078",
+     "split": "test",
+     "ms": 12527.6,
+     "tier": "deep",
+     "misses": [],
+     "extras": [
+      "温馨提示"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h088",
+     "split": "test",
+     "ms": 9692.7,
+     "tier": "deep",
+     "misses": [],
+     "extras": [
+      "系统提示"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h092",
+     "split": "test",
+     "ms": 13411.3,
+     "tier": "deep",
+     "misses": [
+      "计算器"
+     ],
+     "extras": [],
+     "tp": 0,
+     "gold": 1
+    },
+    {
+     "id": "h098",
+     "split": "test",
+     "ms": 14672.4,
+     "tier": "deep",
+     "misses": [],
+     "extras": [
+      "历史测验"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h104",
+     "split": "test",
+     "ms": 12145.2,
+     "tier": "deep",
+     "misses": [],
+     "extras": [
+      "简短事项"
+     ],
+     "tp": 0,
+     "gold": 0
+    },
+    {
+     "id": "h110",
+     "split": "test",
+     "ms": 23071.1,
+     "tier": "deep",
+     "misses": [],
+     "extras": [
+      "语文默写"
+     ],
+     "tp": 0,
+     "gold": 0
+    }
+   ]
+  }
+ ]
+}

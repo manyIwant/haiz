@@ -11,6 +11,7 @@ import { schoolDay } from "../app/time";
 import { Button, Demo } from "../ui/controls";
 import { useCampus } from "./CampusMap";
 import { Pendulum, MagnetCoil, Lens } from "./labs";
+import { ItemBody } from "./ItemDetail";
 
 type Out = { title: string; body: ReactNode } | null;
 
@@ -23,7 +24,8 @@ export function photoCredit(note?: string) {
 export function renderDetail(kind: string, id: string, close: () => void): Out {
   switch (kind) {
     case "course": return course(id, close);
-    case "task": return { title: "待办", body: <TaskBody id={id} close={close} /> };
+    case "item": return { title: "事项", body: <ItemBody id={id} close={close} /> };
+    case "task": return getState().items.some((i) => i.id === id) ? { title: "事项", body: <ItemBody id={id} close={close} /> } : { title: "待办", body: <TaskBody id={id} close={close} /> };
     case "notice": return { title: "通知", body: <NoticeBody id={id} /> };
     case "note": return note(id, close);
     case "club": return club(id);

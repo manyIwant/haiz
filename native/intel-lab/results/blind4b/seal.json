@@ -1,0 +1,9 @@
+{
+ "file": "samples/blind4b.mjs",
+ "sha256": "98e7d94a04bd7865eff22977970a31eac37f6eb15d1222610a9d3737f4992815",
+ "messages": 40,
+ "sealedAt": "2026-11-30T04:35:39.834Z",
+ "model": "web/public/models/clause/model.onnx sha256 de567bf632fc8c6f44adfcdc044e57ed1902555e5592694f459facc73750edf6 (exp.3, frozen)",
+ "core": "commit 23ee29c",
+ "note": "written and sealed before any run; nothing tuned against it"
+}

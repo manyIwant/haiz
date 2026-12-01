@@ -1,0 +1,12 @@
+{
+  "note": "Round 4 · multi-task (role + item kind) clause models: RBT3 teacher, minirbt-h256 students cut to 2 or 3 layers with a pruned vocabulary, each trained with and without distillation. Editing this file runs .github/workflows/haiz-ml-student.yml. Evaluated on the spent sets and the new hand-written validation clauses; blind set 3 is shown only as a spent, second look.",
+  "teacher": "hfl/rbt3",
+  "student": "hfl/minirbt-h256",
+  "layers": "2,3",
+  "teacherEpochs": 4,
+  "studentEpochs": 10,
+  "studentLr": 0.0002,
+  "publish": true,
+  "tag": "haiz-intel-clause-r4",
+  "run": 1
+}

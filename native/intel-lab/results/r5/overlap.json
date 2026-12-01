@@ -1,0 +1,434 @@
+{
+ "4-A": [
+  {
+   "id": "A25.1",
+   "runs": [
+    "在图书馆门口",
+    "图书馆门口集",
+    "书馆门口集合"
+   ],
+   "sources": [
+    "hand3",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "A32.1",
+   "runs": [
+    "今天晚上十点",
+    "天晚上十点前"
+   ],
+   "sources": [
+    "hand4",
+    "real-mix"
+   ]
+  }
+ ],
+ "4-B": [
+  {
+   "id": "B01-1",
+   "runs": [
+    "理实验报告周"
+   ],
+   "sources": [
+    "aligned",
+    "generated-u",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "B01-2",
+   "runs": [
+    "理实验报告周"
+   ],
+   "sources": [
+    "aligned",
+    "generated-u",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "B01-3",
+   "runs": [
+    "理实验报告周"
+   ],
+   "sources": [
+    "aligned",
+    "generated-u",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "B01-4",
+   "runs": [
+    "理实验报告周"
+   ],
+   "sources": [
+    "aligned",
+    "generated-u",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "B01-5",
+   "runs": [
+    "理实验报告周"
+   ],
+   "sources": [
+    "aligned",
+    "generated-u",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "B02-4",
+   "runs": [
+    "语文作文提纲"
+   ],
+   "sources": [
+    "generated",
+    "generated-u"
+   ]
+  },
+  {
+   "id": "B02-5",
+   "runs": [
+    "语文作文提纲"
+   ],
+   "sources": [
+    "generated",
+    "generated-u"
+   ]
+  },
+  {
+   "id": "B03-1",
+   "runs": [
+    "参加合唱的同",
+    "加合唱的同学",
+    "合唱的同学明",
+    "唱的同学明天",
+    "的同学明天下",
+    "同学明天下午",
+    "到音乐教室集",
+    "音乐教室集合"
+   ],
+   "sources": [
+    "aligned",
+    "real-mix",
+    "generated",
+    "generated-u"
+   ]
+  },
+  {
+   "id": "B03-2",
+   "runs": [
+    "音乐教室集合"
+   ],
+   "sources": [
+    "generated",
+    "aligned",
+    "generated-u",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "B03-4",
+   "runs": [
+    "音乐教室集合"
+   ],
+   "sources": [
+    "generated",
+    "aligned",
+    "generated-u",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "B03-5",
+   "runs": [
+    "音乐教室集合"
+   ],
+   "sources": [
+    "generated",
+    "aligned",
+    "generated-u",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "B04-1",
+   "runs": [
+    "交实验报告的",
+    "实验报告的同",
+    "验报告的同学"
+   ],
+   "sources": [
+    "hand4",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "B05-1",
+   "runs": [
+    "的大扫除取消"
+   ],
+   "sources": [
+    "generated",
+    "generated-u"
+   ]
+  },
+  {
+   "id": "B06-1",
+   "runs": [
+    "听说下周可能",
+    "说下周可能要"
+   ],
+   "sources": [
+    "aligned",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "B06-2",
+   "runs": [
+    "听说下周可能",
+    "说下周可能要"
+   ],
+   "sources": [
+    "aligned",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "B06-4",
+   "runs": [
+    "听说下周可能",
+    "说下周可能要"
+   ],
+   "sources": [
+    "aligned",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "B06-5",
+   "runs": [
+    "听说下周可能"
+   ],
+   "sources": [
+    "aligned",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "B08-1",
+   "runs": [
+    "下午四点半在"
+   ],
+   "sources": [
+    "generated",
+    "generated-u"
+   ]
+  },
+  {
+   "id": "B08-2",
+   "runs": [
+    "前交英语作文"
+   ],
+   "sources": [
+    "aligned",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "B08-4",
+   "runs": [
+    "明天早上七点",
+    "早上七点二十",
+    "上七点二十到",
+    "七点二十到校",
+    "前交英语作文"
+   ],
+   "sources": [
+    "hand3",
+    "generated-u",
+    "real-mix",
+    "aligned"
+   ]
+  }
+ ],
+ "Boundary-N": [
+  {
+   "id": "N03",
+   "runs": [
+    "化学方程式默",
+    "学方程式默写"
+   ],
+   "sources": [
+    "b5",
+    "hand3",
+    "generated",
+    "generated-u",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "N04",
+   "runs": [
+    "数学卷子订正"
+   ],
+   "sources": [
+    "b5"
+   ]
+  },
+  {
+   "id": "N14",
+   "runs": [
+    "女生可以化淡",
+    "生可以化淡妆"
+   ],
+   "sources": [
+    "hand4",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "N15",
+   "runs": [
+    "明天正常上课"
+   ],
+   "sources": [
+    "hand4",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "N19",
+   "runs": [
+    "请假的同学不",
+    "假的同学不用",
+    "的同学不用参",
+    "同学不用参加",
+    "学不用参加周"
+   ],
+   "sources": [
+    "hand3",
+    "generated",
+    "generated-u",
+    "real-mix",
+    "b5"
+   ]
+  },
+  {
+   "id": "N24",
+   "runs": [
+    "在多媒体教室"
+   ],
+   "sources": [
+    "aligned",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "N25",
+   "runs": [
+    "周六下午两点"
+   ],
+   "sources": [
+    "generated",
+    "aligned",
+    "generated-u",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "N27",
+   "runs": [
+    "在团委办公室",
+    "团委办公室开"
+   ],
+   "sources": [
+    "hand3",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "N29",
+   "runs": [
+    "作业是哪几页"
+   ],
+   "sources": [
+    "hand4",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "N30",
+   "runs": [
+    "说下周要换座",
+    "下周要换座位"
+   ],
+   "sources": [
+    "hand4",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "N33",
+   "runs": [
+    "前交英语作文"
+   ],
+   "sources": [
+    "aligned",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "N46",
+   "runs": [
+    "运动会报名表",
+    "动会报名表周",
+    "会报名表周二"
+   ],
+   "sources": [
+    "aligned",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "N47",
+   "runs": [
+    "早上不要吃早",
+    "上不要吃早饭"
+   ],
+   "sources": [
+    "aligned",
+    "real-mix"
+   ]
+  },
+  {
+   "id": "N51",
+   "runs": [
+    "竞赛的同学周"
+   ],
+   "sources": [
+    "b5",
+    "generated",
+    "generated-u"
+   ]
+  },
+  {
+   "id": "N58",
+   "runs": [
+    "交给生活委员"
+   ],
+   "sources": [
+    "b5",
+    "generated",
+    "aligned",
+    "generated-u",
+    "real-mix"
+   ]
+  }
+ ]
+}

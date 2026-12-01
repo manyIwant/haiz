@@ -1,0 +1,9 @@
+{
+  "set": "Boundary-N (round 5 new boundary test set)",
+  "file": "native/intel-lab/samples/boundary-new.mjs",
+  "sha256": "bbd513e8e3791b6bdb59d7a2f644cb53f25ab6eca9008e4eac4c6cbe1bea640a",
+  "messages": 60,
+  "author": "written in this thread before the round-5 model was trained; not an independent blind set (the same author wrote the training generator)",
+  "sealedAt": "2026-11-30T23:20:56Z",
+  "use": "scored only; never used for training or for choosing thresholds. Challenge sets 4-A and 4-B are regression sets."
+}

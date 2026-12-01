@@ -27,6 +27,7 @@ export function Me({ phone }: { phone: boolean }) {
   const role = useStore((s) => s.role);
   const compact = useStore((s) => s.railCompact);
   const tasks = useStore((s) => s.tasks);
+  const items = useStore((s) => s.items);
   const keyboard = useStore((s) => s.keyboard);
   const perf = useStore((s) => s.perfPanel);
   const [ver, setVer] = useState<string>(__APP_VERSION__);
@@ -42,7 +43,7 @@ export function Me({ phone }: { phone: boolean }) {
         <SemesterArc week={wk} />
         <div className="me-nums">
           <button type="button" className="me-num" onClick={(e) => go("growth", e.currentTarget)}>
-            <span className="t-num">{GROWTH.streak}</span><small>连续专注天数</small>
+            <span className="t-num">{items.filter((i) => i.status === "done" || i.status === "archived").length}</span><small>做完的事项</small>
           </button>
           <button type="button" className="me-num" onClick={(e) => go("today", e.currentTarget)}>
             <span className="t-num">{tasks.filter((t) => !t.done).length}</span><small>未完成待办</small>
@@ -82,6 +83,12 @@ export function Me({ phone }: { phone: boolean }) {
           )}
           <Row t="班群通知接入" d="收件：从选定的班群里识别作业、考试、活动与截止，确认后进入待办与日程。默认关闭，只在本机处理。">
             <button type="button" className="set-btn" onClick={(e) => go("inbox", e.currentTarget)}>打开收件</button>
+          </Row>
+          <Row t="班级空间" d="加入老师的班级：发布的通知、作业和调课进入收件，确认后同步到待办与日程；修改和撤回会跟着变。目前是本机模拟服务器。">
+            <button type="button" className="set-btn" onClick={(e) => go("class", e.currentTarget)}>打开</button>
+          </Row>
+          <Row t="智能与资源" d="规则引擎内置；文字识别、轻量理解是可选资源包，看过大小再下载。也可以在这里试一条通知、编辑校园词典、看测评和导出诊断。">
+            <button type="button" className="set-btn" onClick={(e) => go("intel", e.currentTarget)}>打开</button>
           </Row>
           <Row t="版本与更新" d={<>当前 {ver}。新版本从 GitHub Releases 下载，校验签名与 SHA-256 后覆盖安装，身份与数据全部保留。</>}>
             <button type="button" className="set-btn" onClick={() => setState({ updateOpen: true })}>检查更新</button>

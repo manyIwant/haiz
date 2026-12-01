@@ -1,0 +1,153 @@
+<title>HAIZ 盲测集征集</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE everyday, a classmate's notebook
+   IDEA a class-group chat bubble you write yourself, then mark what it asks
+   PICTURE the live chat bubble preview with its marked items under it
+   COLOUR white ground, ink, HAIZ green #0f8a5f, warm paper #f4f1ea for the bubble field
+   TYPE Noto Sans SC throughout, heavier for titles
+   LAYOUT laptop: form left, bubble preview right; phone: title, preview, form */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1412);--ink:light-dark(#141816,#e8ece9);--mute:light-dark(#5b645f,#9aa5a0);--g:light-dark(#0f8a5f,#4cc794);--paper:light-dark(#f4f1ea,#1a201d);--line:light-dark(#dcdcd4,#2c3430);--bub:light-dark(#ffffff,#24302b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:20px;margin:0 0 10px}
+p{margin:0 0 10px;max-width:68ch}
+.mute{color:var(--mute);font-size:14px}
+.grid{display:grid;gap:24px}
+@media(min-width:860px){.grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.panel{border:1px solid var(--line);border-radius:14px;padding:18px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+textarea,input[type=text],select{width:100%;font:16px/1.5 inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+textarea{min-height:96px;resize:vertical}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:10px 0}
+.chk input{margin-top:5px;width:18px;height:18px}
+button{font:600 15px inherit;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 16px;min-height:44px;cursor:pointer}
+button.pri{background:var(--g);border-color:var(--g);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.x{padding:0;border-radius:10px}
+.field{background:var(--paper);border-radius:16px;padding:18px;min-height:220px}
+.bub{background:var(--bub);border-radius:4px 16px 16px 16px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 0 var(--line);max-width:92%}
+.who{font-size:13px;color:var(--mute);margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:13px;border-radius:999px;padding:3px 10px;background:color-mix(in srgb,var(--g) 14%,transparent);color:var(--ink)}
+.tag.o{background:color-mix(in srgb,#d98a1c 20%,transparent)}
+.list{margin-top:18px}
+.item{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.item .t{overflow-wrap:anywhere}
+.status{font-size:14px;color:var(--mute);min-height:1.4em}
+.count{font-size:40px;font-weight:700;color:var(--g);line-height:1}
+</style>
+
+<div class="band">
+  <h1>帮 HAIZ 写一套“没见过”的测试题</h1>
+  <p>HAIZ 会从班级群通知里找出要做的事。为了公平地检验它，我们需要<b>不是由训练数据作者写的</b>新通知。请你按自己熟悉的说话方式，写一些虚构的班级群消息，再标出每条消息里真正要做的事。写好后模型训练会冻结，再用这些消息只测一次。</p>
+  <p class="mute">只写虚构内容：不要粘贴真实聊天记录、真实姓名、电话、成绩或照片。只有你自己和项目负责人能看到你写的内容。</p>
+</div>
+
+<div class="band grid">
+  <form class="panel" id="f">
+    <h2>写一条消息</h2>
+    <label for="who">这条消息是谁发的</label>
+    <select id="who"><option>班主任 / 任课老师</option><option>学校或年级公告</option><option>家长群</option><option>同学</option><option>课代表 / 班委</option></select>
+    <label for="text">消息原文（像真的发在群里那样写）</label>
+    <textarea id="text" placeholder="例：明天下午第二节体育课改到室内，记得带跳绳，没带的找体委借"></textarea>
+    <label>里面要做的事（每件一行；没有就不填）</label>
+    <div id="items"></div>
+    <button type="button" id="add">＋ 再加一件</button>
+    <label for="change">它是否在改之前的安排</label>
+    <select id="change"><option value="">没有</option><option value="reschedule">改期 / 改时间地点</option><option value="cancel">取消</option><option value="retract">撤回上一条</option><option value="amend">补充说明</option><option value="exempt">部分人不用做</option></select>
+    <label class="chk"><input type="checkbox" id="irr"> 这条消息里没有要做的事（闲聊、提问、还没定的事、只是告知）</label>
+    <label class="chk"><input type="checkbox" id="ok"> 这是我虚构的，没有真实姓名、电话或聊天记录</label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button class="pri" type="submit" id="save">保存这条</button>
+      <span class="status" id="st"></span>
+    </div>
+  </form>
+
+  <div>
+    <div class="field">
+      <div class="who" id="pwho">班主任 / 任课老师</div>
+      <div class="bub" id="pbub">消息会显示在这里</div>
+      <div class="tags" id="ptags"></div>
+    </div>
+    <div class="list panel" style="margin-top:16px">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:12px"><div><h2 style="margin:0">我写的</h2><div class="mute">建议至少 30 条，越多样越好</div></div><div class="count" id="n">0</div></div>
+      <div id="mine"><p class="mute" style="margin-top:12px">还没有。写下第一条吧：可以是作业、考试、要带的东西、活动、截止日期，也可以是闲聊或改时间。</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="band">
+  <h2>怎么写更有用</h2>
+  <p>• 用你们群里真实的语气：口语、错别字、没有标点、一条里塞好几件事、@所有人、表情都可以。<br>• 混着写：大约一半有要做的事，其余是闲聊、提问、“还没定”、“不用交了”这类。<br>• 标“要做的事”时，用两三个字写出关键词（比如“跳绳”“数学卷子”“家长会”），类型选最接近的一项。<br>• 不要参考 HAIZ 已有的示例，也不要让 AI 帮你写，这样测试才公平。</p>
+</div>
+
+<script>
+{
+const KINDS=[["homework","作业"],["exam","考试"],["deadline","截止/提交"],["bring","携带"],["event","活动/集合"],["notice","作息/通知"]];
+const CH={reschedule:"改期",cancel:"取消",retract:"撤回",amend:"补充",exempt:"部分免除"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+let entries=[],db=null,ref=null,uid=null,saving=false;
+function itemRow(k="homework",w=""){
+  const d=document.createElement("div");d.className="row";
+  d.innerHTML=`<select aria-label="类型">${KINDS.map(([v,l])=>`<option value="${v}"${v===k?" selected":""}>${l}</option>`).join("")}</select><input type="text" aria-label="关键词" placeholder="关键词，如：跳绳" value="${esc(w)}"><button type="button" class="x" aria-label="删除">×</button>`;
+  d.querySelector("button").onclick=()=>{d.remove();preview()};
+  d.addEventListener("input",preview);$("items").appendChild(d);
+}
+function readForm(){
+  const items=[...$("items").children].map(r=>({kind:r.querySelector("select").value,key:r.querySelector("input").value.trim()})).filter(x=>x.key);
+  return {who:$("who").value,text:$("text").value.trim(),items,change:$("change").value||null,irrelevant:$("irr").checked};
+}
+function preview(){
+  const e=readForm();
+  $("pwho").textContent=e.who;$("pbub").textContent=e.text||"消息会显示在这里";
+  const t=e.irrelevant?['<span class="tag o">没有要做的事</span>']:e.items.map(i=>`<span class="tag">${esc(KINDS.find(k=>k[0]===i.kind)[1])} · ${esc(i.key)}</span>`);
+  if(e.change)t.push(`<span class="tag o">${esc(CH[e.change])}</span>`);
+  $("ptags").innerHTML=t.join("");
+}
+function renderMine(){
+  $("n").textContent=entries.length;
+  if(!entries.length)return;
+  $("mine").innerHTML=entries.map((e,i)=>`<div class="item"><div class="t">${esc(e.text)}<div class="mute">${e.irrelevant?"没有要做的事":esc(e.items.map(x=>x.key).join("、")||"—")}${e.change?" · "+esc(CH[e.change]||""):""}</div></div><button type="button" data-i="${i}" aria-label="删除这条">删除</button></div>`).reverse().join("");
+  $("mine").querySelectorAll("button[data-i]").forEach(b=>b.onclick=()=>{entries.splice(+b.dataset.i,1);persist("已删除")});
+}
+async function persist(msg){
+  if(!ref){$("st").textContent="未连接，无法保存（请登录后打开）";return}
+  saving=true;$("save").disabled=true;
+  try{await ref.set({entries,updatedAt:new Date().toISOString(),n:entries.length});$("st").textContent=msg;renderMine()}
+  catch(err){$("st").textContent="保存失败："+(err&&err.code||"请稍后再试")}
+  finally{saving=false;$("save").disabled=false}
+}
+$("add").onclick=()=>itemRow();
+["who","text","change","irr"].forEach(id=>$(id).addEventListener("input",preview));
+$("irr").addEventListener("change",preview);
+$("f").addEventListener("submit",ev=>{
+  ev.preventDefault();if(saving)return;
+  const e=readForm();
+  if(!e.text){$("st").textContent="先写消息原文";return}
+  if(!e.irrelevant&&!e.items.length&&!e.change){$("st").textContent="标出要做的事，或勾选“没有要做的事”";return}
+  if(!$("ok").checked){$("st").textContent="请确认内容是虚构的";return}
+  entries.push({...e,at:new Date().toISOString()});
+  $("text").value="";$("items").innerHTML="";itemRow();$("change").value="";$("irr").checked=false;preview();
+  persist("已保存第 "+entries.length+" 条");
+});
+itemRow();preview();
+(async()=>{
+  const timer=setTimeout(()=>{if(!ref)$("st").textContent="连接较慢，稍后再保存"},10000);
+  try{
+    db=await claude.use("db");const user=await claude.use("user");
+    if(!db||!user){clearTimeout(timer);$("st").textContent="请登录 claude.ai 后打开此页才能保存";return}
+    uid=await user.id();ref=db.doc("blind4/"+uid);
+    const snap=await ref.get();clearTimeout(timer);
+    const d=snap&&(snap.data?snap.data():snap);
+    if(d&&Array.isArray(d.entries))entries=d.entries;
+    renderMine();
+  }catch(err){clearTimeout(timer);$("st").textContent="暂时无法读取已写内容"}
+})();
+}
+</script>

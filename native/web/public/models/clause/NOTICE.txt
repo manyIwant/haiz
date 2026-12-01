@@ -1,0 +1,15 @@
+HAIZ clause model (student-L2-kd)
+
+This model is a derivative work of the following models, both licensed under the Apache License, Version 2.0
+(https://www.apache.org/licenses/LICENSE-2.0):
+
+  hfl/minirbt-h256  (Joint Laboratory of HIT and iFLYTEK Research, HFL), commit 446e1b4012b10946f479563005700c54c9db3f7c
+  hfl/rbt3          (Joint Laboratory of HIT and iFLYTEK Research, HFL), commit 0aa0527ff4170f29e1dfd3eb6ef60dc67e1bf75c
+  The vocabulary is a subset of the BERT-Base Chinese vocabulary (Google, Apache License 2.0).
+
+Changes made by HAIZ: the student keeps 2 of minirbt-h256's 6 transformer layers, 128 positions and a pruned
+vocabulary (8,148 of 21,128 tokens); it was fine-tuned with three heads (clause role, item kind, unit boundary) on
+HAIZ's own fictional campus notices and distilled from an RBT3 model fine-tuned the same way, then exported to
+ONNX and quantized to INT8. Training code: native/intel-lab/ml/train_r5.py.
+
+Distributed under the Apache License, Version 2.0, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND.

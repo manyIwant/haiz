@@ -2,7 +2,22 @@
  * Pure checks for the update manifest and the updater's native errors (no imports, so the
  * regression tests in tests/update.test.mjs run them against the real published manifest).
  */
-export type Manifest = { packageId: string; versionName: string; versionCode: number; apkUrl: string; sha256: string; sizeBytes: number; notes: string; publishedAt?: string; minAndroid?: number };
+export type Manifest = { packageId: string; versionName: string; versionCode: number; apkUrl: string; sha256: string; sizeBytes: number; notes: string; publishedAt?: string; minAndroid?: number;
+  /** Native 004 · "experimental" builds come only from the experimental manifest; stable manifests leave it out */
+  channel?: "stable" | "experimental";
+  /** the oldest installed versionCode this build has been tested to upgrade from (older builds must step through stable first) */
+  minUpgradeFrom?: number;
+  /** the local data format this build reads and writes (identities are migrated forward, never back) */
+  dataVersion?: number };
+export type Channel = "stable" | "experimental";
+
+/** may this phone install that manifest? Separate from validation: a valid manifest can still not fit */
+export function compatible(m: Manifest, installedCode: number, channel: Channel, myDataVersion: number): { ok: true } | { ok: false; why: string } {
+  if (m.channel === "experimental" && channel !== "experimental") return { ok: false, why: "这是实验版，只有在设置里加入实验通道后才会安装" };
+  if (m.minUpgradeFrom && installedCode < m.minUpgradeFrom) return { ok: false, why: `这个版本需要先升级到 ${m.minUpgradeFrom} 或更新的稳定版` };
+  if (m.dataVersion && m.dataVersion < myDataVersion) return { ok: false, why: "这个版本的数据格式比手机上的旧，安装后可能读不懂现有数据，已拦下" };
+  return { ok: true };
+}
 export type ManifestIssue = { field: string; kind: "missing" | "type" | "value"; message: string };
 
 const MIN_APK = 1024 * 1024, MAX_APK = 400 * 1024 * 1024;
@@ -27,6 +42,7 @@ export function validateManifest(m: unknown, pkg: string): { ok: true; manifest:
     if (!Number.isSafeInteger(s)) issues.push({ field: "sizeBytes", kind: "type", message: "sizeBytes 应为整数" });
     else if (s <= MIN_APK || s > MAX_APK) issues.push({ field: "sizeBytes", kind: "value", message: `sizeBytes 超出范围：${s}` });
   }
+  if (o.channel !== undefined && o.channel !== "stable" && o.channel !== "experimental") issues.push({ field: "channel", kind: "value", message: "channel 只能是 stable 或 experimental" });
   if (o.notes !== undefined && typeof o.notes !== "string") issues.push({ field: "notes", kind: "type", message: "notes 应为文本" });
   return issues.length ? { ok: false, issues } : { ok: true, manifest: { notes: "", ...(o as any) } as Manifest };
 }

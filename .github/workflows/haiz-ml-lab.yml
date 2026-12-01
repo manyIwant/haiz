@@ -1,0 +1,84 @@
+name: HAIZ ML Lab · clause models (round 3)
+
+# Native 004 round 3. Fine-tunes small open Chinese encoders as HAIZ's clause-role model on a GitHub-hosted
+# x86 runner (CPU only), exports each to ONNX INT8, measures size / latency / memory, and replays its
+# predictions inside Core in the intel-lab bench. Blind set 3 runs only when native/intel-lab/ml/ci.json
+# has "final": true. Nothing here publishes a release, touches main, the stable manifest or the site.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['native/intel-lab/ml/**', 'native/intel-lab/samples/**', 'native/web/src/intel/**', '.github/workflows/haiz-ml-lab.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: haiz-ml-lab-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      models: ${{ steps.p.outputs.models }}
+      split: ${{ steps.p.outputs.split }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          if [ "$(jq -r '.runEncoders // true' native/intel-lab/ml/ci.json)" = "true" ]; then echo "models=$(jq -c '.models' native/intel-lab/ml/ci.json)" >> "$GITHUB_OUTPUT"; else echo "models=[]" >> "$GITHUB_OUTPUT"; fi
+          if [ "$(jq -r .final native/intel-lab/ml/ci.json)" = "true" ]; then echo "split=blind3" >> "$GITHUB_OUTPUT"; else echo "split=all" >> "$GITHUB_OUTPUT"; fi
+
+  rules:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Bench B (Core v2.1 rules) and F (Core + light char-gram model) on ${{ needs.plan.outputs.split }}
+        working-directory: native/intel-lab
+        run: |
+          npm ci --prefix ../web --ignore-scripts
+          node --import ../web/tests/register.mjs bench/run.mjs --groups B,F --split ${{ needs.plan.outputs.split }} --out ml-BF-${{ needs.plan.outputs.split }}
+          [ "${{ needs.plan.outputs.split }}" = "all" ] && node --import ../web/tests/register.mjs ml/tune-light.mjs | grep -E "rules only|HAIZ_TUNE" | head -4
+          node -e 'const r=require("./results/ml-BF-${{ needs.plan.outputs.split }}.json");for(const g of r.groups){g.misses=g.detail.filter(d=>d.misses.length||d.extras.length).map(d=>[d.id,d.misses,d.extras]);delete g.detail}console.log("HAIZ_RESULT_JSON "+JSON.stringify(r))'
+
+  encoder:
+    needs: plan
+    if: ${{ needs.plan.outputs.models != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ${{ fromJson(needs.plan.outputs.models) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Install CPU-only training stack
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.5.1"
+          pip install "transformers==4.46.3" "onnx==1.17.0" "onnxruntime==1.20.1" "numpy<2" "huggingface_hub==0.26.5" "sentencepiece==0.2.0" "protobuf<5"
+      - name: Data (clause roles) and the pairs the bench will ask about
+        working-directory: native/intel-lab
+        run: |
+          npm ci --prefix ../web --ignore-scripts
+          node --import ../web/tests/register.mjs ml/export-data.mjs
+          node --import ../web/tests/register.mjs ml/export-predict.mjs ${{ needs.plan.outputs.split == 'blind3' && '--final' || '' }}
+      - name: Model card (resolved commit, license, size)
+        run: python -c "from huggingface_hub import HfApi; i=HfApi().model_info('${{ matrix.model.repo }}'); print('HAIZ_MODEL_CARD', i.sha, (i.card_data or {}).get('license') if i.card_data else None)"
+      - name: Fine-tune, export ONNX INT8, measure
+        working-directory: native/intel-lab
+        run: python ml/train_encoder.py "${{ matrix.model.repo }}" ../../enc "${{ matrix.model.epochs }}" "${{ matrix.model.lr }}"
+      - name: Bench G (Core + this encoder, replayed) on ${{ needs.plan.outputs.split }}
+        working-directory: native/intel-lab
+        run: |
+          T=$(jq -c --arg r "${{ matrix.model.repo }}" '.models[] | select(.repo == $r) | .t // empty' ml/ci.json)
+          node --import ../web/tests/register.mjs bench/run.mjs --groups G --split ${{ needs.plan.outputs.split }} --enc-replay ../../enc/predictions.json --enc-name "${{ matrix.model.repo }} (INT8)" --out ml-G ${T:+--ml-t "$T"}
+          [ "${{ needs.plan.outputs.split }}" = "all" ] && node --import ../web/tests/register.mjs ml/tune-light.mjs --enc-replay ../../enc/predictions.json | grep -E "rules only|HAIZ_TUNE" | head -4
+          node -e 'const r=require("./results/ml-G.json");for(const g of r.groups){g.misses=g.detail.filter(d=>d.misses.length||d.extras.length).map(d=>[d.id,d.misses,d.extras]);delete g.detail}console.log("HAIZ_RESULT_JSON "+JSON.stringify(r))'

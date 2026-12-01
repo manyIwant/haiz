@@ -1,0 +1,93 @@
+/* 收件 · Capture (Native 004). The message is set like a proof sheet: the words HAIZ read are
+   underlined in the colour of what they became, so the student can see the evidence at a glance. */
+.cap-comp textarea { min-height: 4.5em; }
+.cap-btns { display: inline-flex; gap: 6px; flex: none; }
+
+.cap-text { margin: 0; white-space: pre-wrap; font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+.cap-text mark { background: none; color: var(--ink); border-radius: 3px; padding: 0 1px; box-shadow: inset 0 -0.42em 0 color-mix(in srgb, var(--mk) 22%, transparent); }
+.cap-text .m-time { --mk: #c98a1c; }
+.cap-text .m-place { --mk: #4f7fb8; }
+.cap-text .m-who { --mk: var(--jade); }
+.cap-text .m-aud { --mk: #8a6bb8; }
+.cap-text .m-subj { --mk: var(--ink-3); }
+.cap-text .m-ask { --mk: var(--lanren); box-shadow: inset 0 -1.5px 0 var(--lanren); }
+
+.cap-img { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 12px; color: var(--ink-3); }
+.cap-img img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; box-shadow: var(--shadow-1); flex: none; }
+
+.cap-item { display: grid; gap: 8px; padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--plate) 70%, transparent); transition: opacity .3s var(--ease-lift); }
+.cap-item.is-decided { opacity: .62; }
+.cap-item .ib-kind { --tone: var(--jade); }
+.cap-item--exam .ib-kind { --tone: var(--lanren); }
+.cap-item--deadline .ib-kind, .cap-item--homework .ib-kind { --tone: #c98a1c; }
+.cap-item--event .ib-kind, .cap-item--meeting .ib-kind { --tone: #4f7fb8; }
+.cap-change .ib-kind, .cap-kind-change { --tone: #8a6bb8; }
+.cap-missing { color: var(--lanren); }
+.cap-o { font-style: normal; font-size: 10.5px; margin-left: 4px; padding: 0 5px; border-radius: 5px; color: var(--ink-3); background: var(--plate-2); vertical-align: 1px; }
+.cap-o--inferred { color: var(--lanren); }
+.cap-o--lexicon, .cap-o--schedule { color: var(--jade); }
+.cap-sub { font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
+.cap-aud { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; color: var(--ink-2); }
+.cap-aud button { height: 26px; padding: 0 10px; border-radius: 999px; background: var(--plate-2); color: var(--ink); font-size: 12px; }
+.cap-steps { margin: 2px 0 0; padding-left: 1.3em; display: grid; gap: 3px; font-size: 13px; color: var(--ink-2); }
+.cap-steps em { font-style: normal; font-size: 10.5px; margin-left: 6px; color: var(--ink-3); }
+.cap-steps .cap-step--haiz { color: var(--ink-3); }
+.cap-steps .cap-step--haiz em { color: var(--jade); }
+.cap-dup { font-size: 12.5px; color: #c98a1c; }
+.cap-diff s { color: var(--ink-3); }
+.cap-diff b { color: var(--ink); }
+.cap-alts { display: flex; flex-wrap: wrap; gap: 6px; }
+.cap-rej { color: var(--lanren); }
+
+.cap-ask { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin: 0; padding: 8px 10px; border-radius: 12px; background: color-mix(in srgb, var(--lanren) 8%, transparent); font-size: 12.5px; color: var(--ink-2); }
+.cap-ask input { flex: 1 1 140px; min-width: 0; height: 32px; padding: 0 10px; border-radius: 9px; border: 0; background: var(--paper-raised); color: var(--ink); font-size: 13.5px; outline: none; }
+
+.cap-fold { margin: 10px 0 2px; font-size: 13px; color: var(--ink-2); }
+.cap-fold > summary { cursor: pointer; color: var(--ink-3); padding: 6px 0; }
+.cap-limits ul { margin: 6px 0 0; padding-left: 1.2em; display: grid; gap: 6px; line-height: 1.6; }
+
+/* packs (我 → 资源包) */
+.pk-list { display: grid; gap: 10px; }
+.pk { display: grid; gap: 8px; padding: 14px 16px; border-radius: 18px; background: var(--paper-raised); box-shadow: var(--shadow-1); }
+.pk-h { display: flex; align-items: baseline; gap: 10px; }
+.pk-h b { font-family: var(--font-serif); font-size: 16px; }
+.pk-h small { margin-left: auto; font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.pk p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+.pk-bar { height: 4px; border-radius: 4px; background: var(--plate-2); overflow: hidden; }
+.pk-bar i { display: block; height: 100%; background: var(--jade); transition: width .3s linear; }
+.pk-meta { font-size: 11.5px; color: var(--ink-3); line-height: 1.5; }
+.pk-err { color: var(--lanren); font-size: 12.5px; }
+
+/* 事项详情 */
+.it-step { display: grid; grid-template-columns: auto 1fr auto auto; gap: 8px; align-items: center; padding: 7px 2px; font-size: 13.5px; color: var(--ink); border-bottom: 0.5px solid var(--line-2); }
+.it-step input { accent-color: var(--jade); width: 17px; height: 17px; }
+.it-step.is-done span { color: var(--ink-3); text-decoration: line-through; }
+.it-step em { font-style: normal; font-size: 10.5px; color: var(--ink-3); }
+.it-step button { width: 24px; height: 24px; color: var(--ink-3); }
+.it-add input, .it-move input { width: 100%; min-width: 0; height: 34px; margin-top: 6px; padding: 0 10px; border-radius: 10px; border: 0; background: var(--plate); color: var(--ink); font-size: 13.5px; outline: none; }
+.it-move { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 10px; }
+.it-move input { flex: 1 1 180px; margin: 0; }
+.it-src b { font-weight: 500; font-size: 13px; line-height: 1.5; white-space: normal; }
+.it-src { flex-direction: column; align-items: flex-start; }
+.it-hist { margin-top: 18px; font-size: 12.5px; color: var(--ink-3); }
+.it-hist summary { cursor: pointer; }
+.it-hist ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.it-hist li { display: grid; grid-template-columns: auto auto 1fr; gap: 8px; line-height: 1.5; }
+.it-hist time { font-variant-numeric: tabular-nums; }
+.it-hist b { color: var(--ink-2); font-weight: 600; }
+.it-hist span { color: var(--ink-2); }
+
+/* 智能与资源 */
+.intel > .seg, .intel > [role="tablist"] { margin: 4px 0 8px; }
+.dict { gap: 0; }
+.dict-row { display: grid; grid-template-columns: 6em 1fr auto auto; gap: 10px; align-items: baseline; padding: 9px 2px; border-bottom: 0.5px solid var(--line-2); font-size: 13.5px; }
+.dict-row b { font-weight: 600; }
+.dict-row small { font-size: 11px; color: var(--ink-3); }
+.bench-wrap { overflow-x: auto; margin: 6px -4px; padding: 0 4px; }
+.bench { border-collapse: collapse; font-size: 12.5px; min-width: 640px; font-variant-numeric: tabular-nums; }
+.bench th, .bench td { padding: 7px 8px; text-align: right; border-bottom: 0.5px solid var(--line-2); white-space: nowrap; }
+.bench thead th { color: var(--ink-3); font-weight: 500; }
+.bench tbody th { text-align: left; font-weight: 600; white-space: normal; min-width: 9em; }
+.ib-diag-dl { display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; margin: 10px 0 14px; font-size: 13px; }
+.ib-diag-dl dt { color: var(--ink-3); white-space: nowrap; }
+.ib-diag-dl dd { margin: 0; color: var(--ink); line-height: 1.5; }

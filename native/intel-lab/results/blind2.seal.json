@@ -1,0 +1,7 @@
+{
+ "file": "samples/blind2.mjs",
+ "sha256": "13218cb2a3ea19ed26ef4d29c4e92dd7c1fab4582a8f887beef6615f41d3b495",
+ "sealedAt": "2026-11-29T07:00:28Z",
+ "samples": 60,
+ "rule": "written before round-2 rule changes; run once after rules froze; never used for tuning"
+}

@@ -120,7 +120,7 @@ function Card({ item, n }: { item: InboxItem; n: number }) {
 }
 
 /* ---------------------------------------------------------------- settings */
-function IntakeSettings() {
+export function IntakeSettings() {
   const cfg = useStore((s) => s.intake);
   const [nat, setNat] = useState<IntakeNativeConfig | null>(null);
   const [found, setFound] = useState<{ title: string; source: string; n: number }[]>([]);

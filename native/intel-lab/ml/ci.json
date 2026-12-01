@@ -1,0 +1,54 @@
+{
+  "note": "Round 3 encoder lab. split=all evaluates on the spent sets only. Set final=true exactly once, after the systems are frozen, to run blind set 3.",
+  "final": false,
+  "runEncoders": false,
+  "runEncodersNote": "round 4: the round-3 encoders (incl. the unlicensed uer weights) are no longer retrained on every push; see ml/student.json",
+  "models": [
+    {
+      "repo": "hfl/rbt3",
+      "epochs": 4,
+      "lr": 5e-05,
+      "t": {
+        "none": 0.6,
+        "item": 0.6,
+        "op": 0.75,
+        "attach": 0.7
+      }
+    },
+    {
+      "repo": "huawei-noah/TinyBERT_4L_zh",
+      "epochs": 5,
+      "lr": 8e-05,
+      "t": {
+        "none": 0.6,
+        "item": 0.6,
+        "op": 0.9,
+        "attach": 0.7
+      }
+    },
+    {
+      "repo": "uer/chinese_roberta_L-4_H-256",
+      "epochs": 6,
+      "lr": 0.0001,
+      "t": {
+        "none": 0.6,
+        "item": 0.6,
+        "op": 0.6,
+        "attach": 0.7
+      }
+    },
+    {
+      "repo": "uer/chinese_roberta_L-2_H-128",
+      "epochs": 8,
+      "lr": 0.0002,
+      "t": {
+        "none": 0.6,
+        "item": 0.6,
+        "op": 0.6,
+        "attach": 0.85
+      }
+    }
+  ],
+  "frozenAt": "2026-11-29T10:12Z: thresholds from the HAIZ_TUNE run on commit 2003e32 (spent sets only); light model uses core.ts ML_T",
+  "blind3": "spent: run once on commit a1e3f81 (CI run 46250903361); results in results/blind3/blind3-final.json"
+}

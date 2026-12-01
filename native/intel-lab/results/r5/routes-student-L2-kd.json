@@ -1,0 +1,7129 @@
+{
+ "at": "2026-12-01T01:52:31.333Z",
+ "model": {
+  "dir": "/tmp/claude-0/-home-user/c9ccd34e-5aac-555e-b55d-5231f1ca491a/scratchpad/r5brel/student-L2-kd",
+  "sha256": "02a1798836203b0159322fd220b1684b1e21599d4e247c4d5a9ae07227bddc3f",
+  "t": {
+   "none": 0.6,
+   "item": 0.6,
+   "op": 0.6,
+   "attach": 0.7,
+   "kind": 0.5,
+   "split": 0.8
+  },
+  "bytes": 3801106
+ },
+ "routes": {
+  "rules": {
+   "split": {
+    "P": 100,
+    "R": 7.8,
+    "F1": 14.5,
+    "exact": "21/60",
+    "exactMulti": "3/42"
+   },
+   "items": {
+    "recall": "32/61",
+    "recallPct": 52.5,
+    "precisionPct": 69.6,
+    "extras": 3,
+    "merged": 11,
+    "swallowed": 13,
+    "fullyCorrect": "33/60",
+    "kind": "27/43"
+   },
+   "noOverlap": {
+    "n": 45,
+    "fullyCorrect": "24/45",
+    "recall": "24/48",
+    "splitExact": "16/45"
+   },
+   "latencyMs": {
+    "p50": 0.1,
+    "p95": 1.1
+   }
+  },
+  "rules+role": {
+   "split": {
+    "P": 100,
+    "R": 7.8,
+    "F1": 14.5,
+    "exact": "21/60",
+    "exactMulti": "3/42"
+   },
+   "items": {
+    "recall": "30/61",
+    "recallPct": 49.2,
+    "precisionPct": 66.7,
+    "extras": 3,
+    "merged": 12,
+    "swallowed": 10,
+    "fullyCorrect": "34/60",
+    "kind": "35/42"
+   },
+   "noOverlap": {
+    "n": 45,
+    "fullyCorrect": "24/45",
+    "recall": "21/48",
+    "splitExact": "16/45"
+   },
+   "latencyMs": {
+    "p50": 2.33,
+    "p95": 4.11
+   }
+  },
+  "model": {
+   "split": {
+    "P": 66.7,
+    "R": 42.3,
+    "F1": 51.8,
+    "exact": "27/60",
+    "exactMulti": "11/42"
+   },
+   "items": {
+    "recall": "36/61",
+    "recallPct": 59,
+    "precisionPct": 70.6,
+    "extras": 6,
+    "merged": 9,
+    "swallowed": 7,
+    "fullyCorrect": "34/60",
+    "kind": "41/49"
+   },
+   "noOverlap": {
+    "n": 45,
+    "fullyCorrect": "27/45",
+    "recall": "28/48",
+    "splitExact": "20/45"
+   },
+   "latencyMs": {
+    "p50": 4.55,
+    "p95": 7.9
+   }
+  },
+  "joint": {
+   "split": {
+    "P": 67.7,
+    "R": 41.2,
+    "F1": 51.2,
+    "exact": "28/60",
+    "exactMulti": "12/42"
+   },
+   "items": {
+    "recall": "36/61",
+    "recallPct": 59,
+    "precisionPct": 72,
+    "extras": 5,
+    "merged": 9,
+    "swallowed": 7,
+    "fullyCorrect": "35/60",
+    "kind": "41/49"
+   },
+   "noOverlap": {
+    "n": 45,
+    "fullyCorrect": "28/45",
+    "recall": "28/48",
+    "splitExact": "21/45"
+   },
+   "latencyMs": {
+    "p50": 4.76,
+    "p95": 8.07
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "N01",
+   "route": "rules",
+   "text": "周一早上7点10分到班 带好物理练习册",
+   "clauses": [
+    "周一早上7点10分到班 带好物理练习册"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "homework「到班 带好物理练习册」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N02",
+   "route": "rules",
+   "text": "明天6点40到校 早饭在教室吃",
+   "clauses": [
+    "明天6点40到校 早饭在教室吃"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "notice「到校 早饭在教室吃」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N03",
+   "route": "rules",
+   "text": "化学方程式默写三遍生物填空题写完历史不用写",
+   "clauses": [
+    "化学方程式默写三遍生物填空题写完历史不用写"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "exact": false
+   },
+   "items": [
+    "exam「化学方程式默写三遍生物填空题写完历史不用写」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N04",
+   "route": "rules",
+   "text": "数学卷子订正 英语背U4单词 语文没作业",
+   "clauses": [
+    "数学卷子订正 英语背U4单词 语文没作业"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N05",
+   "route": "rules",
+   "text": "周三交生物实验报告\n周四交化学周练",
+   "clauses": [
+    "周三交生物实验报告",
+    "周四交化学周练"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「交生物实验报告」",
+    "deadline「交化学周练」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 2,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 2,
+    "ok": true
+   }
+  },
+  {
+   "id": "N06",
+   "route": "rules",
+   "text": "明天体育课测800米\n别穿板鞋",
+   "clauses": [
+    "明天体育课测800米",
+    "别穿板鞋"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "amend"
+   ],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N07",
+   "route": "rules",
+   "text": "带三角板/带量角器/草稿纸学校发",
+   "clauses": [
+    "带三角板/带量角器/草稿纸学校发"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "exact": false
+   },
+   "items": [
+    "bring「带三角板/带量角器/草稿纸学校发」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N08",
+   "route": "rules",
+   "text": "英语听写U6+语文默写离骚",
+   "clauses": [
+    "英语听写U6+语文默写离骚"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "exam「英语听写U6+语文默写离骚」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N09",
+   "route": "rules",
+   "text": "地理图册第九页填完😂政治没有",
+   "clauses": [
+    "地理图册第九页填完😂政治没有"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "notice「地理图册第九页填完😂政治没有」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N10",
+   "route": "rules",
+   "text": "历史 quiz 周二第三节 范围是第四单元",
+   "clauses": [
+    "历史 quiz 周二第三节 范围是第四单元"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N11",
+   "route": "rules",
+   "text": "周五ddl交选课表 填错了找班长改",
+   "clauses": [
+    "周五ddl交选课表 填错了找班长改"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "deadline「ddl交选课表 填错了找班长改」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N12",
+   "route": "rules",
+   "text": "Physics lab report周四交 两人一组",
+   "clauses": [
+    "Physics lab report周四交 两人一组"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "deadline「Physics lab report交 两人一组」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N13",
+   "route": "rules",
+   "text": "明晚之前把研学心得发邮箱 文件名写学号加姓名",
+   "clauses": [
+    "明晚之前把研学心得发邮箱 文件名写学号加姓名"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "event「把研学心得发邮箱 文件名写学号加姓名」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N14",
+   "route": "rules",
+   "text": "周二下午拍毕业照 穿正装 女生可以化淡妆",
+   "clauses": [
+    "周二下午拍毕业照 穿正装 女生可以化淡妆"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "exact": false
+   },
+   "items": [
+    "notice「拍毕业照 穿正装 女生可以化淡妆」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N15",
+   "route": "rules",
+   "text": "今晚不上晚自习 明天正常上课",
+   "clauses": [
+    "今晚不上晚自习 明天正常上课"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [
+    "cancel"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N16",
+   "route": "rules",
+   "text": "计算器明天不用带了 尺子还是要带",
+   "clauses": [
+    "计算器明天不用带了 尺子还是要带"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「计算器不用带了 尺子还是要带」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N17",
+   "route": "rules",
+   "text": "明天带水彩笔调色盘就不用了",
+   "clauses": [
+    "明天带水彩笔调色盘就不用了"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「带水彩笔调色盘就不用」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N18",
+   "route": "rules",
+   "text": "班费这周五前交齐 已经交了的不用管",
+   "clauses": [
+    "班费这周五前交齐 已经交了的不用管"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [
+    "exempt"
+   ],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N19",
+   "route": "rules",
+   "text": "请假的同学不用参加周日的模考",
+   "clauses": [
+    "请假的同学不用参加周日的模考"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "exam「假的同学不用参加的模考」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 1,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N20",
+   "route": "rules",
+   "text": "周四大课间跑操取消 改成班级拔河",
+   "clauses": [
+    "周四大课间跑操取消 改成班级拔河"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [
+    "reschedule"
+   ],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N21",
+   "route": "rules",
+   "text": "英语周测挪到周三",
+   "clauses": [
+    "英语周测挪到周三"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "reschedule"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N22",
+   "route": "rules",
+   "text": "上面说错了 是周二不是周三",
+   "clauses": [
+    "上面说错了 是周二不是周三"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N23",
+   "route": "rules",
+   "text": "刚才那条撤回 发错群了",
+   "clauses": [
+    "刚才那条撤回 发错群了"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "retract"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N24",
+   "route": "rules",
+   "text": "后天上午第二节在多媒体教室上物理",
+   "clauses": [
+    "后天上午第二节在多媒体教室上物理"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N25",
+   "route": "rules",
+   "text": "期中家长会周六下午两点 地点在各班教室",
+   "clauses": [
+    "期中家长会周六下午两点 地点在各班教室"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "exam「期中家长会 地点在各班教室」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N26",
+   "route": "rules",
+   "text": "数学课代表下课来拿卷子",
+   "clauses": [
+    "数学课代表下课来拿卷子"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「数学课代表下课来拿卷子」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N27",
+   "route": "rules",
+   "text": "团员明天中午12点半在团委办公室开会",
+   "clauses": [
+    "团员明天中午12点半在团委办公室开会"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "event「团委办公室开会」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N28",
+   "route": "rules",
+   "text": "哈哈哈哈你们作业写完没",
+   "clauses": [
+    "哈哈哈哈你们作业写完没"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N29",
+   "route": "rules",
+   "text": "有人知道物理作业是哪几页吗",
+   "clauses": [
+    "有人知道物理作业是哪几页吗"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N30",
+   "route": "rules",
+   "text": "听说下周要换座位",
+   "clauses": [
+    "听说下周要换座位"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N31",
+   "route": "rules",
+   "text": "如果周六下雨春游就延期",
+   "clauses": [
+    "如果周六下雨春游就延期"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N32",
+   "route": "rules",
+   "text": "我刚交完数学作业",
+   "clauses": [
+    "我刚交完数学作业"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「我刚交完数学作业」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 1,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N33",
+   "route": "rules",
+   "text": "周一前交英语作文 不少于120词 手写",
+   "clauses": [
+    "周一前交英语作文 不少于120词 手写"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "exact": false
+   },
+   "items": [
+    "homework「交英语作文 不少于120词 手写」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N34",
+   "route": "rules",
+   "text": "语文：周记一篇\n数学：课时练P33\n英语：报纸第二版",
+   "clauses": [
+    "语文：周记一篇",
+    "数学：课时练P33",
+    "英语：报纸第二版"
+   ],
+   "seg": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「语文周记一篇」",
+    "homework「数学课时练P33」",
+    "notice「英语报纸第二版」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 3,
+    "found": 3,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 2,
+    "kindN": 3,
+    "ok": true
+   }
+  },
+  {
+   "id": "N35",
+   "route": "rules",
+   "text": "明天上午考语文下午考数学",
+   "clauses": [
+    "明天上午考语文下午考数学"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "exam「考数学」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N36",
+   "route": "rules",
+   "text": "明天上午考语文 下午考数学",
+   "clauses": [
+    "明天上午考语文 下午考数学"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "exam「考语文 下午考数学」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N37",
+   "route": "rules",
+   "text": "今天下午放学后大扫除 值日生留下",
+   "clauses": [
+    "今天下午放学后大扫除 值日生留下"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "event「后大扫除 值日生留下」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N38",
+   "route": "rules",
+   "text": "明天早上升旗仪式 穿校服 戴团徽",
+   "clauses": [
+    "明天早上升旗仪式 穿校服 戴团徽"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "exact": false
+   },
+   "items": [
+    "event「升旗仪式 穿校服 戴团徽」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N39",
+   "route": "rules",
+   "text": "物理作业 课本P56 1-5题",
+   "clauses": [
+    "物理作业 课本P56 1-5题"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「物理作业 课本P56 1-5题」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N40",
+   "route": "rules",
+   "text": "周日晚上六点半前返校 记得带下周的生活费",
+   "clauses": [
+    "周日晚上六点半前返校 记得带下周的生活费"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「记得带下周的生活费」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N41",
+   "route": "rules",
+   "text": "英语老师说明天早读听写 没过的中午重听",
+   "clauses": [
+    "英语老师说明天早读听写 没过的中午重听"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "exam「英语老师说听写 没过的中午重听」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N42",
+   "route": "rules",
+   "text": "这周的周记不用交了",
+   "clauses": [
+    "这周的周记不用交了"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "cancel"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N43",
+   "route": "rules",
+   "text": "数学练习册42页到48页 周三收",
+   "clauses": [
+    "数学练习册42页到48页 周三收"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "homework「数学练习册42页到48页 收」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N44",
+   "route": "rules",
+   "text": "信息课带U盘 把上周的作业拷进去",
+   "clauses": [
+    "信息课带U盘 把上周的作业拷进去"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "homework「信息课带U盘 把上周的作业拷进去」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N45",
+   "route": "rules",
+   "text": "生物小测成绩出来了 不及格的周五前订正",
+   "clauses": [
+    "生物小测成绩出来了 不及格的周五前订正"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "homework「生物小测成绩出来了 不及格的订正」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N46",
+   "route": "rules",
+   "text": "运动会报名表周二前交给体委 每人最多报两项",
+   "clauses": [
+    "运动会报名表周二前交给体委 每人最多报两项"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "deadline「运动会报名表交给体委 每人最多报两项」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N47",
+   "route": "rules",
+   "text": "下周一体检 早上不要吃早饭",
+   "clauses": [
+    "下周一体检 早上不要吃早饭"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "notice「不要吃早饭」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N48",
+   "route": "rules",
+   "text": "明天降温 大家多穿点",
+   "clauses": [
+    "明天降温 大家多穿点"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "notice「降温 大家多穿点」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 1,
+    "merged": 0,
+    "swallowed": 2,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N49",
+   "route": "rules",
+   "text": "今晚8点前在问卷星填健康表",
+   "clauses": [
+    "今晚8点前在问卷星填健康表"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "notice「问卷星填健康表」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N50",
+   "route": "rules",
+   "text": "明天交政治作业顺便把上次的试卷带来",
+   "clauses": [
+    "明天交政治作业顺便把上次的试卷带来"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "homework「交政治作业顺便把上次的试卷带来」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N51",
+   "route": "rules",
+   "text": "化学竞赛的同学周六去实验室 其他人正常上课",
+   "clauses": [
+    "化学竞赛的同学周六去实验室 其他人正常上课"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "notice「化学竞赛的同学去实验室 其他人正常上课」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N52",
+   "route": "rules",
+   "text": "语文作文 周四交 800字以上",
+   "clauses": [
+    "语文作文 周四交 800字以上"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「语文作文 交 800字以上」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N53",
+   "route": "rules",
+   "text": "明天10点在报告厅听讲座 带笔记本",
+   "clauses": [
+    "明天10点在报告厅听讲座 带笔记本"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "homework「报告厅听讲座 带笔记本」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N54",
+   "route": "rules",
+   "text": "周五英语演讲比赛 每班两人 名单今晚报给我",
+   "clauses": [
+    "周五英语演讲比赛 每班两人 名单今晚报给我"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "exact": false
+   },
+   "items": [
+    "event「英语演讲比赛 每班两人 名单今晚报给我」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N55",
+   "route": "rules",
+   "text": "地理作业做完的拍照发群里 没做完的明天补",
+   "clauses": [
+    "地理作业做完的拍照发群里 没做完的明天补"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "homework「地理作业做完的拍照发群里 没做完的补」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N56",
+   "route": "rules",
+   "text": "音乐课改在下午第一节",
+   "clauses": [
+    "音乐课改在下午第一节"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "reschedule"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N57",
+   "route": "rules",
+   "text": "今天的作业：数学一张卷 物理一张卷",
+   "clauses": [
+    "今天的作业：数学一张卷 物理一张卷"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "homework「作业：数学一张卷 物理一张卷」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N58",
+   "route": "rules",
+   "text": "明天带户口本复印件 交给生活委员 没带的后天补交",
+   "clauses": [
+    "明天带户口本复印件 交给生活委员 没带的后天补交"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "exact": false
+   },
+   "items": [
+    "bring「带户口本复印件 交给生活委员 没带的后天补交」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N59",
+   "route": "rules",
+   "text": "周四下午第二节课后开家长会 学生正常放学",
+   "clauses": [
+    "周四下午第二节课后开家长会 学生正常放学"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "event「开家长会 学生正常放学」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N60",
+   "route": "rules",
+   "text": "英语报纸不用做反面",
+   "clauses": [
+    "英语报纸不用做反面"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "amend"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N01",
+   "route": "rules+role",
+   "text": "周一早上7点10分到班 带好物理练习册",
+   "clauses": [
+    "周一早上7点10分到班 带好物理练习册"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「到班 带好物理练习册」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N02",
+   "route": "rules+role",
+   "text": "明天6点40到校 早饭在教室吃",
+   "clauses": [
+    "明天6点40到校 早饭在教室吃"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "notice「到校 早饭在教室吃」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N03",
+   "route": "rules+role",
+   "text": "化学方程式默写三遍生物填空题写完历史不用写",
+   "clauses": [
+    "化学方程式默写三遍生物填空题写完历史不用写"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "exact": false
+   },
+   "items": [
+    "homework「化学方程式默写三遍生物填空题写完历史不用写」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N04",
+   "route": "rules+role",
+   "text": "数学卷子订正 英语背U4单词 语文没作业",
+   "clauses": [
+    "数学卷子订正 英语背U4单词 语文没作业"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "exact": false
+   },
+   "items": [
+    "homework「数学卷子订正 英语背U4单词 语文没作业」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N05",
+   "route": "rules+role",
+   "text": "周三交生物实验报告\n周四交化学周练",
+   "clauses": [
+    "周三交生物实验报告",
+    "周四交化学周练"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「交生物实验报告」",
+    "homework「交化学周练」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 2,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 2,
+    "kindN": 2,
+    "ok": true
+   }
+  },
+  {
+   "id": "N06",
+   "route": "rules+role",
+   "text": "明天体育课测800米\n别穿板鞋",
+   "clauses": [
+    "明天体育课测800米",
+    "别穿板鞋"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "exam「体育课测800米」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N07",
+   "route": "rules+role",
+   "text": "带三角板/带量角器/草稿纸学校发",
+   "clauses": [
+    "带三角板/带量角器/草稿纸学校发"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "exact": false
+   },
+   "items": [
+    "bring「带三角板/带量角器/草稿纸学校发」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N08",
+   "route": "rules+role",
+   "text": "英语听写U6+语文默写离骚",
+   "clauses": [
+    "英语听写U6+语文默写离骚"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "exam「英语听写U6+语文默写离骚」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N09",
+   "route": "rules+role",
+   "text": "地理图册第九页填完😂政治没有",
+   "clauses": [
+    "地理图册第九页填完😂政治没有"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N10",
+   "route": "rules+role",
+   "text": "历史 quiz 周二第三节 范围是第四单元",
+   "clauses": [
+    "历史 quiz 周二第三节 范围是第四单元"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "exam「历史 quiz 范围是第四单元」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N11",
+   "route": "rules+role",
+   "text": "周五ddl交选课表 填错了找班长改",
+   "clauses": [
+    "周五ddl交选课表 填错了找班长改"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "deadline「ddl交选课表 填错了找班长改」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N12",
+   "route": "rules+role",
+   "text": "Physics lab report周四交 两人一组",
+   "clauses": [
+    "Physics lab report周四交 两人一组"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "homework「Physics lab report交 两人一组」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N13",
+   "route": "rules+role",
+   "text": "明晚之前把研学心得发邮箱 文件名写学号加姓名",
+   "clauses": [
+    "明晚之前把研学心得发邮箱 文件名写学号加姓名"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "deadline「把研学心得发邮箱 文件名写学号加姓名」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N14",
+   "route": "rules+role",
+   "text": "周二下午拍毕业照 穿正装 女生可以化淡妆",
+   "clauses": [
+    "周二下午拍毕业照 穿正装 女生可以化淡妆"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "exact": false
+   },
+   "items": [
+    "event「拍毕业照 穿正装 女生可以化淡妆」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N15",
+   "route": "rules+role",
+   "text": "今晚不上晚自习 明天正常上课",
+   "clauses": [
+    "今晚不上晚自习 明天正常上课"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [
+    "cancel"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N16",
+   "route": "rules+role",
+   "text": "计算器明天不用带了 尺子还是要带",
+   "clauses": [
+    "计算器明天不用带了 尺子还是要带"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N17",
+   "route": "rules+role",
+   "text": "明天带水彩笔调色盘就不用了",
+   "clauses": [
+    "明天带水彩笔调色盘就不用了"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N18",
+   "route": "rules+role",
+   "text": "班费这周五前交齐 已经交了的不用管",
+   "clauses": [
+    "班费这周五前交齐 已经交了的不用管"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [
+    "exempt"
+   ],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N19",
+   "route": "rules+role",
+   "text": "请假的同学不用参加周日的模考",
+   "clauses": [
+    "请假的同学不用参加周日的模考"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "deadline「假的同学不用参加的模考」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 1,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N20",
+   "route": "rules+role",
+   "text": "周四大课间跑操取消 改成班级拔河",
+   "clauses": [
+    "周四大课间跑操取消 改成班级拔河"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [
+    "cancel"
+   ],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N21",
+   "route": "rules+role",
+   "text": "英语周测挪到周三",
+   "clauses": [
+    "英语周测挪到周三"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "reschedule"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N22",
+   "route": "rules+role",
+   "text": "上面说错了 是周二不是周三",
+   "clauses": [
+    "上面说错了 是周二不是周三"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N23",
+   "route": "rules+role",
+   "text": "刚才那条撤回 发错群了",
+   "clauses": [
+    "刚才那条撤回 发错群了"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "retract"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N24",
+   "route": "rules+role",
+   "text": "后天上午第二节在多媒体教室上物理",
+   "clauses": [
+    "后天上午第二节在多媒体教室上物理"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "event「多媒体教室上物理」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N25",
+   "route": "rules+role",
+   "text": "期中家长会周六下午两点 地点在各班教室",
+   "clauses": [
+    "期中家长会周六下午两点 地点在各班教室"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "event「期中家长会 地点在各班教室」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N26",
+   "route": "rules+role",
+   "text": "数学课代表下课来拿卷子",
+   "clauses": [
+    "数学课代表下课来拿卷子"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「数学课代表下课来拿卷子」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N27",
+   "route": "rules+role",
+   "text": "团员明天中午12点半在团委办公室开会",
+   "clauses": [
+    "团员明天中午12点半在团委办公室开会"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "event「团委办公室开会」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N28",
+   "route": "rules+role",
+   "text": "哈哈哈哈你们作业写完没",
+   "clauses": [
+    "哈哈哈哈你们作业写完没"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N29",
+   "route": "rules+role",
+   "text": "有人知道物理作业是哪几页吗",
+   "clauses": [
+    "有人知道物理作业是哪几页吗"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N30",
+   "route": "rules+role",
+   "text": "听说下周要换座位",
+   "clauses": [
+    "听说下周要换座位"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N31",
+   "route": "rules+role",
+   "text": "如果周六下雨春游就延期",
+   "clauses": [
+    "如果周六下雨春游就延期"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "event「如果下雨春游就延期」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 1,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N32",
+   "route": "rules+role",
+   "text": "我刚交完数学作业",
+   "clauses": [
+    "我刚交完数学作业"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「我刚交完数学作业」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 1,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N33",
+   "route": "rules+role",
+   "text": "周一前交英语作文 不少于120词 手写",
+   "clauses": [
+    "周一前交英语作文 不少于120词 手写"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "exact": false
+   },
+   "items": [
+    "homework「交英语作文 不少于120词 手写」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N34",
+   "route": "rules+role",
+   "text": "语文：周记一篇\n数学：课时练P33\n英语：报纸第二版",
+   "clauses": [
+    "语文：周记一篇",
+    "数学：课时练P33",
+    "英语：报纸第二版"
+   ],
+   "seg": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「语文周记一篇」",
+    "homework「数学课时练P33」",
+    "homework「英语报纸第二版」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 3,
+    "found": 3,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 3,
+    "kindN": 3,
+    "ok": true
+   }
+  },
+  {
+   "id": "N35",
+   "route": "rules+role",
+   "text": "明天上午考语文下午考数学",
+   "clauses": [
+    "明天上午考语文下午考数学"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "exam「考数学」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N36",
+   "route": "rules+role",
+   "text": "明天上午考语文 下午考数学",
+   "clauses": [
+    "明天上午考语文 下午考数学"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "exam「考语文 下午考数学」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N37",
+   "route": "rules+role",
+   "text": "今天下午放学后大扫除 值日生留下",
+   "clauses": [
+    "今天下午放学后大扫除 值日生留下"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "event「后大扫除 值日生留下」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N38",
+   "route": "rules+role",
+   "text": "明天早上升旗仪式 穿校服 戴团徽",
+   "clauses": [
+    "明天早上升旗仪式 穿校服 戴团徽"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "exact": false
+   },
+   "items": [
+    "event「升旗仪式 穿校服 戴团徽」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N39",
+   "route": "rules+role",
+   "text": "物理作业 课本P56 1-5题",
+   "clauses": [
+    "物理作业 课本P56 1-5题"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「物理作业 课本P56 1-5题」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N40",
+   "route": "rules+role",
+   "text": "周日晚上六点半前返校 记得带下周的生活费",
+   "clauses": [
+    "周日晚上六点半前返校 记得带下周的生活费"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「记得带下周的生活费」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N41",
+   "route": "rules+role",
+   "text": "英语老师说明天早读听写 没过的中午重听",
+   "clauses": [
+    "英语老师说明天早读听写 没过的中午重听"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N42",
+   "route": "rules+role",
+   "text": "这周的周记不用交了",
+   "clauses": [
+    "这周的周记不用交了"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "cancel"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N43",
+   "route": "rules+role",
+   "text": "数学练习册42页到48页 周三收",
+   "clauses": [
+    "数学练习册42页到48页 周三收"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "homework「数学练习册42页到48页 收」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N44",
+   "route": "rules+role",
+   "text": "信息课带U盘 把上周的作业拷进去",
+   "clauses": [
+    "信息课带U盘 把上周的作业拷进去"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「信息课带U盘 把上周的作业拷进去」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N45",
+   "route": "rules+role",
+   "text": "生物小测成绩出来了 不及格的周五前订正",
+   "clauses": [
+    "生物小测成绩出来了 不及格的周五前订正"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "homework「生物小测成绩出来了 不及格的订正」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N46",
+   "route": "rules+role",
+   "text": "运动会报名表周二前交给体委 每人最多报两项",
+   "clauses": [
+    "运动会报名表周二前交给体委 每人最多报两项"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "deadline「运动会报名表交给体委 每人最多报两项」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N47",
+   "route": "rules+role",
+   "text": "下周一体检 早上不要吃早饭",
+   "clauses": [
+    "下周一体检 早上不要吃早饭"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "event「不要吃早饭」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N48",
+   "route": "rules+role",
+   "text": "明天降温 大家多穿点",
+   "clauses": [
+    "明天降温 大家多穿点"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N49",
+   "route": "rules+role",
+   "text": "今晚8点前在问卷星填健康表",
+   "clauses": [
+    "今晚8点前在问卷星填健康表"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "deadline「问卷星填健康表」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N50",
+   "route": "rules+role",
+   "text": "明天交政治作业顺便把上次的试卷带来",
+   "clauses": [
+    "明天交政治作业顺便把上次的试卷带来"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「交政治作业顺便把上次的试卷带来」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N51",
+   "route": "rules+role",
+   "text": "化学竞赛的同学周六去实验室 其他人正常上课",
+   "clauses": [
+    "化学竞赛的同学周六去实验室 其他人正常上课"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "event「化学竞赛的同学去实验室 其他人正常上课」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N52",
+   "route": "rules+role",
+   "text": "语文作文 周四交 800字以上",
+   "clauses": [
+    "语文作文 周四交 800字以上"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「语文作文 交 800字以上」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N53",
+   "route": "rules+role",
+   "text": "明天10点在报告厅听讲座 带笔记本",
+   "clauses": [
+    "明天10点在报告厅听讲座 带笔记本"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「报告厅听讲座 带笔记本」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N54",
+   "route": "rules+role",
+   "text": "周五英语演讲比赛 每班两人 名单今晚报给我",
+   "clauses": [
+    "周五英语演讲比赛 每班两人 名单今晚报给我"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "exact": false
+   },
+   "items": [
+    "event「英语演讲比赛 每班两人 名单今晚报给我」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N55",
+   "route": "rules+role",
+   "text": "地理作业做完的拍照发群里 没做完的明天补",
+   "clauses": [
+    "地理作业做完的拍照发群里 没做完的明天补"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N56",
+   "route": "rules+role",
+   "text": "音乐课改在下午第一节",
+   "clauses": [
+    "音乐课改在下午第一节"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "reschedule"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N57",
+   "route": "rules+role",
+   "text": "今天的作业：数学一张卷 物理一张卷",
+   "clauses": [
+    "今天的作业：数学一张卷 物理一张卷"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "homework「作业：数学一张卷 物理一张卷」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N58",
+   "route": "rules+role",
+   "text": "明天带户口本复印件 交给生活委员 没带的后天补交",
+   "clauses": [
+    "明天带户口本复印件 交给生活委员 没带的后天补交"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "exact": false
+   },
+   "items": [
+    "bring「带户口本复印件 交给生活委员 没带的后天补交」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N59",
+   "route": "rules+role",
+   "text": "周四下午第二节课后开家长会 学生正常放学",
+   "clauses": [
+    "周四下午第二节课后开家长会 学生正常放学"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "event「开家长会 学生正常放学」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N60",
+   "route": "rules+role",
+   "text": "英语报纸不用做反面",
+   "clauses": [
+    "英语报纸不用做反面"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "amend"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N01",
+   "route": "model",
+   "text": "周一早上7点10分到班 带好物理练习册",
+   "clauses": [
+    "周一早上7点10分到班 带好",
+    "物理练习册"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「到班 带好」",
+    "homework「物理练习册」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 1,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 2,
+    "ok": false
+   }
+  },
+  {
+   "id": "N02",
+   "route": "model",
+   "text": "明天6点40到校 早饭在教室吃",
+   "clauses": [
+    "明天6点40到校 早饭在教室吃"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "notice「到校 早饭在教室吃」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N03",
+   "route": "model",
+   "text": "化学方程式默写三遍生物填空题写完历史不用写",
+   "clauses": [
+    "化学方程式默写三遍",
+    "生物填空题写完",
+    "历史不用写"
+   ],
+   "seg": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「化学方程式默写三遍」",
+    "homework「生物填空题写完」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 2,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 2,
+    "kindN": 2,
+    "ok": false
+   }
+  },
+  {
+   "id": "N04",
+   "route": "model",
+   "text": "数学卷子订正 英语背U4单词 语文没作业",
+   "clauses": [
+    "数学卷子订正 英语背U4单词 语文没作业"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "exact": false
+   },
+   "items": [
+    "homework「数学卷子订正 英语背U4单词 语文没作业」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N05",
+   "route": "model",
+   "text": "周三交生物实验报告\n周四交化学周练",
+   "clauses": [
+    "周三交生物实验报告",
+    "周四交",
+    "化学周练"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 0,
+    "exact": false
+   },
+   "items": [
+    "homework「交生物实验报告」",
+    "homework「化学周练」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 2,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 2,
+    "kindN": 2,
+    "ok": true
+   }
+  },
+  {
+   "id": "N06",
+   "route": "model",
+   "text": "明天体育课测800米\n别穿板鞋",
+   "clauses": [
+    "明天体育课测800米",
+    "别",
+    "穿板鞋"
+   ],
+   "seg": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "exact": false
+   },
+   "items": [
+    "exam「体育课测800米」",
+    "bring「穿板鞋」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 1,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N07",
+   "route": "model",
+   "text": "带三角板/带量角器/草稿纸学校发",
+   "clauses": [
+    "带三角板/带量角器",
+    "草稿纸学校发"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「带三角板/带量角器」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N08",
+   "route": "model",
+   "text": "英语听写U6+语文默写离骚",
+   "clauses": [
+    "英语听写U6",
+    "语文默写离骚"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "exam「英语听写U6」",
+    "exam「语文默写离骚」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 2,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 2,
+    "kindN": 2,
+    "ok": true
+   }
+  },
+  {
+   "id": "N09",
+   "route": "model",
+   "text": "地理图册第九页填完😂政治没有",
+   "clauses": [
+    "地理图册第九页填完",
+    "政治没有"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「地理图册第九页填完」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N10",
+   "route": "model",
+   "text": "历史 quiz 周二第三节 范围是第四单元",
+   "clauses": [
+    "历史 quiz 周二第三节",
+    "范围是第四单元"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "exam「历史 quiz」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N11",
+   "route": "model",
+   "text": "周五ddl交选课表 填错了找班长改",
+   "clauses": [
+    "周五ddl交选课表 填错了找班长改"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "deadline「ddl交选课表 填错了找班长改」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N12",
+   "route": "model",
+   "text": "Physics lab report周四交 两人一组",
+   "clauses": [
+    "Physics lab report",
+    "周四交 两人一组"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "homework「Physics lab report」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N13",
+   "route": "model",
+   "text": "明晚之前把研学心得发邮箱 文件名写学号加姓名",
+   "clauses": [
+    "明晚之前把研学心得发邮箱 文件名写学号加姓名"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "deadline「把研学心得发邮箱 文件名写学号加姓名」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N14",
+   "route": "model",
+   "text": "周二下午拍毕业照 穿正装 女生可以化淡妆",
+   "clauses": [
+    "周二下午拍毕业照",
+    "穿正装",
+    "女生可以化淡妆"
+   ],
+   "seg": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "event「拍毕业照」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N15",
+   "route": "model",
+   "text": "今晚不上晚自习 明天正常上课",
+   "clauses": [
+    "今晚不上晚自习 明天正常上课"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [
+    "cancel"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N16",
+   "route": "model",
+   "text": "计算器明天不用带了 尺子还是要带",
+   "clauses": [
+    "计算器明天不用带了 尺子还是要带"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N17",
+   "route": "model",
+   "text": "明天带水彩笔调色盘就不用了",
+   "clauses": [
+    "明天带水彩笔调色盘就不用了"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N18",
+   "route": "model",
+   "text": "班费这周五前交齐 已经交了的不用管",
+   "clauses": [
+    "班费这周五前交齐",
+    "已经交了的不用管"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "deadline「班费交齐」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N19",
+   "route": "model",
+   "text": "请假的同学不用参加周日的模考",
+   "clauses": [
+    "请假的同学不用参加周日的模考"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "deadline「假的同学不用参加的模考」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 1,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N20",
+   "route": "model",
+   "text": "周四大课间跑操取消 改成班级拔河",
+   "clauses": [
+    "周四大课间跑操取消",
+    "改成班级拔河"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "cancel",
+    "reschedule"
+   ],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N21",
+   "route": "model",
+   "text": "英语周测挪到周三",
+   "clauses": [
+    "英语周测挪到周三"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "reschedule"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N22",
+   "route": "model",
+   "text": "上面说错了 是周二不是周三",
+   "clauses": [
+    "上面说错了",
+    "是",
+    "周二不是周三"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 2,
+    "fn": 0,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N23",
+   "route": "model",
+   "text": "刚才那条撤回 发错群了",
+   "clauses": [
+    "刚才那条撤回 发错群了"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "retract"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N24",
+   "route": "model",
+   "text": "后天上午第二节在多媒体教室上物理",
+   "clauses": [
+    "后天上午第二节",
+    "在多媒体教室上物理"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 0,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N25",
+   "route": "model",
+   "text": "期中家长会周六下午两点 地点在各班教室",
+   "clauses": [
+    "期中家长会",
+    "周六下午两点 地点在各班教室"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "event「期中家长会」",
+    "notice「地点在各班教室」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 1,
+    "kindOk": 1,
+    "kindN": 2,
+    "ok": false
+   }
+  },
+  {
+   "id": "N26",
+   "route": "model",
+   "text": "数学课代表下课来拿卷子",
+   "clauses": [
+    "数学课代表下课来拿卷子"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「数学课代表下课来拿卷子」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N27",
+   "route": "model",
+   "text": "团员明天中午12点半在团委办公室开会",
+   "clauses": [
+    "团员明天中午12点半在团委办公室开会"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "event「团委办公室开会」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N28",
+   "route": "model",
+   "text": "哈哈哈哈你们作业写完没",
+   "clauses": [
+    "哈哈哈哈你们作业写完没"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N29",
+   "route": "model",
+   "text": "有人知道物理作业是哪几页吗",
+   "clauses": [
+    "有人知道物理作业是哪几页吗"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N30",
+   "route": "model",
+   "text": "听说下周要换座位",
+   "clauses": [
+    "听说下周要换座位"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N31",
+   "route": "model",
+   "text": "如果周六下雨春游就延期",
+   "clauses": [
+    "如果周六下雨春游就延期"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "event「如果下雨春游就延期」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 1,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N32",
+   "route": "model",
+   "text": "我刚交完数学作业",
+   "clauses": [
+    "我刚交完数学作业"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「我刚交完数学作业」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 1,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N33",
+   "route": "model",
+   "text": "周一前交英语作文 不少于120词 手写",
+   "clauses": [
+    "周一前交英语作文",
+    "不少于120词 手写"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "homework「交英语作文」",
+    "homework「不少于120词 手写」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 1,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N34",
+   "route": "model",
+   "text": "语文：周记一篇\n数学：课时练P33\n英语：报纸第二版",
+   "clauses": [
+    "语文：周记一篇",
+    "数学：课时练P33",
+    "英语：报纸第二版"
+   ],
+   "seg": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「语文周记一篇」",
+    "homework「数学课时练P33」",
+    "homework「英语报纸第二版」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 3,
+    "found": 3,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 3,
+    "kindN": 3,
+    "ok": true
+   }
+  },
+  {
+   "id": "N35",
+   "route": "model",
+   "text": "明天上午考语文下午考数学",
+   "clauses": [
+    "明天上午考语文下午考数学"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "exam「考数学」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N36",
+   "route": "model",
+   "text": "明天上午考语文 下午考数学",
+   "clauses": [
+    "明天上午考语文 下午考数学"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "exam「考语文 下午考数学」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N37",
+   "route": "model",
+   "text": "今天下午放学后大扫除 值日生留下",
+   "clauses": [
+    "今天下午放学后大扫除 值日生留下"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "event「后大扫除 值日生留下」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N38",
+   "route": "model",
+   "text": "明天早上升旗仪式 穿校服 戴团徽",
+   "clauses": [
+    "明天早上升旗仪式",
+    "穿校服",
+    "戴团徽"
+   ],
+   "seg": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "event「升旗仪式」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N39",
+   "route": "model",
+   "text": "物理作业 课本P56 1-5题",
+   "clauses": [
+    "物理作业 课本P56 1-5题"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「物理作业 课本P56 1-5题」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N40",
+   "route": "model",
+   "text": "周日晚上六点半前返校 记得带下周的生活费",
+   "clauses": [
+    "周日晚上六点半前返校 记得带下周的生活费"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「记得带下周的生活费」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N41",
+   "route": "model",
+   "text": "英语老师说明天早读听写 没过的中午重听",
+   "clauses": [
+    "英语老师说",
+    "明天早读听写 没过的",
+    "中午重听"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 2,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N42",
+   "route": "model",
+   "text": "这周的周记不用交了",
+   "clauses": [
+    "这周的周记不用交了"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "cancel"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N43",
+   "route": "model",
+   "text": "数学练习册42页到48页 周三收",
+   "clauses": [
+    "数学练习册42页到48页",
+    "周三收"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「数学练习册42页到48页」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N44",
+   "route": "model",
+   "text": "信息课带U盘 把上周的作业拷进去",
+   "clauses": [
+    "信息课带U盘 把上周的作业拷进去"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「信息课带U盘 把上周的作业拷进去」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N45",
+   "route": "model",
+   "text": "生物小测成绩出来了 不及格的周五前订正",
+   "clauses": [
+    "生物小测成绩出来了 不及格的周五前订正"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "homework「生物小测成绩出来了 不及格的订正」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N46",
+   "route": "model",
+   "text": "运动会报名表周二前交给体委 每人最多报两项",
+   "clauses": [
+    "运动会报名表",
+    "周二前交给体委 每人最多报两项"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "deadline「运动会报名表」",
+    "deadline「交给体委 每人最多报两项」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 1,
+    "kindOk": 2,
+    "kindN": 2,
+    "ok": false
+   }
+  },
+  {
+   "id": "N47",
+   "route": "model",
+   "text": "下周一体检 早上不要吃早饭",
+   "clauses": [
+    "下周一体检 早上不要吃早饭"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "event「不要吃早饭」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N48",
+   "route": "model",
+   "text": "明天降温 大家多穿点",
+   "clauses": [
+    "明天降温 大家多穿点"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N49",
+   "route": "model",
+   "text": "今晚8点前在问卷星填健康表",
+   "clauses": [
+    "今晚8点前在问卷星填健康表"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "deadline「问卷星填健康表」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N50",
+   "route": "model",
+   "text": "明天交政治作业顺便把上次的试卷带来",
+   "clauses": [
+    "明天交政治作业顺便把上次的试卷带来"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「交政治作业顺便把上次的试卷带来」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N51",
+   "route": "model",
+   "text": "化学竞赛的同学周六去实验室 其他人正常上课",
+   "clauses": [
+    "化学竞赛的同学周六去实验室",
+    "其他人正常上课"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "event「化学竞赛的同学去实验室」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N52",
+   "route": "model",
+   "text": "语文作文 周四交 800字以上",
+   "clauses": [
+    "语文作文 周四交 800字以上"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「语文作文 交 800字以上」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N53",
+   "route": "model",
+   "text": "明天10点在报告厅听讲座 带笔记本",
+   "clauses": [
+    "明天10点在报告厅听讲座 带笔记本"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「报告厅听讲座 带笔记本」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N54",
+   "route": "model",
+   "text": "周五英语演讲比赛 每班两人 名单今晚报给我",
+   "clauses": [
+    "周五英语演讲比赛",
+    "每班",
+    "两人 名单今晚报给我"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "event「英语演讲比赛」",
+    "deadline「两人 名单报给我」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 2,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 2,
+    "kindN": 2,
+    "ok": true
+   }
+  },
+  {
+   "id": "N55",
+   "route": "model",
+   "text": "地理作业做完的拍照发群里 没做完的明天补",
+   "clauses": [
+    "地理作业做完的拍照发群里 没做完的明天补"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N56",
+   "route": "model",
+   "text": "音乐课改在下午第一节",
+   "clauses": [
+    "音乐课改在下午第一节"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "reschedule"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N57",
+   "route": "model",
+   "text": "今天的作业：数学一张卷 物理一张卷",
+   "clauses": [
+    "今天的作业：数学一张卷 物理一张卷"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "homework「作业：数学一张卷 物理一张卷」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N58",
+   "route": "model",
+   "text": "明天带户口本复印件 交给生活委员 没带的后天补交",
+   "clauses": [
+    "明天带户口本复印件",
+    "交给生活委员 没带的后天补交"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「带户口本复印件」",
+    "bring「交给生活委员 没带的补交」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 1,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N59",
+   "route": "model",
+   "text": "周四下午第二节课后开家长会 学生正常放学",
+   "clauses": [
+    "周四下午第二节课后开家长会 学生正常放学"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "event「开家长会 学生正常放学」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N60",
+   "route": "model",
+   "text": "英语报纸不用做反面",
+   "clauses": [
+    "英语报纸不用做反面"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "amend"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N01",
+   "route": "joint",
+   "text": "周一早上7点10分到班 带好物理练习册",
+   "clauses": [
+    "周一早上7点10分到班 带好",
+    "物理练习册"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「到班 带好」",
+    "homework「物理练习册」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 1,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 2,
+    "ok": false
+   }
+  },
+  {
+   "id": "N02",
+   "route": "joint",
+   "text": "明天6点40到校 早饭在教室吃",
+   "clauses": [
+    "明天6点40到校 早饭在教室吃"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "notice「到校 早饭在教室吃」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N03",
+   "route": "joint",
+   "text": "化学方程式默写三遍生物填空题写完历史不用写",
+   "clauses": [
+    "化学方程式默写三遍",
+    "生物填空题写完",
+    "历史不用写"
+   ],
+   "seg": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「化学方程式默写三遍」",
+    "homework「生物填空题写完」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 2,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 2,
+    "kindN": 2,
+    "ok": false
+   }
+  },
+  {
+   "id": "N04",
+   "route": "joint",
+   "text": "数学卷子订正 英语背U4单词 语文没作业",
+   "clauses": [
+    "数学卷子订正 英语背U4单词 语文没作业"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "exact": false
+   },
+   "items": [
+    "homework「数学卷子订正 英语背U4单词 语文没作业」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N05",
+   "route": "joint",
+   "text": "周三交生物实验报告\n周四交化学周练",
+   "clauses": [
+    "周三交生物实验报告",
+    "周四交",
+    "化学周练"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 0,
+    "exact": false
+   },
+   "items": [
+    "homework「交生物实验报告」",
+    "homework「化学周练」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 2,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 2,
+    "kindN": 2,
+    "ok": true
+   }
+  },
+  {
+   "id": "N06",
+   "route": "joint",
+   "text": "明天体育课测800米\n别穿板鞋",
+   "clauses": [
+    "明天体育课测800米",
+    "别穿板鞋"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "exam「体育课测800米」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N07",
+   "route": "joint",
+   "text": "带三角板/带量角器/草稿纸学校发",
+   "clauses": [
+    "带三角板/带量角器",
+    "草稿纸学校发"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「带三角板/带量角器」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N08",
+   "route": "joint",
+   "text": "英语听写U6+语文默写离骚",
+   "clauses": [
+    "英语听写U6",
+    "语文默写离骚"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "exam「英语听写U6」",
+    "exam「语文默写离骚」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 2,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 2,
+    "kindN": 2,
+    "ok": true
+   }
+  },
+  {
+   "id": "N09",
+   "route": "joint",
+   "text": "地理图册第九页填完😂政治没有",
+   "clauses": [
+    "地理图册第九页填完",
+    "政治没有"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「地理图册第九页填完」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N10",
+   "route": "joint",
+   "text": "历史 quiz 周二第三节 范围是第四单元",
+   "clauses": [
+    "历史 quiz 周二第三节",
+    "范围是第四单元"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "exam「历史 quiz」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N11",
+   "route": "joint",
+   "text": "周五ddl交选课表 填错了找班长改",
+   "clauses": [
+    "周五ddl交选课表 填错了找班长改"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "deadline「ddl交选课表 填错了找班长改」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N12",
+   "route": "joint",
+   "text": "Physics lab report周四交 两人一组",
+   "clauses": [
+    "Physics lab report",
+    "周四交 两人一组"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "homework「Physics lab report」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N13",
+   "route": "joint",
+   "text": "明晚之前把研学心得发邮箱 文件名写学号加姓名",
+   "clauses": [
+    "明晚之前把研学心得发邮箱 文件名写学号加姓名"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "deadline「把研学心得发邮箱 文件名写学号加姓名」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N14",
+   "route": "joint",
+   "text": "周二下午拍毕业照 穿正装 女生可以化淡妆",
+   "clauses": [
+    "周二下午拍毕业照",
+    "穿正装",
+    "女生可以化淡妆"
+   ],
+   "seg": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "event「拍毕业照」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N15",
+   "route": "joint",
+   "text": "今晚不上晚自习 明天正常上课",
+   "clauses": [
+    "今晚不上晚自习 明天正常上课"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [
+    "cancel"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N16",
+   "route": "joint",
+   "text": "计算器明天不用带了 尺子还是要带",
+   "clauses": [
+    "计算器明天不用带了 尺子还是要带"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N17",
+   "route": "joint",
+   "text": "明天带水彩笔调色盘就不用了",
+   "clauses": [
+    "明天带水彩笔调色盘就不用了"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N18",
+   "route": "joint",
+   "text": "班费这周五前交齐 已经交了的不用管",
+   "clauses": [
+    "班费这周五前交齐",
+    "已经交了的不用管"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "deadline「班费交齐」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N19",
+   "route": "joint",
+   "text": "请假的同学不用参加周日的模考",
+   "clauses": [
+    "请假的同学不用参加周日的模考"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "deadline「假的同学不用参加的模考」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 1,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N20",
+   "route": "joint",
+   "text": "周四大课间跑操取消 改成班级拔河",
+   "clauses": [
+    "周四大课间跑操取消",
+    "改成班级拔河"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "cancel",
+    "reschedule"
+   ],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N21",
+   "route": "joint",
+   "text": "英语周测挪到周三",
+   "clauses": [
+    "英语周测挪到周三"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "reschedule"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N22",
+   "route": "joint",
+   "text": "上面说错了 是周二不是周三",
+   "clauses": [
+    "上面说错了",
+    "是周二不是周三"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 0,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N23",
+   "route": "joint",
+   "text": "刚才那条撤回 发错群了",
+   "clauses": [
+    "刚才那条撤回 发错群了"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "retract"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N24",
+   "route": "joint",
+   "text": "后天上午第二节在多媒体教室上物理",
+   "clauses": [
+    "后天上午第二节",
+    "在多媒体教室上物理"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 0,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N25",
+   "route": "joint",
+   "text": "期中家长会周六下午两点 地点在各班教室",
+   "clauses": [
+    "期中家长会",
+    "周六下午两点 地点在各班教室"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "event「期中家长会」",
+    "notice「地点在各班教室」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 1,
+    "kindOk": 1,
+    "kindN": 2,
+    "ok": false
+   }
+  },
+  {
+   "id": "N26",
+   "route": "joint",
+   "text": "数学课代表下课来拿卷子",
+   "clauses": [
+    "数学课代表下课来拿卷子"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「数学课代表下课来拿卷子」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N27",
+   "route": "joint",
+   "text": "团员明天中午12点半在团委办公室开会",
+   "clauses": [
+    "团员明天中午12点半在团委办公室开会"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "event「团委办公室开会」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N28",
+   "route": "joint",
+   "text": "哈哈哈哈你们作业写完没",
+   "clauses": [
+    "哈哈哈哈你们作业写完没"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N29",
+   "route": "joint",
+   "text": "有人知道物理作业是哪几页吗",
+   "clauses": [
+    "有人知道物理作业是哪几页吗"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N30",
+   "route": "joint",
+   "text": "听说下周要换座位",
+   "clauses": [
+    "听说下周要换座位"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N31",
+   "route": "joint",
+   "text": "如果周六下雨春游就延期",
+   "clauses": [
+    "如果周六下雨春游就延期"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "event「如果下雨春游就延期」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 1,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N32",
+   "route": "joint",
+   "text": "我刚交完数学作业",
+   "clauses": [
+    "我刚交完数学作业"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「我刚交完数学作业」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 1,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N33",
+   "route": "joint",
+   "text": "周一前交英语作文 不少于120词 手写",
+   "clauses": [
+    "周一前交英语作文",
+    "不少于120词 手写"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "homework「交英语作文」",
+    "homework「不少于120词 手写」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 1,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N34",
+   "route": "joint",
+   "text": "语文：周记一篇\n数学：课时练P33\n英语：报纸第二版",
+   "clauses": [
+    "语文：周记一篇",
+    "数学：课时练P33",
+    "英语：报纸第二版"
+   ],
+   "seg": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「语文周记一篇」",
+    "homework「数学课时练P33」",
+    "homework「英语报纸第二版」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 3,
+    "found": 3,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 3,
+    "kindN": 3,
+    "ok": true
+   }
+  },
+  {
+   "id": "N35",
+   "route": "joint",
+   "text": "明天上午考语文下午考数学",
+   "clauses": [
+    "明天上午考语文下午考数学"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "exam「考数学」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N36",
+   "route": "joint",
+   "text": "明天上午考语文 下午考数学",
+   "clauses": [
+    "明天上午考语文 下午考数学"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "exam「考语文 下午考数学」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N37",
+   "route": "joint",
+   "text": "今天下午放学后大扫除 值日生留下",
+   "clauses": [
+    "今天下午放学后大扫除 值日生留下"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "event「后大扫除 值日生留下」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N38",
+   "route": "joint",
+   "text": "明天早上升旗仪式 穿校服 戴团徽",
+   "clauses": [
+    "明天早上升旗仪式",
+    "穿校服",
+    "戴团徽"
+   ],
+   "seg": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "event「升旗仪式」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N39",
+   "route": "joint",
+   "text": "物理作业 课本P56 1-5题",
+   "clauses": [
+    "物理作业 课本P56 1-5题"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「物理作业 课本P56 1-5题」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N40",
+   "route": "joint",
+   "text": "周日晚上六点半前返校 记得带下周的生活费",
+   "clauses": [
+    "周日晚上六点半前返校 记得带下周的生活费"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「记得带下周的生活费」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N41",
+   "route": "joint",
+   "text": "英语老师说明天早读听写 没过的中午重听",
+   "clauses": [
+    "英语老师说",
+    "明天早读听写 没过的",
+    "中午重听"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 2,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N42",
+   "route": "joint",
+   "text": "这周的周记不用交了",
+   "clauses": [
+    "这周的周记不用交了"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "cancel"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N43",
+   "route": "joint",
+   "text": "数学练习册42页到48页 周三收",
+   "clauses": [
+    "数学练习册42页到48页",
+    "周三收"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「数学练习册42页到48页」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N44",
+   "route": "joint",
+   "text": "信息课带U盘 把上周的作业拷进去",
+   "clauses": [
+    "信息课带U盘 把上周的作业拷进去"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「信息课带U盘 把上周的作业拷进去」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N45",
+   "route": "joint",
+   "text": "生物小测成绩出来了 不及格的周五前订正",
+   "clauses": [
+    "生物小测成绩出来了 不及格的周五前订正"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "homework「生物小测成绩出来了 不及格的订正」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N46",
+   "route": "joint",
+   "text": "运动会报名表周二前交给体委 每人最多报两项",
+   "clauses": [
+    "运动会报名表",
+    "周二前交给体委 每人最多报两项"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "deadline「运动会报名表」",
+    "deadline「交给体委 每人最多报两项」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 1,
+    "kindOk": 2,
+    "kindN": 2,
+    "ok": false
+   }
+  },
+  {
+   "id": "N47",
+   "route": "joint",
+   "text": "下周一体检 早上不要吃早饭",
+   "clauses": [
+    "下周一体检 早上不要吃早饭"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "event「不要吃早饭」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N48",
+   "route": "joint",
+   "text": "明天降温 大家多穿点",
+   "clauses": [
+    "明天降温 大家多穿点"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N49",
+   "route": "joint",
+   "text": "今晚8点前在问卷星填健康表",
+   "clauses": [
+    "今晚8点前在问卷星填健康表"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "deadline「问卷星填健康表」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N50",
+   "route": "joint",
+   "text": "明天交政治作业顺便把上次的试卷带来",
+   "clauses": [
+    "明天交政治作业顺便把上次的试卷带来"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「交政治作业顺便把上次的试卷带来」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N51",
+   "route": "joint",
+   "text": "化学竞赛的同学周六去实验室 其他人正常上课",
+   "clauses": [
+    "化学竞赛的同学周六去实验室",
+    "其他人正常上课"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "event「化学竞赛的同学去实验室」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N52",
+   "route": "joint",
+   "text": "语文作文 周四交 800字以上",
+   "clauses": [
+    "语文作文 周四交 800字以上"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [
+    "homework「语文作文 交 800字以上」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": true
+   }
+  },
+  {
+   "id": "N53",
+   "route": "joint",
+   "text": "明天10点在报告厅听讲座 带笔记本",
+   "clauses": [
+    "明天10点在报告厅听讲座 带笔记本"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「报告厅听讲座 带笔记本」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N54",
+   "route": "joint",
+   "text": "周五英语演讲比赛 每班两人 名单今晚报给我",
+   "clauses": [
+    "周五英语演讲比赛",
+    "每班",
+    "两人 名单今晚报给我"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "event「英语演讲比赛」",
+    "deadline「两人 名单报给我」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 2,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 2,
+    "kindN": 2,
+    "ok": true
+   }
+  },
+  {
+   "id": "N55",
+   "route": "joint",
+   "text": "地理作业做完的拍照发群里 没做完的明天补",
+   "clauses": [
+    "地理作业做完的拍照发群里 没做完的明天补"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": false
+   }
+  },
+  {
+   "id": "N56",
+   "route": "joint",
+   "text": "音乐课改在下午第一节",
+   "clauses": [
+    "音乐课改在下午第一节"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "reschedule"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "N57",
+   "route": "joint",
+   "text": "今天的作业：数学一张卷 物理一张卷",
+   "clauses": [
+    "今天的作业：数学一张卷 物理一张卷"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "homework「作业：数学一张卷 物理一张卷」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 2,
+    "found": 0,
+    "extras": 0,
+    "merged": 1,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N58",
+   "route": "joint",
+   "text": "明天带户口本复印件 交给生活委员 没带的后天补交",
+   "clauses": [
+    "明天带户口本复印件",
+    "交给生活委员 没带的后天补交"
+   ],
+   "seg": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "bring「带户口本复印件」",
+    "bring「交给生活委员 没带的补交」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 1,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N59",
+   "route": "joint",
+   "text": "周四下午第二节课后开家长会 学生正常放学",
+   "clauses": [
+    "周四下午第二节课后开家长会 学生正常放学"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "exact": false
+   },
+   "items": [
+    "event「开家长会 学生正常放学」"
+   ],
+   "changes": [],
+   "score": {
+    "units": 1,
+    "found": 1,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 1,
+    "dup": 0,
+    "kindOk": 1,
+    "kindN": 1,
+    "ok": false
+   }
+  },
+  {
+   "id": "N60",
+   "route": "joint",
+   "text": "英语报纸不用做反面",
+   "clauses": [
+    "英语报纸不用做反面"
+   ],
+   "seg": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "exact": true
+   },
+   "items": [],
+   "changes": [
+    "amend"
+   ],
+   "score": {
+    "units": 0,
+    "found": 0,
+    "extras": 0,
+    "merged": 0,
+    "swallowed": 0,
+    "dup": 0,
+    "kindOk": 0,
+    "kindN": 0,
+    "ok": true
+   }
+  }
+ ],
+ "boundaryLatencyMs": {
+  "p50": 1.84,
+  "p95": 3.7,
+  "n": 120
+ },
+ "rssMB": 330
+}

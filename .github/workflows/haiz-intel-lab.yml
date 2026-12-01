@@ -1,0 +1,196 @@
+name: HAIZ Intelligence Lab · real model benchmarks
+
+# Native 004. Runs the 330-sample campus-notice bench with real model inference on a GitHub-hosted
+# x86 runner (reported as "CI desktop CPU", not a phone). Models are fetched from their official
+# repositories at run time; the resolved commit, license, size and sha256 of every file are printed.
+# Nothing here touches releases marked latest, the stable update manifest or main.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['native/intel-lab/**', 'native/web/src/intel/**', '.github/workflows/haiz-intel-lab.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: haiz-intel-lab-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  HAIZ_BENCH_ENV: ci-desktop-x86 (GitHub-hosted ubuntu runner, CPU only)
+  ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+  npm_config_onnxruntime_node_install_cuda: skip
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Rules bench (A legacy, B Core v2)
+        working-directory: native/intel-lab
+        run: |
+          npm ci --prefix ../web --ignore-scripts
+          node --import ../web/tests/register.mjs bench/run.mjs --groups A,B --out ci-AB
+          node -e 'const r=require("./results/ci-AB.json");for(const g of r.groups)delete g.detail;console.log("HAIZ_RESULT_JSON "+JSON.stringify(r))'
+      - uses: actions/upload-artifact@v4
+        with: { name: intel-core, path: native/intel-lab/results/ }
+
+  lite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.10' }
+      - name: Install PaddleNLP export toolchain
+        run: |
+          python -m pip install --upgrade pip
+          pip install "paddlepaddle==2.6.2" "paddlenlp==2.8.1" "paddle2onnx==1.3.1" "onnx==1.16.2" "onnxruntime==1.20.1" "numpy<2" "huggingface_hub==0.23.5" "aistudio-sdk==0.2.6"
+      - name: Export UIE models to ONNX (+ INT8)
+        run: |
+          for m in $(jq -r '.uie[]' native/intel-lab/ci.json); do
+            python native/intel-lab/runners/export_uie.py "$m" "models/$m" || echo "::warning::export $m failed"
+            ls -la "models/$m" || true
+          done
+      - name: Bench C (Core + Lite on every message) and E (hybrid) per model
+        working-directory: native/intel-lab
+        run: |
+          npm ci --prefix ../web --ignore-scripts
+          npm install --no-save onnxruntime-node@1.21.0
+          for m in $(jq -r '.uie[]' ci.json); do
+            [ -f "../../models/$m/model.onnx" ] || continue
+            node --import ../web/tests/register.mjs bench/run.mjs --groups C,E --lite "../../models/$m" --out "ci-lite-$m-int8" || echo "::warning::bench $m failed"
+            HAIZ_UIE_FILE=model.fp32.onnx node --import ../web/tests/register.mjs bench/run.mjs --groups C --lite "../../models/$m" --out "ci-lite-$m-fp32" || true
+          done
+          node -e 'const fs=require("fs");for(const f of fs.readdirSync("results").filter(f=>f.startsWith("ci-lite"))){const r=JSON.parse(fs.readFileSync("results/"+f));for(const g of r.groups){g.misses=g.detail.filter(d=>d.misses.length||d.extras.length).slice(0,40);delete g.detail}console.log("HAIZ_RESULT_JSON "+JSON.stringify({file:f,...r}))}'
+      - uses: actions/upload-artifact@v4
+        with: { name: intel-lite, path: "native/intel-lab/results/\nmodels/*/export.json" }
+      - name: Publish exported models as asset pack files (prerelease, never latest)
+        if: ${{ hashFiles('native/intel-lab/ci.json') != '' }}
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          [ "$(jq -r .publishAssets native/intel-lab/ci.json)" = "true" ] || { echo "publishAssets is off"; exit 0; }
+          TAG=haiz-intel-assets-v1
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --latest=false --title "HAIZ Intelligence assets v1 (models, not an app release)" --notes "Model files for HAIZ asset packs. Not an app update; never marked latest."
+          for m in $(jq -r '.uie[]' native/intel-lab/ci.json); do
+            [ -f "models/$m/model.onnx" ] || continue
+            cp "models/$m/model.onnx" "$m-int8.onnx"; cp "models/$m/vocab.txt" "$m-vocab.txt"; cp "models/$m/export.json" "$m-export.json"
+            gh release upload "$TAG" "$m-int8.onnx" "$m-vocab.txt" "$m-export.json" --clobber
+          done
+
+  assets-ocr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install "huggingface_hub==0.36.0" "onnxruntime==1.20.1" "numpy<2"
+      - name: Fetch PP-OCR mobile ONNX (det / rec / keys)
+        run: |
+          python native/intel-lab/runners/fetch_ocr.py ocr
+          python - <<'PY'
+          import json, onnxruntime as ort
+          f = json.load(open("ocr/ocr.json"))
+          for k in ("det", "rec"):
+              if k in f:
+                  s = ort.InferenceSession(f[k]["local"])
+                  meta = s.get_modelmeta().custom_metadata_map
+                  print(k, [(i.name, i.shape) for i in s.get_inputs()], [(o.name, o.shape) for o in s.get_outputs()], {m: (v[:80] if isinstance(v, str) else v) for m, v in meta.items()})
+                  if "character" in meta and "keys" not in f:
+                      open("ocr/keys-from-meta.txt", "w").write(meta["character"])
+          PY
+      - name: Publish OCR files (prerelease, never latest)
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          [ "$(jq -r .publishAssets native/intel-lab/ci.json)" = "true" ] || { echo "publishAssets is off"; exit 0; }
+          TAG=haiz-intel-assets-v1
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --latest=false --title "HAIZ Intelligence assets v1 (models, not an app release)" --notes "Model files for HAIZ asset packs. Not an app update; never marked latest."
+          python - <<'PY'
+          import json, shutil, os
+          f = json.load(open("ocr/ocr.json"))
+          for k, v in f.items():
+              ext = ".txt" if k == "keys" else ".onnx"
+              shutil.copy(v["local"], f"ppocr-v4-mobile-{k}{ext}")
+          if os.path.exists("ocr/keys-from-meta.txt") and "keys" not in f: shutil.copy("ocr/keys-from-meta.txt", "ppocr-v4-mobile-keys.txt")
+          json.dump(f, open("ppocr-v4-mobile.json", "w"), ensure_ascii=False, indent=1)
+          PY
+          gh release upload "$TAG" ppocr-v4-mobile-* --clobber
+
+  deep-mnn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          pip install "MNN==3.6.2" "huggingface_hub==0.36.0"
+          python native/intel-lab/runners/clear_execstack.py $(python -c 'import glob,site;print(" ".join(glob.glob(site.getsitepackages()[0]+"/_mnncengine*.so")))')
+          python -c 'import MNN.llm; print("[mnn] import ok")'
+      - name: Prompts
+        working-directory: native/intel-lab
+        run: |
+          npm ci --prefix ../web --ignore-scripts
+          node --import ../web/tests/register.mjs bench/dump-prompts.mjs --split "$(jq -r .deepSplit ci.json)" --out ../../prompts.jsonl
+      - name: Fetch and run each MNN model
+        run: |
+          for r in $(jq -r '.mnn[]' native/intel-lab/ci.json); do
+            n=$(basename "$r")
+            python native/intel-lab/runners/fetch_hf.py "$r" "models/$n" || { echo "::warning::fetch $r failed"; continue; }
+            ls -la "models/$n"; cat "models/$n/config.json" || true
+            /usr/bin/time -v -o "time-$n.txt" python native/intel-lab/runners/mnn_run.py "models/$n" prompts.jsonl "out-$n.jsonl" 4 2>&1 | tail -40 || echo "::warning::run $r failed"
+            grep -E "Maximum resident|Elapsed|Exit" "time-$n.txt" || true
+          done
+      - name: Score (D alone, E hybrid with this model)
+        working-directory: native/intel-lab
+        run: |
+          for r in $(jq -r '.mnn[]' ci.json); do
+            n=$(basename "$r"); [ -s "../../out-$n.jsonl" ] || continue
+            node --import ../web/tests/register.mjs bench/run.mjs --groups D,E --deep-replay "../../out-$n.jsonl" --deep-id "$n (MNN 3.6.2)" --out "ci-deep-$n" || true
+          done
+          node -e 'const fs=require("fs");for(const f of fs.readdirSync("results").filter(f=>f.startsWith("ci-deep"))){const r=JSON.parse(fs.readFileSync("results/"+f));for(const g of r.groups){g.misses=g.detail.filter(d=>d.misses.length||d.extras.length).slice(0,30);delete g.detail}console.log("HAIZ_RESULT_JSON "+JSON.stringify({file:f,...r}))}'
+          for f in ../../out-*.jsonl; do [ -f "$f" ] && { echo "== $f"; head -c 3000 "$f"; echo; }; done; true
+      - name: Publish MNN model files for the Deep pack (prerelease, never latest)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [ "$(jq -r .publishAssets native/intel-lab/ci.json)" = "true" ] || { echo "publishAssets is off"; exit 0; }
+          TAG=haiz-intel-assets-v1
+          for r in $(jq -r '.mnnPublish[]?' native/intel-lab/ci.json); do
+            n=$(basename "$r"); d="models/$n"; [ -d "$d" ] || continue
+            mkdir -p "pub-$n"
+            for f in "$d"/*; do b=$(basename "$f"); case "$b" in .gitattributes|README*|*.md) continue;; esac; cp "$f" "pub-$n/$n--$b"; done
+            (cd "pub-$n" && sha256sum * > "../$n--SHA256SUMS.txt" && ls -l)
+            gh release upload "$TAG" pub-$n/* "$n--SHA256SUMS.txt" --clobber
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: intel-deep-mnn, path: "native/intel-lab/results/\nout-*.jsonl\ntime-*.txt" }
+
+  deep-onnx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Qwen3 ONNX (Transformers.js 3.8.1, onnxruntime-node, CPU) on the test split
+        working-directory: native/intel-lab
+        run: |
+          npm ci --prefix ../web --ignore-scripts
+          npm install --no-save @huggingface/transformers@3.8.1
+          for r in $(jq -r '.onnxDeep[]' ci.json); do
+            n=$(basename "$r")
+            /usr/bin/time -v -o "../../time-onnx-$n.txt" node --import ../web/tests/register.mjs bench/run.mjs --groups D --deep "$r" --split test --limit 60 --out "ci-onnx-$n" 2>&1 | tail -40 || echo "::warning::$r failed"
+            grep -E "Maximum resident|Elapsed|Exit" "../../time-onnx-$n.txt" || true
+          done
+          node -e 'const fs=require("fs");for(const f of fs.readdirSync("results").filter(f=>f.startsWith("ci-onnx"))){const r=JSON.parse(fs.readFileSync("results/"+f));for(const g of r.groups){g.misses=g.detail.filter(d=>d.misses.length||d.extras.length).slice(0,30);delete g.detail}console.log("HAIZ_RESULT_JSON "+JSON.stringify({file:f,...r}))}'
+          du -sh ~/.cache/huggingface node_modules/@huggingface/transformers/.cache 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        with: { name: intel-deep-onnx, path: "native/intel-lab/results/" }

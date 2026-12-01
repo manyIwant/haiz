@@ -1,0 +1,7 @@
+{
+ "file": "samples/blind3.mjs",
+ "sha256": "708b0819fc706aeccdcd1301a01f211340811caf4e763827d4d8157aa17e5154",
+ "sealedAt": "2026-11-29T09:03:57Z",
+ "samples": 80,
+ "rule": "written before round-3 training data, model training and rule changes; run once per frozen system at the end of the round; never used for training, tuning, thresholds or feature choice"
+}

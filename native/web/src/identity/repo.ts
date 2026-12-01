@@ -13,7 +13,7 @@ export type Identity = {
 };
 export type Prefs = { theme: "system" | "light" | "dark"; intensity: number; notify: boolean; railCompact: boolean; keyboard: "haiz" | "system" };
 export const DEFAULT_PREFS: Prefs = { theme: "system", intensity: 1, notify: true, railCompact: false, keyboard: "haiz" };
-export const KINDS = ["week", "tasks", "notes", "events", "growth", "notices", "favorites", "prefs", "teacher", "inbox", "intake"] as const;
+export const KINDS = ["week", "tasks", "notes", "events", "growth", "notices", "favorites", "prefs", "teacher", "inbox", "intake", "items", "raws", "lexicon", "profile", "classes"] as const;
 export type Kind = (typeof KINDS)[number];
 
 const toIdentity = (r: Row): Identity => ({
@@ -57,6 +57,7 @@ export async function createIdentity(n: NewIdentity): Promise<Identity> {
     teacher: clone(SAMPLE.TEACHER),
     inbox: [],
     intake: { enabled: false, groups: [], sources: {} },
+    items: null, raws: [], lexicon: [], profile: null, classes: [],
   };
   await e.run([
     { sql: "INSERT INTO identities (id, school, name, cls, no, role, lamp, seq, created_at, updated_at, last_used_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)",
@@ -111,7 +112,7 @@ export async function writeRecords(id: string, recs: Partial<Record<Kind, unknow
 }
 
 /** everything the app needs to become this identity */
-export async function loadIdentity(id: string): Promise<{ identity: Identity; data: IdentityData; prefs: Prefs; notices: Record<string, boolean>; favorites: string[]; inbox: any[]; intake: any } | null> {
+export async function loadIdentity(id: string): Promise<{ identity: Identity; data: IdentityData; prefs: Prefs; notices: Record<string, boolean>; favorites: string[]; inbox: any[]; intake: any; items: any[] | null; raws: any[]; lexicon: any[]; profile: any; classes: any[] } | null> {
   const identity = await getIdentity(id);
   if (!identity) return null;
   const r = await readRecords(id);
@@ -127,6 +128,11 @@ export async function loadIdentity(id: string): Promise<{ identity: Identity; da
     favorites: r.favorites ?? [],
     inbox: Array.isArray(r.inbox) ? r.inbox : [],
     intake: r.intake ?? null,
+    items: Array.isArray(r.items) ? r.items : null,
+    raws: Array.isArray(r.raws) ? r.raws : [],
+    lexicon: Array.isArray(r.lexicon) ? r.lexicon : [],
+    profile: r.profile ?? null,
+    classes: Array.isArray(r.classes) ? r.classes : [],
   };
 }
 
@@ -137,7 +143,7 @@ export async function exportBackup(ids?: string[]) {
   const list = ids ? all.filter((i) => ids.includes(i.id)) : all;
   const identities = [];
   for (const i of list) identities.push({ ...i, records: await readRecords(i.id) });
-  return { format: BACKUP_FORMAT, version: 1, exportedAt: new Date().toISOString(), app: "HAIZ Android", identities };
+  return { format: BACKUP_FORMAT, version: 2, exportedAt: new Date().toISOString(), app: "HAIZ Android", identities };
 }
 
 /** Merge a backup: an identity with the same id is replaced, any other is added. Returns the count. */

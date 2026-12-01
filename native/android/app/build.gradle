@@ -12,6 +12,8 @@ android {
         versionCode Integer.parseInt(System.getenv("HAIZ_VERSION_CODE") ?: "2111")
         versionName System.getenv("HAIZ_VERSION_NAME") ?: "1.8.1-native.003.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        // Native 004: ONNX Runtime ships native code. Phones only (64- and 32-bit ARM); emulators use an ARM image.
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
              // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
@@ -36,6 +38,8 @@ android {
             }
         }
     }
+    // compress libonnxruntime.so inside the APK (about 10 MB instead of 26 MB for arm64)
+    packagingOptions { jniLibs { useLegacyPackaging true } }
     buildTypes {
         release {
             if (signingFile.exists()) signingConfig signingConfigs.haizPreview
@@ -59,6 +63,8 @@ dependencies {
     implementation "androidx.core:core:$androidxCoreVersion"
     implementation "androidx.webkit:webkit:$androidxWebkitVersion"
     implementation project(':capacitor-android')
+    // Native 004 · on-device inference (MIT). Pinned; checked against the web build's onnxruntime-web 1.24.3.
+    implementation "com.microsoft.onnxruntime:onnxruntime-android:1.24.3"
     testImplementation "junit:junit:$junitVersion"
     testImplementation "org.json:json:20240303"
     // Align test-only Kotlin stdlib variants; older jdk7/jdk8 jars duplicate classes in stdlib 1.8+.

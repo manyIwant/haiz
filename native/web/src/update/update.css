@@ -24,3 +24,12 @@
 .upd-go, .upd-btn { appearance: none; border: 0; font: 600 14px/1 var(--font-sans, system-ui); padding: 12px 20px; border-radius: 999px; color: inherit; }
 .upd-go { background: var(--accent, #3f7d62); color: #fff; box-shadow: 0 8px 24px -10px var(--accent, #3f7d62); }
 .upd-btn { background: color-mix(in srgb, currentColor 9%, transparent); }
+
+/* Native 004 · update channel */
+.upd-ch { display: grid; gap: 6px; margin: 4px 0 2px; font-size: 12.5px; color: var(--ink-2); }
+.upd-ch p { margin: 0; line-height: 1.55; color: var(--ink-3); }
+.upd-ch-r { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.upd-ch-seg { display: inline-flex; padding: 2px; border-radius: 999px; background: var(--plate); }
+.upd-ch-seg button { height: 28px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; color: var(--ink-2); }
+.upd-ch-seg button.is-on { background: var(--paper-raised); color: var(--ink); box-shadow: var(--shadow-1); font-weight: 600; }
+.upd-exp { color: #c98a1c !important; font-weight: 600; }

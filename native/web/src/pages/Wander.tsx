@@ -17,6 +17,9 @@ import { useConst, useTick } from "../kernel/react";
 import { paintingLoadState } from "../platform/painting-load";
 import { PageHead } from "../ui/PageHead";
 import { Segmented } from "../ui/controls";
+import { isNative } from "../platform/native";
+import { packState, onPacks, refresh as refreshPacks, fmtMB, packBytes, manifest } from "../services/assets";
+import { go } from "../app/router";
 import "./pages.css";
 
 const VIEWS = [
@@ -38,10 +41,10 @@ function decode(src: string) {
   return decoded.get(src)!;
 }
 /** the live painted-lab: the public site by default; ?haiz=<base> points it elsewhere (local checks) */
-function labUrl(v: View, phone: boolean) {
+function labUrl(v: View, phone: boolean, twin: boolean) {
   const q = new URLSearchParams(location.search).get("haiz") ?? new URLSearchParams(location.hash.split("?")[1] ?? "").get("haiz");
   const base = q ?? new URL("./painting/", document.baseURI).href;
-  return `${base.replace(/\/?$/, "/")}painted-lab.html?view=${v.id}&time=${v.time}&preset=painting&mode=lab${phone ? "&quality=medium" : ""}`;
+  return `${base.replace(/\/?$/, "/")}painted-lab.html?view=${v.id}&time=${v.time}&preset=painting&mode=lab${phone ? "&quality=medium" : ""}${twin ? "" : "&twin=off"}`;
 }
 
 export default function Wander({ phone }: { phone: boolean }) {
@@ -50,6 +53,10 @@ export default function Wander({ phone }: { phone: boolean }) {
   const [inside, setInside] = useState(false);
   const [live, setLive] = useState(false);
   const [loadError, setLoadError] = useState("");
+  // Android: the 3D campus is the twin3d pack. Without it the painting opens with twin=off (no 3D
+  // buildings, nothing broken); with it, the same files as before are served under the same URLs.
+  const [twin, setTwin] = useState(() => !isNative() || packState("twin3d").state === "ready");
+  useEffect(() => { if (!isNative()) return; const f = () => setTwin(packState("twin3d").state === "ready"); f(); void refreshPacks(); return onPacks(f); }, []);
   const want = VIEWS.find((x) => x.id === v)!;
   const box = useRef<HTMLDivElement>(null);
   const loupe = useRef<HTMLDivElement>(null);
@@ -122,7 +129,7 @@ export default function Wander({ phone }: { phone: boolean }) {
         </div>
         {!view && <div className="wander-wait">正在铺开画面…</div>}
         {inside && view && (
-          <iframe className="wander-live" title={`画境实验室 · ${view.label}`} src={labUrl(view, phone)} onLoad={(e) => {
+          <iframe className="wander-live" title={`画境实验室 · ${view.label}`} src={labUrl(view, phone, twin)} onLoad={(e) => {
             const frame = e.currentTarget;
             const started = performance.now();
             const check = () => {
@@ -143,7 +150,8 @@ export default function Wander({ phone }: { phone: boolean }) {
         )}
         {inside && (
           <div className="wander-bar">
-            <span className="wander-live-tag">{loadError || (live ? "实时绘制 · 可拖动环顾" : "正在把画布铺进三维校园…")}</span>
+            <span className="wander-live-tag">{loadError || (live ? (twin ? "实时绘制 · 可拖动环顾" : "实时绘制 · 三维校园资源包未安装") : "正在把画布铺进三维校园…")}</span>
+            {!twin && <button type="button" className="wander-close" onClick={() => go("intel")}>三维校园 {fmtMB(packBytes(manifest().find((p) => p.id === "twin3d")!))}</button>}
             <button type="button" className="wander-close" onClick={leave}>回到镜中</button>
           </div>
         )}
