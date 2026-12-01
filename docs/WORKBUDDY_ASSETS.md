@@ -1,0 +1,6 @@
+# WorkBuddy mirror
+Source commit ee70090ba0935b363206c19011f36a434925ab5a; 122 files / 149732938 bytes, markdown excluded from interception. Exact same-origin GET paths only. Public share code is appended to each mirror request, credentials omitted. Git blob integrity checked before caching. Failure falls back to origin. Use assets=origin in the page URL to bypass. Before changing models, sync WorkBuddy and update the pinned inventory; run node scripts/check-workbuddy-assets.mjs. Full rollback requires deploying a pass-through worker at the same path or unregistering it. No assumption of permanent free hosting.
+
+A verified small-object probe is shared by concurrent cold requests; a failed mirror opens a 60-second circuit breaker. The first response is bounded separately from body transfer. Localhost defaults to origin so existing regression tests stay independent of third-party availability; use ?assets=mirror for explicit mirror browser tests. The original homepage module entry is preserved.
+
+Run `node tests/workbuddy-assets-browser.cjs` with Playwright Chromium installed to verify the real worker against deterministic local mirror fixtures (success/cache, tampered bytes, 502, origin override, API isolation). This does not certify live mirror availability.

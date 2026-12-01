@@ -16,6 +16,10 @@ import { Visits } from './visits.js';
 import { pickComposition } from '../world/compose.js';
 import { createWorldState } from '../world/state.js';
 
+// Preserve the original homepage entry and wait only for bounded mirror registration.
+import { prepareAssetMirror } from '../../assets/js/asset-source.js?v=2';
+await prepareAssetMirror();
+
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const params = new URLSearchParams(location.search);

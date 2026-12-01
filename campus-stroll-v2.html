@@ -14,7 +14,11 @@
     "three/addons/": "./lanren/vendor/three/addons/"
   } }
   </script>
-  <script type="module" src="lanren/stroll/walk.js?v=1"></script>
+  <script type="module">
+  import { prepareAssetMirror } from './assets/js/asset-source.js?v=2';
+  await prepareAssetMirror();
+  await import('./lanren/stroll/walk.js?v=1');
+</script>
 </head>
 <body>
   <canvas id="sw-canvas" aria-label="三维校园：拖动画面环顾，WASD 或左手摇杆移动"></canvas>
