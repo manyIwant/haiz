@@ -83,8 +83,8 @@ for (const route of ROUTES) {
   }
   // the same scores on the messages that share no 6-character run with any training text (ml/overlap.mjs)
   const ov = existsSync(new URL("../results/r5/overlap.json", import.meta.url)) ? new Set(JSON.parse(readFileSync(new URL("../results/r5/overlap.json", import.meta.url), "utf8"))["Boundary-N"].map((h) => h.id)) : new Set();
-  const clean = out.rows.filter((r) => r.route === route && !ov.has(r.id));
-  const cleanScore = { n: clean.length, fullyCorrect: `${clean.filter((r) => r.score.ok).length}/${clean.length}`, recall: `${clean.reduce((a, r) => a + r.score.found, 0)}/${clean.reduce((a, r) => a + r.score.units, 0)}`, splitExact: `${clean.filter((r) => r.seg.exact).length}/${clean.length}` };
+  const noOv = out.rows.filter((r) => r.route === route && !ov.has(r.id));
+  const cleanScore = { n: noOv.length, fullyCorrect: `${noOv.filter((r) => r.score.ok).length}/${noOv.length}`, recall: `${noOv.reduce((a, r) => a + r.score.found, 0)}/${noOv.reduce((a, r) => a + r.score.units, 0)}`, splitExact: `${noOv.filter((r) => r.seg.exact).length}/${noOv.length}` };
   const P = S.tp / Math.max(1, S.tp + S.fp), R = S.tp / Math.max(1, S.tp + S.fn);
   out.routes[route] = {
     split: { P: +(100 * P).toFixed(1), R: +(100 * R).toFixed(1), F1: +(200 * P * R / Math.max(1e-9, P + R)).toFixed(1), exact: `${S.exact}/${msgs.length}`, exactMulti: `${S.exactMulti}/${S.multi}` },

@@ -8,8 +8,8 @@ This model is a derivative work of the following models, both licensed under the
   The vocabulary is a subset of the BERT-Base Chinese vocabulary (Google, Apache License 2.0).
 
 Changes made by HAIZ: the student keeps 2 of minirbt-h256's 6 transformer layers, 128 positions and a pruned
-vocabulary (8,131 of 21,128 tokens); it was fine-tuned with two classification heads (clause role, item kind) on
+vocabulary (8,148 of 21,128 tokens); it was fine-tuned with three heads (clause role, item kind, unit boundary) on
 HAIZ's own fictional campus notices and distilled from an RBT3 model fine-tuned the same way, then exported to
-ONNX and quantized to INT8. Training code: native/intel-lab/ml/train_student.py.
+ONNX and quantized to INT8. Training code: native/intel-lab/ml/train_r5.py.
 
 Distributed under the Apache License, Version 2.0, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND.
