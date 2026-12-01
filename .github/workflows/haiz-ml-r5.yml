@@ -40,6 +40,7 @@ jobs:
           npm ci --prefix ../web --ignore-scripts
           node --import ../web/tests/register.mjs ml/export-data.mjs
           node --import ../web/tests/register.mjs ml/export-predict.mjs --final
+          mkdir -p results/r5 && node --import ../web/tests/register.mjs ml/overlap.mjs
       - name: Model cards (resolved commit and license of each base model)
         run: |
           for r in $(jq -r '.teacher, .student' native/intel-lab/ml/r5.json); do
