@@ -64,3 +64,23 @@ test("a timed-out predictor returns Core and skips the pending role pass", async
   assert.equal(result.items.length, 1);
   assert.equal(guesses, 0);
 });
+
+test("optional field scope inherits a shared bring time and links explicit report requirements", async () => {
+  const { loadClause } = await import("../../intel-lab/r6/ort.mjs");
+  const { addFieldScope } = await import("../src/intel/experiment/field-scope.ts");
+  const [clause, character] = await Promise.all([loadClause(), loadCharacter()]);
+  try {
+    const ctx = makeContext({ now: "2026-11-29T20:00:00" });
+    const opts = { clause, character, strictExemptions: true };
+    const a = addFieldScope(await inspectMessage("明天带数学练习册英语报纸物理实验报告周五交", ctx, opts));
+    assert.equal(a.result.items.length, 3);
+    assert.equal(a.result.items[1].kind, "bring");
+    assert.equal(a.result.items[1].when.value.start, a.result.items[0].when.value.start);
+    assert.equal(a.result.items[1].when.evidence.text, "明天");
+    assert.notEqual(a.result.items[2].when.value.start, a.result.items[0].when.value.start);
+    const b = addFieldScope(await inspectMessage("周五交研究性学习报告每组一份封面写全组名字附资料来源", ctx, opts));
+    assert.equal(b.result.items.length, 1);
+    assert.deepEqual(b.result.items[0].requirements.map((req) => req.value), ["每组一份", "封面写全组名字", "附资料来源"]);
+    assert.ok(b.result.items[0].requirements.every((req) => b.result.text.slice(req.evidence.s, req.evidence.e) === req.value));
+  } finally { await Promise.all([clause.sess.release(), character.release()]); }
+});

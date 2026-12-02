@@ -25,7 +25,7 @@ const routes = {
   exp4: { clause: r5 },
   hybrid: { clause: r5, character: char, strictExemptions: true },
 };
-const report = { sha, rows: [], models: [r5.meta.sha256, char.meta.sha256] };
+const report = { sha, scoredAt: new Date().toISOString(), timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, rows: [], models: [r5.meta.sha256, char.meta.sha256] };
 try {
   for (const row of rows) {
     const ctx = makeContext({ now: row.at, events: row.events, group: row.group });
@@ -40,6 +40,28 @@ try {
     }
     report.rows.push({ id: row.id, audit });
   }
+  function tally(values, field) {
+    return values.reduce((sum, score) => sum + Number(score[field]), 0);
+  }
+  function prf(counts) {
+    const { tp, fp, fn } = counts;
+    return { ...counts, precision: tp + fp ? tp / (tp + fp) : null,
+      recall: tp + fn ? tp / (tp + fn) : null, f1: 2 * tp + fp + fn ? 2 * tp / (2 * tp + fp + fn) : null };
+  }
+  report.summary = Object.fromEntries(Object.keys(routes).map((name) => {
+    const scores = report.rows.map((row) => row.audit[name]);
+    const counts = (values) => Object.fromEntries(["tp", "fp", "fn"].map((key) => [key, tally(values, key)]));
+    return [name, { messages: scores.length, complete: tally(scores, "complete"),
+      task: prf(counts(scores)), boundary: prf(counts(scores.map((score) => score.boundary))),
+      multiComplete: tally(scores.filter((score) => score.multi), "taskExact"), multi: tally(scores, "multi"),
+      kinds: [tally(scores, "kindOk"), tally(scores, "kindN")],
+      evidence: [tally(scores, "fieldOk"), tally(scores, "fieldN")],
+      changes: [tally(scores, "changeOk"), tally(scores, "changeN")],
+      target: [tally(scores, "targetOk"), tally(scores, "targetN")],
+      exempt: [tally(scores, "exemptOk"), tally(scores, "exemptN")],
+      highRisk: tally(scores, "highRisk"),
+    }];
+  }));
   writeFileSync(out, JSON.stringify(report, null, 2) + "\n", { flag: "wx" });
 } finally {
   await Promise.all([r5.sess.release(), char.release()]);

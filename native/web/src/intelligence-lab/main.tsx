@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
 import { isNative, saveText } from "../platform/native";
 import { inspectMessage, inspectThread, type Inspection, type InspectionOptions, type LabMessage } from "../intel/experiment/inspect";
+import { addFieldScope } from "../intel/experiment/field-scope";
 import { makeContext } from "../intel/context";
 import { scoreInspection, type AnnotatedMessage } from "../intel/experiment/score";
 import { diagnose, labOptions, releaseCharacter, type LabRoute } from "../intel/experiment/runtime";
@@ -25,7 +26,7 @@ const examples: LabMessage[] = [
 const pct = (number?: number | null) => number == null || !Number.isFinite(number) ? "—" : `${(number * 100).toFixed(0)}%`;
 const clock = (ms: number) => `${ms.toFixed(2)} ms`;
 type Scored = { row: AnnotatedMessage; left: ReturnType<typeof scoreInspection>; right: ReturnType<typeof scoreInspection> };
-type Run = { messages: LabMessage[]; left: Inspection[]; right: Inspection[]; mode: LabRoute; models: { name: string; bytes: number }[] };
+type Run = { messages: LabMessage[]; left: Inspection[]; right: Inspection[]; mode: LabRoute; fieldScope: boolean; models: { name: string; bytes: number }[] };
 
 function adaptTime(value: string, zone: string) {
   if (!value || !/^[+-]\d{2}:\d{2}$/.test(zone)) throw new Error("请填写每条消息的时间和 UTC 时差");
@@ -119,6 +120,7 @@ function App() {
   const [failures, setFailures] = useState(true);
   const [device, setDevice] = useState<Awaited<ReturnType<typeof diagnose>>>();
   const [modelOn, setModelOn] = useState(true);
+  const [fieldScope, setFieldScope] = useState(false);
 
   async function work(fn: () => Promise<void>) {
     setBusy(true);
@@ -148,9 +150,10 @@ function App() {
       const ordered = inputs(), mode = modelOn ? route : "rules";
       const options = await opts(mode);
       const left = await inspectThread(ordered);
-      const right = await inspectThread(ordered, options);
+      const predictions = await inspectThread(ordered, options);
+      const right = fieldScope ? predictions.map(addFieldScope) : predictions;
       const models = [options.character?.meta, options.clause?.meta].flatMap((m) => m ? [{ name: m.name, bytes: m.bytes }] : []);
-      setRun({ messages: ordered, left, right, mode: models.length ? mode : "rules", models });
+      setRun({ messages: ordered, left, right, mode: models.length ? mode : "rules", fieldScope, models });
       setActive(0);
     });
   }
@@ -163,7 +166,8 @@ function App() {
         const events = row.events;
         const ctx = makeContext({ now: "2026-11-29T20:00:00", group: "实验场", events });
         const left = await inspectMessage(row.text, ctx);
-        const right = await inspectMessage(row.text, ctx, options);
+        const prediction = await inspectMessage(row.text, ctx, options);
+        const right = fieldScope ? addFieldScope(prediction) : prediction;
         results.push({ row, left: scoreInspection(row, left), right: scoreInspection(row, right) });
         if (i % 10 === 0) setStatus(`批量评估 ${i + 1} / ${rows.length}`);
       }
@@ -186,6 +190,7 @@ function App() {
             setModelOn(e.target.checked);
             if (!e.target.checked) void Promise.allSettled([releaseCharacter(), releaseClauseModel()]);
           }} /> 启用模型推理</label>
+          <label className="toggle"><input type="checkbox" checked={fieldScope} onChange={(e) => setFieldScope(e.target.checked)} /> 实验字段补全</label>
         </div>
         {messages.map((message, i) => <div className="message" key={i}>
           <div className="message-meta">
@@ -210,6 +215,7 @@ function App() {
       <div className="panel runbar">
         <div>
           <h2>对照结果</h2>
+          {run.fieldScope && <p className="small">已启用实验字段补全</p>}
           {run.models.map((m) => <p className="small" key={m.name}>{m.name} · {(m.bytes / 1024).toFixed(1)} KiB</p>)}
         </div>
         {run.messages.length > 1 && <label>查看消息<select value={active} onChange={(e) => setActive(+e.target.value)}>
