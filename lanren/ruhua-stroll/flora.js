@@ -12,6 +12,7 @@
 //   leaves    a few 榄仁 leaves drift down from the old tree and travel with the wind
 //   near cam  foliage dissolves (screen-door) inside ~2.5 m of the camera instead of filling the view
 import * as THREE from 'three';
+import { loadRecoverableTexture } from '../map/asset-loaders.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { cel, celDepth } from './atmos.js';
@@ -210,7 +211,7 @@ function fallingLeaves(count = 70) {
 export async function createFlora(geo, { url, atlasUrl, skipLanshu = false, skipRock = false }) {
   const [gltf, atlas] = await Promise.all([
     new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url),
-    new THREE.TextureLoader().loadAsync(atlasUrl),
+    loadRecoverableTexture(atlasUrl),
   ]);
   atlas.colorSpace = THREE.NoColorSpace;
   atlas.anisotropy = 4;
@@ -279,7 +280,7 @@ export async function createFlora(geo, { url, atlasUrl, skipLanshu = false, skip
     group.add(rock);
   }
   group.add(fallingLeaves());
-  return { group, trees, beds: bedList, draws, instances };
+  return { group, atlas, trees, beds: bedList, draws, instances };
 }
 
 function fract(x) { return x - Math.floor(x); }
