@@ -1,0 +1,529 @@
+{
+  "char-expanded": {
+    "counts": {
+      "shared object role missing": 7,
+      "candidate rejected": 7,
+      "candidate boundary missing": 2
+    },
+    "rows": [
+      {
+        "id": "r7-holdout-2/standard",
+        "text": "明儿一到班捎谱架夹，练声卡，周日晚上上传俩人对唱成品。",
+        "sharedObject": "练声卡",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-2/none",
+        "text": "明儿一到班捎谱架夹练声卡周日晚上上传俩人对唱成品",
+        "sharedObject": "练声卡",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-2/mixed",
+        "text": "明儿一到班捎谱架夹 🪁 / 练声卡 🪁 / 周日晚上上传俩人对唱成品",
+        "sharedObject": "练声卡",
+        "reason": "candidate boundary missing"
+      },
+      {
+        "id": "r7-holdout-2/newline",
+        "text": "明儿一到班捎谱架夹\n练声卡\n周日晚上上传俩人对唱成品",
+        "sharedObject": "练声卡",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-8/standard",
+        "text": "取一下对讲机夹头，备用话筒罩，记得填广播室借出条。",
+        "sharedObject": "备用话筒罩",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-8/none",
+        "text": "取一下对讲机夹头备用话筒罩记得填广播室借出条",
+        "sharedObject": "备用话筒罩",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-8/mixed",
+        "text": "取一下对讲机夹头 🪁 / 备用话筒罩 🪁 / 记得填广播室借出条",
+        "sharedObject": "备用话筒罩",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-8/newline",
+        "text": "取一下对讲机夹头\n备用话筒罩\n记得填广播室借出条",
+        "sharedObject": "备用话筒罩",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-29/standard",
+        "text": "七点十八带显像板，蘸水纸，周五自习查测距写法。",
+        "sharedObject": "蘸水纸",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-29/none",
+        "text": "七点十八带显像板蘸水纸周五自习查测距写法",
+        "sharedObject": "蘸水纸",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-29/mixed",
+        "text": "七点十八带显像板 🪁 / 蘸水纸 🪁 / 周五自习查测距写法",
+        "sharedObject": "蘸水纸",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-29/newline",
+        "text": "七点十八带显像板\n蘸水纸\n周五自习查测距写法",
+        "sharedObject": "蘸水纸",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-34/standard",
+        "text": "先捞观察缸小筛，清理勺，周五再交缸里的生长图。",
+        "sharedObject": "清理勺",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-34/none",
+        "text": "先捞观察缸小筛清理勺周五再交缸里的生长图",
+        "sharedObject": "清理勺",
+        "reason": "candidate boundary missing"
+      },
+      {
+        "id": "r7-holdout-34/mixed",
+        "text": "先捞观察缸小筛 🪁 / 清理勺 🪁 / 周五再交缸里的生长图",
+        "sharedObject": "清理勺",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-34/newline",
+        "text": "先捞观察缸小筛\n清理勺\n周五再交缸里的生长图",
+        "sharedObject": "清理勺",
+        "reason": "candidate rejected"
+      }
+    ]
+  },
+  "char-joint": {
+    "counts": {
+      "candidate rejected": 6,
+      "shared object role missing": 8,
+      "candidate boundary missing": 2
+    },
+    "rows": [
+      {
+        "id": "r7-holdout-2/standard",
+        "text": "明儿一到班捎谱架夹，练声卡，周日晚上上传俩人对唱成品。",
+        "sharedObject": "练声卡",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-2/none",
+        "text": "明儿一到班捎谱架夹练声卡周日晚上上传俩人对唱成品",
+        "sharedObject": "练声卡",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-2/mixed",
+        "text": "明儿一到班捎谱架夹 🪁 / 练声卡 🪁 / 周日晚上上传俩人对唱成品",
+        "sharedObject": "练声卡",
+        "reason": "candidate boundary missing"
+      },
+      {
+        "id": "r7-holdout-2/newline",
+        "text": "明儿一到班捎谱架夹\n练声卡\n周日晚上上传俩人对唱成品",
+        "sharedObject": "练声卡",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-8/standard",
+        "text": "取一下对讲机夹头，备用话筒罩，记得填广播室借出条。",
+        "sharedObject": "备用话筒罩",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-8/none",
+        "text": "取一下对讲机夹头备用话筒罩记得填广播室借出条",
+        "sharedObject": "备用话筒罩",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-8/mixed",
+        "text": "取一下对讲机夹头 🪁 / 备用话筒罩 🪁 / 记得填广播室借出条",
+        "sharedObject": "备用话筒罩",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-8/newline",
+        "text": "取一下对讲机夹头\n备用话筒罩\n记得填广播室借出条",
+        "sharedObject": "备用话筒罩",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-29/standard",
+        "text": "七点十八带显像板，蘸水纸，周五自习查测距写法。",
+        "sharedObject": "蘸水纸",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-29/none",
+        "text": "七点十八带显像板蘸水纸周五自习查测距写法",
+        "sharedObject": "蘸水纸",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-29/mixed",
+        "text": "七点十八带显像板 🪁 / 蘸水纸 🪁 / 周五自习查测距写法",
+        "sharedObject": "蘸水纸",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-29/newline",
+        "text": "七点十八带显像板\n蘸水纸\n周五自习查测距写法",
+        "sharedObject": "蘸水纸",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-34/standard",
+        "text": "先捞观察缸小筛，清理勺，周五再交缸里的生长图。",
+        "sharedObject": "清理勺",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-34/none",
+        "text": "先捞观察缸小筛清理勺周五再交缸里的生长图",
+        "sharedObject": "清理勺",
+        "reason": "candidate boundary missing"
+      },
+      {
+        "id": "r7-holdout-34/mixed",
+        "text": "先捞观察缸小筛 🪁 / 清理勺 🪁 / 周五再交缸里的生长图",
+        "sharedObject": "清理勺",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-34/newline",
+        "text": "先捞观察缸小筛\n清理勺\n周五再交缸里的生长图",
+        "sharedObject": "清理勺",
+        "reason": "shared object role missing"
+      }
+    ]
+  },
+  "distilled-joint": {
+    "counts": {
+      "shared object role missing": 8,
+      "candidate rejected": 6,
+      "owner missing or another task": 1,
+      "candidate boundary missing": 1
+    },
+    "rows": [
+      {
+        "id": "r7-holdout-2/standard",
+        "text": "明儿一到班捎谱架夹，练声卡，周日晚上上传俩人对唱成品。",
+        "sharedObject": "练声卡",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-2/none",
+        "text": "明儿一到班捎谱架夹练声卡周日晚上上传俩人对唱成品",
+        "sharedObject": "练声卡",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-2/mixed",
+        "text": "明儿一到班捎谱架夹 🪁 / 练声卡 🪁 / 周日晚上上传俩人对唱成品",
+        "sharedObject": "练声卡",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-2/newline",
+        "text": "明儿一到班捎谱架夹\n练声卡\n周日晚上上传俩人对唱成品",
+        "sharedObject": "练声卡",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-8/standard",
+        "text": "取一下对讲机夹头，备用话筒罩，记得填广播室借出条。",
+        "sharedObject": "备用话筒罩",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-8/none",
+        "text": "取一下对讲机夹头备用话筒罩记得填广播室借出条",
+        "sharedObject": "备用话筒罩",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-8/mixed",
+        "text": "取一下对讲机夹头 🪁 / 备用话筒罩 🪁 / 记得填广播室借出条",
+        "sharedObject": "备用话筒罩",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-8/newline",
+        "text": "取一下对讲机夹头\n备用话筒罩\n记得填广播室借出条",
+        "sharedObject": "备用话筒罩",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-29/standard",
+        "text": "七点十八带显像板，蘸水纸，周五自习查测距写法。",
+        "sharedObject": "蘸水纸",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-29/none",
+        "text": "七点十八带显像板蘸水纸周五自习查测距写法",
+        "sharedObject": "蘸水纸",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-29/mixed",
+        "text": "七点十八带显像板 🪁 / 蘸水纸 🪁 / 周五自习查测距写法",
+        "sharedObject": "蘸水纸",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-29/newline",
+        "text": "七点十八带显像板\n蘸水纸\n周五自习查测距写法",
+        "sharedObject": "蘸水纸",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-34/standard",
+        "text": "先捞观察缸小筛，清理勺，周五再交缸里的生长图。",
+        "sharedObject": "清理勺",
+        "reason": "owner missing or another task"
+      },
+      {
+        "id": "r7-holdout-34/none",
+        "text": "先捞观察缸小筛清理勺周五再交缸里的生长图",
+        "sharedObject": "清理勺",
+        "reason": "candidate boundary missing"
+      },
+      {
+        "id": "r7-holdout-34/mixed",
+        "text": "先捞观察缸小筛 🪁 / 清理勺 🪁 / 周五再交缸里的生长图",
+        "sharedObject": "清理勺",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-34/newline",
+        "text": "先捞观察缸小筛\n清理勺\n周五再交缸里的生长图",
+        "sharedObject": "清理勺",
+        "reason": "candidate rejected"
+      }
+    ]
+  },
+  "distilled-no-link-head": {
+    "counts": {
+      "shared object role missing": 8,
+      "candidate rejected": 6,
+      "owner missing or another task": 1,
+      "candidate boundary missing": 1
+    },
+    "rows": [
+      {
+        "id": "r7-holdout-2/standard",
+        "text": "明儿一到班捎谱架夹，练声卡，周日晚上上传俩人对唱成品。",
+        "sharedObject": "练声卡",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-2/none",
+        "text": "明儿一到班捎谱架夹练声卡周日晚上上传俩人对唱成品",
+        "sharedObject": "练声卡",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-2/mixed",
+        "text": "明儿一到班捎谱架夹 🪁 / 练声卡 🪁 / 周日晚上上传俩人对唱成品",
+        "sharedObject": "练声卡",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-2/newline",
+        "text": "明儿一到班捎谱架夹\n练声卡\n周日晚上上传俩人对唱成品",
+        "sharedObject": "练声卡",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-8/standard",
+        "text": "取一下对讲机夹头，备用话筒罩，记得填广播室借出条。",
+        "sharedObject": "备用话筒罩",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-8/none",
+        "text": "取一下对讲机夹头备用话筒罩记得填广播室借出条",
+        "sharedObject": "备用话筒罩",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-8/mixed",
+        "text": "取一下对讲机夹头 🪁 / 备用话筒罩 🪁 / 记得填广播室借出条",
+        "sharedObject": "备用话筒罩",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-8/newline",
+        "text": "取一下对讲机夹头\n备用话筒罩\n记得填广播室借出条",
+        "sharedObject": "备用话筒罩",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-29/standard",
+        "text": "七点十八带显像板，蘸水纸，周五自习查测距写法。",
+        "sharedObject": "蘸水纸",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-29/none",
+        "text": "七点十八带显像板蘸水纸周五自习查测距写法",
+        "sharedObject": "蘸水纸",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-29/mixed",
+        "text": "七点十八带显像板 🪁 / 蘸水纸 🪁 / 周五自习查测距写法",
+        "sharedObject": "蘸水纸",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-29/newline",
+        "text": "七点十八带显像板\n蘸水纸\n周五自习查测距写法",
+        "sharedObject": "蘸水纸",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-34/standard",
+        "text": "先捞观察缸小筛，清理勺，周五再交缸里的生长图。",
+        "sharedObject": "清理勺",
+        "reason": "owner missing or another task"
+      },
+      {
+        "id": "r7-holdout-34/none",
+        "text": "先捞观察缸小筛清理勺周五再交缸里的生长图",
+        "sharedObject": "清理勺",
+        "reason": "candidate boundary missing"
+      },
+      {
+        "id": "r7-holdout-34/mixed",
+        "text": "先捞观察缸小筛 🪁 / 清理勺 🪁 / 周五再交缸里的生长图",
+        "sharedObject": "清理勺",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-34/newline",
+        "text": "先捞观察缸小筛\n清理勺\n周五再交缸里的生长图",
+        "sharedObject": "清理勺",
+        "reason": "candidate rejected"
+      }
+    ]
+  },
+  "distilled-fusion": {
+    "counts": {
+      "candidate rejected": 10,
+      "shared object role missing": 5,
+      "candidate boundary missing": 1
+    },
+    "rows": [
+      {
+        "id": "r7-holdout-2/standard",
+        "text": "明儿一到班捎谱架夹，练声卡，周日晚上上传俩人对唱成品。",
+        "sharedObject": "练声卡",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-2/none",
+        "text": "明儿一到班捎谱架夹练声卡周日晚上上传俩人对唱成品",
+        "sharedObject": "练声卡",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-2/mixed",
+        "text": "明儿一到班捎谱架夹 🪁 / 练声卡 🪁 / 周日晚上上传俩人对唱成品",
+        "sharedObject": "练声卡",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-2/newline",
+        "text": "明儿一到班捎谱架夹\n练声卡\n周日晚上上传俩人对唱成品",
+        "sharedObject": "练声卡",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-8/standard",
+        "text": "取一下对讲机夹头，备用话筒罩，记得填广播室借出条。",
+        "sharedObject": "备用话筒罩",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-8/none",
+        "text": "取一下对讲机夹头备用话筒罩记得填广播室借出条",
+        "sharedObject": "备用话筒罩",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-8/mixed",
+        "text": "取一下对讲机夹头 🪁 / 备用话筒罩 🪁 / 记得填广播室借出条",
+        "sharedObject": "备用话筒罩",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-8/newline",
+        "text": "取一下对讲机夹头\n备用话筒罩\n记得填广播室借出条",
+        "sharedObject": "备用话筒罩",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-29/standard",
+        "text": "七点十八带显像板，蘸水纸，周五自习查测距写法。",
+        "sharedObject": "蘸水纸",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-29/none",
+        "text": "七点十八带显像板蘸水纸周五自习查测距写法",
+        "sharedObject": "蘸水纸",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-29/mixed",
+        "text": "七点十八带显像板 🪁 / 蘸水纸 🪁 / 周五自习查测距写法",
+        "sharedObject": "蘸水纸",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-29/newline",
+        "text": "七点十八带显像板\n蘸水纸\n周五自习查测距写法",
+        "sharedObject": "蘸水纸",
+        "reason": "shared object role missing"
+      },
+      {
+        "id": "r7-holdout-34/standard",
+        "text": "先捞观察缸小筛，清理勺，周五再交缸里的生长图。",
+        "sharedObject": "清理勺",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-34/none",
+        "text": "先捞观察缸小筛清理勺周五再交缸里的生长图",
+        "sharedObject": "清理勺",
+        "reason": "candidate boundary missing"
+      },
+      {
+        "id": "r7-holdout-34/mixed",
+        "text": "先捞观察缸小筛 🪁 / 清理勺 🪁 / 周五再交缸里的生长图",
+        "sharedObject": "清理勺",
+        "reason": "candidate rejected"
+      },
+      {
+        "id": "r7-holdout-34/newline",
+        "text": "先捞观察缸小筛\n清理勺\n周五再交缸里的生长图",
+        "sharedObject": "清理勺",
+        "reason": "candidate rejected"
+      }
+    ]
+  }
+}

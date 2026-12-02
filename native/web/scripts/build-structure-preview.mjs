@@ -1,0 +1,29 @@
+import { cpSync, existsSync, mkdirSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { build } from "vite";
+import react from "@vitejs/plugin-react";
+
+const web = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+if (!process.argv[2]) throw new Error("Usage: node build-structure-preview.mjs EMPTY_OUTPUT_DIRECTORY");
+const out = resolve(process.argv[2]);
+if (existsSync(out)) throw new Error("Choose a new output directory");
+await build({
+  configFile: false, root: web, base: "./", publicDir: false,
+  plugins: [react()],
+  build: {
+    outDir: out, target: "es2020",
+    rollupOptions: { input: {
+      structure: resolve(web,"structure-lab.html"),
+      r6: resolve(web,"intelligence-lab.html"),
+    } },
+  },
+});
+mkdirSync(resolve(out,"ort"), { recursive:true });
+for (const file of ["ort-wasm-simd-threaded.wasm", "ort-wasm-simd-threaded.mjs"]) {
+  cpSync(resolve(web,"node_modules/onnxruntime-web/dist",file),resolve(out,"ort",file));
+}
+for (const folder of ["clause", "char-boundary", "structure"]) {
+  cpSync(resolve(web,"public/models",folder),resolve(out,"models",folder),{ recursive:true });
+}
+cpSync(resolve(out,"structure-lab.html"),resolve(out,"index.html"));

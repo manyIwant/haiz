@@ -1,0 +1,11 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "mlx": "0.32.5",
+  "device": "cpu",
+  "ortFp32MaxDelta": 8.106231689453125e-06,
+  "finiteGradients": true,
+  "oneWindowMs": {
+    "p50": 8.694689999970251,
+    "p95": 9.003002550048222
+  }
+}

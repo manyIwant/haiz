@@ -1,0 +1,9 @@
+header a { color: var(--accent); display: inline-block; margin-bottom: 8px; }
+.tree, .tree ul { list-style: none; padding-inline-start: 14px; }
+.tree { padding-inline-start: 0; }
+.tree-node { border-inline-start: 2px solid var(--line); padding-inline-start: 11px; margin-block: 8px; }
+.node-heading, .tree dl, .tree dl div { display: flex; flex-wrap: wrap; gap: 6px 9px; align-items: center; }
+.tree dl { margin-block: 7px; font-size: .84rem; color: var(--muted); }
+.tree dd { margin: 0; }
+.clause[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); }
+.clause span, .tree-node button { overflow-wrap: anywhere; }

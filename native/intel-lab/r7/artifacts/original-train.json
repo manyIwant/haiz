@@ -1,0 +1,189 @@
+{
+  "mode": "original",
+  "config": {
+    "seed": 487,
+    "epochs": 12,
+    "bestEpoch": 6,
+    "width": 48,
+    "batch": 64,
+    "learningRate": 0.0018,
+    "threads": 2,
+    "dropoutToUnknown": 0.08
+  },
+  "sha256": {
+    "legacy": "49afaa5c4cf3375eca8e9293f9f8e0773ec27b9897ab80947bdaba6d7a54227e",
+    "authored": "fa4c7db3deac125e301826375915da8a43e4c63ba72f89f133af6a784445e7bc",
+    "curated": "5876207ab2b1b324fcce16221c023fe71645f36730b2766aa0f679017f46531b",
+    "teacherPredictions": null,
+    "teacher": null,
+    "model": "765e2c360cf2ce82373c03edffb9f3c30dfd68d69fa6d2e78e9415a5cfa28342"
+  },
+  "environment": {
+    "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "device": "cpu",
+    "torch": "2.8.0+cpu",
+    "ort": "1.24.3"
+  },
+  "trainingSeconds": 20.619699062999985,
+  "peakRssMiB": 400.1171875,
+  "parameters": 82370,
+  "trainRowsSeenPerEpoch": 5037,
+  "int8Bytes": 86991,
+  "fp32Bytes": 332402,
+  "quantizedTensors": 6,
+  "torchFp32MaxLogitDelta": 5.7220458984375e-06,
+  "int8MaxDelta": {
+    "boundary_logits": 0.19641971588134766
+  },
+  "boundaryDecisionAgreement": 1.0,
+  "devInt8": {
+    "tp": 19,
+    "fp": 7,
+    "fn": 9,
+    "boundaryF1": 0.7037037037037037
+  },
+  "devFp32": {
+    "tp": 19,
+    "fp": 7,
+    "fn": 9,
+    "boundaryF1": 0.7037037037037037
+  },
+  "oneWindowOrtMs": {
+    "p50": 0.16973149996601933,
+    "p95": 0.22771945003228208
+  },
+  "curves": [
+    {
+      "epoch": 1,
+      "loss": 0.3040228344594376,
+      "dev": {
+        "tp": 19,
+        "fp": 19,
+        "fn": 9,
+        "boundaryF1": 0.5757575757575758
+      },
+      "elapsedSeconds": 1.7510307909999483
+    },
+    {
+      "epoch": 2,
+      "loss": 0.06140528833847257,
+      "dev": {
+        "tp": 20,
+        "fp": 27,
+        "fn": 8,
+        "boundaryF1": 0.5333333333333333
+      },
+      "elapsedSeconds": 3.5222654049999846
+    },
+    {
+      "epoch": 3,
+      "loss": 0.030866227525321744,
+      "dev": {
+        "tp": 15,
+        "fp": 9,
+        "fn": 13,
+        "boundaryF1": 0.5769230769230769
+      },
+      "elapsedSeconds": 5.251998583999921
+    },
+    {
+      "epoch": 4,
+      "loss": 0.020490440610749058,
+      "dev": {
+        "tp": 18,
+        "fp": 11,
+        "fn": 10,
+        "boundaryF1": 0.631578947368421
+      },
+      "elapsedSeconds": 7.409552753999947
+    },
+    {
+      "epoch": 5,
+      "loss": 0.01519039048094161,
+      "dev": {
+        "tp": 14,
+        "fp": 8,
+        "fn": 14,
+        "boundaryF1": 0.56
+      },
+      "elapsedSeconds": 9.050402719999965
+    },
+    {
+      "epoch": 6,
+      "loss": 0.012987499405288054,
+      "dev": {
+        "tp": 19,
+        "fp": 10,
+        "fn": 9,
+        "boundaryF1": 0.6666666666666666
+      },
+      "elapsedSeconds": 10.778355568999928
+    },
+    {
+      "epoch": 7,
+      "loss": 0.01166466561653003,
+      "dev": {
+        "tp": 16,
+        "fp": 10,
+        "fn": 12,
+        "boundaryF1": 0.5925925925925926
+      },
+      "elapsedSeconds": 12.440884271999948
+    },
+    {
+      "epoch": 8,
+      "loss": 0.009421306716785118,
+      "dev": {
+        "tp": 15,
+        "fp": 7,
+        "fn": 13,
+        "boundaryF1": 0.6
+      },
+      "elapsedSeconds": 14.098488680999935
+    },
+    {
+      "epoch": 9,
+      "loss": 0.009510104635824697,
+      "dev": {
+        "tp": 19,
+        "fp": 10,
+        "fn": 9,
+        "boundaryF1": 0.6666666666666666
+      },
+      "elapsedSeconds": 15.751225913999974
+    },
+    {
+      "epoch": 10,
+      "loss": 0.008246693930358779,
+      "dev": {
+        "tp": 14,
+        "fp": 17,
+        "fn": 14,
+        "boundaryF1": 0.4745762711864407
+      },
+      "elapsedSeconds": 17.356156718999955
+    },
+    {
+      "epoch": 11,
+      "loss": 0.007584601366609524,
+      "dev": {
+        "tp": 11,
+        "fp": 6,
+        "fn": 17,
+        "boundaryF1": 0.4888888888888889
+      },
+      "elapsedSeconds": 18.96677273299997
+    },
+    {
+      "epoch": 12,
+      "loss": 0.00653044253814659,
+      "dev": {
+        "tp": 9,
+        "fp": 14,
+        "fn": 19,
+        "boundaryF1": 0.35294117647058826
+      },
+      "elapsedSeconds": 20.61961703199995
+    }
+  ]
+}

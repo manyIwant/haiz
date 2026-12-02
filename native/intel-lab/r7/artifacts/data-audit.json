@@ -1,0 +1,109 @@
+{
+  "legacySha256": "49afaa5c4cf3375eca8e9293f9f8e0773ec27b9897ab80947bdaba6d7a54227e",
+  "authoredSha256": "fa4c7db3deac125e301826375915da8a43e4c63ba72f89f133af6a784445e7bc",
+  "curatedIdsSha256": "5876207ab2b1b324fcce16221c023fe71645f36730b2766aa0f679017f46531b",
+  "legacyRows": 5037,
+  "normalizedUnique": 720,
+  "lexicalClusters": 680,
+  "conflictGroups": 1,
+  "conflicts": [
+    {
+      "normalized": "这俩要分开交",
+      "labels": [
+        "((0, 'none', None), (6, 'none', None))",
+        "((0, 'none', None),)"
+      ],
+      "rows": [
+        "b5-5-135",
+        "b5-5-348",
+        "b5-5-491",
+        "b5-5-704",
+        "b5-5-847",
+        "b5-5-1060",
+        "b5-5-1203",
+        "b5-5-1416",
+        "b5-5-1559",
+        "b5-5-1772",
+        "b5-5-1915",
+        "b5-5-2128",
+        "b5-5-2271",
+        "b5-5-2484",
+        "b5-5-2627",
+        "b5-5-2840",
+        "b5-5-2983",
+        "b5-5-3196",
+        "b5-5-3339",
+        "b5-5-3552"
+      ]
+    }
+  ],
+  "curatedRows": 1833,
+  "new": {
+    "train": {
+      "groups": 174,
+      "roles": {
+        "task": 456,
+        "requirement": 187,
+        "shared_object": 47,
+        "completed_exemption": 28,
+        "conditional_exemption": 23,
+        "negation": 18,
+        "defer": 18,
+        "uncertain": 24,
+        "cancel": 21,
+        "reschedule": 19
+      }
+    },
+    "dev": {
+      "groups": 12,
+      "roles": {
+        "task": 36,
+        "requirement": 8,
+        "shared_object": 4,
+        "conditional_exemption": 4,
+        "completed_exemption": 4,
+        "defer": 4,
+        "uncertain": 4,
+        "cancel": 8,
+        "negation": 4
+      }
+    },
+    "holdout": {
+      "groups": 36,
+      "roles": {
+        "task": 144,
+        "requirement": 52,
+        "shared_object": 16,
+        "completed_exemption": 12,
+        "conditional_exemption": 12,
+        "negation": 8,
+        "defer": 8,
+        "uncertain": 8,
+        "cancel": 8,
+        "reschedule": 12
+      }
+    }
+  },
+  "r6Overlap": {
+    "train": {
+      "exactR6": [],
+      "nearR6": [],
+      "sharedSixCharacters": [
+        "r7-train-81",
+        "r7-train-85"
+      ]
+    },
+    "dev": {
+      "exactR6": [],
+      "nearR6": [],
+      "sharedSixCharacters": [
+        "r7-dev-6"
+      ]
+    },
+    "holdout": {
+      "exactR6": [],
+      "nearR6": [],
+      "sharedSixCharacters": []
+    }
+  }
+}
