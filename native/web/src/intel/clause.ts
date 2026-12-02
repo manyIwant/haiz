@@ -43,9 +43,14 @@ export async function releaseClauseModel() {
 const softmax = (z: Float32Array, o: number, n: number) => { let m = -Infinity; for (let i = 0; i < n; i++) m = Math.max(m, z[o + i]); const e = Array.from({ length: n }, (_, i) => Math.exp(z[o + i] - m)); const s = e.reduce((a, b) => a + b, 0); return e.map((x) => x / s); };
 
 /** one batch: every clause of a message with the clause before it */
+export type ClauseInputs = { sess: Pick<OrtSession, "run">; tok: WordPiece; meta: ClauseMeta };
+
 export async function guessClauses(pairs: { prev: string; text: string }[]): Promise<RoleGuess[]> {
+  return pairs.length ? guessClausesFrom(await loadClauseModel(), pairs) : [];
+}
+
+export async function guessClausesFrom({ sess, tok, meta }: ClauseInputs, pairs: { prev: string; text: string }[]): Promise<RoleGuess[]> {
   if (!pairs.length) return [];
-  const { sess, tok, meta } = await loadClauseModel();
   const b = encodeBatch(tok, pairs, meta.maxLen);
   const dims = [b.n, b.len];
   const out = await sess.run([{ name: "input_ids", type: "int64", dims, data: b.ids }, { name: "attention_mask", type: "int64", dims, data: b.mask }, { name: "token_type_ids", type: "int64", dims, data: b.types }]);
@@ -65,8 +70,11 @@ export async function guessClauses(pairs: { prev: string; text: string }[]): Pro
  * without the head (round 4) gives all NaN, which leaves Core's own clauses unchanged.
  */
 export async function guessBoundary(text: string): Promise<Float32Array> {
+  return guessBoundaryFrom(await loadClauseModel(), text);
+}
+
+export async function guessBoundaryFrom({ sess, tok, meta }: ClauseInputs, text: string): Promise<Float32Array> {
   const out = new Float32Array(text.length + 1).fill(NaN);
-  const { sess, tok, meta } = await loadClauseModel();
   if (!meta.outputs?.includes("boundary_logits") || !text.trim()) return out;
   const { batch: b, windows, starts } = encodeWindows(tok, text, meta.boundaryMaxLen ?? 128);
   if (!starts.length) return out;

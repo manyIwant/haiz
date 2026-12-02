@@ -1,0 +1,10 @@
+HAIZ Intelligence · R6 character boundary research weights
+Model: haiz-char-r6-v1-joint
+A 48-channel character CNN trained from a random initialization. No pretrained
+weights or teacher predictions are used. Training data consists of fictional
+messages authored for R6 and the repository's existing fictional R3–R5 samples.
+Training code and records generator: native/intel-lab/r6/.
+Data and upstream notices retain their existing terms. The new R6 research
+weights and checkpoint are distributed under PolyForm Noncommercial 1.0.0.
+https://polyformproject.org/licenses/noncommercial/1.0.0/
+The INT8 artifact stores quantized weights with FP32 activations.

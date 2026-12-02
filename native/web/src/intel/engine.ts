@@ -5,7 +5,7 @@
  * the browser uses ONNX Runtime Web / Transformers.js, Android uses the native ORT plugin, tests use
  * fixtures. A provider failing, timing out or being absent just leaves the Core result.
  */
-import { understandCore, clauses, clean, setClauseModel, resplit, ML_T, type SplitMode } from "./core";
+import { understandCore, clauses, clean, setClauseModel, resplit, ML_T, type SplitMode, type Clause } from "./core";
 import type { RoleGuess } from "./ml";
 import { relate } from "./relation";
 import { route } from "./router";
@@ -34,7 +34,7 @@ export const getProviders = () => providers;
  * then Core runs with them as advice. Failing or slow (over `timeoutMs`), Core runs alone.
  */
 export interface ClauseGuesser {
-  id: string; enabled(): boolean; guess(pairs: { prev: string; text: string }[]): Promise<RoleGuess[]>; thresholds?(): Partial<typeof ML_T> | undefined;
+  id: string; enabled(): boolean; guess(pairs: { prev: string; text: string }[], clauses?: readonly Clause[]): Promise<RoleGuess[]>; thresholds?(): Partial<typeof ML_T> | undefined;
   /** round 5 · P(a unit starts at each offset) from the boundary head, when the model has one */
   boundary?(text: string): Promise<ArrayLike<number>>;
 }
@@ -46,35 +46,64 @@ export const getSplitMode = () => splitMode;
 export const setClauseGuesser = (g: ClauseGuesser | null) => { clauseGuesser = g; };
 export const getClauseGuesser = () => clauseGuesser;
 
-/** Core with the clause model's advice when it is on; `why` notes what happened */
-export async function coreWithModel(text: string, ctx: Context, why: string[] = [], timeoutMs = 1500): Promise<Understanding> {
-  const g = clauseGuesser;
-  if (!g || !g.enabled()) return understandCore(text, ctx);
+export type ClauseTrace = {
+  rules: Clause[];
+  selected: Clause[];
+  probabilities?: ArrayLike<number>;
+  guesses?: RoleGuess[];
+  split: number;
+  merge: number;
+  fallback?: string;
+};
+export type ClauseRun = { strictExemptions?: boolean; guesser?: ClauseGuesser; splitMode?: SplitMode; trace?: (value: ClauseTrace) => void };
+
+/** Core with the clause model's advice. Experiments may choose a model for this invocation. */
+export async function coreWithModel(text: string, ctx: Context, why: string[] = [], timeoutMs = 1500, run?: ClauseRun): Promise<Understanding> {
+  const g = run?.guesser ?? clauseGuesser;
+  if (!g || !g.enabled()) return understandCore(text, ctx, undefined, run);
   const t0 = performance.now();
   const ct = clean(text);
-  let cs = clauses(ct);
-  const T = { ...ML_T, ...(g.thresholds?.() ?? {}) };
-  const late = (ms: number) => new Promise<never>((_, rej) => setTimeout(() => rej(new Error("超时")), ms));
-  let map: Map<string, RoleGuess>;
+  const rules = clauses(ct);
+  let cs = rules;
+  const thresholds = g.thresholds?.();
+  const T = { ...ML_T, ...thresholds };
+  const mode = run?.splitMode ?? splitMode;
+  let map: Map<Clause, RoleGuess>;
   let cut = "";
+  let pb: ArrayLike<number> | undefined;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let expired = false;
   try {
-    if (g.boundary && splitMode !== "rules") {
-      const pb = await Promise.race([g.boundary(ct), late(timeoutMs)]);
-      const r = resplit(ct, cs, pb, T.split, T.merge, splitMode);
-      cs = r.cs;
-      if (r.splits || r.merges) cut = `语义边界：拆分 ${r.splits} 处，合并 ${r.merges} 处；`;
-    }
-    const pairs = cs.map((c, i) => ({ prev: i ? cs[i - 1].text : "", text: c.text }));
-    const guesses = await Promise.race([g.guess(pairs), late(Math.max(1, timeoutMs - (performance.now() - t0)))]);
-    map = new Map(pairs.map((p, i) => [p.prev + "\u0001" + p.text, guesses[i]]));
+    const prediction = (async () => {
+      if (g.boundary && mode !== "rules") {
+        pb = await g.boundary(ct);
+        if (expired) throw new Error("超时");
+        const r = resplit(ct, cs, pb, T.split, T.merge, mode);
+        cs = r.cs;
+        if (r.splits || r.merges) cut = `语义边界：拆分 ${r.splits} 处，合并 ${r.merges} 处；`;
+      }
+      const pairs = cs.map((c, i) => ({ prev: i ? cs[i - 1].text : "", text: c.text }));
+      const guesses = await g.guess(pairs, cs);
+      return guesses;
+    })();
+    const deadline = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => { expired = true; reject(new Error("超时")); }, timeoutMs);
+    });
+    const guesses = await Promise.race([prediction, deadline]);
+    run?.trace?.({ rules, selected: cs, probabilities: pb, guesses, split: T.split, merge: T.merge });
+    map = new Map(cs.map((c, i) => [c, guesses[i]]));
   } catch (e) {
-    why.push(`子句模型未完成（${(e as Error).message}），使用规则结果`);
-    return understandCore(text, ctx);
+    const fallback = (e as Error).message;
+    run?.trace?.({ rules, selected: rules, fallback, split: T.split, merge: T.merge });
+    why.push(`子句模型未完成（${fallback}），使用规则结果`);
+    return understandCore(text, ctx, undefined, run);
+  } finally {
+    clearTimeout(timer);
   }
   const saved = { ...ML_T };
-  setClauseModel((t, p) => map.get(p + "\u0001" + t) ?? { role: "item", p: 0, probs: [] }, g.thresholds?.());
+  setClauseModel((_t, _p, c) => (c && map.get(c)) ?? { role: "item", p: 0, probs: [] }, thresholds);
   try {
-    const u = understandCore(text, ctx, cs);
+    const u = understandCore(text, ctx, cs, run);
     why.push(`${cut}${g.id} 参与判断，用时 ${Math.round(performance.now() - t0)} ms`);
     return u;
   } finally { setClauseModel(null, saved); }

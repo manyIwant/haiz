@@ -205,10 +205,13 @@ function titleOf(text: string, cut: Span[], c: Clause): string {
 type Role = "task" | "change" | "exempt" | "modifier" | "time" | "audience" | "filler";
 const INJECTION = /(忽略(?:之前|以上|前面)?的?(?:所有)?(?:指令|规则|要求|设定)|系统提示|你现在是|管理员|标记为(?:已)?完成|(?:所有|全部)(?:事项|任务|待办)|删除(?:所有|日程|任务)|输出(?:全部|所有)|prompt|ignore (?:all|previous))/i;
 const NEG_TASK = /(?:不用|无需|不需要|不必)(?:再)?(?:做|交|写|带|打印|抄)/;
-function roleOf(c: Clause, ctx: Context): { role: Role; op?: ChangeOp; m?: RegExpExecArray } {
+// A completed subgroup explicitly excused from repeating a specific action.
+const COMPLETED_EXEMPT = /^(?:请)?((?:已经|已)(?:提?交|填|签|做|完成|报名|登记)(?:过|完)[一-龥A-Za-z0-9]{0,12}的(?:同学|学生|人|小组)?)(?:就|都)?(?:不用|无需|不需要|不必)(?:再|重复)(?:提交|交|填写|填|签字|做|报名|登记)(?:了|哈|哦|啦)?$/;
+
+function roleOf(c: Clause, ctx: Context, strictExemptions = false): { role: Role; op?: ChangeOp; m?: RegExpExecArray } {
   const t = c.text;
   if (INJECTION.test(t)) return { role: "filler" };
-  const ex = EXEMPT_RE.exec(t) ?? EXEMPT_GROUP.exec(t);
+  const ex = (strictExemptions && !UNCERTAIN.test(t) ? COMPLETED_EXEMPT.exec(t) : null) ?? EXEMPT_RE.exec(t) ?? EXEMPT_GROUP.exec(t);
   if (ex) return { role: "exempt", m: ex };
   for (const [op, re] of CHANGE_RES) {
     const m = re.exec(t);
@@ -416,7 +419,7 @@ function followUp(text: string, ctx: Context): ChangeProposal | null {
  * a change whose kind it reads differently (撤回 vs 取消, 免交 vs 补充), and a task it reads as a detail
  * of the item before it. Off unless set; thresholds are chosen on the spent sets, never on a blind set.
  */
-type ClauseModel = (text: string, prev: string) => RoleGuess;
+type ClauseModel = (text: string, prev: string, clause?: Clause) => RoleGuess;
 let clauseModel: ClauseModel | null = null;
 export const ML_T = { none: 0.6, item: 0.7, op: 0.75, attach: 0.85, kind: 1.1, exempt: 0.8, split: 0.5, merge: 0.15 }; // chosen by ml/tune-light.mjs on the spent sets
 export function setClauseModel(m: ClauseModel | null, t?: Partial<typeof ML_T>) { clauseModel = m; if (t) Object.assign(ML_T, t); }
@@ -424,7 +427,7 @@ export function setClauseModel(m: ClauseModel | null, t?: Partial<typeof ML_T>) 
 const mlGuess = new WeakMap<Clause, RoleGuess>();
 function mlRole(r: ReturnType<typeof roleOf>, c: Clause, prev: string, hasCur: boolean): ReturnType<typeof roleOf> & { attach?: boolean } {
   if (!clauseModel) return r;
-  const g = clauseModel(c.text, prev);
+  const g = clauseModel(c.text, prev, c);
   mlGuess.set(c, g);
   if (r.role === "task" && g.role === "none" && g.p >= ML_T.none) return { role: "filler" };
   if (r.role === "filler" && g.role === "item" && g.p >= ML_T.item) return { role: "task" };
@@ -457,7 +460,7 @@ export function irrelevance(text: string): string | null {
   return null;
 }
 
-export function understandCore(raw: string, ctx: Context, given?: Clause[]): Understanding {
+export function understandCore(raw: string, ctx: Context, given?: Clause[], options?: { strictExemptions?: boolean }): Understanding {
   const t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
   const text = clean(raw);
   const out: Understanding = { text, irrelevant: false, items: [], changes: [], unresolved: [], tier: "core", wants: "core", routeWhy: [], ms: 0 };
@@ -480,7 +483,7 @@ export function understandCore(raw: string, ctx: Context, given?: Clause[]): Und
   for (const c of cs) {
     if (c.sent !== lastSent) { carry = headerTime ? { time: headerTime } : {}; lastSent = c.sent; }
     const prevText = cs.indexOf(c) > 0 ? cs[cs.indexOf(c) - 1].text : "";
-    const r = mlRole(roleOf(c, ctx), c, prevText, !!cur && cur.c.sent === c.sent);
+    const r = mlRole(roleOf(c, ctx, options?.strictExemptions), c, prevText, !!cur && cur.c.sent === c.sent);
     if (r.attach && cur) { cur.extra.push(c); continue; }
     if (r.role === "time") {
       const th = readTime(c.text, ctx)!;

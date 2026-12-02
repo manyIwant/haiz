@@ -41,6 +41,9 @@ android {
     // compress libonnxruntime.so inside the APK (about 10 MB instead of 26 MB for arm64)
     packagingOptions { jniLibs { useLegacyPackaging true } }
     buildTypes {
+        debug {
+            if (System.getenv("HAIZ_INTEL_LAB") == "1") applicationIdSuffix ".intellab"
+        }
         release {
             if (signingFile.exists()) signingConfig signingConfigs.haizPreview
             minifyEnabled false
