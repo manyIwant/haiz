@@ -67,6 +67,8 @@ public class MainActivity extends BridgeActivity {
         if (Build.VERSION.SDK_INT >= 26) web.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, true);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
 
+        openIntelligenceLab(getIntent());
+
         View root = w.getDecorView();
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
             pushInsets(insets);
@@ -153,6 +155,17 @@ public class MainActivity extends BridgeActivity {
         super.onNewIntent(intent);
         setIntent(intent);
         acceptShare(intent);
+        openIntelligenceLab(intent);
+    }
+
+    private void openIntelligenceLab(android.content.Intent intent) {
+        if (intent == null || !intent.getBooleanExtra("haizIntelligenceLab", false)) return;
+        if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) == 0) return;
+        try (java.io.InputStream unused = getAssets().open("public/intelligence-lab.html")) {
+            bridge.getWebView().loadUrl("https://localhost/intelligence-lab.html");
+        } catch (java.io.IOException ignored) {
+            // The standard asset pack does not include the research page.
+        }
     }
     private void acceptShare(android.content.Intent intent) {
         if (intent == null || !android.content.Intent.ACTION_SEND.equals(intent.getAction()) || !"text/plain".equals(intent.getType())) return;

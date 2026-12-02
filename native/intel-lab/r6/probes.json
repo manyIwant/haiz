@@ -1,0 +1,221 @@
+{
+  "annotations": {
+    "h01": {
+      "1": {
+        "fields": [
+          {
+            "label": "时间",
+            "text": "午自习前"
+          }
+        ]
+      }
+    },
+    "h04": {
+      "0": {
+        "fields": [
+          {
+            "label": "地点",
+            "text": "排练厅"
+          }
+        ]
+      }
+    },
+    "h14": {
+      "0": {
+        "fields": [
+          {
+            "label": "时间",
+            "text": "15:45"
+          }
+        ]
+      }
+    },
+    "h17": {
+      "1": {
+        "fields": [
+          {
+            "label": "科目",
+            "text": "历史"
+          }
+        ]
+      }
+    }
+  },
+  "probes": [
+    {
+      "id": "time-minute",
+      "text": "明天7点20到校",
+      "units": [
+        {
+          "s": 0,
+          "e": 8,
+          "role": "item",
+          "kind": "notice",
+          "timeStart": "2026-11-30T07:20",
+          "fields": [
+            {
+              "label": "时间",
+              "text": "明天7点20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time-period",
+      "text": "周三第三节下课前交阅读登记表",
+      "units": [
+        {
+          "s": 0,
+          "e": 14,
+          "role": "item",
+          "kind": "deadline",
+          "timeStart": "2026-12-02T10:20"
+        }
+      ]
+    },
+    {
+      "id": "time-evening",
+      "text": "今天晚一之前把借阅登记表交给学委",
+      "units": [
+        {
+          "s": 0,
+          "e": 16,
+          "role": "item",
+          "kind": "deadline",
+          "fields": [
+            {
+              "label": "接收人",
+              "text": "学委"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time-vague",
+      "text": "下周找时间来食堂楼上开志愿者会",
+      "units": [
+        {
+          "s": 0,
+          "e": 15,
+          "role": "item",
+          "kind": "event",
+          "timeStart": null
+        }
+      ]
+    },
+    {
+      "id": "history-amend",
+      "text": "物理实验报告封面写班级和姓名",
+      "units": [
+        {
+          "s": 0,
+          "e": 14,
+          "role": "amend",
+          "target": "phys-lab"
+        }
+      ],
+      "events": [
+        {
+          "id": "phys-lab",
+          "title": "物理实验报告",
+          "subject": "物理",
+          "kind": "homework",
+          "start": "2026-12-04",
+          "group": "实验场",
+          "lastMentionAt": 1795952700000
+        }
+      ]
+    },
+    {
+      "id": "history-reschedule",
+      "text": "物理实验报告改到下周一",
+      "units": [
+        {
+          "s": 0,
+          "e": 11,
+          "role": "reschedule",
+          "target": "phys-lab"
+        }
+      ],
+      "events": [
+        {
+          "id": "phys-lab",
+          "title": "物理实验报告",
+          "subject": "物理",
+          "kind": "homework",
+          "start": "2026-12-04",
+          "group": "实验场",
+          "lastMentionAt": 1795952700000
+        }
+      ]
+    },
+    {
+      "id": "history-rumor",
+      "text": "我听说物理实验报告好像要取消是真的吗",
+      "units": [
+        {
+          "s": 0,
+          "e": 18,
+          "role": "none"
+        }
+      ],
+      "events": [
+        {
+          "id": "phys-lab",
+          "title": "物理实验报告",
+          "subject": "物理",
+          "kind": "homework",
+          "start": "2026-12-04",
+          "group": "实验场",
+          "lastMentionAt": 1795952700000
+        }
+      ]
+    },
+    {
+      "id": "history-completed",
+      "text": "我刚交完物理实验报告你们呢",
+      "units": [
+        {
+          "s": 0,
+          "e": 13,
+          "role": "none"
+        }
+      ],
+      "events": [
+        {
+          "id": "phys-lab",
+          "title": "物理实验报告",
+          "subject": "物理",
+          "kind": "homework",
+          "start": "2026-12-04",
+          "group": "实验场",
+          "lastMentionAt": 1795952700000
+        }
+      ]
+    },
+    {
+      "id": "completed-exempt",
+      "text": "已经交过问卷的同学不用重复提交",
+      "units": [
+        {
+          "s": 0,
+          "e": 15,
+          "role": "exempt"
+        }
+      ]
+    },
+    {
+      "id": "uncertainty",
+      "text": "已经交过问卷的同学不用重复提交吗",
+      "units": [
+        {
+          "s": 0,
+          "e": 16,
+          "role": "none"
+        }
+      ]
+    }
+  ]
+}

@@ -17,6 +17,12 @@ const WEB = process.argv.includes("--web");
 // the APK carries only what the app uses (the bench page and 004 references stay on the web preview)
 if (!WEB) for (const n of ["bench.html", "ref", "ort", "lab-assets"]) rmSync(join(www, n), { recursive: true, force: true });
 if (!WEB) for (const f of readdirSync(join(www, "assets"))) if (/^bench-/.test(f)) rmSync(join(www, "assets", f));
+// The research page and its weights are included only in web or opt-in test builds.
+if (!WEB && process.env.HAIZ_INTEL_LAB !== "1") {
+  rmSync(join(www, "intelligence-lab.html"), { force: true });
+  rmSync(join(www, "models", "char-boundary"), { recursive: true, force: true });
+  for (const file of readdirSync(join(www, "assets"))) if (file.startsWith("intelligence-lab-")) rmSync(join(www, "assets", file));
+}
 // Native 004: Android always runs models through the native ONNX Runtime (HaizInfer), so the WebAssembly
 // build of ONNX Runtime (12.4 MB, 3.1 MB compressed) is only for the browser preview. The small JS
 // loader chunk stays: it is never imported on Android, and keeping it means no code path can break.
