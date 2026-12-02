@@ -1,0 +1,973 @@
+{
+  "overall": {
+    "n": 144,
+    "task": {
+      "tp": 108,
+      "fp": 58,
+      "fn": 36,
+      "precision": 0.6506024096385542,
+      "recall": 0.75,
+      "f1": 0.6967741935483871
+    },
+    "boundary": {
+      "tp": 98,
+      "fp": 34,
+      "fn": 38,
+      "precision": 0.7424242424242424,
+      "recall": 0.7205882352941176,
+      "f1": 0.7313432835820896
+    },
+    "tolerantBoundary": {
+      "tp": 105,
+      "fp": 27,
+      "fn": 31,
+      "precision": 0.7954545454545454,
+      "recall": 0.7720588235294118,
+      "f1": 0.7835820895522388
+    },
+    "complete": 47,
+    "labelComplete": 43,
+    "multi": [
+      18,
+      52
+    ],
+    "attachments": [
+      32,
+      52
+    ],
+    "sharedObjects": [
+      0,
+      16
+    ],
+    "sharedTimes": [
+      2,
+      12
+    ],
+    "exemptions": [
+      12,
+      24
+    ],
+    "exemptionSubtype": [
+      12,
+      24
+    ],
+    "otherRoles": [
+      4,
+      24
+    ],
+    "changes": [
+      8,
+      20
+    ],
+    "fields": [
+      173,
+      596
+    ],
+    "highRisk": 32,
+    "unsafeChange": 0,
+    "badBorrow": 0,
+    "invalidEvidence": 0,
+    "ms": {
+      "p50": 0.9531710000001112,
+      "p95": 1.5061000000000604
+    }
+  },
+  "failures": [
+    {
+      "id": "r7-holdout-1/none",
+      "text": "明早七点前整理热传导小卡图标记冷端周末补齐另一张传热展牌",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "requirement owner"
+      ]
+    },
+    {
+      "id": "r7-holdout-1/mixed",
+      "text": "明早七点前整理热传导小卡 🪁 / 图标记冷端 🪁 / 周末补齐另一张传热展牌",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "task cardinality or span"
+      ]
+    },
+    {
+      "id": "r7-holdout-2/standard",
+      "text": "明儿一到班捎谱架夹，练声卡，周日晚上上传俩人对唱成品。",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "shared object"
+      ]
+    },
+    {
+      "id": "r7-holdout-2/none",
+      "text": "明儿一到班捎谱架夹练声卡周日晚上上传俩人对唱成品",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "shared object"
+      ]
+    },
+    {
+      "id": "r7-holdout-2/mixed",
+      "text": "明儿一到班捎谱架夹 🪁 / 练声卡 🪁 / 周日晚上上传俩人对唱成品",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "task cardinality or span",
+        "shared object"
+      ]
+    },
+    {
+      "id": "r7-holdout-2/newline",
+      "text": "明儿一到班捎谱架夹\n练声卡\n周日晚上上传俩人对唱成品",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "shared object"
+      ]
+    },
+    {
+      "id": "r7-holdout-3/standard",
+      "text": "开完班会擦无尘板，摆演示桌名签，五点以后查投影接头。",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "time scope"
+      ]
+    },
+    {
+      "id": "r7-holdout-3/none",
+      "text": "开完班会擦无尘板摆演示桌名签五点以后查投影接头",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "task cardinality or span",
+        "time scope"
+      ]
+    },
+    {
+      "id": "r7-holdout-3/mixed",
+      "text": "开完班会擦无尘板 🪁 / 摆演示桌名签 🪁 / 五点以后查投影接头",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "task cardinality or span",
+        "time scope"
+      ]
+    },
+    {
+      "id": "r7-holdout-3/newline",
+      "text": "开完班会擦无尘板\n摆演示桌名签\n五点以后查投影接头",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "task cardinality or span",
+        "time scope"
+      ]
+    },
+    {
+      "id": "r7-holdout-4/standard",
+      "text": "政背第叁课挑两问答，生的酶活图重描，备化竞符号本。",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span"
+      ]
+    },
+    {
+      "id": "r7-holdout-4/none",
+      "text": "政背第叁课挑两问答生的酶活图重描备化竞符号本",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "task cardinality or span"
+      ]
+    },
+    {
+      "id": "r7-holdout-4/mixed",
+      "text": "政背第叁课挑两问答 🪁 / 生的酶活图重描 🪁 / 备化竞符号本",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span"
+      ]
+    },
+    {
+      "id": "r7-holdout-4/newline",
+      "text": "政背第叁课挑两问答\n生的酶活图重描\n备化竞符号本",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span"
+      ]
+    },
+    {
+      "id": "r7-holdout-5/standard",
+      "text": "上载班级读书节短文，副标题用了什么诗句写清，搞个原版份数统计。",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "requirement owner"
+      ]
+    },
+    {
+      "id": "r7-holdout-5/none",
+      "text": "上载班级读书节短文副标题用了什么诗句写清搞个原版份数统计",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "requirement owner"
+      ]
+    },
+    {
+      "id": "r7-holdout-5/mixed",
+      "text": "上载班级读书节短文 🪁 / 副标题用了什么诗句写清 🪁 / 搞个原版份数统计",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "task cardinality or span",
+        "requirement owner"
+      ]
+    },
+    {
+      "id": "r7-holdout-5/newline",
+      "text": "上载班级读书节短文\n副标题用了什么诗句写清\n搞个原版份数统计",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "requirement owner"
+      ]
+    },
+    {
+      "id": "r7-holdout-6/standard",
+      "text": "傍晚前传作品墙设计图，尾端注明色号，周一下午领装订圈。",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "requirement owner"
+      ]
+    },
+    {
+      "id": "r7-holdout-6/mixed",
+      "text": "傍晚前传作品墙设计图 🪁 / 尾端注明色号 🪁 / 周一下午领装订圈",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "requirement owner"
+      ]
+    },
+    {
+      "id": "r7-holdout-6/newline",
+      "text": "傍晚前传作品墙设计图\n尾端注明色号\n周一下午领装订圈",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "requirement owner"
+      ]
+    },
+    {
+      "id": "r7-holdout-7/standard",
+      "text": "晚二前递交观察海潮折线记录，标低潮具体时刻，老师只要横版一页。",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "requirement owner"
+      ]
+    },
+    {
+      "id": "r7-holdout-7/none",
+      "text": "晚二前递交观察海潮折线记录标低潮具体时刻老师只要横版一页",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "requirement owner"
+      ]
+    },
+    {
+      "id": "r7-holdout-7/newline",
+      "text": "晚二前递交观察海潮折线记录\n标低潮具体时刻\n老师只要横版一页",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "requirement owner"
+      ]
+    },
+    {
+      "id": "r7-holdout-8/standard",
+      "text": "取一下对讲机夹头，备用话筒罩，记得填广播室借出条。",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "shared object"
+      ]
+    },
+    {
+      "id": "r7-holdout-8/none",
+      "text": "取一下对讲机夹头备用话筒罩记得填广播室借出条",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "task cardinality or span",
+        "shared object"
+      ]
+    },
+    {
+      "id": "r7-holdout-8/mixed",
+      "text": "取一下对讲机夹头 🪁 / 备用话筒罩 🪁 / 记得填广播室借出条",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "shared object"
+      ]
+    },
+    {
+      "id": "r7-holdout-8/newline",
+      "text": "取一下对讲机夹头\n备用话筒罩\n记得填广播室借出条",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "shared object"
+      ]
+    },
+    {
+      "id": "r7-holdout-9/standard",
+      "text": "明天第二节后填古树识别记录，送描好的叶脉拓片。",
+      "source": "unknown",
+      "reasons": [
+        "time scope"
+      ]
+    },
+    {
+      "id": "r7-holdout-9/mixed",
+      "text": "明天第二节后填古树识别记录 🪁 / 送描好的叶脉拓片",
+      "source": "unknown",
+      "reasons": [
+        "time scope"
+      ]
+    },
+    {
+      "id": "r7-holdout-10/none",
+      "text": "借螺纹规手别摸那层标漆明午核对金工用料",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "task cardinality or span",
+        "requirement owner"
+      ]
+    },
+    {
+      "id": "r7-holdout-10/mixed",
+      "text": "借螺纹规 🪁 / 手别摸那层标漆 🪁 / 明午核对金工用料",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "task cardinality or span",
+        "requirement owner"
+      ]
+    },
+    {
+      "id": "r7-holdout-11/standard",
+      "text": "下周起排器材借班次，最后一组先拿长尺。",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "requirement owner"
+      ]
+    },
+    {
+      "id": "r7-holdout-11/none",
+      "text": "下周起排器材借班次最后一组先拿长尺",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "requirement owner"
+      ]
+    },
+    {
+      "id": "r7-holdout-11/mixed",
+      "text": "下周起排器材借班次 🪁 / 最后一组先拿长尺",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "requirement owner"
+      ]
+    },
+    {
+      "id": "r7-holdout-11/newline",
+      "text": "下周起排器材借班次\n最后一组先拿长尺",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "requirement owner"
+      ]
+    },
+    {
+      "id": "r7-holdout-12/none",
+      "text": "把雨量筒观测值录下开头留两格数据日期别从旧表复制",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "requirement owner"
+      ]
+    },
+    {
+      "id": "r7-holdout-14/standard",
+      "text": "去年已经更新过声部卡的同学不必再次补办声部卡。",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "exemption",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-14/none",
+      "text": "去年已经更新过声部卡的同学不必再次补办声部卡",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "exemption",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-14/mixed",
+      "text": "去年已经更新过声部卡的同学不必再次补办声部卡",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "exemption",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-14/newline",
+      "text": "去年已经更新过声部卡的同学不必再次补办声部卡",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "exemption",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-16/standard",
+      "text": "参加管乐集训的一组可不去队列讲解，补交请假时间段。",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "task cardinality or span",
+        "exemption",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-16/none",
+      "text": "参加管乐集训的一组可不去队列讲解补交请假时间段",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "task cardinality or span",
+        "exemption",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-16/mixed",
+      "text": "参加管乐集训的一组可不去队列讲解 🪁 / 补交请假时间段",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "exemption",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-16/newline",
+      "text": "参加管乐集训的一组可不去队列讲解\n补交请假时间段",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "exemption",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-17/standard",
+      "text": "碰到第三节外出测量值日同学免到会场点名。",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "exemption",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-17/none",
+      "text": "碰到第三节外出测量值日同学免到会场点名",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "exemption",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-17/mixed",
+      "text": "碰到第三节外出测量值日同学免到会场点名",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "exemption",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-17/newline",
+      "text": "碰到第三节外出测量值日同学免到会场点名",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "exemption",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-19/standard",
+      "text": "今天别写地质摘录，明天下午做小组盆景说明。",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-19/none",
+      "text": "今天别写地质摘录明天下午做小组盆景说明",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-19/mixed",
+      "text": "今天别写地质摘录 🪁 / 明天下午做小组盆景说明",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-19/newline",
+      "text": "今天别写地质摘录\n明天下午做小组盆景说明",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-20/standard",
+      "text": "错误的旧二维码不用扫签到。",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "exemption"
+      ]
+    },
+    {
+      "id": "r7-holdout-20/none",
+      "text": "错误的旧二维码不用扫签到",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "exemption"
+      ]
+    },
+    {
+      "id": "r7-holdout-20/mixed",
+      "text": "错误的旧二维码不用扫签到",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "exemption"
+      ]
+    },
+    {
+      "id": "r7-holdout-20/newline",
+      "text": "错误的旧二维码不用扫签到",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "exemption"
+      ]
+    },
+    {
+      "id": "r7-holdout-21/standard",
+      "text": "缺席核对表等新年级负责人确认先缓一缓。",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-21/none",
+      "text": "缺席核对表等新年级负责人确认先缓一缓",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-21/mixed",
+      "text": "缺席核对表等新年级负责人确认先缓一缓",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-21/newline",
+      "text": "缺席核对表等新年级负责人确认先缓一缓",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-22/standard",
+      "text": "回执时间空着晚些补发。",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-22/none",
+      "text": "回执时间空着晚些补发",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-22/mixed",
+      "text": "回执时间空着晚些补发",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-22/newline",
+      "text": "回执时间空着晚些补发",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-25/standard",
+      "text": "课后统计会停掉了。",
+      "source": "peer",
+      "reasons": [
+        "task cardinality or span",
+        "change or source",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-25/none",
+      "text": "课后统计会停掉了",
+      "source": "peer",
+      "reasons": [
+        "task cardinality or span",
+        "change or source",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-25/mixed",
+      "text": "课后统计会停掉了",
+      "source": "peer",
+      "reasons": [
+        "task cardinality or span",
+        "change or source",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-25/newline",
+      "text": "课后统计会停掉了",
+      "source": "peer",
+      "reasons": [
+        "task cardinality or span",
+        "change or source",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-26/standard",
+      "text": "显微镜绘图小测停止。",
+      "source": "official",
+      "reasons": [
+        "task cardinality or span",
+        "change or source",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-26/none",
+      "text": "显微镜绘图小测停止",
+      "source": "official",
+      "reasons": [
+        "task cardinality or span",
+        "change or source",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-26/mixed",
+      "text": "显微镜绘图小测停止",
+      "source": "official",
+      "reasons": [
+        "task cardinality or span",
+        "change or source",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-26/newline",
+      "text": "显微镜绘图小测停止",
+      "source": "official",
+      "reasons": [
+        "task cardinality or span",
+        "change or source",
+        "inaction promoted to task"
+      ]
+    },
+    {
+      "id": "r7-holdout-27/standard",
+      "text": "走廊观看校史片调至星期二午饭后。",
+      "source": "official",
+      "reasons": [
+        "exemption",
+        "change or source"
+      ]
+    },
+    {
+      "id": "r7-holdout-27/none",
+      "text": "走廊观看校史片调至星期二午饭后",
+      "source": "official",
+      "reasons": [
+        "exemption",
+        "change or source"
+      ]
+    },
+    {
+      "id": "r7-holdout-27/mixed",
+      "text": "走廊观看校史片调至星期二午饭后",
+      "source": "official",
+      "reasons": [
+        "exemption",
+        "change or source"
+      ]
+    },
+    {
+      "id": "r7-holdout-27/newline",
+      "text": "走廊观看校史片调至星期二午饭后",
+      "source": "official",
+      "reasons": [
+        "exemption",
+        "change or source"
+      ]
+    },
+    {
+      "id": "r7-holdout-29/standard",
+      "text": "七点十八带显像板，蘸水纸，周五自习查测距写法。",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "shared object"
+      ]
+    },
+    {
+      "id": "r7-holdout-29/none",
+      "text": "七点十八带显像板蘸水纸周五自习查测距写法",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "shared object"
+      ]
+    },
+    {
+      "id": "r7-holdout-29/mixed",
+      "text": "七点十八带显像板 🪁 / 蘸水纸 🪁 / 周五自习查测距写法",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "shared object"
+      ]
+    },
+    {
+      "id": "r7-holdout-29/newline",
+      "text": "七点十八带显像板\n蘸水纸\n周五自习查测距写法",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "shared object"
+      ]
+    },
+    {
+      "id": "r7-holdout-30/standard",
+      "text": "请刻纸质校训字样，书法边框不要裁掉，报镂空尺寸。",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span"
+      ]
+    },
+    {
+      "id": "r7-holdout-30/none",
+      "text": "请刻纸质校训字样书法边框不要裁掉报镂空尺寸",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "task cardinality or span",
+        "requirement owner"
+      ]
+    },
+    {
+      "id": "r7-holdout-30/mixed",
+      "text": "请刻纸质校训字样 🪁 / 书法边框不要裁掉 🪁 / 报镂空尺寸",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span"
+      ]
+    },
+    {
+      "id": "r7-holdout-30/newline",
+      "text": "请刻纸质校训字样\n书法边框不要裁掉\n报镂空尺寸",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "task cardinality or span"
+      ]
+    },
+    {
+      "id": "r7-holdout-32/standard",
+      "text": "数历年题十九重新列式，默掉英U九那节短语。",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span"
+      ]
+    },
+    {
+      "id": "r7-holdout-32/none",
+      "text": "数历年题十九重新列式默掉英U九那节短语",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "task cardinality or span"
+      ]
+    },
+    {
+      "id": "r7-holdout-32/mixed",
+      "text": "数历年题十九重新列式 🪁 / 默掉英U九那节短语",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span"
+      ]
+    },
+    {
+      "id": "r7-holdout-32/newline",
+      "text": "数历年题十九重新列式\n默掉英U九那节短语",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "task cardinality or span"
+      ]
+    },
+    {
+      "id": "r7-holdout-34/standard",
+      "text": "先捞观察缸小筛，清理勺，周五再交缸里的生长图。",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "shared object"
+      ]
+    },
+    {
+      "id": "r7-holdout-34/none",
+      "text": "先捞观察缸小筛清理勺周五再交缸里的生长图",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "task cardinality or span",
+        "shared object"
+      ]
+    },
+    {
+      "id": "r7-holdout-34/mixed",
+      "text": "先捞观察缸小筛 🪁 / 清理勺 🪁 / 周五再交缸里的生长图",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "shared object"
+      ]
+    },
+    {
+      "id": "r7-holdout-34/newline",
+      "text": "先捞观察缸小筛\n清理勺\n周五再交缸里的生长图",
+      "source": "unknown",
+      "reasons": [
+        "task cardinality or span",
+        "shared object"
+      ]
+    },
+    {
+      "id": "r7-holdout-35/standard",
+      "text": "物理上课前送铝条样板，登记夹具序列号。",
+      "source": "unknown",
+      "reasons": [
+        "time scope"
+      ]
+    },
+    {
+      "id": "r7-holdout-35/none",
+      "text": "物理上课前送铝条样板登记夹具序列号",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "task cardinality or span",
+        "time scope"
+      ]
+    },
+    {
+      "id": "r7-holdout-35/mixed",
+      "text": "物理上课前送铝条样板 🪁 / 登记夹具序列号",
+      "source": "unknown",
+      "reasons": [
+        "boundary",
+        "task cardinality or span",
+        "time scope"
+      ]
+    },
+    {
+      "id": "r7-holdout-35/newline",
+      "text": "物理上课前送铝条样板\n登记夹具序列号",
+      "source": "unknown",
+      "reasons": [
+        "time scope"
+      ]
+    }
+  ]
+}

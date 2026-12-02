@@ -1,0 +1,250 @@
+{
+  "mode": "joint",
+  "config": {
+    "seed": 487,
+    "epochs": 12,
+    "bestEpoch": 11,
+    "width": 48,
+    "batch": 64,
+    "learningRate": 0.0018,
+    "threads": 2,
+    "dropoutToUnknown": 0.08
+  },
+  "sha256": {
+    "legacy": "49afaa5c4cf3375eca8e9293f9f8e0773ec27b9897ab80947bdaba6d7a54227e",
+    "authored": "fa4c7db3deac125e301826375915da8a43e4c63ba72f89f133af6a784445e7bc",
+    "curated": "5876207ab2b1b324fcce16221c023fe71645f36730b2766aa0f679017f46531b",
+    "teacherPredictions": null,
+    "teacher": null,
+    "model": "bb1a338eb4265e24fdf66d502e46a035b31686dfefe4e364ef5191a20b70fd5a"
+  },
+  "environment": {
+    "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "device": "cpu",
+    "torch": "2.8.0+cpu",
+    "ort": "1.24.3"
+  },
+  "trainingSeconds": 18.231120800999975,
+  "peakRssMiB": 396.671875,
+  "parameters": 96631,
+  "trainRowsSeenPerEpoch": 3051,
+  "int8Bytes": 103638,
+  "fp32Bytes": 390695,
+  "quantizedTensors": 11,
+  "torchFp32MaxLogitDelta": 8.58306884765625e-06,
+  "int8MaxDelta": {
+    "boundary_logits": 0.1728687286376953,
+    "role_logits": 0.25722837448120117,
+    "field_logits": 0.28474998474121094,
+    "shared_logits": 0.1949748992919922,
+    "relation_query": 0.19401296973228455,
+    "relation_key": 0.17374610900878906
+  },
+  "boundaryDecisionAgreement": 0.9985974754558204,
+  "devInt8": {
+    "tp": 17,
+    "fp": 9,
+    "fn": 11,
+    "boundaryF1": 0.6296296296296297,
+    "roleAccuracy": 0.5263157894736842,
+    "fieldAccuracy": 0.5871428571428572,
+    "sharedTimeAccuracy": 0.9473684210526315,
+    "parentAccuracy": 1.0
+  },
+  "devFp32": {
+    "tp": 17,
+    "fp": 9,
+    "fn": 11,
+    "boundaryF1": 0.6296296296296297,
+    "roleAccuracy": 0.5263157894736842,
+    "fieldAccuracy": 0.5842857142857143,
+    "sharedTimeAccuracy": 0.9473684210526315,
+    "parentAccuracy": 1.0
+  },
+  "oneWindowOrtMs": {
+    "p50": 0.20855249999840453,
+    "p95": 0.23332374994993188
+  },
+  "curves": [
+    {
+      "epoch": 1,
+      "loss": 3.0030644685029984,
+      "dev": {
+        "tp": 18,
+        "fp": 43,
+        "fn": 10,
+        "boundaryF1": 0.4044943820224719,
+        "roleAccuracy": 0.4605263157894737,
+        "fieldAccuracy": 0.29,
+        "sharedTimeAccuracy": 0.9473684210526315,
+        "parentAccuracy": 1.0
+      },
+      "elapsedSeconds": 1.6117217539999729
+    },
+    {
+      "epoch": 2,
+      "loss": 1.5419431055585544,
+      "dev": {
+        "tp": 21,
+        "fp": 29,
+        "fn": 7,
+        "boundaryF1": 0.5384615384615384,
+        "roleAccuracy": 0.5131578947368421,
+        "fieldAccuracy": 0.43857142857142856,
+        "sharedTimeAccuracy": 0.9473684210526315,
+        "parentAccuracy": 1.0
+      },
+      "elapsedSeconds": 3.111388439000052
+    },
+    {
+      "epoch": 3,
+      "loss": 0.8823574731747309,
+      "dev": {
+        "tp": 19,
+        "fp": 22,
+        "fn": 9,
+        "boundaryF1": 0.5507246376811594,
+        "roleAccuracy": 0.4868421052631579,
+        "fieldAccuracy": 0.49,
+        "sharedTimeAccuracy": 0.9473684210526315,
+        "parentAccuracy": 1.0
+      },
+      "elapsedSeconds": 4.592117224000049
+    },
+    {
+      "epoch": 4,
+      "loss": 0.5319251697510481,
+      "dev": {
+        "tp": 20,
+        "fp": 23,
+        "fn": 8,
+        "boundaryF1": 0.5633802816901409,
+        "roleAccuracy": 0.5789473684210527,
+        "fieldAccuracy": 0.5442857142857143,
+        "sharedTimeAccuracy": 0.9473684210526315,
+        "parentAccuracy": 1.0
+      },
+      "elapsedSeconds": 6.046748685000011
+    },
+    {
+      "epoch": 5,
+      "loss": 0.33172010878721875,
+      "dev": {
+        "tp": 19,
+        "fp": 19,
+        "fn": 9,
+        "boundaryF1": 0.5757575757575758,
+        "roleAccuracy": 0.5657894736842105,
+        "fieldAccuracy": 0.5457142857142857,
+        "sharedTimeAccuracy": 0.9473684210526315,
+        "parentAccuracy": 1.0
+      },
+      "elapsedSeconds": 7.50557839999999
+    },
+    {
+      "epoch": 6,
+      "loss": 0.22269100540628037,
+      "dev": {
+        "tp": 17,
+        "fp": 15,
+        "fn": 11,
+        "boundaryF1": 0.5666666666666667,
+        "roleAccuracy": 0.618421052631579,
+        "fieldAccuracy": 0.5671428571428572,
+        "sharedTimeAccuracy": 0.9473684210526315,
+        "parentAccuracy": 1.0
+      },
+      "elapsedSeconds": 9.00768450999999
+    },
+    {
+      "epoch": 7,
+      "loss": 0.20698779231558243,
+      "dev": {
+        "tp": 16,
+        "fp": 17,
+        "fn": 12,
+        "boundaryF1": 0.5245901639344263,
+        "roleAccuracy": 0.5263157894736842,
+        "fieldAccuracy": 0.57,
+        "sharedTimeAccuracy": 0.9473684210526315,
+        "parentAccuracy": 1.0
+      },
+      "elapsedSeconds": 10.466899637999973
+    },
+    {
+      "epoch": 8,
+      "loss": 0.1318231651869913,
+      "dev": {
+        "tp": 13,
+        "fp": 10,
+        "fn": 15,
+        "boundaryF1": 0.5098039215686274,
+        "roleAccuracy": 0.6447368421052632,
+        "fieldAccuracy": 0.5685714285714286,
+        "sharedTimeAccuracy": 0.9473684210526315,
+        "parentAccuracy": 1.0
+      },
+      "elapsedSeconds": 11.929341021000027
+    },
+    {
+      "epoch": 9,
+      "loss": 0.10544941364787519,
+      "dev": {
+        "tp": 13,
+        "fp": 20,
+        "fn": 15,
+        "boundaryF1": 0.4262295081967213,
+        "roleAccuracy": 0.6447368421052632,
+        "fieldAccuracy": 0.5628571428571428,
+        "sharedTimeAccuracy": 0.9473684210526315,
+        "parentAccuracy": 1.0
+      },
+      "elapsedSeconds": 13.386856421000061
+    },
+    {
+      "epoch": 10,
+      "loss": 0.09739616870259245,
+      "dev": {
+        "tp": 13,
+        "fp": 6,
+        "fn": 15,
+        "boundaryF1": 0.5531914893617021,
+        "roleAccuracy": 0.5526315789473685,
+        "fieldAccuracy": 0.5857142857142857,
+        "sharedTimeAccuracy": 0.9473684210526315,
+        "parentAccuracy": 1.0
+      },
+      "elapsedSeconds": 15.161905733000026
+    },
+    {
+      "epoch": 11,
+      "loss": 0.10720039019361138,
+      "dev": {
+        "tp": 17,
+        "fp": 10,
+        "fn": 11,
+        "boundaryF1": 0.6181818181818182,
+        "roleAccuracy": 0.5263157894736842,
+        "fieldAccuracy": 0.5842857142857143,
+        "sharedTimeAccuracy": 0.9473684210526315,
+        "parentAccuracy": 1.0
+      },
+      "elapsedSeconds": 16.667761454000015
+    },
+    {
+      "epoch": 12,
+      "loss": 0.07637090204904477,
+      "dev": {
+        "tp": 13,
+        "fp": 11,
+        "fn": 15,
+        "boundaryF1": 0.5,
+        "roleAccuracy": 0.5657894736842105,
+        "fieldAccuracy": 0.5742857142857143,
+        "sharedTimeAccuracy": 0.9473684210526315,
+        "parentAccuracy": 1.0
+      },
+      "elapsedSeconds": 18.230939583999998
+    }
+  ]
+}

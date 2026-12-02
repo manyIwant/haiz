@@ -23,6 +23,12 @@ if (!WEB && process.env.HAIZ_INTEL_LAB !== "1") {
   rmSync(join(www, "models", "char-boundary"), { recursive: true, force: true });
   for (const file of readdirSync(join(www, "assets"))) if (file.startsWith("intelligence-lab-")) rmSync(join(www, "assets", file));
 }
+// R7 is a standalone web experiment.
+if (!WEB) {
+  rmSync(join(www, "structure-lab.html"), { force: true });
+  rmSync(join(www, "models", "structure"), { recursive: true, force: true });
+  for (const file of readdirSync(join(www, "assets"))) if (file.startsWith("structure-lab-")) rmSync(join(www, "assets", file));
+}
 // Native 004: Android always runs models through the native ONNX Runtime (HaizInfer), so the WebAssembly
 // build of ONNX Runtime (12.4 MB, 3.1 MB compressed) is only for the browser preview. The small JS
 // loader chunk stays: it is never imported on Android, and keeping it means no code path can break.

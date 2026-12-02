@@ -1,0 +1,8 @@
+HAIZ Intelligence R7 · structured character CNN
+
+Training: native/intel-lab/r7/train.py. The student was initialized from scratch.
+The distilled artifact learns soft boundary scores from the frozen Exp.4 model
+described in ../clause/NOTICE.txt. R7 does not contain any Exp.4 weights.
+Training inputs comprise fictional R6 data and new fictional R7 annotations.
+R7 weights and source follow the repository's PolyForm Noncommercial 1.0.0 license.
+The bundled graph stores INT8 weights and uses FP32 activations.

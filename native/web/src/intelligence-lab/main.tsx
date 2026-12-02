@@ -177,7 +177,7 @@ function App() {
   }
 
   return <main>
-    <header><h1>HAIZ Intelligence Lab</h1><p>在本设备运行 Core 和 ONNX，对照切分、事项与原文证据。</p></header>
+    <header><a href="./structure-lab.html">R7 语义结构实验</a><h1>HAIZ Intelligence Lab</h1><p>在本设备运行 Core 和 ONNX，对照切分、事项与原文证据。</p></header>
     <form className="panel controls" onSubmit={compare}>
       <div className="bar"><h2>输入消息</h2><button className="quiet" type="button" disabled={busy} onClick={() => setMessages(examples)}>载入连贯示例</button></div>
       <fieldset disabled={busy}>
