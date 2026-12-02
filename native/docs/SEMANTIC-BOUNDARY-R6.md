@@ -55,6 +55,8 @@ R6 基于 PR #127 的 `f1b2375`。实际基线是 Native 004 Exp.4（2115），�
 
 无标点的任务 F1 比标准逗号低 18.5 个百分点。完全无分隔时边界严格 F1 仅 6.8%，容忍 1 字符为 23.7%。跨写法平均值无法代表连续输入质量。
 
+额外的成对开发回归覆盖句末无标点、同音错字、缩写和口语助词。混合任务 F1 相对同一语义的标准写法分别变化 −5.9、−8.6、+30.0 和 0.0 个百分点，对应 10、4、2、10 组。缩写的两组均未完全正确，样本量不足以推断方向。逐条报告在 `artifacts/perturb.json.gz`，可用 `perturb.mjs RECORDS.jsonl OUTPUT.json` 重跑。
+
 在旧脚本及旧评分定义下，Exp.4 复现 Boundary-N 35/60、4-A 16/32、4-B 20/40。R6 的新评分器对 Boundary-N 把类型、变更和证据计入完整性，Exp.4 得 29/60，混合路线 30/60。使用同一个旧 4-B 评分器，字符单头 16/40、字符三头 18/40、混合路线 23/40。旧题均用于回归。
 
 ### 错误样本
@@ -122,7 +124,7 @@ TZ=Asia/Shanghai node --import ./native/web/tests/register.mjs \
 npm --prefix native/web test
 ```
 
-Mac 上将同一组命令分别以 `--device cpu`、`--device mps`、相同种子和新输出目录运行。模型导出和 ORT 校验回到 CPU。Exp.3 行如需复现，将 `23ee29ccde` 的 `native/web/public/models/clause/` 独立导出到一个临时目录，设置 `HAIZ_EXP3_DIR`。重跑去重时先执行 `deduplicate.mjs INPUT OUTPUT`。
+Mac 内置的哈希核验命令为 `shasum -a 256 -c native/intel-lab/r6/artifacts/FREEZE.sha256`。Mac 上将同一组训练命令分别以 `--device cpu`、`--device mps`、相同种子和新输出目录运行。模型导出和 ORT 校验回到 CPU。Exp.3 行如需复现，将 `23ee29ccde` 的 `native/web/public/models/clause/` 独立导出到一个临时目录，设置 `HAIZ_EXP3_DIR`。重跑去重时先执行 `deduplicate.mjs INPUT OUTPUT`。
 
 研发产物集中在 [R6 训练与评分目录](../intel-lab/r6/) 与 [实验日志、模型 checkpoint 和逐条评分](../intel-lab/r6/artifacts/)。逐条 JSON 经 gzip 压缩。报告保留误差和输出，开发样本只用于调试；真正外部盲测需独立作者按冻结协议交付。
 

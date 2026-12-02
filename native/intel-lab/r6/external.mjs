@@ -1,5 +1,4 @@
 import { createHash } from "node:crypto";
-import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { makeContext } from "../../web/src/intel/context.ts";
 import { inspectMessage } from "../../web/src/intel/experiment/inspect.ts";
@@ -10,7 +9,13 @@ const [file, expected, out] = process.argv.slice(2);
 if (!file || !/^[a-f\d]{64}$/.test(expected ?? "") || !out) {
   throw new Error("Usage: external.mjs SEALED.jsonl SHA256 REPORT.json");
 }
-execFileSync("sha256sum", ["-c", "native/intel-lab/r6/artifacts/FREEZE.sha256"], { stdio: "inherit" });
+const frozen = readFileSync(new URL("./artifacts/FREEZE.sha256", import.meta.url), "utf8");
+const repository = new URL("../../../", import.meta.url);
+for (const entry of frozen.trim().split("\n")) {
+  const [hash, relativePath] = entry.split("  ");
+  const actual = createHash("sha256").update(readFileSync(new URL(relativePath, repository))).digest("hex");
+  if (actual !== hash) throw new Error("Frozen file changed: " + relativePath);
+}
 const bytes = readFileSync(file);
 const sha = createHash("sha256").update(bytes).digest("hex");
 if (sha !== expected) throw new Error("The external dataset does not match the independently recorded hash");
