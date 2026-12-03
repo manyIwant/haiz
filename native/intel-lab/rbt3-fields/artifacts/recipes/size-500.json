@@ -1,0 +1,97 @@
+{
+  "recipe": {
+    "mode": "gplinker",
+    "groups": 500,
+    "epochs": 4,
+    "batch": 12,
+    "steps": 0,
+    "threads": 1,
+    "seed": 1910,
+    "tune": "frozen",
+    "device": "cpu",
+    "checkpoint": "d0091755cf876c1413830f9fe16742ede5a4cd4a2492cf2fcf69c2aa1ab850a9",
+    "data": "6b0515309fe74553a44034018e12c88f7afb7aed2e2d0b0c38582fa35e5d7c7f",
+    "tokenizer": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+    "trainingMessages": 885,
+    "transferMessages": 0
+  },
+  "curves": [
+    {
+      "epoch": 1,
+      "trainLoss": 3.320913968859492,
+      "steps": 74,
+      "score": 0.4072398190045249,
+      "dev": {
+        "threshold": 0.0,
+        "tp": 45,
+        "fp": 32,
+        "fn": 99,
+        "conditions": 0,
+        "condTotal": 10,
+        "fieldF1": 0.4072398190045249,
+        "ownerGivenGold": {
+          "n": 144,
+          "hits": 10
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "trainLoss": 1.5683300696514748,
+      "steps": 74,
+      "score": 0.44621513944223107,
+      "dev": {
+        "threshold": 0.0,
+        "tp": 56,
+        "fp": 51,
+        "fn": 88,
+        "conditions": 0,
+        "condTotal": 10,
+        "fieldF1": 0.44621513944223107,
+        "ownerGivenGold": {
+          "n": 144,
+          "hits": 16
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "trainLoss": 1.033198435967033,
+      "steps": 74,
+      "score": 0.48360655737704916,
+      "dev": {
+        "threshold": 0.0,
+        "tp": 59,
+        "fp": 41,
+        "fn": 85,
+        "conditions": 0,
+        "condTotal": 10,
+        "fieldF1": 0.48360655737704916,
+        "ownerGivenGold": {
+          "n": 144,
+          "hits": 12
+        }
+      }
+    },
+    {
+      "epoch": 4,
+      "trainLoss": 0.7133829482906574,
+      "steps": 74,
+      "score": 0.4956521739130435,
+      "dev": {
+        "threshold": 0.0,
+        "tp": 57,
+        "fp": 29,
+        "fn": 87,
+        "conditions": 0,
+        "condTotal": 10,
+        "fieldF1": 0.4956521739130435,
+        "ownerGivenGold": {
+          "n": 144,
+          "hits": 12
+        }
+      }
+    }
+  ],
+  "bestEpoch": 4
+}

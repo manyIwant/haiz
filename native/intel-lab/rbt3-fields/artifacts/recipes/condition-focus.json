@@ -1,0 +1,155 @@
+{
+  "recipe": {
+    "mode": "gplinker",
+    "groups": 1000,
+    "epochs": 7,
+    "batch": 12,
+    "steps": 0,
+    "threads": 1,
+    "seed": 1910,
+    "tune": "frozen",
+    "device": "cpu",
+    "focus": true,
+    "checkpoint": "d0091755cf876c1413830f9fe16742ede5a4cd4a2492cf2fcf69c2aa1ab850a9",
+    "data": "6b0515309fe74553a44034018e12c88f7afb7aed2e2d0b0c38582fa35e5d7c7f",
+    "tokenizer": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+    "trainingMessages": 1385,
+    "transferMessages": 0
+  },
+  "curves": [
+    {
+      "epoch": 1,
+      "trainLoss": 3.952455390776907,
+      "steps": 168,
+      "score": 0.3944954128440367,
+      "dev": {
+        "threshold": 0.0,
+        "tp": 43,
+        "fp": 31,
+        "fn": 101,
+        "conditions": 0,
+        "condTotal": 10,
+        "fieldF1": 0.3944954128440367,
+        "ownerGivenGold": {
+          "n": 144,
+          "hits": 17
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "trainLoss": 1.528462299456199,
+      "steps": 168,
+      "score": 0.45045045045045046,
+      "dev": {
+        "threshold": 1.0,
+        "tp": 50,
+        "fp": 28,
+        "fn": 94,
+        "conditions": 0,
+        "condTotal": 10,
+        "fieldF1": 0.45045045045045046,
+        "ownerGivenGold": {
+          "n": 144,
+          "hits": 11
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "trainLoss": 0.8922672645144519,
+      "steps": 168,
+      "score": 0.45685279187817257,
+      "dev": {
+        "threshold": 1.0,
+        "tp": 45,
+        "fp": 8,
+        "fn": 99,
+        "conditions": 0,
+        "condTotal": 10,
+        "fieldF1": 0.45685279187817257,
+        "ownerGivenGold": {
+          "n": 144,
+          "hits": 11
+        }
+      }
+    },
+    {
+      "epoch": 4,
+      "trainLoss": 0.48902669424812,
+      "steps": 168,
+      "score": 0.46037735849056605,
+      "dev": {
+        "threshold": -2.0,
+        "tp": 61,
+        "fp": 60,
+        "fn": 83,
+        "conditions": 0,
+        "condTotal": 10,
+        "fieldF1": 0.46037735849056605,
+        "ownerGivenGold": {
+          "n": 144,
+          "hits": 13
+        }
+      }
+    },
+    {
+      "epoch": 5,
+      "trainLoss": 0.2430200816376046,
+      "steps": 168,
+      "score": 0.45161290322580644,
+      "dev": {
+        "threshold": 0.0,
+        "tp": 49,
+        "fp": 24,
+        "fn": 95,
+        "conditions": 0,
+        "condTotal": 10,
+        "fieldF1": 0.45161290322580644,
+        "ownerGivenGold": {
+          "n": 144,
+          "hits": 13
+        }
+      }
+    },
+    {
+      "epoch": 6,
+      "trainLoss": 0.13401974458247423,
+      "steps": 168,
+      "score": 0.4721030042918455,
+      "dev": {
+        "threshold": -1.0,
+        "tp": 55,
+        "fp": 34,
+        "fn": 89,
+        "conditions": 0,
+        "condTotal": 10,
+        "fieldF1": 0.4721030042918455,
+        "ownerGivenGold": {
+          "n": 144,
+          "hits": 12
+        }
+      }
+    },
+    {
+      "epoch": 7,
+      "trainLoss": 0.09947436141304761,
+      "steps": 168,
+      "score": 0.462882096069869,
+      "dev": {
+        "threshold": -1.0,
+        "tp": 53,
+        "fp": 32,
+        "fn": 91,
+        "conditions": 0,
+        "condTotal": 10,
+        "fieldF1": 0.462882096069869,
+        "ownerGivenGold": {
+          "n": 144,
+          "hits": 11
+        }
+      }
+    }
+  ],
+  "bestEpoch": 6
+}

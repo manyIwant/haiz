@@ -1,0 +1,101 @@
+{
+  "recipe": {
+    "mode": "ud-gp",
+    "groups": 1000,
+    "epochs": 5,
+    "batch": 12,
+    "steps": 0,
+    "threads": 1,
+    "seed": 1910,
+    "tune": "frozen",
+    "device": "cpu",
+    "checkpoint": "d0091755cf876c1413830f9fe16742ede5a4cd4a2492cf2fcf69c2aa1ab850a9",
+    "data": "6b0515309fe74553a44034018e12c88f7afb7aed2e2d0b0c38582fa35e5d7c7f",
+    "tokenizer": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+    "trainingMessages": 1385,
+    "transferMessages": 1000
+  },
+  "curves": [
+    {
+      "epoch": 1,
+      "trainLoss": 1.6792234172081124,
+      "steps": 116,
+      "score": 0.44052863436123346,
+      "dev": {
+        "threshold": 0.0,
+        "tp": 50,
+        "fp": 33,
+        "fn": 94,
+        "conditions": 0,
+        "condTotal": 10,
+        "fieldF1": 0.44052863436123346,
+        "ownerGivenGold": {}
+      }
+    },
+    {
+      "epoch": 2,
+      "trainLoss": 0.6292516722761351,
+      "steps": 116,
+      "score": 0.41509433962264153,
+      "dev": {
+        "threshold": 0.0,
+        "tp": 44,
+        "fp": 24,
+        "fn": 100,
+        "conditions": 0,
+        "condTotal": 10,
+        "fieldF1": 0.41509433962264153,
+        "ownerGivenGold": {}
+      }
+    },
+    {
+      "epoch": 3,
+      "trainLoss": 0.3448243422497963,
+      "steps": 116,
+      "score": 0.45714285714285713,
+      "dev": {
+        "threshold": 1.0,
+        "tp": 48,
+        "fp": 18,
+        "fn": 96,
+        "conditions": 0,
+        "condTotal": 10,
+        "fieldF1": 0.45714285714285713,
+        "ownerGivenGold": {}
+      }
+    },
+    {
+      "epoch": 4,
+      "trainLoss": 0.1883757502996716,
+      "steps": 116,
+      "score": 0.4727272727272727,
+      "dev": {
+        "threshold": 0.0,
+        "tp": 52,
+        "fp": 24,
+        "fn": 92,
+        "conditions": 0,
+        "condTotal": 10,
+        "fieldF1": 0.4727272727272727,
+        "ownerGivenGold": {}
+      }
+    },
+    {
+      "epoch": 5,
+      "trainLoss": 0.12907638648075276,
+      "steps": 116,
+      "score": 0.4727272727272727,
+      "dev": {
+        "threshold": 0.0,
+        "tp": 52,
+        "fp": 24,
+        "fn": 92,
+        "conditions": 0,
+        "condTotal": 10,
+        "fieldF1": 0.4727272727272727,
+        "ownerGivenGold": {}
+      }
+    }
+  ],
+  "bestEpoch": 4
+}

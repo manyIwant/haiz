@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 
 const root = process.argv[2];
 if (!root) throw Error("Usage: node split-rbt3-preview.mjs STANDALONE_PREVIEW_DIR");
-const directory = resolve(root, "models/exp4-structure/rbt3");
+const directory = resolve(root, process.argv[3] ?? "models/exp4-structure/rbt3");
 const manifest = resolve(directory, "clause-model.json");
 const model = resolve(directory, "model.onnx");
 const meta = JSON.parse(readFileSync(manifest, "utf8"));
