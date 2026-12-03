@@ -1,0 +1,15 @@
+HAIZ Intelligence Exp.4 continuation research models
+
+These static resources are derived from the HAIZ Lab Round 5 prerelease
+(haiz-intel-clause-r5b). The pretraining weights and vocabulary are Apache-2.0:
+HFL hfl/minirbt-h256 at 446e1b4012b10946f479563005700c54c9db3f7c;
+HFL hfl/rbt3 at 0aa0527ff4170f29e1dfd3eb6ef60dc67e1bf75c.
+BERT-Base Chinese vocabulary: Google, Apache License 2.0.
+See ../clause/NOTICE.txt for the frozen Exp.4 upstream notice.
+
+The original release did not include FP32 checkpoints. Experiment code
+rehydrates the released INT8 tensor values into trainable state dictionaries,
+then continues training on fictional campus annotations and legacy replay.
+New structure, extraction, linkage and history heads are trained from scratch.
+These files are per-axis weight-only INT8 with FP32 activations.
+Weights are distributed under Apache License 2.0 without warranties.

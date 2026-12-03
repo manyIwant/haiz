@@ -26,8 +26,10 @@ if (!WEB && process.env.HAIZ_INTEL_LAB !== "1") {
 // R7 is a standalone web experiment.
 if (!WEB) {
   rmSync(join(www, "structure-lab.html"), { force: true });
+  rmSync(join(www, "exp4-continuation-lab.html"), { force: true });
   rmSync(join(www, "models", "structure"), { recursive: true, force: true });
-  for (const file of readdirSync(join(www, "assets"))) if (file.startsWith("structure-lab-")) rmSync(join(www, "assets", file));
+  rmSync(join(www, "models", "exp4-structure"), { recursive: true, force: true });
+  for (const file of readdirSync(join(www, "assets"))) if (file.startsWith("structure-lab-") || file.startsWith("exp4-continuation-lab-")) rmSync(join(www, "assets", file));
 }
 // Native 004: Android always runs models through the native ONNX Runtime (HaizInfer), so the WebAssembly
 // build of ONNX Runtime (12.4 MB, 3.1 MB compressed) is only for the browser preview. The small JS

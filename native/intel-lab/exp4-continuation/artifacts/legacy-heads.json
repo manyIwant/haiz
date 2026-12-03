@@ -1,0 +1,127 @@
+{
+  "legacyBoundaryCount": 36,
+  "legacyClausePairs": 208,
+  "rows": {
+    "Exp.4": {
+      "boundaryF1": 0.4090909090909091,
+      "role": [
+        168,
+        208
+      ],
+      "kind": [
+        71,
+        85
+      ]
+    },
+    "RBT3-frozen": {
+      "boundaryF1": 0.6363636363636364,
+      "role": [
+        171,
+        208
+      ],
+      "kind": [
+        65,
+        85
+      ]
+    },
+    "continued": {
+      "boundaryF1": 0.4318181818181818,
+      "role": [
+        168,
+        208
+      ],
+      "kind": [
+        71,
+        85
+      ]
+    },
+    "frozen": {
+      "boundaryF1": 0.4090909090909091,
+      "role": [
+        167,
+        208
+      ],
+      "kind": [
+        71,
+        85
+      ]
+    },
+    "full": {
+      "boundaryF1": 0.41975308641975306,
+      "role": [
+        168,
+        208
+      ],
+      "kind": [
+        70,
+        85
+      ]
+    },
+    "partial": {
+      "boundaryF1": 0.40476190476190477,
+      "role": [
+        168,
+        208
+      ],
+      "kind": [
+        70,
+        85
+      ]
+    },
+    "partial-no-kd": {
+      "boundaryF1": 0.410958904109589,
+      "role": [
+        167,
+        208
+      ],
+      "kind": [
+        70,
+        85
+      ]
+    },
+    "partial-no-replay": {
+      "boundaryF1": 0.4166666666666667,
+      "role": [
+        167,
+        208
+      ],
+      "kind": [
+        71,
+        85
+      ]
+    },
+    "partial-per-axis": {
+      "boundaryF1": 0.4318181818181818,
+      "role": [
+        167,
+        208
+      ],
+      "kind": [
+        70,
+        85
+      ]
+    },
+    "rbt3-partial": {
+      "boundaryF1": 0.6024096385542169,
+      "role": [
+        173,
+        208
+      ],
+      "kind": [
+        66,
+        85
+      ]
+    },
+    "rbt3-per-axis": {
+      "boundaryF1": 0.5773195876288659,
+      "role": [
+        171,
+        208
+      ],
+      "kind": [
+        65,
+        85
+      ]
+    }
+  }
+}

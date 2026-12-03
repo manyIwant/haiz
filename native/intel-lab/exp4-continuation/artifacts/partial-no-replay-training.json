@@ -1,0 +1,234 @@
+{
+  "base": {
+    "provenance": "dequantized_exp4",
+    "teacherSha256": "02a1798836203b0159322fd220b1684b1e21599d4e247c4d5a9ae07227bddc3f",
+    "tokenizerSha256": "e3d4f3237980fbaeb9b346cb73c4a7e516ed6e9f19e19dbf6d87c467dcf95f82"
+  },
+  "strategy": "partial-no-replay",
+  "config": {
+    "vocab_size": 8148,
+    "hidden_size": 256,
+    "num_hidden_layers": 2,
+    "num_attention_heads": 8,
+    "intermediate_size": 1024,
+    "max_position_embeddings": 128,
+    "hidden_act": "gelu",
+    "layer_norm_eps": 9.999999960041972e-13,
+    "type_vocab_size": 2,
+    "pad_token_id": 0,
+    "attn_implementation": "eager"
+  },
+  "seed": 847,
+  "hashes": {
+    "records": "fd0e753fc33b6ea8273674c6f0c75bc7d67a14d4debe095f948f8e4b1261c234",
+    "legacy": "49afaa5c4cf3375eca8e9293f9f8e0773ec27b9897ab80947bdaba6d7a54227e",
+    "curation": "5876207ab2b1b324fcce16221c023fe71645f36730b2766aa0f679017f46531b",
+    "pairs": "3698dc17450e1828c7a955789389a8931bdf8650c19816dcb75c7c762b2b906e",
+    "checkpoint": "16f62ed71c2a7989c12b57932606237e439f8beea68aa4b8663d3ebcc4e76229",
+    "int8": "1936e3648f0306d86a52becfacc2b6ee93a241746fe58dcd71d8effbaffb1fe2"
+  },
+  "threads": 2,
+  "device": "cpu",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "torch": "2.8.0+cpu",
+  "parameters": 3719503,
+  "trainable": 810063,
+  "onlyNewInitialized": [
+    "field.bias",
+    "field.weight",
+    "history.bias",
+    "history.weight",
+    "key.bias",
+    "key.weight",
+    "query.bias",
+    "query.weight",
+    "shared.bias",
+    "shared.weight",
+    "struct.bias",
+    "struct.weight"
+  ],
+  "replay": false,
+  "teacherDistillation": false,
+  "trainingSeconds": 16.67180234999978,
+  "peakRssMiB": 524.859375,
+  "int8Bytes": 3789691,
+  "quantizedTensors": 24,
+  "torchFp32MaxLogitDelta": 3.5762786865234375e-06,
+  "int8MaxDeltas": {
+    "role_logits": 0.9301438331604004,
+    "kind_logits": 0.4163193702697754,
+    "boundary_logits": 0.6484151482582092,
+    "structure_logits": 1.0625742673873901,
+    "field_logits": 0.8415768146514893,
+    "shared_logits": 0.229220449924469,
+    "relation_query": 0.30618274211883545,
+    "relation_key": 0.5810931921005249,
+    "history_logits": 0.09837600588798523
+  },
+  "int8LegacyParity": {
+    "role_logits": {
+      "count": 8,
+      "mae": 0.26114213466644287,
+      "max": 0.9301438331604004,
+      "argmaxAgreement": 1.0
+    },
+    "kind_logits": {
+      "count": 8,
+      "mae": 0.12800222635269165,
+      "max": 0.4163193702697754,
+      "argmaxAgreement": 1.0
+    },
+    "boundary_logits": {
+      "count": 214,
+      "mae": 0.3244478404521942,
+      "max": 0.6484151482582092,
+      "argmaxAgreement": 0.9719626168224299
+    }
+  },
+  "int8DecisionAgreement": {
+    "role_logits": 1.0,
+    "kind_logits": 1.0,
+    "boundary_logits": 0.9765625,
+    "structure_logits": 0.93359375,
+    "field_logits": 0.91796875,
+    "shared_logits": 0.98828125,
+    "history_logits": 1.0
+  },
+  "int8WindowMs": {
+    "p50": 1.966776999324793,
+    "p95": 6.002694900962518
+  },
+  "legacyAfter": {
+    "boundaryF1": 0.4166666666666667,
+    "role": [
+      165,
+      208
+    ],
+    "kind": [
+      71,
+      85
+    ]
+  },
+  "curve": [
+    {
+      "epoch": 1,
+      "steps": 48,
+      "loss": 6.374537885189056,
+      "dev": {
+        "boundaryF1": 0.5148514851485149,
+        "structure": [
+          39,
+          100
+        ],
+        "field": [
+          282,
+          996
+        ],
+        "shared": [
+          43,
+          48
+        ],
+        "history": [
+          12,
+          24
+        ]
+      }
+    },
+    {
+      "epoch": 2,
+      "steps": 48,
+      "loss": 5.0189356952905655,
+      "dev": {
+        "boundaryF1": 0.5370370370370371,
+        "structure": [
+          39,
+          100
+        ],
+        "field": [
+          337,
+          996
+        ],
+        "shared": [
+          44,
+          48
+        ],
+        "history": [
+          12,
+          24
+        ]
+      }
+    },
+    {
+      "epoch": 3,
+      "steps": 48,
+      "loss": 4.545435845851898,
+      "dev": {
+        "boundaryF1": 0.4946236559139785,
+        "structure": [
+          43,
+          100
+        ],
+        "field": [
+          391,
+          996
+        ],
+        "shared": [
+          44,
+          48
+        ],
+        "history": [
+          12,
+          24
+        ]
+      }
+    },
+    {
+      "epoch": 4,
+      "steps": 48,
+      "loss": 4.263256907463074,
+      "dev": {
+        "boundaryF1": 0.4878048780487805,
+        "structure": [
+          46,
+          100
+        ],
+        "field": [
+          404,
+          996
+        ],
+        "shared": [
+          44,
+          48
+        ],
+        "history": [
+          12,
+          24
+        ]
+      }
+    },
+    {
+      "epoch": 5,
+      "steps": 48,
+      "loss": 3.997721021374067,
+      "dev": {
+        "boundaryF1": 0.4473684210526316,
+        "structure": [
+          46,
+          100
+        ],
+        "field": [
+          435,
+          996
+        ],
+        "shared": [
+          44,
+          48
+        ],
+        "history": [
+          12,
+          24
+        ]
+      }
+    }
+  ]
+}

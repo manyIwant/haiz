@@ -1,0 +1,2 @@
+-r ../r6/requirements.txt
+transformers==4.46.3
