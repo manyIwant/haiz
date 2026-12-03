@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "name": "parent-full",
+    "bytes": 38977804,
+    "sha256": "10bab247a53810c3277441308b0a5aac19a49e229245373a7de0b78b68d3a718",
+    "roles": [
+      "item",
+      "attach",
+      "none",
+      "reschedule",
+      "cancel",
+      "retract",
+      "amend",
+      "exempt"
+    ],
+    "kinds": [
+      "homework",
+      "exam",
+      "deadline",
+      "bring",
+      "event",
+      "notice"
+    ],
+    "maxLen": 64,
+    "boundaryMaxLen": 128,
+    "tBoundary": 0.35,
+    "t": {
+      "none": 0.6,
+      "item": 0.6,
+      "op": 0.6,
+      "attach": 0.7,
+      "kind": 0.5
+    },
+    "outputs": [
+      "role_logits",
+      "kind_logits",
+      "boundary_logits",
+      "structure_logits",
+      "field_logits",
+      "shared_logits",
+      "relation_query",
+      "relation_key",
+      "history_logits",
+      "r10_spans",
+      "r10_link_start",
+      "r10_link_end"
+    ],
+    "structureRoles": [
+      "task",
+      "shared_object",
+      "requirement",
+      "completed_exemption",
+      "conditional_exemption",
+      "negation",
+      "defer",
+      "uncertain",
+      "cancel",
+      "reschedule"
+    ],
+    "fields": [
+      "action",
+      "object",
+      "time",
+      "requirement",
+      "audience",
+      "negative",
+      "condition",
+      "target"
+    ],
+    "relationWidth": 16,
+    "tokenizerSha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+    "quantization": "int8_per_axis",
+    "r10": {
+      "mode": "gplinker",
+      "fieldTypes": [
+        "action",
+        "object",
+        "time",
+        "requirement",
+        "audience",
+        "negative",
+        "condition",
+        "target",
+        "location",
+        "exemption"
+      ],
+      "threshold": 0.0
+    }
+  },
+  "fp32Max": 6.4849853515625e-05,
+  "int8MeanAbsolute": [
+    {
+      "role_logits": 0.06992514431476593,
+      "kind_logits": 0.055846553295850754,
+      "boundary_logits": 0.04709684103727341,
+      "structure_logits": 0.052046455442905426,
+      "field_logits": 0.0627969354391098,
+      "shared_logits": 0.034778181463479996,
+      "relation_query": 0.02087482437491417,
+      "relation_key": 0.03099832311272621,
+      "history_logits": 0.013193484395742416,
+      "r10_spans": 0.19818997383117676,
+      "r10_link_start": 0.18648633360862732,
+      "r10_link_end": 0.19756288826465607
+    },
+    {
+      "role_logits": 0.06544636189937592,
+      "kind_logits": 0.06092841923236847,
+      "boundary_logits": 0.03684157505631447,
+      "structure_logits": 0.045341067016124725,
+      "field_logits": 0.056878384202718735,
+      "shared_logits": 0.01912660151720047,
+      "relation_query": 0.022950705140829086,
+      "relation_key": 0.021230876445770264,
+      "history_logits": 0.03514409065246582,
+      "r10_spans": 0.20571425557136536,
+      "r10_link_start": 0.22102876007556915,
+      "r10_link_end": 0.20515315234661102
+    },
+    {
+      "role_logits": 0.05712932348251343,
+      "kind_logits": 0.05711812898516655,
+      "boundary_logits": 0.037813469767570496,
+      "structure_logits": 0.04069549962878227,
+      "field_logits": 0.05444236099720001,
+      "shared_logits": 0.015221182256937027,
+      "relation_query": 0.02182867005467415,
+      "relation_key": 0.021275918930768967,
+      "history_logits": 0.045303866267204285,
+      "r10_spans": 0.2002834528684616,
+      "r10_link_start": 0.20138812065124512,
+      "r10_link_end": 0.18987564742565155
+    }
+  ],
+  "windows": [
+    {
+      "tokens": 16,
+      "p50Ms": 175.4080620012246,
+      "p95Ms": 183.31607269683445,
+      "outputBytes": 34816
+    },
+    {
+      "tokens": 64,
+      "p50Ms": 246.39610750091379,
+      "p95Ms": 291.6052826501982,
+      "outputBytes": 507712
+    },
+    {
+      "tokens": 128,
+      "p50Ms": 367.05745799918077,
+      "p95Ms": 559.9400133476591,
+      "outputBytes": 1998400
+    }
+  ],
+  "quantized": [
+    "enc.embeddings.word_embeddings.weight",
+    "enc.embeddings.position_embeddings.weight",
+    "enc.embeddings.token_type_embeddings.weight",
+    "role.weight",
+    "kind.weight",
+    "history.weight",
+    "onnx::MatMul_696",
+    "onnx::MatMul_697",
+    "onnx::MatMul_700",
+    "onnx::MatMul_706",
+    "onnx::MatMul_707",
+    "onnx::MatMul_708",
+    "onnx::MatMul_709",
+    "onnx::MatMul_710",
+    "onnx::MatMul_713",
+    "onnx::MatMul_719",
+    "onnx::MatMul_720",
+    "onnx::MatMul_721",
+    "onnx::MatMul_722",
+    "onnx::MatMul_723",
+    "onnx::MatMul_726",
+    "onnx::MatMul_732",
+    "onnx::MatMul_733",
+    "onnx::MatMul_734",
+    "onnx::MatMul_735",
+    "onnx::MatMul_736",
+    "onnx::MatMul_737",
+    "onnx::MatMul_738",
+    "onnx::MatMul_739",
+    "onnx::MatMul_740",
+    "onnx::MatMul_741",
+    "onnx::MatMul_750",
+    "onnx::MatMul_759"
+  ],
+  "checkpointSha": "47795c61c94ca604f90cba1f82f141f87ff3d74af6166650ea6e749a0fb76ecc"
+}

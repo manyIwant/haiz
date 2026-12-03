@@ -7,7 +7,9 @@ import react from "@vitejs/plugin-react";
 const web = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 if (!process.argv[2]) throw new Error("Usage: node build-structure-preview.mjs EMPTY_OUTPUT_DIRECTORY");
 const out = resolve(process.argv[2]);
-const transformer = process.argv.includes("--transformer");
+const fieldsArg = process.argv.indexOf("--fields");
+const fieldsRoot = fieldsArg < 0 ? null : resolve(process.argv[fieldsArg + 1]);
+const transformer = fieldsRoot !== null || process.argv.includes("--transformer");
 if (existsSync(out)) throw new Error("Choose a new output directory");
 await build({
   configFile: false, root: web, base: "./", publicDir: false,
@@ -18,6 +20,7 @@ await build({
       structure: resolve(web,"structure-lab.html"),
       r6: resolve(web,"intelligence-lab.html"),
       ...(transformer ? { transformer: resolve(web,"exp4-continuation-lab.html") } : {}),
+      ...(fieldsRoot ? { fields: resolve(web,"rbt3-fields-lab.html") } : {}),
     } },
   },
 });
@@ -28,4 +31,5 @@ for (const file of ["ort-wasm-simd-threaded.wasm", "ort-wasm-simd-threaded.mjs"]
 for (const folder of ["clause", "char-boundary", "structure", ...(transformer ? ["exp4-structure"] : [])]) {
   cpSync(resolve(web,"public/models",folder),resolve(out,"models",folder),{ recursive:true });
 }
-cpSync(resolve(out,transformer ? "exp4-continuation-lab.html" : "structure-lab.html"),resolve(out,"index.html"));
+if (fieldsRoot) cpSync(fieldsRoot,resolve(out,"models/rbt3-fields"),{recursive:true});
+cpSync(resolve(out,fieldsRoot ? "rbt3-fields-lab.html" : transformer ? "exp4-continuation-lab.html" : "structure-lab.html"),resolve(out,"index.html"));

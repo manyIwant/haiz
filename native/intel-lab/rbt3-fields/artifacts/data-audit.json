@@ -1,0 +1,129 @@
+{
+  "train": {
+    "messages": 5712,
+    "groups": 5327,
+    "roles": {
+      "task": 9212,
+      "requirement": 3668,
+      "shared_object": 939,
+      "completed_exemption": 44,
+      "conditional_exemption": 450,
+      "negation": 473,
+      "defer": 20,
+      "uncertain": 873,
+      "cancel": 39,
+      "reschedule": 459
+    },
+    "fields": {
+      "time": 7611,
+      "action": 10558,
+      "object": 10671,
+      "requirement": 3668,
+      "audience": 1310,
+      "negative": 1893,
+      "target": 1345,
+      "condition": 2226,
+      "location": 3319,
+      "exemption": 411
+    },
+    "wpExactRepresentable": {
+      "time": 7611,
+      "action": 10558,
+      "object": 10671,
+      "requirement": 3668,
+      "audience": 1310,
+      "negative": 1893,
+      "target": 1345,
+      "condition": 2226,
+      "location": 3319,
+      "exemption": 411
+    },
+    "unrecognizedTokens": 4,
+    "tokens": 242036
+  },
+  "dev": {
+    "messages": 24,
+    "groups": 12,
+    "roles": {
+      "task": 36,
+      "shared_object": 2,
+      "requirement": 8,
+      "negation": 2,
+      "reschedule": 2,
+      "uncertain": 2,
+      "conditional_exemption": 2,
+      "completed_exemption": 2
+    },
+    "fields": {
+      "condition": 10,
+      "action": 40,
+      "object": 38,
+      "location": 4,
+      "time": 22,
+      "requirement": 8,
+      "negative": 8,
+      "target": 4,
+      "audience": 6,
+      "exemption": 4
+    },
+    "wpExactRepresentable": {
+      "condition": 10,
+      "action": 40,
+      "object": 38,
+      "location": 4,
+      "time": 22,
+      "requirement": 8,
+      "negative": 8,
+      "target": 4,
+      "audience": 6,
+      "exemption": 4
+    },
+    "unrecognizedTokens": 0,
+    "tokens": 832,
+    "topBigramJaccard": 0.1232876712328767,
+    "nearAtPoint65": []
+  },
+  "holdout": {
+    "messages": 148,
+    "groups": 74,
+    "roles": {
+      "task": 246,
+      "shared_object": 22,
+      "requirement": 60,
+      "negation": 16,
+      "completed_exemption": 4,
+      "reschedule": 10,
+      "cancel": 6,
+      "uncertain": 4,
+      "conditional_exemption": 10
+    },
+    "fields": {
+      "condition": 68,
+      "action": 264,
+      "object": 268,
+      "location": 30,
+      "time": 162,
+      "requirement": 60,
+      "negative": 36,
+      "audience": 14,
+      "exemption": 14,
+      "target": 20
+    },
+    "wpExactRepresentable": {
+      "condition": 68,
+      "action": 264,
+      "object": 268,
+      "location": 30,
+      "time": 162,
+      "requirement": 60,
+      "negative": 36,
+      "audience": 14,
+      "exemption": 14,
+      "target": 20
+    },
+    "unrecognizedTokens": 0,
+    "tokens": 6441,
+    "topBigramJaccard": 0.11666666666666667,
+    "nearAtPoint65": []
+  }
+}

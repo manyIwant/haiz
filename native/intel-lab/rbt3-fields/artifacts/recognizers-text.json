@@ -1,0 +1,1411 @@
+{
+  "microsoftVersion": "1.3.2",
+  "results": [
+    {
+      "text": "周三下午三点交回执",
+      "expression": "周三下午三点",
+      "kind": "calendar",
+      "date": "2026-12-02",
+      "clock": "15:00",
+      "semantic": {
+        "evidence": {
+          "text": "周三下午三点",
+          "s": 0,
+          "e": 6
+        },
+        "type": "calendar",
+        "relation": null,
+        "reference": null,
+        "knownDate": "2026-12-02",
+        "knownClock": "15:00",
+        "uncertain": false,
+        "normalized": {
+          "start": "2026-12-02T15:00",
+          "end": null,
+          "deadline": false,
+          "precision": "minute",
+          "label": "周三下午三点"
+        }
+      },
+      "core": {
+        "field": {
+          "value": {
+            "start": "2026-12-02T15:00",
+            "end": null,
+            "deadline": false,
+            "precision": "minute",
+            "label": "周三下午三点"
+          },
+          "origin": "explicit",
+          "evidence": {
+            "s": 0,
+            "e": 6,
+            "text": "周三下午三点"
+          }
+        },
+        "span": {
+          "s": 0,
+          "e": 6,
+          "text": "周三下午三点"
+        },
+        "unresolved": []
+      },
+      "microsoft": [
+        {
+          "start": 0,
+          "end": 5,
+          "resolution": {
+            "values": [
+              {
+                "timex": "XXXX-WXX-3T15",
+                "type": "datetime",
+                "value": "2026-11-25 15:00:00"
+              },
+              {
+                "timex": "XXXX-WXX-3T15",
+                "type": "datetime",
+                "value": "2026-12-02 15:00:00"
+              }
+            ]
+          },
+          "text": "周三下午三点",
+          "typeName": "datetimeV2.datetime"
+        }
+      ],
+      "microsoftOnKnownSpan": [
+        {
+          "start": 0,
+          "end": 5,
+          "resolution": {
+            "values": [
+              {
+                "timex": "XXXX-WXX-3T15",
+                "type": "datetime",
+                "value": "2026-11-25 15:00:00"
+              },
+              {
+                "timex": "XXXX-WXX-3T15",
+                "type": "datetime",
+                "value": "2026-12-02 15:00:00"
+              }
+            ]
+          },
+          "text": "周三下午三点",
+          "typeName": "datetimeV2.datetime"
+        }
+      ]
+    },
+    {
+      "text": "周四晚上八点前传录音",
+      "expression": "周四晚上八点前",
+      "kind": "calendar",
+      "date": "2026-12-03",
+      "clock": "20:00",
+      "semantic": {
+        "evidence": {
+          "text": "周四晚上八点前",
+          "s": 0,
+          "e": 7
+        },
+        "type": "calendar",
+        "relation": "before",
+        "reference": null,
+        "knownDate": "2026-12-03",
+        "knownClock": "20:00",
+        "uncertain": false,
+        "normalized": {
+          "start": "2026-12-03T20:00",
+          "end": null,
+          "deadline": true,
+          "precision": "minute",
+          "label": "周四晚上八点前"
+        }
+      },
+      "core": {
+        "field": {
+          "value": {
+            "start": "2026-12-03T20:00",
+            "end": null,
+            "deadline": true,
+            "precision": "minute",
+            "label": "周四晚上八点前"
+          },
+          "origin": "explicit",
+          "evidence": {
+            "s": 0,
+            "e": 7,
+            "text": "周四晚上八点前"
+          }
+        },
+        "span": {
+          "s": 0,
+          "e": 7,
+          "text": "周四晚上八点前"
+        },
+        "unresolved": []
+      },
+      "microsoft": [
+        {
+          "start": 0,
+          "end": 6,
+          "resolution": {
+            "values": [
+              {
+                "timex": "XXXX-WXX-4T20",
+                "Mod": "before",
+                "type": "datetimerange",
+                "sourceEntity": "datetimepoint",
+                "end": "2026-11-26 20:00:00"
+              },
+              {
+                "timex": "XXXX-WXX-4T20",
+                "Mod": "before",
+                "type": "datetimerange",
+                "sourceEntity": "datetimepoint",
+                "end": "2026-12-03 20:00:00"
+              }
+            ]
+          },
+          "text": "周四晚上八点前",
+          "typeName": "datetimeV2.datetimerange"
+        }
+      ],
+      "microsoftOnKnownSpan": [
+        {
+          "start": 0,
+          "end": 6,
+          "resolution": {
+            "values": [
+              {
+                "timex": "XXXX-WXX-4T20",
+                "Mod": "before",
+                "type": "datetimerange",
+                "sourceEntity": "datetimepoint",
+                "end": "2026-11-26 20:00:00"
+              },
+              {
+                "timex": "XXXX-WXX-4T20",
+                "Mod": "before",
+                "type": "datetimerange",
+                "sourceEntity": "datetimepoint",
+                "end": "2026-12-03 20:00:00"
+              }
+            ]
+          },
+          "text": "周四晚上八点前",
+          "typeName": "datetimeV2.datetimerange"
+        }
+      ]
+    },
+    {
+      "text": "明天早上七点半点名",
+      "expression": "明天早上七点半",
+      "kind": "calendar",
+      "date": "2026-11-30",
+      "clock": "07:30",
+      "semantic": {
+        "evidence": {
+          "text": "明天早上七点半",
+          "s": 0,
+          "e": 7
+        },
+        "type": "calendar",
+        "relation": null,
+        "reference": null,
+        "knownDate": "2026-11-30",
+        "knownClock": "07:30",
+        "uncertain": false,
+        "normalized": {
+          "start": "2026-11-30T07:30",
+          "end": null,
+          "deadline": false,
+          "precision": "minute",
+          "label": "明天早上七点半"
+        }
+      },
+      "core": {
+        "field": {
+          "value": {
+            "start": "2026-11-30T07:30",
+            "end": null,
+            "deadline": false,
+            "precision": "minute",
+            "label": "明天早上七点半"
+          },
+          "origin": "explicit",
+          "evidence": {
+            "s": 0,
+            "e": 7,
+            "text": "明天早上七点半"
+          }
+        },
+        "span": {
+          "s": 0,
+          "e": 7,
+          "text": "明天早上七点半"
+        },
+        "unresolved": []
+      },
+      "microsoft": [
+        {
+          "start": 0,
+          "end": 6,
+          "resolution": {
+            "values": [
+              {
+                "timex": "2026-11-30T07:30",
+                "type": "datetime",
+                "value": "2026-11-30 07:30:00"
+              }
+            ]
+          },
+          "text": "明天早上七点半",
+          "typeName": "datetimeV2.datetime"
+        }
+      ],
+      "microsoftOnKnownSpan": [
+        {
+          "start": 0,
+          "end": 6,
+          "resolution": {
+            "values": [
+              {
+                "timex": "2026-11-30T07:30",
+                "type": "datetime",
+                "value": "2026-11-30 07:30:00"
+              }
+            ]
+          },
+          "text": "明天早上七点半",
+          "typeName": "datetimeV2.datetime"
+        }
+      ]
+    },
+    {
+      "text": "今天晚间九点半领字卡",
+      "expression": "今天晚间九点半",
+      "kind": "calendar",
+      "date": "2026-11-29",
+      "clock": "21:30",
+      "semantic": {
+        "evidence": {
+          "text": "今天晚间九点半",
+          "s": 0,
+          "e": 7
+        },
+        "type": "calendar",
+        "relation": null,
+        "reference": null,
+        "knownDate": "2026-11-29",
+        "knownClock": "21:30",
+        "uncertain": false,
+        "normalized": {
+          "start": "2026-11-29T21:30",
+          "end": null,
+          "deadline": false,
+          "precision": "minute",
+          "label": "今天晚间九点半"
+        }
+      },
+      "core": {
+        "field": {
+          "value": {
+            "start": "2026-11-29T21:30",
+            "end": null,
+            "deadline": false,
+            "precision": "minute",
+            "label": "今天晚间九点半"
+          },
+          "origin": "explicit",
+          "evidence": {
+            "s": 0,
+            "e": 7,
+            "text": "今天晚间九点半"
+          }
+        },
+        "span": {
+          "s": 0,
+          "e": 7,
+          "text": "今天晚间九点半"
+        },
+        "unresolved": []
+      },
+      "microsoft": [
+        {
+          "start": 0,
+          "end": 2,
+          "resolution": {
+            "values": [
+              {
+                "timex": "2026-11-29TEV",
+                "type": "datetimerange",
+                "start": "2026-11-29 16:00:00",
+                "end": "2026-11-29 20:00:00"
+              }
+            ]
+          },
+          "text": "今天晚",
+          "typeName": "datetimeV2.datetimerange"
+        },
+        {
+          "start": 4,
+          "end": 6,
+          "resolution": {
+            "values": [
+              {
+                "timex": "T09:30",
+                "type": "time",
+                "value": "09:30:00"
+              },
+              {
+                "timex": "T21:30",
+                "type": "time",
+                "value": "21:30:00"
+              }
+            ]
+          },
+          "text": "九点半",
+          "typeName": "datetimeV2.time"
+        }
+      ],
+      "microsoftOnKnownSpan": [
+        {
+          "start": 0,
+          "end": 2,
+          "resolution": {
+            "values": [
+              {
+                "timex": "2026-11-29TEV",
+                "type": "datetimerange",
+                "start": "2026-11-29 16:00:00",
+                "end": "2026-11-29 20:00:00"
+              }
+            ]
+          },
+          "text": "今天晚",
+          "typeName": "datetimeV2.datetimerange"
+        },
+        {
+          "start": 4,
+          "end": 6,
+          "resolution": {
+            "values": [
+              {
+                "timex": "T09:30",
+                "type": "time",
+                "value": "09:30:00"
+              },
+              {
+                "timex": "T21:30",
+                "type": "time",
+                "value": "21:30:00"
+              }
+            ]
+          },
+          "text": "九点半",
+          "typeName": "datetimeV2.time"
+        }
+      ]
+    },
+    {
+      "text": "先把稿留着三天以后再取",
+      "expression": "三天以后",
+      "kind": "event-relative",
+      "date": null,
+      "clock": null,
+      "semantic": {
+        "evidence": {
+          "text": "三天以后",
+          "s": 5,
+          "e": 9
+        },
+        "type": "event-relative",
+        "relation": "after",
+        "reference": "三天",
+        "knownDate": null,
+        "knownClock": null,
+        "uncertain": true,
+        "normalized": null
+      },
+      "core": null,
+      "microsoft": [
+        {
+          "start": 5,
+          "end": 8,
+          "resolution": {
+            "values": [
+              {
+                "timex": "P3D",
+                "Mod": "after",
+                "type": "duration",
+                "value": "259200"
+              }
+            ]
+          },
+          "text": "三天以后",
+          "typeName": "datetimeV2.duration"
+        }
+      ],
+      "microsoftOnKnownSpan": [
+        {
+          "start": 0,
+          "end": 3,
+          "resolution": {
+            "values": [
+              {
+                "timex": "P3D",
+                "Mod": "after",
+                "type": "duration",
+                "value": "259200"
+              }
+            ]
+          },
+          "text": "三天以后",
+          "typeName": "datetimeV2.duration"
+        }
+      ]
+    },
+    {
+      "text": "从下午一点到下午三点在礼堂",
+      "expression": "下午一点到下午三点",
+      "kind": "range",
+      "date": null,
+      "clock": "13:00",
+      "semantic": {
+        "evidence": {
+          "text": "下午一点到下午三点",
+          "s": 1,
+          "e": 10
+        },
+        "type": "range",
+        "relation": null,
+        "reference": null,
+        "knownDate": null,
+        "knownClock": "13:00",
+        "uncertain": true,
+        "normalized": null,
+        "knownEndDate": null,
+        "knownEndClock": "15:00"
+      },
+      "core": {
+        "field": {
+          "value": {
+            "start": "2026-11-30T13:00",
+            "end": null,
+            "deadline": false,
+            "precision": "minute",
+            "label": "下午一点"
+          },
+          "origin": "explicit",
+          "evidence": {
+            "s": 1,
+            "e": 5,
+            "text": "下午一点"
+          }
+        },
+        "span": {
+          "s": 1,
+          "e": 5,
+          "text": "下午一点"
+        },
+        "unresolved": []
+      },
+      "microsoft": [
+        {
+          "start": 0,
+          "end": 9,
+          "resolution": {
+            "values": [
+              {
+                "timex": "(T13,T15,PT2H)",
+                "type": "timerange",
+                "start": "13:00:00",
+                "end": "15:00:00"
+              }
+            ]
+          },
+          "text": "从下午一点到下午三点",
+          "typeName": "datetimeV2.timerange"
+        }
+      ],
+      "microsoftOnKnownSpan": [
+        {
+          "start": 0,
+          "end": 8,
+          "resolution": {
+            "values": [
+              {
+                "timex": "(T13,T15,PT2H)",
+                "type": "timerange",
+                "start": "13:00:00",
+                "end": "15:00:00"
+              }
+            ]
+          },
+          "text": "下午一点到下午三点",
+          "typeName": "datetimeV2.timerange"
+        }
+      ]
+    },
+    {
+      "text": "周一 15:30 交校徽设计",
+      "expression": "周一 15:30",
+      "kind": "calendar",
+      "date": "2026-11-30",
+      "clock": "15:30",
+      "semantic": {
+        "evidence": {
+          "text": "周一 15:30",
+          "s": 0,
+          "e": 8
+        },
+        "type": "calendar",
+        "relation": null,
+        "reference": null,
+        "knownDate": "2026-11-30",
+        "knownClock": "15:30",
+        "uncertain": false,
+        "normalized": {
+          "start": "2026-11-30T15:30",
+          "end": null,
+          "deadline": false,
+          "precision": "minute",
+          "label": "周一 15:30"
+        }
+      },
+      "core": {
+        "field": {
+          "value": {
+            "start": "2026-11-30T15:30",
+            "end": null,
+            "deadline": false,
+            "precision": "minute",
+            "label": "周一 15:30"
+          },
+          "origin": "explicit",
+          "evidence": {
+            "s": 0,
+            "e": 8,
+            "text": "周一 15:30"
+          }
+        },
+        "span": {
+          "s": 0,
+          "e": 8,
+          "text": "周一 15:30"
+        },
+        "unresolved": []
+      },
+      "microsoft": [
+        {
+          "start": 0,
+          "end": 8,
+          "resolution": {
+            "values": [
+              {
+                "timex": "XXXX-WXX-1T15:30",
+                "type": "datetime",
+                "value": "2026-11-23 15:30:00"
+              },
+              {
+                "timex": "XXXX-WXX-1T15:30",
+                "type": "datetime",
+                "value": "2026-11-30 15:30:00"
+              }
+            ]
+          },
+          "text": "周一 15:30 ",
+          "typeName": "datetimeV2.datetime"
+        }
+      ],
+      "microsoftOnKnownSpan": [
+        {
+          "start": 0,
+          "end": 7,
+          "resolution": {
+            "values": [
+              {
+                "timex": "XXXX-WXX-1T15:30",
+                "type": "datetime",
+                "value": "2026-11-23 15:30:00"
+              },
+              {
+                "timex": "XXXX-WXX-1T15:30",
+                "type": "datetime",
+                "value": "2026-11-30 15:30:00"
+              }
+            ]
+          },
+          "text": "周一 15:30",
+          "typeName": "datetimeV2.datetime"
+        }
+      ]
+    },
+    {
+      "text": "明早 8am 还场务牌",
+      "expression": "明早 8am",
+      "kind": "calendar",
+      "date": "2026-11-30",
+      "clock": "08:00",
+      "semantic": {
+        "evidence": {
+          "text": "明早 8am",
+          "s": 0,
+          "e": 6
+        },
+        "type": "calendar",
+        "relation": null,
+        "reference": null,
+        "knownDate": "2026-11-30",
+        "knownClock": "08:00",
+        "uncertain": false,
+        "normalized": {
+          "start": "2026-11-30T08:00",
+          "end": null,
+          "deadline": false,
+          "precision": "minute",
+          "label": "明早 8am"
+        }
+      },
+      "core": {
+        "field": {
+          "value": {
+            "start": "2026-11-30T07:00",
+            "end": null,
+            "deadline": false,
+            "precision": "part",
+            "label": "明早"
+          },
+          "origin": "explicit",
+          "evidence": {
+            "s": 0,
+            "e": 2,
+            "text": "明早"
+          }
+        },
+        "span": {
+          "s": 0,
+          "e": 2,
+          "text": "明早"
+        },
+        "unresolved": []
+      },
+      "microsoft": [
+        {
+          "start": 0,
+          "end": 1,
+          "resolution": {
+            "values": [
+              {
+                "timex": "2026-11-30TMO",
+                "type": "datetimerange",
+                "start": "2026-11-30 08:00:00",
+                "end": "2026-11-30 12:00:00"
+              }
+            ]
+          },
+          "text": "明早",
+          "typeName": "datetimeV2.datetimerange"
+        }
+      ],
+      "microsoftOnKnownSpan": [
+        {
+          "start": 0,
+          "end": 1,
+          "resolution": {
+            "values": [
+              {
+                "timex": "2026-11-30TMO",
+                "type": "datetimerange",
+                "start": "2026-11-30 08:00:00",
+                "end": "2026-11-30 12:00:00"
+              }
+            ]
+          },
+          "text": "明早",
+          "typeName": "datetimeV2.datetimerange"
+        }
+      ]
+    },
+    {
+      "text": "第三节下课后去拿提示单",
+      "expression": "第三节下课后",
+      "kind": "event-relative",
+      "date": null,
+      "clock": null,
+      "semantic": {
+        "evidence": {
+          "text": "第三节下课后",
+          "s": 0,
+          "e": 6
+        },
+        "type": "event-relative",
+        "relation": "after",
+        "reference": "第三节下课",
+        "knownDate": null,
+        "knownClock": null,
+        "uncertain": true,
+        "normalized": null
+      },
+      "core": {
+        "field": {
+          "value": {
+            "start": "2026-11-30T10:20",
+            "end": null,
+            "deadline": false,
+            "precision": "minute",
+            "label": "第三节下课"
+          },
+          "origin": "schedule",
+          "evidence": {
+            "s": 0,
+            "e": 5,
+            "text": "第三节下课"
+          }
+        },
+        "span": {
+          "s": 0,
+          "e": 5,
+          "text": "第三节下课"
+        },
+        "unresolved": []
+      },
+      "microsoft": [],
+      "microsoftOnKnownSpan": []
+    },
+    {
+      "text": "运动会结束之后把布包带过来",
+      "expression": "运动会结束之后",
+      "kind": "event-relative",
+      "date": null,
+      "clock": null,
+      "semantic": {
+        "evidence": {
+          "text": "运动会结束之后",
+          "s": 0,
+          "e": 7
+        },
+        "type": "event-relative",
+        "relation": "after",
+        "reference": "运动会结束",
+        "knownDate": null,
+        "knownClock": null,
+        "uncertain": true,
+        "normalized": null
+      },
+      "core": null,
+      "microsoft": [],
+      "microsoftOnKnownSpan": []
+    },
+    {
+      "text": "等老师通知把邀请函打印一下",
+      "expression": "等老师通知",
+      "kind": "pending",
+      "date": null,
+      "clock": null,
+      "semantic": {
+        "evidence": {
+          "text": "等老师通知",
+          "s": 0,
+          "e": 5
+        },
+        "type": "pending",
+        "relation": "pending",
+        "reference": "老师通知",
+        "knownDate": null,
+        "knownClock": null,
+        "uncertain": true,
+        "normalized": null
+      },
+      "core": null,
+      "microsoft": [],
+      "microsoftOnKnownSpan": []
+    },
+    {
+      "text": "晚自习之前传给广播站",
+      "expression": "晚自习之前",
+      "kind": "event-relative",
+      "date": null,
+      "clock": null,
+      "semantic": {
+        "evidence": {
+          "text": "晚自习之前",
+          "s": 0,
+          "e": 5
+        },
+        "type": "event-relative",
+        "relation": "before",
+        "reference": "晚自习",
+        "knownDate": null,
+        "knownClock": null,
+        "uncertain": true,
+        "normalized": null
+      },
+      "core": {
+        "field": {
+          "value": {
+            "start": "2026-11-30T19:00",
+            "end": null,
+            "deadline": true,
+            "precision": "minute",
+            "label": "晚自习之前"
+          },
+          "origin": "schedule",
+          "evidence": {
+            "s": 0,
+            "e": 5,
+            "text": "晚自习之前"
+          }
+        },
+        "span": {
+          "s": 0,
+          "e": 5,
+          "text": "晚自习之前"
+        },
+        "unresolved": []
+      },
+      "microsoft": [
+        {
+          "start": 0,
+          "end": 0,
+          "resolution": {
+            "values": [
+              {
+                "timex": "TEV",
+                "type": "timerange",
+                "start": "00:00:00",
+                "end": "00:00:00"
+              }
+            ]
+          },
+          "text": "晚",
+          "typeName": "datetimeV2.timerange"
+        }
+      ],
+      "microsoftOnKnownSpan": [
+        {
+          "start": 0,
+          "end": 0,
+          "resolution": {
+            "values": [
+              {
+                "timex": "TEV",
+                "type": "timerange",
+                "start": "00:00:00",
+                "end": "00:00:00"
+              }
+            ]
+          },
+          "text": "晚",
+          "typeName": "datetimeV2.timerange"
+        }
+      ]
+    },
+    {
+      "text": "午休散场后装模型外壳",
+      "expression": "午休散场后",
+      "kind": "event-relative",
+      "date": null,
+      "clock": null,
+      "semantic": {
+        "evidence": {
+          "text": "午休散场后",
+          "s": 0,
+          "e": 5
+        },
+        "type": "event-relative",
+        "relation": "after",
+        "reference": "午休散场",
+        "knownDate": null,
+        "knownClock": null,
+        "uncertain": true,
+        "normalized": null
+      },
+      "core": {
+        "field": {
+          "value": {
+            "start": "2026-11-30T12:00",
+            "end": null,
+            "deadline": false,
+            "precision": "minute",
+            "label": "午休"
+          },
+          "origin": "schedule",
+          "evidence": {
+            "s": 0,
+            "e": 2,
+            "text": "午休"
+          }
+        },
+        "span": {
+          "s": 0,
+          "e": 2,
+          "text": "午休"
+        },
+        "unresolved": []
+      },
+      "microsoft": [],
+      "microsoftOnKnownSpan": []
+    },
+    {
+      "text": "下次彩排中间别搬架子",
+      "expression": "下次彩排中间",
+      "kind": "event-relative",
+      "date": null,
+      "clock": null,
+      "semantic": {
+        "evidence": {
+          "text": "下次彩排中间",
+          "s": 0,
+          "e": 6
+        },
+        "type": "event-relative",
+        "relation": "during",
+        "reference": "下次彩排",
+        "knownDate": null,
+        "knownClock": null,
+        "uncertain": true,
+        "normalized": null
+      },
+      "core": null,
+      "microsoft": [],
+      "microsoftOnKnownSpan": []
+    },
+    {
+      "text": "过一会儿去食堂补录名单",
+      "expression": "过一会儿",
+      "kind": "unresolved",
+      "date": null,
+      "clock": null,
+      "semantic": {
+        "evidence": {
+          "text": "过一会儿",
+          "s": 0,
+          "e": 4
+        },
+        "type": "unresolved",
+        "relation": null,
+        "reference": null,
+        "knownDate": null,
+        "knownClock": null,
+        "uncertain": true,
+        "normalized": null
+      },
+      "core": null,
+      "microsoft": [],
+      "microsoftOnKnownSpan": []
+    },
+    {
+      "text": "十二月二日早晨六点提醒组长",
+      "expression": "十二月二日早晨六点",
+      "kind": "calendar",
+      "date": "2026-12-02",
+      "clock": "06:00",
+      "semantic": {
+        "evidence": {
+          "text": "十二月二日早晨六点",
+          "s": 0,
+          "e": 9
+        },
+        "type": "calendar",
+        "relation": null,
+        "reference": null,
+        "knownDate": "2026-12-02",
+        "knownClock": "06:00",
+        "uncertain": false,
+        "normalized": {
+          "start": "2026-12-02T06:00",
+          "end": null,
+          "deadline": false,
+          "precision": "minute",
+          "label": "十二月二日早晨六点"
+        }
+      },
+      "core": {
+        "field": {
+          "value": {
+            "start": "2026-12-02T06:00",
+            "end": null,
+            "deadline": false,
+            "precision": "minute",
+            "label": "十二月二日早晨六点"
+          },
+          "origin": "explicit",
+          "evidence": {
+            "s": 0,
+            "e": 9,
+            "text": "十二月二日早晨六点"
+          }
+        },
+        "span": {
+          "s": 0,
+          "e": 9,
+          "text": "十二月二日早晨六点"
+        },
+        "unresolved": []
+      },
+      "microsoft": [
+        {
+          "start": 0,
+          "end": 5,
+          "resolution": {
+            "values": [
+              {
+                "timex": "XXXX-12-02TMO",
+                "type": "datetimerange",
+                "start": "2025-12-02 08:00:00",
+                "end": "2025-12-02 12:00:00"
+              },
+              {
+                "timex": "XXXX-12-02TMO",
+                "type": "datetimerange",
+                "start": "2026-12-02 08:00:00",
+                "end": "2026-12-02 12:00:00"
+              }
+            ]
+          },
+          "text": "十二月二日早",
+          "typeName": "datetimeV2.datetimerange"
+        },
+        {
+          "start": 7,
+          "end": 8,
+          "resolution": {
+            "values": [
+              {
+                "timex": "T06",
+                "type": "time",
+                "value": "06:00:00"
+              },
+              {
+                "timex": "T18",
+                "type": "time",
+                "value": "18:00:00"
+              }
+            ]
+          },
+          "text": "六点",
+          "typeName": "datetimeV2.time"
+        }
+      ],
+      "microsoftOnKnownSpan": [
+        {
+          "start": 0,
+          "end": 5,
+          "resolution": {
+            "values": [
+              {
+                "timex": "XXXX-12-02TMO",
+                "type": "datetimerange",
+                "start": "2025-12-02 08:00:00",
+                "end": "2025-12-02 12:00:00"
+              },
+              {
+                "timex": "XXXX-12-02TMO",
+                "type": "datetimerange",
+                "start": "2026-12-02 08:00:00",
+                "end": "2026-12-02 12:00:00"
+              }
+            ]
+          },
+          "text": "十二月二日早",
+          "typeName": "datetimeV2.datetimerange"
+        },
+        {
+          "start": 7,
+          "end": 8,
+          "resolution": {
+            "values": [
+              {
+                "timex": "T06",
+                "type": "time",
+                "value": "06:00:00"
+              },
+              {
+                "timex": "T18",
+                "type": "time",
+                "value": "18:00:00"
+              }
+            ]
+          },
+          "text": "六点",
+          "typeName": "datetimeV2.time"
+        }
+      ]
+    },
+    {
+      "text": "星期三到星期五交展品照片",
+      "expression": "星期三到星期五",
+      "kind": "range",
+      "date": "2026-12-02",
+      "clock": null,
+      "semantic": {
+        "evidence": {
+          "text": "星期三到星期五",
+          "s": 0,
+          "e": 7
+        },
+        "type": "range",
+        "relation": null,
+        "reference": null,
+        "knownDate": "2026-12-02",
+        "knownClock": null,
+        "uncertain": true,
+        "normalized": null,
+        "knownEndDate": "2026-12-04",
+        "knownEndClock": null
+      },
+      "core": {
+        "field": {
+          "value": {
+            "start": "2026-12-02T00:00",
+            "end": "2026-12-04T23:59",
+            "deadline": false,
+            "precision": "day",
+            "label": "星期三到星期五"
+          },
+          "origin": "explicit",
+          "evidence": {
+            "s": 0,
+            "e": 7,
+            "text": "星期三到星期五"
+          }
+        },
+        "span": {
+          "s": 0,
+          "e": 7,
+          "text": "星期三到星期五"
+        },
+        "unresolved": []
+      },
+      "microsoft": [
+        {
+          "start": 0,
+          "end": 6,
+          "resolution": {
+            "values": [
+              {
+                "timex": "(XXXX-WXX-3,XXXX-WXX-5,P2D)",
+                "type": "daterange",
+                "start": "2026-11-25",
+                "end": "2026-11-27"
+              },
+              {
+                "timex": "(XXXX-WXX-3,XXXX-WXX-5,P2D)",
+                "type": "daterange",
+                "start": "2026-12-02",
+                "end": "2026-12-04"
+              }
+            ]
+          },
+          "text": "星期三到星期五",
+          "typeName": "datetimeV2.daterange"
+        }
+      ],
+      "microsoftOnKnownSpan": [
+        {
+          "start": 0,
+          "end": 6,
+          "resolution": {
+            "values": [
+              {
+                "timex": "(XXXX-WXX-3,XXXX-WXX-5,P2D)",
+                "type": "daterange",
+                "start": "2026-11-25",
+                "end": "2026-11-27"
+              },
+              {
+                "timex": "(XXXX-WXX-3,XXXX-WXX-5,P2D)",
+                "type": "daterange",
+                "start": "2026-12-02",
+                "end": "2026-12-04"
+              }
+            ]
+          },
+          "text": "星期三到星期五",
+          "typeName": "datetimeV2.daterange"
+        }
+      ]
+    },
+    {
+      "text": "下周一午饭前给发言人试稿",
+      "expression": "下周一午饭前",
+      "kind": "event-relative",
+      "date": "2026-11-30",
+      "clock": null,
+      "semantic": {
+        "evidence": {
+          "text": "下周一午饭前",
+          "s": 0,
+          "e": 6
+        },
+        "type": "event-relative",
+        "relation": "before",
+        "reference": "下周一午饭",
+        "knownDate": "2026-11-30",
+        "knownClock": null,
+        "uncertain": true,
+        "normalized": null
+      },
+      "core": {
+        "field": {
+          "value": {
+            "start": "2026-11-30T00:00",
+            "end": null,
+            "deadline": false,
+            "precision": "day",
+            "label": "下周一"
+          },
+          "origin": "explicit",
+          "evidence": {
+            "s": 0,
+            "e": 3,
+            "text": "下周一"
+          }
+        },
+        "span": {
+          "s": 0,
+          "e": 3,
+          "text": "下周一"
+        },
+        "unresolved": []
+      },
+      "microsoft": [
+        {
+          "start": 0,
+          "end": 2,
+          "resolution": {
+            "values": [
+              {
+                "timex": "2026-11-30",
+                "type": "date",
+                "value": "2026-11-30"
+              }
+            ]
+          },
+          "text": "下周一",
+          "typeName": "datetimeV2.date"
+        }
+      ],
+      "microsoftOnKnownSpan": [
+        {
+          "start": 0,
+          "end": 2,
+          "resolution": {
+            "values": [
+              {
+                "timex": "2026-11-30",
+                "type": "date",
+                "value": "2026-11-30"
+              }
+            ]
+          },
+          "text": "下周一",
+          "typeName": "datetimeV2.date"
+        }
+      ]
+    },
+    {
+      "text": "等到第二遍预告播完了再关机",
+      "expression": "等到第二遍预告播完了",
+      "kind": "pending",
+      "date": null,
+      "clock": null,
+      "semantic": {
+        "evidence": {
+          "text": "等到第二遍预告播完了",
+          "s": 0,
+          "e": 10
+        },
+        "type": "pending",
+        "relation": "pending",
+        "reference": "第二遍预告播完了",
+        "knownDate": null,
+        "knownClock": null,
+        "uncertain": true,
+        "normalized": null
+      },
+      "core": null,
+      "microsoft": [],
+      "microsoftOnKnownSpan": []
+    },
+    {
+      "text": "下午四点多再问报名",
+      "expression": "下午四点多",
+      "kind": "calendar",
+      "date": null,
+      "clock": null,
+      "semantic": {
+        "evidence": {
+          "text": "下午四点多",
+          "s": 0,
+          "e": 5
+        },
+        "type": "calendar",
+        "relation": null,
+        "reference": null,
+        "knownDate": null,
+        "knownClock": null,
+        "uncertain": true,
+        "normalized": null
+      },
+      "core": {
+        "field": {
+          "value": {
+            "start": "2026-11-30T14:00",
+            "end": null,
+            "deadline": false,
+            "precision": "part",
+            "label": "下午"
+          },
+          "origin": "explicit",
+          "evidence": {
+            "s": 0,
+            "e": 2,
+            "text": "下午"
+          }
+        },
+        "span": {
+          "s": 0,
+          "e": 2,
+          "text": "下午"
+        },
+        "unresolved": []
+      },
+      "microsoft": [
+        {
+          "start": 0,
+          "end": 3,
+          "resolution": {
+            "values": [
+              {
+                "timex": "T16",
+                "type": "time",
+                "value": "16:00:00"
+              }
+            ]
+          },
+          "text": "下午四点",
+          "typeName": "datetimeV2.time"
+        }
+      ],
+      "microsoftOnKnownSpan": [
+        {
+          "start": 0,
+          "end": 3,
+          "resolution": {
+            "values": [
+              {
+                "timex": "T16",
+                "type": "time",
+                "value": "16:00:00"
+              }
+            ]
+          },
+          "text": "下午四点",
+          "typeName": "datetimeV2.time"
+        }
+      ]
+    }
+  ]
+}

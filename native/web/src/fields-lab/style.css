@@ -1,0 +1,8 @@
+.field-results { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap:1rem; }
+.field-results article { min-width:0; align-self:start; }
+.field-chips {display:flex; flex-wrap:wrap; gap:.35rem; }
+.field-results details { margin-top:1rem; }
+.field-results li {margin-block:.5rem;}
+.field-results .pill {white-space:normal; overflow-wrap:anywhere; text-align:left;}
+.field-review {font-weight:600;}
+.candidate-reference {display:block;}

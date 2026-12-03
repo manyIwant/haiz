@@ -1,0 +1,78 @@
+{
+  "recipe": {
+    "mode": "gplinker",
+    "groups": 1000,
+    "epochs": 3,
+    "batch": 12,
+    "steps": 32,
+    "threads": 1,
+    "seed": 1910,
+    "tune": "full",
+    "device": "cpu",
+    "checkpoint": "d0091755cf876c1413830f9fe16742ede5a4cd4a2492cf2fcf69c2aa1ab850a9",
+    "data": "6b0515309fe74553a44034018e12c88f7afb7aed2e2d0b0c38582fa35e5d7c7f",
+    "tokenizer": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+    "trainingMessages": 1385,
+    "transferMessages": 0
+  },
+  "curves": [
+    {
+      "epoch": 1,
+      "trainLoss": 7.448661290109158,
+      "steps": 32,
+      "score": 0.20512820512820512,
+      "dev": {
+        "threshold": 0.0,
+        "tp": 40,
+        "fp": 206,
+        "fn": 104,
+        "conditions": 0,
+        "condTotal": 10,
+        "fieldF1": 0.20512820512820512,
+        "ownerGivenGold": {
+          "n": 144,
+          "hits": 10
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "trainLoss": 3.836670234799385,
+      "steps": 32,
+      "score": 0.28125,
+      "dev": {
+        "threshold": 1.0,
+        "tp": 27,
+        "fp": 21,
+        "fn": 117,
+        "conditions": 0,
+        "condTotal": 10,
+        "fieldF1": 0.28125,
+        "ownerGivenGold": {
+          "n": 144,
+          "hits": 18
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "trainLoss": 3.7579991444945335,
+      "steps": 32,
+      "score": 0.31893687707641194,
+      "dev": {
+        "threshold": 0.0,
+        "tp": 48,
+        "fp": 109,
+        "fn": 96,
+        "conditions": 0,
+        "condTotal": 10,
+        "fieldF1": 0.31893687707641194,
+        "ownerGivenGold": {
+          "n": 144,
+          "hits": 17
+        }
+      }
+    }
+  ],
+  "bestEpoch": 3
+}
