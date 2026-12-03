@@ -1,0 +1,35 @@
+{
+  "parentSha256": "d0091755cf876c1413830f9fe16742ede5a4cd4a2492cf2fcf69c2aa1ab850a9",
+  "recipes": [
+    {
+      "strategy": "full",
+      "hashes": {
+        "checkpoint": "d0091755cf876c1413830f9fe16742ede5a4cd4a2492cf2fcf69c2aa1ab850a9",
+        "records": "b5b258634d15bed1d7192d8761b25ffd6fba0856e908d48790bfa1ffb231c92a",
+        "legacy": "49afaa5c4cf3375eca8e9293f9f8e0773ec27b9897ab80947bdaba6d7a54227e",
+        "curated": "5876207ab2b1b324fcce16221c023fe71645f36730b2766aa0f679017f46531b",
+        "clauses": "3698dc17450e1828c7a955789389a8931bdf8650c19816dcb75c7c762b2b906e",
+        "vocab": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+        "teacher": "a6e178b34b88239e135c41eb337f71a0f0c733fe3eb4e0b1406dba60ffddb57f"
+      },
+      "seed": 1847,
+      "epochs": 7,
+      "steps": 36
+    },
+    {
+      "strategy": "partial",
+      "hashes": {
+        "checkpoint": "d0091755cf876c1413830f9fe16742ede5a4cd4a2492cf2fcf69c2aa1ab850a9",
+        "records": "fdb41390136db541a02aed984041e4025ded6ed61bdc32e8106f2168ef2b794e",
+        "legacy": "49afaa5c4cf3375eca8e9293f9f8e0773ec27b9897ab80947bdaba6d7a54227e",
+        "curated": "5876207ab2b1b324fcce16221c023fe71645f36730b2766aa0f679017f46531b",
+        "clauses": "3698dc17450e1828c7a955789389a8931bdf8650c19816dcb75c7c762b2b906e",
+        "vocab": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+        "teacher": "a6e178b34b88239e135c41eb337f71a0f0c733fe3eb4e0b1406dba60ffddb57f"
+      },
+      "seed": 1847,
+      "epochs": 8,
+      "steps": 36
+    }
+  ]
+}

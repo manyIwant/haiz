@@ -1,0 +1,42 @@
+{
+  "strategy": "partial",
+  "epochs": 6,
+  "patience": 2,
+  "threads": 1,
+  "seed": 1847,
+  "batch": 12,
+  "steps": 36,
+  "field_scale": 0.85,
+  "kd_scale": 0.75,
+  "no_replay": false,
+  "prior_data_only": true,
+  "layerwise": false,
+  "schedule": "constant",
+  "device": "cpu",
+  "hashes": {
+    "checkpoint": "d0091755cf876c1413830f9fe16742ede5a4cd4a2492cf2fcf69c2aa1ab850a9",
+    "records": "b5b258634d15bed1d7192d8761b25ffd6fba0856e908d48790bfa1ffb231c92a",
+    "legacy": "49afaa5c4cf3375eca8e9293f9f8e0773ec27b9897ab80947bdaba6d7a54227e",
+    "curated": "5876207ab2b1b324fcce16221c023fe71645f36730b2766aa0f679017f46531b",
+    "clauses": "3698dc17450e1828c7a955789389a8931bdf8650c19816dcb75c7c762b2b906e",
+    "vocab": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+    "teacher": "a6e178b34b88239e135c41eb337f71a0f0c733fe3eb4e0b1406dba60ffddb57f"
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "torch": "2.8.0+cpu",
+  "trainingMessages": 466,
+  "originalTrainingGroups": 204,
+  "config": {
+    "vocab_size": 21128,
+    "hidden_size": 768,
+    "num_hidden_layers": 3,
+    "num_attention_heads": 12,
+    "intermediate_size": 3072,
+    "max_position_embeddings": 512,
+    "hidden_act": "gelu",
+    "layer_norm_eps": 9.999999960041972e-13,
+    "type_vocab_size": 2,
+    "pad_token_id": 0,
+    "attn_implementation": "eager"
+  }
+}

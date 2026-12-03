@@ -1,0 +1,115 @@
+{
+  "train": {
+    "messages": 712,
+    "groups": 327,
+    "roles": {
+      "task": 912,
+      "requirement": 327,
+      "shared_object": 109,
+      "completed_exemption": 44,
+      "conditional_exemption": 39,
+      "negation": 34,
+      "defer": 20,
+      "uncertain": 32,
+      "cancel": 39,
+      "reschedule": 39
+    },
+    "fields": {
+      "time": 539,
+      "action": 984,
+      "object": 1102,
+      "requirement": 327,
+      "audience": 83,
+      "negative": 202,
+      "target": 84,
+      "condition": 145
+    },
+    "wpExactRepresentable": {
+      "time": 539,
+      "action": 984,
+      "object": 1102,
+      "requirement": 327,
+      "audience": 83,
+      "negative": 202,
+      "target": 84,
+      "condition": 145
+    },
+    "unrecognizedTokens": 4,
+    "tokens": 17861
+  },
+  "dev": {
+    "messages": 36,
+    "groups": 12,
+    "roles": {
+      "task": 54,
+      "requirement": 18,
+      "shared_object": 9,
+      "reschedule": 3,
+      "conditional_exemption": 3,
+      "uncertain": 3
+    },
+    "fields": {
+      "condition": 12,
+      "action": 60,
+      "object": 63,
+      "time": 39,
+      "requirement": 18,
+      "target": 6,
+      "audience": 3,
+      "negative": 6
+    },
+    "wpExactRepresentable": {
+      "condition": 12,
+      "action": 60,
+      "object": 63,
+      "time": 39,
+      "requirement": 18,
+      "target": 6,
+      "audience": 3,
+      "negative": 6
+    },
+    "unrecognizedTokens": 0,
+    "tokens": 1074,
+    "topBigramJaccard": 0.11538461538461539,
+    "nearAtPoint65": []
+  },
+  "holdout": {
+    "messages": 186,
+    "groups": 62,
+    "roles": {
+      "task": 294,
+      "requirement": 90,
+      "shared_object": 36,
+      "conditional_exemption": 18,
+      "reschedule": 15,
+      "cancel": 9,
+      "uncertain": 6,
+      "negation": 6,
+      "completed_exemption": 3
+    },
+    "fields": {
+      "condition": 63,
+      "action": 318,
+      "object": 330,
+      "requirement": 90,
+      "time": 219,
+      "audience": 21,
+      "negative": 39,
+      "target": 30
+    },
+    "wpExactRepresentable": {
+      "condition": 63,
+      "action": 318,
+      "object": 330,
+      "requirement": 90,
+      "time": 219,
+      "audience": 21,
+      "negative": 39,
+      "target": 30
+    },
+    "unrecognizedTokens": 0,
+    "tokens": 7044,
+    "topBigramJaccard": 0.13793103448275862,
+    "nearAtPoint65": []
+  }
+}
