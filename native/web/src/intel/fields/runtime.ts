@@ -18,8 +18,7 @@ async function read(path:string) {
 async function digest(bytes:ArrayBuffer) {
   return [...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(b=>b.toString(16).padStart(2,"0")).join("");
 }
-export async function compareFieldModel(raw:string, name:LabModel, source:SourceTrust, now:string, history:string[]) {
-  const folder=paths[name];
+export async function openFieldModel(folder:string, key:string) {
   const meta=await (await read(folder+"clause-model.json")).json() as StructureMeta & {r10?:FieldMeta;partCount?:number;
     tokenizerSha256:string};
   const count=meta.partCount??1;
@@ -34,8 +33,14 @@ export async function compareFieldModel(raw:string, name:LabModel, source:Source
     at+=bytes.length;
   }
   if (at!==meta.bytes||await digest(modelBytes.buffer)!==meta.sha256) throw Error("模型校验失败");
-  const sess=await openSession("rbt3-field-"+name,{bytes:modelBytes.buffer});
-  const model={meta,sess,tok:new WordPiece(new TextDecoder().decode(vocab))} as SpanModel;
+  const sess=await openSession("rbt3-field-"+key,{bytes:modelBytes.buffer});
+  const model={meta,sess,tok:new WordPiece(new TextDecoder().decode(vocab))} satisfies SpanModel;
+  return model;
+}
+
+export async function compareFieldModel(raw:string, name:LabModel, source:SourceTrust, now:string, history:string[]) {
+  const model=await openFieldModel(paths[name],name);
+  const {meta,sess}=model;
   const ctx=makeContext({now,group:"R10 Lab"});
   ctx.events=history.map(s=>s.trim()).filter(Boolean).slice(0,6).map((title,i)=>({
     id:"历史 "+(i+1)+" · "+title,title,group:ctx.group,lastMentionAt:ctx.now.getTime()-120_000

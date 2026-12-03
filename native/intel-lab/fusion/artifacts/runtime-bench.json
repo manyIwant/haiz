@@ -1,0 +1,238 @@
+{
+  "platform": "linux",
+  "arch": "x64",
+  "provider": "ONNX Runtime Web WASM, one thread, Node",
+  "bytes": 42296165,
+  "baseRss": 88.28125,
+  "fastLoaded": {
+    "ms": 686.7189480000001,
+    "rssMiB": 177.0078125
+  },
+  "deepLoad": {
+    "ms": 628.5520200000001,
+    "rssMiB": 320.5078125
+  },
+  "peakObservedMiB": 425.6484375,
+  "warm": {
+    "all": {
+      "n": 28,
+      "p50": 215.0543660000003,
+      "p95": 372.399226
+    },
+    "fast": {
+      "n": 7,
+      "p50": 14.792843000000175,
+      "p95": 61.10296500000004
+    },
+    "deep": {
+      "n": 21,
+      "p50": 236.6812690000006,
+      "p95": 372.399226
+    }
+  },
+  "tests": [
+    {
+      "id": "fusion-confirm-2/standard",
+      "deep": false,
+      "loadMs": 0,
+      "ms": 61.10296500000004,
+      "rssMiB": 188.7578125
+    },
+    {
+      "id": "fusion-confirm-5/standard",
+      "deep": true,
+      "loadMs": 628.5520200000001,
+      "ms": 1516.772803,
+      "rssMiB": 377.30859375
+    },
+    {
+      "id": "fusion-confirm-8/standard",
+      "deep": false,
+      "loadMs": 0,
+      "ms": 14.792843000000175,
+      "rssMiB": 339.5625
+    },
+    {
+      "id": "fusion-confirm-11/standard",
+      "deep": false,
+      "loadMs": 0,
+      "ms": 20.464354000000185,
+      "rssMiB": 328.1015625
+    },
+    {
+      "id": "fusion-confirm-14/standard",
+      "deep": false,
+      "loadMs": 0,
+      "ms": 45.533789999999954,
+      "rssMiB": 328.1015625
+    },
+    {
+      "id": "fusion-confirm-17/standard",
+      "deep": true,
+      "loadMs": 0,
+      "ms": 358.9441460000003,
+      "rssMiB": 328.3515625
+    },
+    {
+      "id": "fusion-confirm-19/standard",
+      "deep": true,
+      "loadMs": 0,
+      "ms": 372.399226,
+      "rssMiB": 390.92578125
+    },
+    {
+      "id": "fusion-confirm-20/none",
+      "deep": true,
+      "loadMs": 0,
+      "ms": 383.8881859999997,
+      "rssMiB": 414.05078125
+    },
+    {
+      "id": "fusion-confirm-22/standard",
+      "deep": true,
+      "loadMs": 0,
+      "ms": 215.0137850000001,
+      "rssMiB": 414.0234375
+    },
+    {
+      "id": "fusion-confirm-23/none",
+      "deep": false,
+      "loadMs": 0,
+      "ms": 6.910917999999583,
+      "rssMiB": 414.2734375
+    },
+    {
+      "id": "fusion-confirm-25/standard",
+      "deep": true,
+      "loadMs": 0,
+      "ms": 226.35249300000032,
+      "rssMiB": 415.3984375
+    },
+    {
+      "id": "fusion-confirm-26/none",
+      "deep": true,
+      "loadMs": 0,
+      "ms": 242.042915,
+      "rssMiB": 416.7734375
+    },
+    {
+      "id": "fusion-confirm-28/standard",
+      "deep": true,
+      "loadMs": 0,
+      "ms": 318.37694999999985,
+      "rssMiB": 418.0234375
+    },
+    {
+      "id": "fusion-confirm-29/none",
+      "deep": true,
+      "loadMs": 0,
+      "ms": 359.71813100000054,
+      "rssMiB": 418.8984375
+    },
+    {
+      "id": "fusion-confirm-31/standard",
+      "deep": true,
+      "loadMs": 0,
+      "ms": 236.6812690000006,
+      "rssMiB": 420.2734375
+    },
+    {
+      "id": "fusion-confirm-32/none",
+      "deep": true,
+      "loadMs": 0,
+      "ms": 199.36081700000068,
+      "rssMiB": 421.1484375
+    },
+    {
+      "id": "fusion-confirm-34/standard",
+      "deep": true,
+      "loadMs": 0,
+      "ms": 250.3647950000004,
+      "rssMiB": 422.3984375
+    },
+    {
+      "id": "fusion-confirm-35/none",
+      "deep": true,
+      "loadMs": 0,
+      "ms": 240.39801099999931,
+      "rssMiB": 423.7734375
+    },
+    {
+      "id": "fusion-confirm-37/standard",
+      "deep": true,
+      "loadMs": 0,
+      "ms": 215.0543660000003,
+      "rssMiB": 425.0234375
+    },
+    {
+      "id": "fusion-confirm-38/none",
+      "deep": true,
+      "loadMs": 0,
+      "ms": 232.5481920000002,
+      "rssMiB": 425.1484375
+    },
+    {
+      "id": "fusion-confirm-40/standard",
+      "deep": true,
+      "loadMs": 0,
+      "ms": 204.756934,
+      "rssMiB": 425.2734375
+    },
+    {
+      "id": "fusion-confirm-41/none",
+      "deep": true,
+      "loadMs": 0,
+      "ms": 194.44999800000005,
+      "rssMiB": 425.2734375
+    },
+    {
+      "id": "fusion-confirm-43/standard",
+      "deep": true,
+      "loadMs": 0,
+      "ms": 201.9254430000001,
+      "rssMiB": 425.3984375
+    },
+    {
+      "id": "fusion-confirm-46/standard",
+      "deep": true,
+      "loadMs": 0,
+      "ms": 189.92030299999988,
+      "rssMiB": 425.3984375
+    },
+    {
+      "id": "fusion-confirm-49/standard",
+      "deep": true,
+      "loadMs": 0,
+      "ms": 204.83469999999943,
+      "rssMiB": 425.3984375
+    },
+    {
+      "id": "fusion-confirm-50/none",
+      "deep": true,
+      "loadMs": 0,
+      "ms": 319.86501900000076,
+      "rssMiB": 425.3984375
+    },
+    {
+      "id": "fusion-confirm-52/standard",
+      "deep": false,
+      "loadMs": 0,
+      "ms": 7.576924999999392,
+      "rssMiB": 425.6484375
+    },
+    {
+      "id": "fusion-confirm-53/none",
+      "deep": true,
+      "loadMs": 0,
+      "ms": 247.06980600000134,
+      "rssMiB": 425.6484375
+    },
+    {
+      "id": "fusion-confirm-55/standard",
+      "deep": false,
+      "loadMs": 0,
+      "ms": 4.022654999998849,
+      "rssMiB": 425.6484375
+    }
+  ]
+}

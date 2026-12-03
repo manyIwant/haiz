@@ -1,0 +1,2237 @@
+{
+  "hash": "7dc912e64b6e8acc812d19215093a485c9c07037a476738a666230b710376994",
+  "split": "holdout",
+  "groups": 62,
+  "config": {
+    "deep": "R10-biaffine",
+    "threshold": 1,
+    "margin": 0,
+    "preferStructured": true,
+    "fallbackForSimple": true
+  },
+  "meta": {
+    "Claude": {
+      "data": "7dc912e64b6e8acc812d19215093a485c9c07037a476738a666230b710376994",
+      "meta": {
+        "name": "student-L2-kd",
+        "roles": [
+          "item",
+          "attach",
+          "none",
+          "reschedule",
+          "cancel",
+          "retract",
+          "amend",
+          "exempt"
+        ],
+        "kinds": [
+          "homework",
+          "exam",
+          "deadline",
+          "bring",
+          "event",
+          "notice"
+        ],
+        "maxLen": 64,
+        "boundaryMaxLen": 128,
+        "inputs": [
+          "input_ids",
+          "attention_mask",
+          "token_type_ids"
+        ],
+        "outputs": [
+          "role_logits",
+          "kind_logits",
+          "boundary_logits"
+        ],
+        "pair": "previous clause (or 无) [SEP] clause",
+        "boundary": "whole message as one sequence; boundary_logits[..., 1] = a unit starts at this token",
+        "lowercase": true,
+        "bytes": 3801106,
+        "sha256": "02a1798836203b0159322fd220b1684b1e21599d4e247c4d5a9ae07227bddc3f",
+        "tBoundary": 0.8,
+        "t": {
+          "none": 0.6,
+          "item": 0.6,
+          "op": 0.6,
+          "attach": 0.7,
+          "kind": 0.5
+        },
+        "base": "hfl/minirbt-h256（2 层，词表裁剪）",
+        "teacher": "hfl/rbt3",
+        "license": "Apache-2.0",
+        "source": "https://github.com/manyIwant/haiz/releases/tag/haiz-intel-clause-r5b",
+        "trainedBy": ".github/workflows/haiz-ml-r5.yml (run 46545999170, commit 48e027a)",
+        "thresholdsFrom": "role thresholds: ml/tune-light.mjs on the spent sets; boundary threshold: best F1 on the round-5 validation messages",
+        "split": "joint: Core's clauses, re-split where P(boundary) ≥ tBoundary, merged at line breaks where P < 0.15"
+      },
+      "loadMs": 450.030867,
+      "rssBeforeMiB": 89.0078125,
+      "rssAfterMiB": 287.9375
+    },
+    "Core": {
+      "data": "7dc912e64b6e8acc812d19215093a485c9c07037a476738a666230b710376994",
+      "meta": {},
+      "loadMs": 0.002113000000008469,
+      "rssBeforeMiB": 288.4375,
+      "rssAfterMiB": 292.578125
+    },
+    "R10-biaffine": {
+      "data": "7dc912e64b6e8acc812d19215093a485c9c07037a476738a666230b710376994",
+      "meta": {
+        "name": "biaffine",
+        "bytes": 38495059,
+        "sha256": "dd7a7adef42c3aac072cf3848396ad025182822b62604a02963733ea564784f2",
+        "roles": [
+          "item",
+          "attach",
+          "none",
+          "reschedule",
+          "cancel",
+          "retract",
+          "amend",
+          "exempt"
+        ],
+        "kinds": [
+          "homework",
+          "exam",
+          "deadline",
+          "bring",
+          "event",
+          "notice"
+        ],
+        "maxLen": 64,
+        "boundaryMaxLen": 128,
+        "tBoundary": 0.35,
+        "t": {
+          "none": 0.6,
+          "item": 0.6,
+          "op": 0.6,
+          "attach": 0.7,
+          "kind": 0.5
+        },
+        "outputs": [
+          "role_logits",
+          "kind_logits",
+          "boundary_logits",
+          "structure_logits",
+          "field_logits",
+          "shared_logits",
+          "relation_query",
+          "relation_key",
+          "history_logits",
+          "r10_spans"
+        ],
+        "structureRoles": [
+          "task",
+          "shared_object",
+          "requirement",
+          "completed_exemption",
+          "conditional_exemption",
+          "negation",
+          "defer",
+          "uncertain",
+          "cancel",
+          "reschedule"
+        ],
+        "fields": [
+          "action",
+          "object",
+          "time",
+          "requirement",
+          "audience",
+          "negative",
+          "condition",
+          "target"
+        ],
+        "relationWidth": 16,
+        "tokenizerSha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+        "quantization": "int8_per_axis",
+        "r10": {
+          "mode": "biaffine",
+          "fieldTypes": [
+            "action",
+            "object",
+            "time",
+            "requirement",
+            "audience",
+            "negative",
+            "condition",
+            "target",
+            "location",
+            "exemption"
+          ],
+          "threshold": -1
+        }
+      },
+      "loadMs": 543.546607,
+      "rssBeforeMiB": 87.66796875,
+      "rssAfterMiB": 501.65234375
+    },
+    "R10-edges": {
+      "data": "7dc912e64b6e8acc812d19215093a485c9c07037a476738a666230b710376994",
+      "meta": {
+        "name": "edges",
+        "bytes": 38342634,
+        "sha256": "bb270b85bc58f92d534fb453a6ba35ca441e09e34e1c7d249cf85b43a9f1d71f",
+        "roles": [
+          "item",
+          "attach",
+          "none",
+          "reschedule",
+          "cancel",
+          "retract",
+          "amend",
+          "exempt"
+        ],
+        "kinds": [
+          "homework",
+          "exam",
+          "deadline",
+          "bring",
+          "event",
+          "notice"
+        ],
+        "maxLen": 64,
+        "boundaryMaxLen": 128,
+        "tBoundary": 0.35,
+        "t": {
+          "none": 0.6,
+          "item": 0.6,
+          "op": 0.6,
+          "attach": 0.7,
+          "kind": 0.5
+        },
+        "outputs": [
+          "role_logits",
+          "kind_logits",
+          "boundary_logits",
+          "structure_logits",
+          "field_logits",
+          "shared_logits",
+          "relation_query",
+          "relation_key",
+          "history_logits",
+          "r10_start",
+          "r10_end"
+        ],
+        "structureRoles": [
+          "task",
+          "shared_object",
+          "requirement",
+          "completed_exemption",
+          "conditional_exemption",
+          "negation",
+          "defer",
+          "uncertain",
+          "cancel",
+          "reschedule"
+        ],
+        "fields": [
+          "action",
+          "object",
+          "time",
+          "requirement",
+          "audience",
+          "negative",
+          "condition",
+          "target"
+        ],
+        "relationWidth": 16,
+        "tokenizerSha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+        "quantization": "int8_per_axis",
+        "r10": {
+          "mode": "edges",
+          "fieldTypes": [
+            "action",
+            "object",
+            "time",
+            "requirement",
+            "audience",
+            "negative",
+            "condition",
+            "target",
+            "location",
+            "exemption"
+          ],
+          "threshold": -2
+        }
+      },
+      "loadMs": 318.90150800000265,
+      "rssBeforeMiB": 502.65234375,
+      "rssAfterMiB": 493.0546875
+    },
+    "R10-gplinker": {
+      "data": "7dc912e64b6e8acc812d19215093a485c9c07037a476738a666230b710376994",
+      "meta": {
+        "name": "size-2000",
+        "bytes": 38977804,
+        "sha256": "e339bdcdb345aca57da8df1b67ad943c375e958b4efd19f927890ab2a4858027",
+        "roles": [
+          "item",
+          "attach",
+          "none",
+          "reschedule",
+          "cancel",
+          "retract",
+          "amend",
+          "exempt"
+        ],
+        "kinds": [
+          "homework",
+          "exam",
+          "deadline",
+          "bring",
+          "event",
+          "notice"
+        ],
+        "maxLen": 64,
+        "boundaryMaxLen": 128,
+        "tBoundary": 0.35,
+        "t": {
+          "none": 0.6,
+          "item": 0.6,
+          "op": 0.6,
+          "attach": 0.7,
+          "kind": 0.5
+        },
+        "outputs": [
+          "role_logits",
+          "kind_logits",
+          "boundary_logits",
+          "structure_logits",
+          "field_logits",
+          "shared_logits",
+          "relation_query",
+          "relation_key",
+          "history_logits",
+          "r10_spans",
+          "r10_link_start",
+          "r10_link_end"
+        ],
+        "structureRoles": [
+          "task",
+          "shared_object",
+          "requirement",
+          "completed_exemption",
+          "conditional_exemption",
+          "negation",
+          "defer",
+          "uncertain",
+          "cancel",
+          "reschedule"
+        ],
+        "fields": [
+          "action",
+          "object",
+          "time",
+          "requirement",
+          "audience",
+          "negative",
+          "condition",
+          "target"
+        ],
+        "relationWidth": 16,
+        "tokenizerSha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+        "quantization": "int8_per_axis",
+        "r10": {
+          "mode": "gplinker",
+          "fieldTypes": [
+            "action",
+            "object",
+            "time",
+            "requirement",
+            "audience",
+            "negative",
+            "condition",
+            "target",
+            "location",
+            "exemption"
+          ],
+          "threshold": -1
+        }
+      },
+      "loadMs": 162.90043400001014,
+      "rssBeforeMiB": 494.1796875,
+      "rssAfterMiB": 510.56640625
+    },
+    "R8": {
+      "data": "7dc912e64b6e8acc812d19215093a485c9c07037a476738a666230b710376994",
+      "meta": {
+        "name": "rbt3-per-axis",
+        "bytes": 38325180,
+        "sha256": "3c83e312a512b83a6b1f9dfad621b6bb805c6849f161d7aee3f1c7919952ed0a",
+        "roles": [
+          "item",
+          "attach",
+          "none",
+          "reschedule",
+          "cancel",
+          "retract",
+          "amend",
+          "exempt"
+        ],
+        "kinds": [
+          "homework",
+          "exam",
+          "deadline",
+          "bring",
+          "event",
+          "notice"
+        ],
+        "maxLen": 64,
+        "boundaryMaxLen": 128,
+        "tBoundary": 0.35,
+        "t": {
+          "none": 0.6,
+          "item": 0.6,
+          "op": 0.6,
+          "attach": 0.7,
+          "kind": 0.5
+        },
+        "outputs": [
+          "role_logits",
+          "kind_logits",
+          "boundary_logits",
+          "structure_logits",
+          "field_logits",
+          "shared_logits",
+          "relation_query",
+          "relation_key",
+          "history_logits"
+        ],
+        "structureRoles": [
+          "task",
+          "shared_object",
+          "requirement",
+          "completed_exemption",
+          "conditional_exemption",
+          "negation",
+          "defer",
+          "uncertain",
+          "cancel",
+          "reschedule"
+        ],
+        "fields": [
+          "action",
+          "object",
+          "time",
+          "requirement",
+          "audience",
+          "negative",
+          "condition",
+          "target"
+        ],
+        "relationWidth": 16,
+        "tokenizerSha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+        "quantization": "int8_per_axis"
+      },
+      "loadMs": 176.59244200000012,
+      "rssBeforeMiB": 292.703125,
+      "rssAfterMiB": 442.44921875
+    },
+    "R9-expanded": {
+      "data": "7dc912e64b6e8acc812d19215093a485c9c07037a476738a666230b710376994",
+      "meta": {
+        "name": "expanded",
+        "bytes": 38325180,
+        "sha256": "e9722662d514edbf496f43daea0f0d7f314ac8e790a08b2a6a5d17adeb182e67",
+        "roles": [
+          "item",
+          "attach",
+          "none",
+          "reschedule",
+          "cancel",
+          "retract",
+          "amend",
+          "exempt"
+        ],
+        "kinds": [
+          "homework",
+          "exam",
+          "deadline",
+          "bring",
+          "event",
+          "notice"
+        ],
+        "maxLen": 64,
+        "boundaryMaxLen": 128,
+        "tBoundary": 0.35,
+        "t": {
+          "none": 0.6,
+          "item": 0.6,
+          "op": 0.6,
+          "attach": 0.7,
+          "kind": 0.5
+        },
+        "outputs": [
+          "role_logits",
+          "kind_logits",
+          "boundary_logits",
+          "structure_logits",
+          "field_logits",
+          "shared_logits",
+          "relation_query",
+          "relation_key",
+          "history_logits"
+        ],
+        "structureRoles": [
+          "task",
+          "shared_object",
+          "requirement",
+          "completed_exemption",
+          "conditional_exemption",
+          "negation",
+          "defer",
+          "uncertain",
+          "cancel",
+          "reschedule"
+        ],
+        "fields": [
+          "action",
+          "object",
+          "time",
+          "requirement",
+          "audience",
+          "negative",
+          "condition",
+          "target"
+        ],
+        "relationWidth": 16,
+        "tokenizerSha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+        "quantization": "int8_per_axis"
+      },
+      "loadMs": 197.60356299999694,
+      "rssBeforeMiB": 497.66015625,
+      "rssAfterMiB": 496.7265625
+    },
+    "R9-full": {
+      "data": "7dc912e64b6e8acc812d19215093a485c9c07037a476738a666230b710376994",
+      "meta": {
+        "name": "full",
+        "bytes": 38325180,
+        "sha256": "c9929fe9f6383cb691fe1d7825d97ffa8a91b3c698014ee135c9585961815483",
+        "roles": [
+          "item",
+          "attach",
+          "none",
+          "reschedule",
+          "cancel",
+          "retract",
+          "amend",
+          "exempt"
+        ],
+        "kinds": [
+          "homework",
+          "exam",
+          "deadline",
+          "bring",
+          "event",
+          "notice"
+        ],
+        "maxLen": 64,
+        "boundaryMaxLen": 128,
+        "tBoundary": 0.35,
+        "t": {
+          "none": 0.6,
+          "item": 0.6,
+          "op": 0.6,
+          "attach": 0.7,
+          "kind": 0.5
+        },
+        "outputs": [
+          "role_logits",
+          "kind_logits",
+          "boundary_logits",
+          "structure_logits",
+          "field_logits",
+          "shared_logits",
+          "relation_query",
+          "relation_key",
+          "history_logits"
+        ],
+        "structureRoles": [
+          "task",
+          "shared_object",
+          "requirement",
+          "completed_exemption",
+          "conditional_exemption",
+          "negation",
+          "defer",
+          "uncertain",
+          "cancel",
+          "reschedule"
+        ],
+        "fields": [
+          "action",
+          "object",
+          "time",
+          "requirement",
+          "audience",
+          "negative",
+          "condition",
+          "target"
+        ],
+        "relationWidth": 16,
+        "tokenizerSha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+        "quantization": "int8_per_axis"
+      },
+      "loadMs": 139.81612999999925,
+      "rssBeforeMiB": 444.07421875,
+      "rssAfterMiB": 496.03515625
+    }
+  },
+  "metrics": {
+    "Claude": {
+      "n": 186,
+      "task": {
+        "tp": 145,
+        "fp": 112,
+        "fn": 149,
+        "precision": 0.5642023346303502,
+        "recall": 0.4931972789115646,
+        "f1": 0.5263157894736842
+      },
+      "boundary": {
+        "tp": 126,
+        "fp": 233,
+        "fn": 165,
+        "precision": 0.35097493036211697,
+        "recall": 0.4329896907216495,
+        "f1": 0.38769230769230767
+      },
+      "tolerantBoundary": {
+        "tp": 129,
+        "fp": 230,
+        "fn": 162,
+        "precision": 0.3593314763231198,
+        "recall": 0.44329896907216493,
+        "f1": 0.39692307692307693
+      },
+      "complete": 28,
+      "labelComplete": 22,
+      "multi": [
+        28,
+        138
+      ],
+      "attachments": [
+        3,
+        90
+      ],
+      "sharedObjects": [
+        0,
+        36
+      ],
+      "sharedTimes": [
+        0,
+        33
+      ],
+      "exemptions": [
+        1,
+        21
+      ],
+      "exemptionSubtype": [
+        1,
+        21
+      ],
+      "otherRoles": [
+        0,
+        12
+      ],
+      "changes": [
+        17,
+        24
+      ],
+      "fields": {
+        "exact": 19,
+        "owned": 15,
+        "truth": 1110,
+        "emitted": 153,
+        "precision": 0.12418300653594772,
+        "recall": 0.017117117117117116
+      },
+      "highRisk": 38,
+      "unsafeChange": 1,
+      "badBorrow": 13,
+      "invalidEvidence": 0,
+      "ms": {
+        "p50": 11.081173999999919,
+        "p95": 36.05488800000012
+      },
+      "negative": [
+        0,
+        6
+      ],
+      "condition": [
+        0,
+        63
+      ],
+      "history": [
+        14,
+        24
+      ],
+      "times": [
+        0,
+        33
+      ],
+      "actions": [
+        0,
+        294
+      ],
+      "retained": [
+        28,
+        28
+      ],
+      "simple": [
+        0,
+        0
+      ],
+      "deepCalls": 0,
+      "selectedDeep": 0
+    },
+    "Core": {
+      "n": 186,
+      "task": {
+        "tp": 103,
+        "fp": 68,
+        "fn": 191,
+        "precision": 0.6023391812865497,
+        "recall": 0.35034013605442177,
+        "f1": 0.443010752688172
+      },
+      "boundary": {
+        "tp": 194,
+        "fp": 0,
+        "fn": 97,
+        "precision": 1,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "tolerantBoundary": {
+        "tp": 194,
+        "fp": 0,
+        "fn": 97,
+        "precision": 1,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "complete": 28,
+      "labelComplete": 22,
+      "multi": [
+        12,
+        138
+      ],
+      "attachments": [
+        5,
+        90
+      ],
+      "sharedObjects": [
+        0,
+        36
+      ],
+      "sharedTimes": [
+        0,
+        33
+      ],
+      "exemptions": [
+        0,
+        21
+      ],
+      "exemptionSubtype": [
+        0,
+        21
+      ],
+      "otherRoles": [
+        0,
+        12
+      ],
+      "changes": [
+        18,
+        24
+      ],
+      "fields": {
+        "exact": 24,
+        "owned": 21,
+        "truth": 1110,
+        "emitted": 128,
+        "precision": 0.1875,
+        "recall": 0.021621621621621623
+      },
+      "highRisk": 18,
+      "unsafeChange": 0,
+      "badBorrow": 0,
+      "invalidEvidence": 0,
+      "ms": {
+        "p50": 0.13471899999967718,
+        "p95": 0.32445000000006985
+      },
+      "negative": [
+        0,
+        6
+      ],
+      "condition": [
+        0,
+        63
+      ],
+      "history": [
+        18,
+        24
+      ],
+      "times": [
+        0,
+        33
+      ],
+      "actions": [
+        0,
+        294
+      ],
+      "retained": [
+        23,
+        28
+      ],
+      "simple": [
+        0,
+        0
+      ],
+      "deepCalls": 0,
+      "selectedDeep": 0
+    },
+    "R10-biaffine": {
+      "n": 186,
+      "task": {
+        "tp": 175,
+        "fp": 137,
+        "fn": 119,
+        "precision": 0.5608974358974359,
+        "recall": 0.5952380952380952,
+        "f1": 0.5775577557755776
+      },
+      "boundary": {
+        "tp": 175,
+        "fp": 307,
+        "fn": 116,
+        "precision": 0.3630705394190871,
+        "recall": 0.6013745704467354,
+        "f1": 0.45278137128072443
+      },
+      "tolerantBoundary": {
+        "tp": 179,
+        "fp": 303,
+        "fn": 112,
+        "precision": 0.37136929460580914,
+        "recall": 0.6151202749140894,
+        "f1": 0.463130659767141
+      },
+      "complete": 22,
+      "labelComplete": 21,
+      "multi": [
+        35,
+        138
+      ],
+      "attachments": [
+        29,
+        90
+      ],
+      "sharedObjects": [
+        0,
+        36
+      ],
+      "sharedTimes": [
+        0,
+        33
+      ],
+      "exemptions": [
+        6,
+        21
+      ],
+      "exemptionSubtype": [
+        3,
+        21
+      ],
+      "otherRoles": [
+        0,
+        12
+      ],
+      "changes": [
+        6,
+        24
+      ],
+      "fields": {
+        "exact": 364,
+        "owned": 229,
+        "truth": 1110,
+        "emitted": 598,
+        "precision": 0.6086956521739131,
+        "recall": 0.3279279279279279
+      },
+      "highRisk": 15,
+      "unsafeChange": 0,
+      "badBorrow": 2,
+      "invalidEvidence": 0,
+      "ms": {
+        "p50": 189.91732000000047,
+        "p95": 286.276167
+      },
+      "negative": [
+        0,
+        6
+      ],
+      "condition": [
+        9,
+        63
+      ],
+      "history": [
+        6,
+        24
+      ],
+      "times": [
+        0,
+        33
+      ],
+      "actions": [
+        14,
+        294
+      ],
+      "retained": [
+        8,
+        28
+      ],
+      "simple": [
+        0,
+        0
+      ],
+      "deepCalls": 0,
+      "selectedDeep": 0
+    },
+    "R10-edges": {
+      "n": 186,
+      "task": {
+        "tp": 181,
+        "fp": 139,
+        "fn": 113,
+        "precision": 0.565625,
+        "recall": 0.6156462585034014,
+        "f1": 0.5895765472312704
+      },
+      "boundary": {
+        "tp": 179,
+        "fp": 285,
+        "fn": 112,
+        "precision": 0.3857758620689655,
+        "recall": 0.6151202749140894,
+        "f1": 0.4741721854304636
+      },
+      "tolerantBoundary": {
+        "tp": 183,
+        "fp": 281,
+        "fn": 108,
+        "precision": 0.39439655172413796,
+        "recall": 0.6288659793814433,
+        "f1": 0.4847682119205298
+      },
+      "complete": 23,
+      "labelComplete": 22,
+      "multi": [
+        39,
+        138
+      ],
+      "attachments": [
+        31,
+        90
+      ],
+      "sharedObjects": [
+        0,
+        36
+      ],
+      "sharedTimes": [
+        0,
+        33
+      ],
+      "exemptions": [
+        5,
+        21
+      ],
+      "exemptionSubtype": [
+        2,
+        21
+      ],
+      "otherRoles": [
+        0,
+        12
+      ],
+      "changes": [
+        6,
+        24
+      ],
+      "fields": {
+        "exact": 384,
+        "owned": 227,
+        "truth": 1110,
+        "emitted": 1133,
+        "precision": 0.3389232127096205,
+        "recall": 0.34594594594594597
+      },
+      "highRisk": 18,
+      "unsafeChange": 0,
+      "badBorrow": 4,
+      "invalidEvidence": 0,
+      "ms": {
+        "p50": 140.230561999997,
+        "p95": 341.46444899999915
+      },
+      "negative": [
+        0,
+        6
+      ],
+      "condition": [
+        8,
+        63
+      ],
+      "history": [
+        6,
+        24
+      ],
+      "times": [
+        0,
+        33
+      ],
+      "actions": [
+        20,
+        294
+      ],
+      "retained": [
+        9,
+        28
+      ],
+      "simple": [
+        0,
+        0
+      ],
+      "deepCalls": 0,
+      "selectedDeep": 0
+    },
+    "R10-gplinker": {
+      "n": 186,
+      "task": {
+        "tp": 178,
+        "fp": 139,
+        "fn": 116,
+        "precision": 0.5615141955835962,
+        "recall": 0.6054421768707483,
+        "f1": 0.5826513911620295
+      },
+      "boundary": {
+        "tp": 178,
+        "fp": 323,
+        "fn": 113,
+        "precision": 0.35528942115768464,
+        "recall": 0.6116838487972509,
+        "f1": 0.4494949494949495
+      },
+      "tolerantBoundary": {
+        "tp": 182,
+        "fp": 319,
+        "fn": 109,
+        "precision": 0.36327345309381237,
+        "recall": 0.6254295532646048,
+        "f1": 0.4595959595959596
+      },
+      "complete": 22,
+      "labelComplete": 21,
+      "multi": [
+        36,
+        138
+      ],
+      "attachments": [
+        30,
+        90
+      ],
+      "sharedObjects": [
+        0,
+        36
+      ],
+      "sharedTimes": [
+        0,
+        33
+      ],
+      "exemptions": [
+        6,
+        21
+      ],
+      "exemptionSubtype": [
+        3,
+        21
+      ],
+      "otherRoles": [
+        0,
+        12
+      ],
+      "changes": [
+        6,
+        24
+      ],
+      "fields": {
+        "exact": 316,
+        "owned": 189,
+        "truth": 1110,
+        "emitted": 487,
+        "precision": 0.648870636550308,
+        "recall": 0.28468468468468466
+      },
+      "highRisk": 15,
+      "unsafeChange": 0,
+      "badBorrow": 2,
+      "invalidEvidence": 0,
+      "ms": {
+        "p50": 140.60338599998795,
+        "p95": 208.659004000001
+      },
+      "negative": [
+        0,
+        6
+      ],
+      "condition": [
+        8,
+        63
+      ],
+      "history": [
+        6,
+        24
+      ],
+      "times": [
+        0,
+        33
+      ],
+      "actions": [
+        12,
+        294
+      ],
+      "retained": [
+        7,
+        28
+      ],
+      "simple": [
+        0,
+        0
+      ],
+      "deepCalls": 0,
+      "selectedDeep": 0
+    },
+    "R8": {
+      "n": 186,
+      "task": {
+        "tp": 179,
+        "fp": 201,
+        "fn": 115,
+        "precision": 0.4710526315789474,
+        "recall": 0.608843537414966,
+        "f1": 0.5311572700296736
+      },
+      "boundary": {
+        "tp": 193,
+        "fp": 435,
+        "fn": 98,
+        "precision": 0.3073248407643312,
+        "recall": 0.6632302405498282,
+        "f1": 0.4200217627856366
+      },
+      "tolerantBoundary": {
+        "tp": 198,
+        "fp": 430,
+        "fn": 93,
+        "precision": 0.31528662420382164,
+        "recall": 0.6804123711340206,
+        "f1": 0.4309031556039173
+      },
+      "complete": 16,
+      "labelComplete": 16,
+      "multi": [
+        26,
+        138
+      ],
+      "attachments": [
+        29,
+        90
+      ],
+      "sharedObjects": [
+        0,
+        36
+      ],
+      "sharedTimes": [
+        0,
+        33
+      ],
+      "exemptions": [
+        6,
+        21
+      ],
+      "exemptionSubtype": [
+        3,
+        21
+      ],
+      "otherRoles": [
+        0,
+        12
+      ],
+      "changes": [
+        6,
+        24
+      ],
+      "fields": {
+        "exact": 237,
+        "owned": 133,
+        "truth": 1110,
+        "emitted": 3195,
+        "precision": 0.07417840375586854,
+        "recall": 0.21351351351351353
+      },
+      "highRisk": 13,
+      "unsafeChange": 0,
+      "badBorrow": 4,
+      "invalidEvidence": 0,
+      "ms": {
+        "p50": 195.05671699999948,
+        "p95": 436.74583500000153
+      },
+      "negative": [
+        0,
+        6
+      ],
+      "condition": [
+        0,
+        63
+      ],
+      "history": [
+        6,
+        24
+      ],
+      "times": [
+        0,
+        33
+      ],
+      "actions": [
+        12,
+        294
+      ],
+      "retained": [
+        7,
+        28
+      ],
+      "simple": [
+        0,
+        0
+      ],
+      "deepCalls": 0,
+      "selectedDeep": 0
+    },
+    "R9-expanded": {
+      "n": 186,
+      "task": {
+        "tp": 199,
+        "fp": 178,
+        "fn": 95,
+        "precision": 0.5278514588859416,
+        "recall": 0.6768707482993197,
+        "f1": 0.5931445603576752
+      },
+      "boundary": {
+        "tp": 189,
+        "fp": 230,
+        "fn": 102,
+        "precision": 0.4510739856801909,
+        "recall": 0.6494845360824743,
+        "f1": 0.532394366197183
+      },
+      "tolerantBoundary": {
+        "tp": 193,
+        "fp": 226,
+        "fn": 98,
+        "precision": 0.4606205250596659,
+        "recall": 0.6632302405498282,
+        "f1": 0.543661971830986
+      },
+      "complete": 30,
+      "labelComplete": 30,
+      "multi": [
+        37,
+        138
+      ],
+      "attachments": [
+        26,
+        90
+      ],
+      "sharedObjects": [
+        4,
+        36
+      ],
+      "sharedTimes": [
+        0,
+        33
+      ],
+      "exemptions": [
+        4,
+        21
+      ],
+      "exemptionSubtype": [
+        1,
+        21
+      ],
+      "otherRoles": [
+        0,
+        12
+      ],
+      "changes": [
+        9,
+        24
+      ],
+      "fields": {
+        "exact": 247,
+        "owned": 173,
+        "truth": 1110,
+        "emitted": 3136,
+        "precision": 0.07876275510204081,
+        "recall": 0.22252252252252253
+      },
+      "highRisk": 26,
+      "unsafeChange": 0,
+      "badBorrow": 5,
+      "invalidEvidence": 0,
+      "ms": {
+        "p50": 135.84408499998972,
+        "p95": 249.90354800000205
+      },
+      "negative": [
+        0,
+        6
+      ],
+      "condition": [
+        3,
+        63
+      ],
+      "history": [
+        9,
+        24
+      ],
+      "times": [
+        0,
+        33
+      ],
+      "actions": [
+        19,
+        294
+      ],
+      "retained": [
+        10,
+        28
+      ],
+      "simple": [
+        0,
+        0
+      ],
+      "deepCalls": 0,
+      "selectedDeep": 0
+    },
+    "R9-full": {
+      "n": 186,
+      "task": {
+        "tp": 203,
+        "fp": 189,
+        "fn": 91,
+        "precision": 0.5178571428571429,
+        "recall": 0.6904761904761905,
+        "f1": 0.5918367346938775
+      },
+      "boundary": {
+        "tp": 205,
+        "fp": 323,
+        "fn": 86,
+        "precision": 0.38825757575757575,
+        "recall": 0.7044673539518901,
+        "f1": 0.5006105006105006
+      },
+      "tolerantBoundary": {
+        "tp": 210,
+        "fp": 318,
+        "fn": 81,
+        "precision": 0.3977272727272727,
+        "recall": 0.7216494845360825,
+        "f1": 0.5128205128205128
+      },
+      "complete": 31,
+      "labelComplete": 31,
+      "multi": [
+        33,
+        138
+      ],
+      "attachments": [
+        28,
+        90
+      ],
+      "sharedObjects": [
+        1,
+        36
+      ],
+      "sharedTimes": [
+        0,
+        33
+      ],
+      "exemptions": [
+        6,
+        21
+      ],
+      "exemptionSubtype": [
+        3,
+        21
+      ],
+      "otherRoles": [
+        0,
+        12
+      ],
+      "changes": [
+        13,
+        24
+      ],
+      "fields": {
+        "exact": 286,
+        "owned": 183,
+        "truth": 1110,
+        "emitted": 3113,
+        "precision": 0.09187279151943463,
+        "recall": 0.25765765765765763
+      },
+      "highRisk": 20,
+      "unsafeChange": 0,
+      "badBorrow": 6,
+      "invalidEvidence": 0,
+      "ms": {
+        "p50": 137.07267000000138,
+        "p95": 294.59083400000236
+      },
+      "negative": [
+        0,
+        6
+      ],
+      "condition": [
+        0,
+        63
+      ],
+      "history": [
+        13,
+        24
+      ],
+      "times": [
+        0,
+        33
+      ],
+      "actions": [
+        25,
+        294
+      ],
+      "retained": [
+        14,
+        28
+      ],
+      "simple": [
+        0,
+        0
+      ],
+      "deepCalls": 0,
+      "selectedDeep": 0
+    },
+    "E-route": {
+      "n": 186,
+      "task": {
+        "tp": 174,
+        "fp": 130,
+        "fn": 120,
+        "precision": 0.5723684210526315,
+        "recall": 0.5918367346938775,
+        "f1": 0.5819397993311036
+      },
+      "boundary": {
+        "tp": 176,
+        "fp": 301,
+        "fn": 115,
+        "precision": 0.3689727463312369,
+        "recall": 0.6048109965635738,
+        "f1": 0.4583333333333333
+      },
+      "tolerantBoundary": {
+        "tp": 179,
+        "fp": 298,
+        "fn": 112,
+        "precision": 0.3752620545073375,
+        "recall": 0.6151202749140894,
+        "f1": 0.4661458333333333
+      },
+      "complete": 33,
+      "labelComplete": 32,
+      "multi": [
+        35,
+        138
+      ],
+      "attachments": [
+        29,
+        90
+      ],
+      "sharedObjects": [
+        0,
+        36
+      ],
+      "sharedTimes": [
+        0,
+        33
+      ],
+      "exemptions": [
+        6,
+        21
+      ],
+      "exemptionSubtype": [
+        3,
+        21
+      ],
+      "otherRoles": [
+        0,
+        12
+      ],
+      "changes": [
+        20,
+        24
+      ],
+      "fields": {
+        "exact": 333,
+        "owned": 220,
+        "truth": 1110,
+        "emitted": 542,
+        "precision": 0.6143911439114391,
+        "recall": 0.3
+      },
+      "highRisk": 14,
+      "unsafeChange": 1,
+      "badBorrow": 2,
+      "invalidEvidence": 0,
+      "ms": {
+        "p50": 196.9877860000015,
+        "p95": 301.9126499999975
+      },
+      "negative": [
+        0,
+        6
+      ],
+      "condition": [
+        9,
+        63
+      ],
+      "history": [
+        17,
+        24
+      ],
+      "times": [
+        0,
+        33
+      ],
+      "actions": [
+        14,
+        294
+      ],
+      "retained": [
+        19,
+        28
+      ],
+      "simple": [
+        0,
+        0
+      ],
+      "deepCalls": 181,
+      "selectedDeep": 163
+    },
+    "F-fusion": {
+      "n": 186,
+      "task": {
+        "tp": 174,
+        "fp": 130,
+        "fn": 120,
+        "precision": 0.5723684210526315,
+        "recall": 0.5918367346938775,
+        "f1": 0.5819397993311036
+      },
+      "boundary": {
+        "tp": 176,
+        "fp": 301,
+        "fn": 115,
+        "precision": 0.3689727463312369,
+        "recall": 0.6048109965635738,
+        "f1": 0.4583333333333333
+      },
+      "tolerantBoundary": {
+        "tp": 179,
+        "fp": 298,
+        "fn": 112,
+        "precision": 0.3752620545073375,
+        "recall": 0.6151202749140894,
+        "f1": 0.4661458333333333
+      },
+      "complete": 33,
+      "labelComplete": 32,
+      "multi": [
+        35,
+        138
+      ],
+      "attachments": [
+        29,
+        90
+      ],
+      "sharedObjects": [
+        0,
+        36
+      ],
+      "sharedTimes": [
+        0,
+        33
+      ],
+      "exemptions": [
+        6,
+        21
+      ],
+      "exemptionSubtype": [
+        3,
+        21
+      ],
+      "otherRoles": [
+        0,
+        12
+      ],
+      "changes": [
+        20,
+        24
+      ],
+      "fields": {
+        "exact": 339,
+        "owned": 226,
+        "truth": 1110,
+        "emitted": 575,
+        "precision": 0.5895652173913043,
+        "recall": 0.3054054054054054
+      },
+      "highRisk": 14,
+      "unsafeChange": 1,
+      "badBorrow": 2,
+      "invalidEvidence": 0,
+      "ms": {
+        "p50": 196.99333400000148,
+        "p95": 301.91675599999746
+      },
+      "negative": [
+        0,
+        6
+      ],
+      "condition": [
+        9,
+        63
+      ],
+      "history": [
+        14,
+        24
+      ],
+      "times": [
+        0,
+        33
+      ],
+      "actions": [
+        14,
+        294
+      ],
+      "retained": [
+        19,
+        28
+      ],
+      "simple": [
+        0,
+        0
+      ],
+      "deepCalls": 181,
+      "selectedDeep": 163
+    },
+    "F-Core-anchor": {
+      "n": 186,
+      "task": {
+        "tp": 145,
+        "fp": 112,
+        "fn": 149,
+        "precision": 0.5642023346303502,
+        "recall": 0.4931972789115646,
+        "f1": 0.5263157894736842
+      },
+      "boundary": {
+        "tp": 126,
+        "fp": 233,
+        "fn": 165,
+        "precision": 0.35097493036211697,
+        "recall": 0.4329896907216495,
+        "f1": 0.38769230769230767
+      },
+      "tolerantBoundary": {
+        "tp": 129,
+        "fp": 230,
+        "fn": 162,
+        "precision": 0.3593314763231198,
+        "recall": 0.44329896907216493,
+        "f1": 0.39692307692307693
+      },
+      "complete": 28,
+      "labelComplete": 22,
+      "multi": [
+        28,
+        138
+      ],
+      "attachments": [
+        3,
+        90
+      ],
+      "sharedObjects": [
+        0,
+        36
+      ],
+      "sharedTimes": [
+        0,
+        33
+      ],
+      "exemptions": [
+        1,
+        21
+      ],
+      "exemptionSubtype": [
+        1,
+        21
+      ],
+      "otherRoles": [
+        0,
+        12
+      ],
+      "changes": [
+        17,
+        24
+      ],
+      "fields": {
+        "exact": 116,
+        "owned": 94,
+        "truth": 1110,
+        "emitted": 296,
+        "precision": 0.3918918918918919,
+        "recall": 0.1045045045045045
+      },
+      "highRisk": 38,
+      "unsafeChange": 1,
+      "badBorrow": 13,
+      "invalidEvidence": 0,
+      "ms": {
+        "p50": 196.99333400000148,
+        "p95": 301.91675599999746
+      },
+      "negative": [
+        0,
+        6
+      ],
+      "condition": [
+        0,
+        63
+      ],
+      "history": [
+        14,
+        24
+      ],
+      "times": [
+        0,
+        33
+      ],
+      "actions": [
+        8,
+        294
+      ],
+      "retained": [
+        28,
+        28
+      ],
+      "simple": [
+        0,
+        0
+      ],
+      "deepCalls": 181,
+      "selectedDeep": 0
+    },
+    "G-all": {
+      "n": 186,
+      "task": {
+        "tp": 198,
+        "fp": 174,
+        "fn": 96,
+        "precision": 0.532258064516129,
+        "recall": 0.673469387755102,
+        "f1": 0.5945945945945946
+      },
+      "boundary": {
+        "tp": 194,
+        "fp": 357,
+        "fn": 97,
+        "precision": 0.35208711433756806,
+        "recall": 0.6666666666666666,
+        "f1": 0.46080760095011875
+      },
+      "tolerantBoundary": {
+        "tp": 199,
+        "fp": 352,
+        "fn": 92,
+        "precision": 0.36116152450090744,
+        "recall": 0.6838487972508591,
+        "f1": 0.47268408551068886
+      },
+      "complete": 22,
+      "labelComplete": 22,
+      "multi": [
+        37,
+        138
+      ],
+      "attachments": [
+        26,
+        90
+      ],
+      "sharedObjects": [
+        0,
+        36
+      ],
+      "sharedTimes": [
+        0,
+        33
+      ],
+      "exemptions": [
+        6,
+        21
+      ],
+      "exemptionSubtype": [
+        3,
+        21
+      ],
+      "otherRoles": [
+        0,
+        12
+      ],
+      "changes": [
+        6,
+        24
+      ],
+      "fields": {
+        "exact": 320,
+        "owned": 209,
+        "truth": 1110,
+        "emitted": 3296,
+        "precision": 0.0970873786407767,
+        "recall": 0.2882882882882883
+      },
+      "highRisk": 24,
+      "unsafeChange": 0,
+      "badBorrow": 6,
+      "invalidEvidence": 0,
+      "ms": {
+        "p50": 819.6157719999909,
+        "p95": 1223.7860090000052
+      },
+      "negative": [
+        0,
+        6
+      ],
+      "condition": [
+        8,
+        63
+      ],
+      "history": [
+        3,
+        24
+      ],
+      "times": [
+        0,
+        33
+      ],
+      "actions": [
+        22,
+        294
+      ],
+      "retained": [
+        7,
+        28
+      ],
+      "simple": [
+        0,
+        0
+      ],
+      "deepCalls": 0,
+      "selectedDeep": 0
+    },
+    "G-two": {
+      "n": 186,
+      "task": {
+        "tp": 195,
+        "fp": 172,
+        "fn": 99,
+        "precision": 0.5313351498637602,
+        "recall": 0.6632653061224489,
+        "f1": 0.5900151285930408
+      },
+      "boundary": {
+        "tp": 183,
+        "fp": 225,
+        "fn": 108,
+        "precision": 0.4485294117647059,
+        "recall": 0.6288659793814433,
+        "f1": 0.5236051502145923
+      },
+      "tolerantBoundary": {
+        "tp": 186,
+        "fp": 222,
+        "fn": 105,
+        "precision": 0.45588235294117646,
+        "recall": 0.6391752577319587,
+        "f1": 0.5321888412017167
+      },
+      "complete": 30,
+      "labelComplete": 30,
+      "multi": [
+        37,
+        138
+      ],
+      "attachments": [
+        26,
+        90
+      ],
+      "sharedObjects": [
+        3,
+        36
+      ],
+      "sharedTimes": [
+        0,
+        33
+      ],
+      "exemptions": [
+        4,
+        21
+      ],
+      "exemptionSubtype": [
+        1,
+        21
+      ],
+      "otherRoles": [
+        0,
+        12
+      ],
+      "changes": [
+        9,
+        24
+      ],
+      "fields": {
+        "exact": 276,
+        "owned": 194,
+        "truth": 1110,
+        "emitted": 3010,
+        "precision": 0.09169435215946845,
+        "recall": 0.24864864864864866
+      },
+      "highRisk": 28,
+      "unsafeChange": 0,
+      "badBorrow": 4,
+      "invalidEvidence": 0,
+      "ms": {
+        "p50": 327.46543399999587,
+        "p95": 469.20855299999556
+      },
+      "negative": [
+        0,
+        6
+      ],
+      "condition": [
+        3,
+        63
+      ],
+      "history": [
+        6,
+        24
+      ],
+      "times": [
+        0,
+        33
+      ],
+      "actions": [
+        20,
+        294
+      ],
+      "retained": [
+        10,
+        28
+      ],
+      "simple": [
+        0,
+        0
+      ],
+      "deepCalls": 0,
+      "selectedDeep": 0
+    },
+    "G-two-anchored": {
+      "n": 186,
+      "task": {
+        "tp": 199,
+        "fp": 178,
+        "fn": 95,
+        "precision": 0.5278514588859416,
+        "recall": 0.6768707482993197,
+        "f1": 0.5931445603576752
+      },
+      "boundary": {
+        "tp": 189,
+        "fp": 230,
+        "fn": 102,
+        "precision": 0.4510739856801909,
+        "recall": 0.6494845360824743,
+        "f1": 0.532394366197183
+      },
+      "tolerantBoundary": {
+        "tp": 193,
+        "fp": 226,
+        "fn": 98,
+        "precision": 0.4606205250596659,
+        "recall": 0.6632302405498282,
+        "f1": 0.543661971830986
+      },
+      "complete": 30,
+      "labelComplete": 30,
+      "multi": [
+        37,
+        138
+      ],
+      "attachments": [
+        26,
+        90
+      ],
+      "sharedObjects": [
+        4,
+        36
+      ],
+      "sharedTimes": [
+        0,
+        33
+      ],
+      "exemptions": [
+        4,
+        21
+      ],
+      "exemptionSubtype": [
+        1,
+        21
+      ],
+      "otherRoles": [
+        0,
+        12
+      ],
+      "changes": [
+        9,
+        24
+      ],
+      "fields": {
+        "exact": 264,
+        "owned": 186,
+        "truth": 1110,
+        "emitted": 3162,
+        "precision": 0.08349146110056926,
+        "recall": 0.23783783783783785
+      },
+      "highRisk": 26,
+      "unsafeChange": 0,
+      "badBorrow": 5,
+      "invalidEvidence": 0,
+      "ms": {
+        "p50": 327.46543399999587,
+        "p95": 469.20855299999556
+      },
+      "negative": [
+        0,
+        6
+      ],
+      "condition": [
+        3,
+        63
+      ],
+      "history": [
+        6,
+        24
+      ],
+      "times": [
+        0,
+        33
+      ],
+      "actions": [
+        19,
+        294
+      ],
+      "retained": [
+        10,
+        28
+      ],
+      "simple": [
+        0,
+        0
+      ],
+      "deepCalls": 0,
+      "selectedDeep": 0
+    }
+  },
+  "uniqueCounts": {
+    "Claude": 12,
+    "R8": 0,
+    "R9": 16,
+    "R10": 6,
+    "allFailed": 125,
+    "multiple": 27
+  },
+  "common": {
+    "boundary": 98,
+    "requirement owner": 39,
+    "task cardinality or span": 83,
+    "shared object": 31,
+    "time scope": 33,
+    "exemption": 14,
+    "inaction promoted to task": 3,
+    "change or source": 1
+  },
+  "oracle": {
+    "selected": [
+      "Claude",
+      "R8",
+      "R9-full",
+      "R9-expanded",
+      "R10-biaffine",
+      "R10-edges",
+      "R10-gplinker"
+    ],
+    "complete": 61,
+    "anyExact": 565,
+    "anyOwned": 384,
+    "truth": 1110,
+    "bestSingle": 492,
+    "conflict": 53,
+    "falsePositiveFree": 61,
+    "types": {
+      "condition": [
+        20,
+        17,
+        63
+      ],
+      "action": [
+        222,
+        159,
+        318
+      ],
+      "object": [
+        119,
+        72,
+        330
+      ],
+      "requirement": [
+        32,
+        24,
+        90
+      ],
+      "time": [
+        147,
+        108,
+        219
+      ],
+      "audience": [
+        4,
+        0,
+        21
+      ],
+      "negative": [
+        18,
+        4,
+        39
+      ],
+      "target": [
+        3,
+        0,
+        30
+      ]
+    }
+  },
+  "allOracle": {
+    "selected": [
+      "Claude",
+      "Core",
+      "R10-biaffine",
+      "R10-edges",
+      "R10-gplinker",
+      "R8",
+      "R9-expanded",
+      "R9-full"
+    ],
+    "complete": 64,
+    "anyExact": 570,
+    "anyOwned": 391,
+    "truth": 1110,
+    "bestSingle": 492,
+    "conflict": 59,
+    "falsePositiveFree": 64,
+    "types": {
+      "condition": [
+        20,
+        17,
+        63
+      ],
+      "action": [
+        222,
+        159,
+        318
+      ],
+      "object": [
+        119,
+        72,
+        330
+      ],
+      "requirement": [
+        37,
+        31,
+        90
+      ],
+      "time": [
+        147,
+        108,
+        219
+      ],
+      "audience": [
+        4,
+        0,
+        21
+      ],
+      "negative": [
+        18,
+        4,
+        39
+      ],
+      "target": [
+        3,
+        0,
+        30
+      ]
+    }
+  },
+  "groupBootstrap": {
+    "two_anchored_minus_expanded": {
+      "groups": 62,
+      "point": 0.0,
+      "p025": 0.0,
+      "p975": 0.0
+    },
+    "routed_fusion_minus_claude": {
+      "groups": 62,
+      "point": 2.6881720430107525,
+      "p025": -4.838709677419355,
+      "p975": 10.215053763440858
+    }
+  }
+}
