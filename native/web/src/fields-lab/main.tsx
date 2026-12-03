@@ -45,7 +45,8 @@ function App() {
   const evidence=(span:Span,label?:string)=><button type="button" className="pill" onClick={()=>setSelected(span)}
     title={`原文偏移 ${span.s}–${span.e}`}>{label?label+" · ":""}{span.text}</button>;
   return <main>
-    <header><a href="./exp4-continuation-lab.html">上一轮实验场</a>{" · "}<a href="./fusion-lab.html">Fusion 模式</a><h1>HAIZ Intelligence Lab</h1>
+    <header><a href="./exp4-continuation-lab.html">上一轮实验场</a>{import.meta.env.VITE_HAIZ_FUSION==="1"&&
+      <>{" · "}<a href="./fusion-lab.html">Fusion 模式</a></>}<h1>HAIZ Intelligence Lab</h1>
       <p>在同一条原文上对照 R8、R9、R10 的字段、候选边界和处理后的事项。消息只在浏览器中运行。</p></header>
     <form className="panel controls" onSubmit={submit}>
       <h2>校园通知</h2>

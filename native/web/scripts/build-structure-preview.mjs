@@ -16,6 +16,7 @@ const transformer = fieldsRoot !== null || process.argv.includes("--transformer"
 if (existsSync(out)) throw new Error("Choose a new output directory");
 await build({
   configFile: false, root: web, base: "./", publicDir: false,
+  define: {"import.meta.env.VITE_HAIZ_FUSION":JSON.stringify(fusionRoot?"1":"0")},
   plugins: [react()],
   build: {
     outDir: out, target: "es2020",
