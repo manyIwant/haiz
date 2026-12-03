@@ -42,7 +42,9 @@ R10 从 MIT 授权的 bert4torch 提取 GlobalPointer 和 Efficient GlobalPointe
 
 冻结 GPLinker 四档开发字段 F1 依次为 49.6%、49.3%、49.6%、47.5%，最终留出发现精确字段依次为 271、271、293、258。模拟规模增加的效果没有单调改善。独立起止命中最多，但输出 1,518 个候选，精确字段的精确率只有 24.3%。Biaffine 的条件作用域命中最多，7/68。2,000 组路线以开发集选择，端到端表现仍不足。UD 迁移未提高字段总体指标。
 
-在 R9 原留出，R9 的风险增长主要来自把本应停办、豁免或待确认的内容转成事项，以及少量错误继承时间。R8 的 13 个错误中 9 个是前者、4 个是共享时间；R9 全参 14 与 6，条件扩充 21 与 5；没有未经来源许可的变更放行。在 R10 的 1,000 组 GPLinker 消融，关闭字段重排令风险从 15 降到 8，但完整消息从 20 降到 16。关闭证据冲突规则没有改变这组风险数，主要风险来自候选排序与旧角色共同作用。R10 旧 R8 集完整 80/160、风险 11；旧 R9 集完整 22/186、作用域 8/63、风险 15。早期 R6、R7 和 Blind 4 冻结报告仍保留，本轮新增模型未在这些早期集合重跑。
+在 R9 原留出，R9 的风险增长主要来自把本应停办、豁免或待确认的内容转成事项，以及少量错误继承时间。R8 的 13 个错误中 9 个是前者、4 个是共享时间；R9 全参 14 与 6，条件扩充 21 与 5；没有未经来源许可的变更放行。在 R10 的 1,000 组 GPLinker 消融，关闭字段重排令风险从 15 降到 8，但完整消息从 20 降到 16。关闭证据冲突规则没有改变这组风险数，主要风险来自候选排序与旧角色共同作用。2,000 组 GPLinker 的 16 个高风险均为禁止或不确定内容被生成事项。新集无标点子集完整正确 6/74，任务 F1 为 30.2%。
+
+旧 R8 集完整 80/160、风险 11；旧 R9 集完整 22/186、作用域 8/63、风险 15；旧 R6 集完整 41/144，旧 R7 集完整 66/144。旧 4-A/4-B 以原始 Core 读取旧输出头，完整正确分别是 14/32 与 22/40。旧数据全部保持回归用途。
 
 ### Oracle 与归纳
 
@@ -62,7 +64,7 @@ python "$R10/restore.py" parent/r8-parent.pt training/best.pt restored.pt
 python "$R10/export.py" parent/r8-parent.pt training/best.pt onnx/vocab.txt onnx/clause-model.json r10-export
 ```
 
-复现实验继续沿用 R9 Python 环境。运行 `data.py R9_RECORDS OUTPUT --ud PATH_TO_UD_TRAIN`，再运行 `features.py PARENT VOCAB RECORDS CACHE` 与 `train.py PARENT CACHE OUTPUT --mode gplinker --groups 2000 --epochs 4`。开发与训练的固定初始记录不含后补的 32 组留出，最终评分文件使用 `--extended-holdout`。训练脚本提供 CPU/MPS 和 `--resume` 路径。R9 的 MLX 前向探针仍可比较共同 Encoder；R10 的 Pointer 训练本轮在 CPU 跑完，M5 实机未测。
+复现实验继续沿用 R9 Python 环境。运行 `data.py R9_RECORDS OUTPUT --ud PATH_TO_UD_TRAIN`，再运行 `features.py PARENT VOCAB RECORDS CACHE` 与 `train.py PARENT CACHE OUTPUT --mode gplinker --groups 2000 --epochs 4`。开发与训练的固定初始记录不含后补的 32 组留出，最终评分文件使用 `--extended-holdout`。训练脚本提供 CPU/MPS 和 `--resume` 路径。R10 MLX 探针复用 R9 共同 Encoder 前向，对字段 Pointer 和两个关系 Pointer 输出做 CPU 一致性检查，最大差异 0.000073。M5 的 Metal 和 MPS 实机未测。
 
 ## Android 与 Lab
 
@@ -70,4 +72,4 @@ Android instrumentation 延用 R9 工具。[R9 基准步骤](INTELLIGENCE-RBT3-C
 
 研究 Lab 提供 R8、R9、R10 的同屏结果。原始字段、边界候选、结构字段、条件归属与时间来源和规则修正可追踪；用户输入留在浏览器。R10 资源用哈希验证，分片仅为静态托管限制。独立预览构建使用 `node native/web/scripts/build-structure-preview.mjs OUTPUT --fields MODEL_DIR`，其中 MODEL_DIR 包含 r9 和 r10 的词表、元数据和模型，R8 来自已冻结的仓库资源。
 
-[公网 Lab](https://haiz-rbt3-intelligence-lab.ceb101109.chatgpt.site) 的第 2 版已发布。已校验三组模型的分片重建和 Vite 构建。Cloud 的本地预览中继没有启动，公网浏览器也返回连接隧道失败，尚无浏览器端到端交互验证。Web 测试 61 项通过、1 项跳过。单线程主机 ONNX 验证在 16/64/128 token 时 p50 约 87/115/179 ms，返回输出约 35 KB、508 KB、2.0 MB，随序列平方增长。模型文件 38,977,804 字节，PyTorch 到 FP32 ONNX 的最大 logit 偏差约 0.000088。
+[公网 Lab](https://haiz-rbt3-intelligence-lab.ceb101109.chatgpt.site) 的第 2 版已发布。已校验三组模型的分片重建和 Vite 构建。Cloud 的本地预览中继没有启动，公网浏览器也返回连接隧道失败，尚无浏览器端到端交互验证。Web 测试 61 项通过、1 项跳过。单线程主机 ONNX 验证在 16/64/128 token 时 p50 约 87/115/179 ms，返回输出约 35 KB、508 KB、2.0 MB，随序列平方增长。并发评估时，Node/WASM 进程加载和推理后 RSS 约 514 MiB，含运行时及先前分配。模型文件 38,977,804 字节，PyTorch 到 FP32 ONNX 的最大 logit 偏差约 0.000088。

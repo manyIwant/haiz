@@ -1,0 +1,6 @@
+4-A core 9 / 32
+4-A model 14 / 32
+4-B rerun core original 18 / 40
+4-B rerun core corrected 19 / 40
+4-B rerun model original 22 / 40
+4-B rerun model corrected 22 / 40
