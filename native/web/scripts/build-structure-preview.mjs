@@ -9,10 +9,14 @@ if (!process.argv[2]) throw new Error("Usage: node build-structure-preview.mjs E
 const out = resolve(process.argv[2]);
 const fieldsArg = process.argv.indexOf("--fields");
 const fieldsRoot = fieldsArg < 0 ? null : resolve(process.argv[fieldsArg + 1]);
+const fusionArg = process.argv.indexOf("--fusion");
+const fusionRoot = fusionArg < 0 ? null : resolve(process.argv[fusionArg + 1]);
+if (fusionRoot && !fieldsRoot) throw Error("--fusion requires --fields MODEL_DIR");
 const transformer = fieldsRoot !== null || process.argv.includes("--transformer");
 if (existsSync(out)) throw new Error("Choose a new output directory");
 await build({
   configFile: false, root: web, base: "./", publicDir: false,
+  define: {"import.meta.env.VITE_HAIZ_FUSION":JSON.stringify(fusionRoot?"1":"0")},
   plugins: [react()],
   build: {
     outDir: out, target: "es2020",
@@ -21,6 +25,7 @@ await build({
       r6: resolve(web,"intelligence-lab.html"),
       ...(transformer ? { transformer: resolve(web,"exp4-continuation-lab.html") } : {}),
       ...(fieldsRoot ? { fields: resolve(web,"rbt3-fields-lab.html") } : {}),
+      ...(fusionRoot ? { fusion: resolve(web,"fusion-lab.html") } : {}),
     } },
   },
 });
@@ -32,4 +37,6 @@ for (const folder of ["clause", "char-boundary", "structure", ...(transformer ? 
   cpSync(resolve(web,"public/models",folder),resolve(out,"models",folder),{ recursive:true });
 }
 if (fieldsRoot) cpSync(fieldsRoot,resolve(out,"models/rbt3-fields"),{recursive:true});
-cpSync(resolve(out,fieldsRoot ? "rbt3-fields-lab.html" : transformer ? "exp4-continuation-lab.html" : "structure-lab.html"),resolve(out,"index.html"));
+if (fusionRoot) cpSync(fusionRoot,resolve(out,"models/fusion"),{recursive:true});
+cpSync(resolve(out,fusionRoot ? "fusion-lab.html" : fieldsRoot ? "rbt3-fields-lab.html" :
+  transformer ? "exp4-continuation-lab.html" : "structure-lab.html"),resolve(out,"index.html"));

@@ -1,0 +1,620 @@
+{
+  "selected": {
+    "deep": "R10-biaffine",
+    "threshold": 1,
+    "margin": 0,
+    "preferStructured": true,
+    "fallbackForSimple": true
+  },
+  "developmentRows": 133,
+  "results": [
+    {
+      "config": {
+        "deep": "R10-biaffine",
+        "threshold": 1,
+        "margin": 0,
+        "preferStructured": true,
+        "fallbackForSimple": true
+      },
+      "complete": 53,
+      "risk": 10,
+      "regress": 7,
+      "calls": 81,
+      "fp": 36,
+      "fields": 191,
+      "score": 28.159999999999997
+    },
+    {
+      "config": {
+        "deep": "R10-gplinker",
+        "threshold": 1,
+        "margin": 0,
+        "preferStructured": true,
+        "fallbackForSimple": true
+      },
+      "complete": 53,
+      "risk": 10,
+      "regress": 7,
+      "calls": 81,
+      "fp": 38,
+      "fields": 174,
+      "score": 27.174999999999997
+    },
+    {
+      "config": {
+        "deep": "R9-full",
+        "threshold": 1,
+        "margin": 0
+      },
+      "complete": 53,
+      "risk": 13,
+      "regress": 5,
+      "calls": 81,
+      "fp": 41,
+      "fields": 158,
+      "score": 23.424999999999997
+    },
+    {
+      "config": {
+        "deep": "R9-expanded",
+        "threshold": 1,
+        "margin": 0,
+        "preferStructured": true,
+        "fallbackForSimple": true
+      },
+      "complete": 53,
+      "risk": 12,
+      "regress": 6,
+      "calls": 81,
+      "fp": 44,
+      "fields": 149,
+      "score": 23.14
+    },
+    {
+      "config": {
+        "deep": "R9-full",
+        "threshold": 1,
+        "margin": 0,
+        "preferStructured": true,
+        "fallbackForSimple": true
+      },
+      "complete": 51,
+      "risk": 10,
+      "regress": 8,
+      "calls": 81,
+      "fp": 41,
+      "fields": 164,
+      "score": 23.044999999999998
+    },
+    {
+      "config": {
+        "deep": "R9-full",
+        "threshold": 1,
+        "margin": 0.6
+      },
+      "complete": 54,
+      "risk": 16,
+      "regress": 2,
+      "calls": 81,
+      "fp": 40,
+      "fields": 149,
+      "score": 22.78
+    },
+    {
+      "config": {
+        "deep": "R9-expanded",
+        "threshold": 1,
+        "margin": 0
+      },
+      "complete": 54,
+      "risk": 15,
+      "regress": 4,
+      "calls": 81,
+      "fp": 41,
+      "fields": 146,
+      "score": 21.635
+    },
+    {
+      "config": {
+        "deep": "R10-gplinker",
+        "threshold": 1,
+        "margin": 0
+      },
+      "complete": 54,
+      "risk": 18,
+      "regress": 1,
+      "calls": 81,
+      "fp": 35,
+      "fields": 153,
+      "score": 21.259999999999998
+    },
+    {
+      "config": {
+        "deep": "R9-expanded",
+        "threshold": 1,
+        "margin": 0.6
+      },
+      "complete": 53,
+      "risk": 17,
+      "regress": 1,
+      "calls": 81,
+      "fp": 41,
+      "fields": 138,
+      "score": 20.724999999999998
+    },
+    {
+      "config": {
+        "deep": "R8",
+        "threshold": 1,
+        "margin": 0
+      },
+      "complete": 53,
+      "risk": 14,
+      "regress": 4,
+      "calls": 81,
+      "fp": 49,
+      "fields": 127,
+      "score": 20.699999999999996
+    },
+    {
+      "config": {
+        "deep": "R8",
+        "threshold": 1,
+        "margin": 0,
+        "preferStructured": true,
+        "fallbackForSimple": true
+      },
+      "complete": 50,
+      "risk": 9,
+      "regress": 10,
+      "calls": 81,
+      "fp": 56,
+      "fields": 136,
+      "score": 18.234999999999996
+    },
+    {
+      "config": {
+        "deep": "R10-gplinker",
+        "threshold": 1,
+        "margin": 0.6
+      },
+      "complete": 53,
+      "risk": 20,
+      "regress": 0,
+      "calls": 81,
+      "fp": 32,
+      "fields": 143,
+      "score": 17.89
+    },
+    {
+      "config": {
+        "deep": "R8",
+        "threshold": 1,
+        "margin": 0.6
+      },
+      "complete": 52,
+      "risk": 16,
+      "regress": 3,
+      "calls": 81,
+      "fp": 49,
+      "fields": 120,
+      "score": 17.134999999999998
+    },
+    {
+      "config": {
+        "deep": "R10-biaffine",
+        "threshold": 2,
+        "margin": 0,
+        "preferStructured": true,
+        "fallbackForSimple": true
+      },
+      "complete": 50,
+      "risk": 15,
+      "regress": 6,
+      "calls": 65,
+      "fp": 33,
+      "fields": 165,
+      "score": 17.07
+    },
+    {
+      "config": {
+        "deep": "R10-gplinker",
+        "threshold": 2,
+        "margin": 0,
+        "preferStructured": true,
+        "fallbackForSimple": true
+      },
+      "complete": 50,
+      "risk": 15,
+      "regress": 6,
+      "calls": 65,
+      "fp": 34,
+      "fields": 152,
+      "score": 16.375
+    },
+    {
+      "config": {
+        "deep": "R9-expanded",
+        "threshold": 2,
+        "margin": 0,
+        "preferStructured": true,
+        "fallbackForSimple": true
+      },
+      "complete": 53,
+      "risk": 17,
+      "regress": 5,
+      "calls": 65,
+      "fp": 38,
+      "fields": 132,
+      "score": 15.784999999999998
+    },
+    {
+      "config": {
+        "deep": "R9-full",
+        "threshold": 2,
+        "margin": 0,
+        "preferStructured": true,
+        "fallbackForSimple": true
+      },
+      "complete": 50,
+      "risk": 15,
+      "regress": 7,
+      "calls": 65,
+      "fp": 35,
+      "fields": 145,
+      "score": 14.599999999999998
+    },
+    {
+      "config": {
+        "deep": "R9-full",
+        "threshold": 1,
+        "margin": 1.4
+      },
+      "complete": 49,
+      "risk": 18,
+      "regress": 2,
+      "calls": 81,
+      "fp": 36,
+      "fields": 136,
+      "score": 14.035
+    },
+    {
+      "config": {
+        "deep": "R9-full",
+        "threshold": 2,
+        "margin": 0
+      },
+      "complete": 48,
+      "risk": 17,
+      "regress": 2,
+      "calls": 39,
+      "fp": 37,
+      "fields": 95,
+      "score": 13.93
+    },
+    {
+      "config": {
+        "deep": "R8",
+        "threshold": 2,
+        "margin": 0
+      },
+      "complete": 48,
+      "risk": 18,
+      "regress": 1,
+      "calls": 39,
+      "fp": 41,
+      "fields": 80,
+      "score": 12.365000000000002
+    },
+    {
+      "config": {
+        "deep": "R9-full",
+        "threshold": 2,
+        "margin": 0.6
+      },
+      "complete": 48,
+      "risk": 19,
+      "regress": 1,
+      "calls": 39,
+      "fp": 37,
+      "fields": 91,
+      "score": 11.499999999999996
+    },
+    {
+      "config": {
+        "deep": "R9-expanded",
+        "threshold": 1,
+        "margin": 1.4
+      },
+      "complete": 48,
+      "risk": 19,
+      "regress": 1,
+      "calls": 81,
+      "fp": 43,
+      "fields": 127,
+      "score": 11.409999999999997
+    },
+    {
+      "config": {
+        "deep": "R8",
+        "threshold": 2,
+        "margin": 0,
+        "preferStructured": true,
+        "fallbackForSimple": true
+      },
+      "complete": 49,
+      "risk": 14,
+      "regress": 9,
+      "calls": 65,
+      "fp": 46,
+      "fields": 125,
+      "score": 10.59
+    },
+    {
+      "config": {
+        "deep": "R10-gplinker",
+        "threshold": 2,
+        "margin": 0
+      },
+      "complete": 47,
+      "risk": 20,
+      "regress": 0,
+      "calls": 39,
+      "fp": 38,
+      "fields": 95,
+      "score": 10.120000000000001
+    },
+    {
+      "config": {
+        "deep": "R8",
+        "threshold": 1,
+        "margin": 1.4
+      },
+      "complete": 47,
+      "risk": 18,
+      "regress": 2,
+      "calls": 81,
+      "fp": 49,
+      "fields": 113,
+      "score": 9.570000000000004
+    },
+    {
+      "config": {
+        "deep": "R9-expanded",
+        "threshold": 2,
+        "margin": 0
+      },
+      "complete": 47,
+      "risk": 19,
+      "regress": 2,
+      "calls": 39,
+      "fp": 39,
+      "fields": 88,
+      "score": 8.794999999999998
+    },
+    {
+      "config": {
+        "deep": "R9-full",
+        "threshold": 2,
+        "margin": 1.4
+      },
+      "complete": 46,
+      "risk": 20,
+      "regress": 1,
+      "calls": 39,
+      "fp": 35,
+      "fields": 90,
+      "score": 7.875
+    },
+    {
+      "config": {
+        "deep": "R10-gplinker",
+        "threshold": 2,
+        "margin": 0.6
+      },
+      "complete": 46,
+      "risk": 21,
+      "regress": 0,
+      "calls": 39,
+      "fp": 34,
+      "fields": 92,
+      "score": 7.624999999999995
+    },
+    {
+      "config": {
+        "deep": "R8",
+        "threshold": 2,
+        "margin": 0.6
+      },
+      "complete": 47,
+      "risk": 20,
+      "regress": 1,
+      "calls": 39,
+      "fp": 41,
+      "fields": 76,
+      "score": 7.585000000000001
+    },
+    {
+      "config": {
+        "deep": "R9-expanded",
+        "threshold": 2,
+        "margin": 0.6
+      },
+      "complete": 46,
+      "risk": 20,
+      "regress": 1,
+      "calls": 39,
+      "fp": 39,
+      "fields": 86,
+      "score": 7.255
+    },
+    {
+      "config": {
+        "deep": "R8",
+        "threshold": 2,
+        "margin": 1.4
+      },
+      "complete": 45,
+      "risk": 20,
+      "regress": 1,
+      "calls": 39,
+      "fp": 42,
+      "fields": 75,
+      "score": 5.43
+    },
+    {
+      "config": {
+        "deep": "R9-expanded",
+        "threshold": 2,
+        "margin": 1.4
+      },
+      "complete": 45,
+      "risk": 21,
+      "regress": 1,
+      "calls": 39,
+      "fp": 42,
+      "fields": 83,
+      "score": 3.9899999999999958
+    },
+    {
+      "config": {
+        "deep": "R10-gplinker",
+        "threshold": 1,
+        "margin": 1.4
+      },
+      "complete": 43,
+      "risk": 22,
+      "regress": 0,
+      "calls": 81,
+      "fp": 37,
+      "fields": 125,
+      "score": 2.9299999999999984
+    },
+    {
+      "config": {
+        "deep": "R10-gplinker",
+        "threshold": 1,
+        "margin": 2.5
+      },
+      "complete": 42,
+      "risk": 22,
+      "regress": 0,
+      "calls": 81,
+      "fp": 40,
+      "fields": 118,
+      "score": 1.2849999999999975
+    },
+    {
+      "config": {
+        "deep": "R9-full",
+        "threshold": 1,
+        "margin": 2.5
+      },
+      "complete": 43,
+      "risk": 21,
+      "regress": 2,
+      "calls": 81,
+      "fp": 41,
+      "fields": 118,
+      "score": 1.274999999999996
+    },
+    {
+      "config": {
+        "deep": "R9-expanded",
+        "threshold": 1,
+        "margin": 2.5
+      },
+      "complete": 43,
+      "risk": 22,
+      "regress": 1,
+      "calls": 81,
+      "fp": 39,
+      "fields": 114,
+      "score": 0.8649999999999984
+    },
+    {
+      "config": {
+        "deep": "R10-gplinker",
+        "threshold": 2,
+        "margin": 1.4
+      },
+      "complete": 41,
+      "risk": 22,
+      "regress": 0,
+      "calls": 39,
+      "fp": 39,
+      "fields": 82,
+      "score": -0.1750000000000016
+    },
+    {
+      "config": {
+        "deep": "R10-gplinker",
+        "threshold": 2,
+        "margin": 2.5
+      },
+      "complete": 41,
+      "risk": 22,
+      "regress": 0,
+      "calls": 39,
+      "fp": 41,
+      "fields": 77,
+      "score": -0.620000000000001
+    },
+    {
+      "config": {
+        "deep": "R9-full",
+        "threshold": 2,
+        "margin": 2.5
+      },
+      "complete": 42,
+      "risk": 22,
+      "regress": 1,
+      "calls": 39,
+      "fp": 39,
+      "fields": 76,
+      "score": -0.7950000000000017
+    },
+    {
+      "config": {
+        "deep": "R8",
+        "threshold": 1,
+        "margin": 2.5
+      },
+      "complete": 42,
+      "risk": 21,
+      "regress": 2,
+      "calls": 81,
+      "fp": 47,
+      "fields": 103,
+      "score": -1.060000000000004
+    },
+    {
+      "config": {
+        "deep": "R9-expanded",
+        "threshold": 2,
+        "margin": 2.5
+      },
+      "complete": 41,
+      "risk": 22,
+      "regress": 1,
+      "calls": 39,
+      "fp": 40,
+      "fields": 73,
+      "score": -2.0400000000000014
+    },
+    {
+      "config": {
+        "deep": "R8",
+        "threshold": 2,
+        "margin": 2.5
+      },
+      "complete": 41,
+      "risk": 22,
+      "regress": 1,
+      "calls": 39,
+      "fp": 43,
+      "fields": 68,
+      "score": -2.595000000000001
+    }
+  ]
+}
