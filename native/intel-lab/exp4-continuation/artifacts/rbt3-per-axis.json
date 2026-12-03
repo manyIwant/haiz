@@ -1,0 +1,128 @@
+{
+  "quantization": "int8_per_axis",
+  "quantizedTensors": {
+    "enc.embeddings.word_embeddings.weight": 0,
+    "enc.embeddings.position_embeddings.weight": 0,
+    "enc.embeddings.token_type_embeddings.weight": 0,
+    "role.weight": 0,
+    "kind.weight": 0,
+    "history.weight": 0,
+    "onnx::MatMul_438": 1,
+    "onnx::MatMul_439": 1,
+    "onnx::MatMul_442": 1,
+    "onnx::MatMul_448": 1,
+    "onnx::MatMul_449": 1,
+    "onnx::MatMul_450": 1,
+    "onnx::MatMul_451": 1,
+    "onnx::MatMul_452": 1,
+    "onnx::MatMul_455": 1,
+    "onnx::MatMul_461": 1,
+    "onnx::MatMul_462": 1,
+    "onnx::MatMul_463": 1,
+    "onnx::MatMul_464": 1,
+    "onnx::MatMul_465": 1,
+    "onnx::MatMul_468": 1,
+    "onnx::MatMul_474": 1,
+    "onnx::MatMul_475": 1,
+    "onnx::MatMul_476": 1,
+    "onnx::MatMul_477": 1,
+    "onnx::MatMul_478": 1,
+    "onnx::MatMul_479": 1,
+    "onnx::MatMul_480": 1,
+    "onnx::MatMul_481": 1,
+    "onnx::MatMul_482": 1
+  },
+  "sha256": "3c83e312a512b83a6b1f9dfad621b6bb805c6849f161d7aee3f1c7919952ed0a",
+  "bytes": 38325180,
+  "developmentCount": 56,
+  "perTensor": {
+    "role_logits": {
+      "mae": 0.20162484049797058,
+      "max": 0.9372482299804688,
+      "agreement": 1.0
+    },
+    "kind_logits": {
+      "mae": 0.2145759016275406,
+      "max": 0.8974181413650513,
+      "agreement": 0.6964285714285714
+    },
+    "boundary_logits": {
+      "mae": 1.046077847480774,
+      "max": 3.1972250938415527,
+      "agreement": 0.9636363636363636
+    },
+    "structure_logits": {
+      "mae": 0.6009018421173096,
+      "max": 3.7400014400482178,
+      "agreement": 0.8069264069264069
+    },
+    "field_logits": {
+      "mae": 0.5636200904846191,
+      "max": 4.43704891204834,
+      "agreement": 0.8207792207792208
+    },
+    "shared_logits": {
+      "mae": 0.22011956572532654,
+      "max": 1.2062735557556152,
+      "agreement": 0.974025974025974
+    },
+    "relation_query": {
+      "mae": 0.15646140277385712,
+      "max": 1.019444465637207
+    },
+    "relation_key": {
+      "mae": 0.38929861783981323,
+      "max": 2.4393577575683594
+    },
+    "history_logits": {
+      "mae": 0.08595839887857437,
+      "max": 0.23952442407608032,
+      "agreement": 1.0
+    }
+  },
+  "perAxis": {
+    "role_logits": {
+      "mae": 0.027882922440767288,
+      "max": 0.13616490364074707,
+      "agreement": 1.0
+    },
+    "kind_logits": {
+      "mae": 0.03351428359746933,
+      "max": 0.1252320408821106,
+      "agreement": 0.875
+    },
+    "boundary_logits": {
+      "mae": 0.06449855864048004,
+      "max": 0.2614579200744629,
+      "agreement": 0.9965367965367965
+    },
+    "structure_logits": {
+      "mae": 0.05278396233916283,
+      "max": 0.34591221809387207,
+      "agreement": 0.9826839826839827
+    },
+    "field_logits": {
+      "mae": 0.04542773216962814,
+      "max": 0.254849910736084,
+      "agreement": 0.9887445887445887
+    },
+    "shared_logits": {
+      "mae": 0.023596888408064842,
+      "max": 0.1371861696243286,
+      "agreement": 0.9991341991341991
+    },
+    "relation_query": {
+      "mae": 0.017341937869787216,
+      "max": 0.09512293338775635
+    },
+    "relation_key": {
+      "mae": 0.03289829194545746,
+      "max": 0.21501624584197998
+    },
+    "history_logits": {
+      "mae": 0.010419638827443123,
+      "max": 0.028551161289215088,
+      "agreement": 1.0
+    }
+  }
+}

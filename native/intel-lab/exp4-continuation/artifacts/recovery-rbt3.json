@@ -1,0 +1,64 @@
+{
+  "provenance": "dequantized_rbt3",
+  "teacherSha256": "a6e178b34b88239e135c41eb337f71a0f0c733fe3eb4e0b1406dba60ffddb57f",
+  "tokenizerSha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+  "architecture": {
+    "vocab_size": 21128,
+    "hidden_size": 768,
+    "num_hidden_layers": 3,
+    "num_attention_heads": 12,
+    "intermediate_size": 3072,
+    "max_position_embeddings": 512,
+    "hidden_act": "gelu",
+    "layer_norm_eps": 9.999999960041972e-13,
+    "type_vocab_size": 2,
+    "pad_token_id": 0,
+    "attn_implementation": "eager"
+  },
+  "strictStateDict": true,
+  "parameters": 37898512,
+  "tensorCount": 59,
+  "fixtureCount": 9,
+  "parity": {
+    "notification": {
+      "role_logits": {
+        "count": 9,
+        "mae": 0.6136725544929504,
+        "max": 3.082526683807373,
+        "argmaxAgreement": 0.6666666666666666
+      },
+      "kind_logits": {
+        "count": 9,
+        "mae": 0.45102575421333313,
+        "max": 1.3338546752929688,
+        "argmaxAgreement": 0.7777777777777778
+      },
+      "boundary_logits": {
+        "count": 120,
+        "mae": 0.5315515398979187,
+        "max": 2.0009429454803467,
+        "argmaxAgreement": 0.9833333333333333
+      }
+    },
+    "clausePair": {
+      "role_logits": {
+        "count": 9,
+        "mae": 0.6140395998954773,
+        "max": 3.527451992034912,
+        "argmaxAgreement": 1.0
+      },
+      "kind_logits": {
+        "count": 9,
+        "mae": 0.7732285857200623,
+        "max": 3.969665765762329,
+        "argmaxAgreement": 0.7777777777777778
+      },
+      "boundary_logits": {
+        "count": 220,
+        "mae": 0.5659509897232056,
+        "max": 2.1580986976623535,
+        "argmaxAgreement": 0.9818181818181818
+      }
+    }
+  }
+}

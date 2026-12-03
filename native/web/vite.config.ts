@@ -21,6 +21,7 @@ export default defineConfig({
       input: {
         index: resolve(__dirname, "index.html"),
         bench: resolve(__dirname, "bench.html"),
+        "exp4-continuation-lab": resolve(__dirname, "exp4-continuation-lab.html"),
         "structure-lab": resolve(__dirname, "structure-lab.html"),
         "intelligence-lab": resolve(__dirname, "intelligence-lab.html"),
       },

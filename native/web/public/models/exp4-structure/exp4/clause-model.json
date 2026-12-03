@@ -1,0 +1,69 @@
+{
+  "name": "partial-per-axis",
+  "bytes": 3854891,
+  "sha256": "c76fd680766dab515d5722186783414684abc9d92471f812ef3907a1ea6b3b8f",
+  "roles": [
+    "item",
+    "attach",
+    "none",
+    "reschedule",
+    "cancel",
+    "retract",
+    "amend",
+    "exempt"
+  ],
+  "kinds": [
+    "homework",
+    "exam",
+    "deadline",
+    "bring",
+    "event",
+    "notice"
+  ],
+  "maxLen": 64,
+  "boundaryMaxLen": 128,
+  "tBoundary": 0.8,
+  "t": {
+    "none": 0.6,
+    "item": 0.6,
+    "op": 0.6,
+    "attach": 0.7,
+    "kind": 0.5
+  },
+  "outputs": [
+    "role_logits",
+    "kind_logits",
+    "boundary_logits",
+    "structure_logits",
+    "field_logits",
+    "shared_logits",
+    "relation_query",
+    "relation_key",
+    "history_logits"
+  ],
+  "structureRoles": [
+    "task",
+    "shared_object",
+    "requirement",
+    "completed_exemption",
+    "conditional_exemption",
+    "negation",
+    "defer",
+    "uncertain",
+    "cancel",
+    "reschedule"
+  ],
+  "fields": [
+    "action",
+    "object",
+    "time",
+    "requirement",
+    "audience",
+    "negative",
+    "condition",
+    "target"
+  ],
+  "relationWidth": 16,
+  "tokenizerSha256": "e3d4f3237980fbaeb9b346cb73c4a7e516ed6e9f19e19dbf6d87c467dcf95f82",
+  "quantization": "int8_per_axis"
+}

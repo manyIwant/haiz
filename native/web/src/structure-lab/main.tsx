@@ -113,7 +113,7 @@ function App() {
     } catch (e) { setStatus((e as Error).message); }
   }
   return <main>
-    <header><a href="./intelligence-lab.html">R6 对照实验</a><h1>HAIZ Intelligence Lab</h1><p>R7 语义结构实验 · 输入在浏览器内推理。使用虚构或去标识化的内容。</p></header>
+    <header><a href="./intelligence-lab.html">R6 对照实验</a> · <a href="./exp4-continuation-lab.html">Transformer 持续训练</a><h1>HAIZ Intelligence Lab</h1><p>R7 语义结构实验 · 输入在浏览器内推理。使用虚构或去标识化的内容。</p></header>
     <form className="panel controls" onSubmit={analyze}>
       <div className="bar"><h2>校园消息</h2><button className="quiet" type="button" disabled={busy} onClick={() => setMessages(EXAMPLES)}>载入连续消息</button></div>
       <fieldset disabled={busy}>
