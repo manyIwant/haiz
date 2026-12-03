@@ -62,6 +62,8 @@ E/F 在确认批实际深度调用 64/87。F 保留 Claude 原本正确的 14/23
 
 Fusion 模式展示各模型原始证据、结构分歧、字段来源、拒绝原因、实际深度调用和只读融合结果。仅推理权重与词表从静态资源加载。所有诊断模型按次释放，无消息上传或商业调用。离线打包完毕后，从目录用 HTTP 服务器打开浏览器即可，附带本地 WASM。
 
+已有公网 Lab 第 3 版部署成功。Vite 构建、TypeScript、模型分片 SHA-256 与单元测试通过（64 通过、1 跳过）。Cloud 网关的本地预览中继超时，公网 CONNECT 返回 403，浏览器端到端交互尚未在本环境核验。[公网 Fusion 模式](https://haiz-rbt3-intelligence-lab.ceb101109.chatgpt.site/fusion-lab.html)
+
 主机实测整条顺序推理，包括快速模型、按需模型及字段融合。隔离样本暖路径的 7 个快速样本 p50 14.8 ms，21 个深度样本 236.7 ms。加载前 RSS 88 MiB，深度会话加载后约 321 MiB，采样最高约 426 MiB。它衡量当前 Linux x86 Node 单线程 WASM 主机进程，并受同时任务影响。手机原生延迟与内存需要设备；R9 原生测试流程仍可用于同一未修改权重。
 
 [确认批逐条能力矩阵](../intel-lab/fusion/artifacts/confirm-matrix.csv) · [确认批完整指标](../intel-lab/fusion/artifacts/confirm-summary.json) · [初版逐条能力矩阵](../intel-lab/fusion/artifacts/holdout-matrix.csv)。
