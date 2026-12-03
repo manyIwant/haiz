@@ -1,0 +1,13 @@
+{
+  "state_dict": true,
+  "optimizer": true,
+  "scheduler": true,
+  "epoch": true,
+  "bestEpoch": true,
+  "bestScore": true,
+  "torchRng": true,
+  "pythonRng": true,
+  "tensors": 71,
+  "epochResumed": 3,
+  "checkedEpoch": 5
+}
