@@ -1,3 +1,4 @@
+import { unifiedProduct } from "../intel/unified/experiment-flag";
 /**
  * 收件 · the inbox of the current identity (HAIZ Native 002).
  *
@@ -59,7 +60,7 @@ function bumpWeb(p: Partial<WebDiag>) {
 export function resetWebDiag() { try { localStorage.removeItem(WEB_DIAG); } catch { /* private */ } }
 
 /** Native 004 · notifications go through HAIZ Capture (multi-item reading, changes, dedupe across sources) */
-export async function importEntries(entries: { id?: string; source: string; group: string; text: string; at: number }[], count = false): Promise<number> {
+export async function importEntries(entries: { id?: string; source: string; group: string; text: string; at: number; actor?: string }[], count = false): Promise<number> {
   if (!getState().identity) return 0;
   const { ingest } = await import("../services/capture");
   let added = 0, notTask = 0, duplicate = 0, merged = 0;
@@ -67,7 +68,7 @@ export async function importEntries(entries: { id?: string; source: string; grou
     const src = (["wechat", "qq", "tim", "dingtalk", "chaoxing", "share", "paste"].includes(e.source) ? e.source : "share") as SourceKey;
     const split = src === "share" || src === "paste" ? { sender: "", body: e.text.trim() } : splitNotification(e.text);
     const twin = getState().raws.find((x) => similarText(x.text, split.body));
-    const r = await ingest({ source: src, group: e.group, sender: split.sender, text: split.body, at: e.at });
+    const r = await ingest({ source: src, group: e.group, sender: split.sender, text: split.body, at: e.at, actor: e.actor });
     if (r && !r.result?.irrelevant) added++;
     else if (!r && twin) { if (twin.group !== e.group || twin.source !== src) merged++; else duplicate++; }
     else notTask++;
@@ -95,7 +96,19 @@ export function importEntriesLegacy(entries: { id?: string; source: string; grou
 
 /* ---------------------------------------------------------------- native */
 let listening = false;
+let pulling = false;
+let rerun = false;
 async function pullNative(announce: boolean) {
+  if (!unifiedProduct) return pullOnce(announce);
+  if (pulling) { rerun=true; return; }
+  pulling=true;
+  try {
+    do { rerun=false; await pullOnce(announce); } while (rerun);
+  } finally {
+    pulling=false;
+  }
+}
+async function pullOnce(announce: boolean) {
   if (!isNative() || !getState().identity) return;
   try {
     const { entries } = await HaizIntake.entries();

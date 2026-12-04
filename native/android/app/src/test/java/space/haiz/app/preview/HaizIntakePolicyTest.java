@@ -26,6 +26,13 @@ public class HaizIntakePolicyTest {
         assertNull(HaizIntakePolicy.matchGroup(new String[] { "x" }, "x"));   // 1-char names never match
     }
 
+    @Test public void unifiedUsesExactAuthorizedGroupsAndLetsModelReadNonTaskVocabulary() {
+        assertEquals(HaizIntakePolicy.KEPT, HaizIntakePolicy.decideUnified(true, true, true, G, true, "高二（3）班家校群(2)", "今天确定取消"));
+        assertEquals(HaizIntakePolicy.OTHER_CHAT, HaizIntakePolicy.decideUnified(true, true, true, G, true, "转发高二（3）班家校群", TASK));
+        assertEquals(HaizIntakePolicy.OTHER_CHAT, HaizIntakePolicy.decideUnified(true, true, true, G, false, "高二（3）班家校群", TASK));
+        assertEquals(HaizIntakePolicy.SOURCE_OFF, HaizIntakePolicy.decideUnified(true, true, false, G, true, "高二（3）班家校群", TASK));
+    }
+
     @Test public void stateSeparatesWishFromReadiness() {
         assertEquals("off", HaizIntakePolicy.state(false, true, true, true, 1));
         assertEquals("needs_access", HaizIntakePolicy.state(true, false, false, true, 0));

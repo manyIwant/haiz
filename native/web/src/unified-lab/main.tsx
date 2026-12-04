@@ -19,6 +19,39 @@ function App() {
   const [result,setResult] = useState<Result>();
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState("");
+  const [teacherAnswer,setTeacherAnswer]=useState<{variant:string;raw:string;ms:number;error?:string}>();
+  const [teacherTicket,setTeacherTicket]=useState("");
+  const [teacherError,setTeacherError]=useState("");
+  async function exportTeacher() {
+    if (!raw.trim()||!now) return;
+    const group="Unified Lab";
+    const events=history.split("\n").map(v=>v.trim()).filter(Boolean).slice(0,6).map((title,i)=>({
+      id:"history-"+(i+1),title,group,lastMentionAt:new Date(now).getTime()-120000,status:"active",
+    }));
+    const input={id:"lab-fictional",fictional:true,text:raw,now,channel:group,events, sender:source?"official":"unknown",
+      senderContext:role?{state:"confirmed",assignment:{role,subject:subject.trim()||undefined}}:{state:"unknown"}};
+    const payload=JSON.stringify(input)+"\n";
+    const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(payload));
+    const sha=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
+    setTeacherTicket(sha);
+    setTeacherAnswer(undefined);
+    setTeacherError("");
+    const url=URL.createObjectURL(new Blob([payload],{type:"application/jsonl"}));
+    const link=document.createElement("a");
+    link.href=url;link.download="haiz-teacher-input.jsonl";link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+  }
+  async function importTeacher(file:File) {
+    setTeacherError("");
+    try {
+      if (file.size>1000000) throw Error("文件超出一条通知的结果大小");
+      const json=JSON.parse(await file.text());
+      const answer=json.predictions?.["lab-fictional"];
+      if (json.scope!=="live"||json.dataSha256!==teacherTicket||!answer||typeof answer.raw!=="string"||!Number.isFinite(answer.ms))
+          throw Error("教师结果与当前已导出的通知不匹配");
+      setTeacherAnswer({...answer,variant:json.variant});
+    } catch (error) { setTeacherAnswer(undefined);setTeacherError(String(error)); }
+  }
 
   async function submit(e:FormEvent) {
     e.preventDefault();
@@ -39,9 +72,10 @@ function App() {
 
   return <div className="unified">
     <header>
-      <nav><a href="./fusion-lab.html">Fusion Lab</a><a href="./unified-replay.html">冻结评测与模块消融</a></nav>
+      <nav><a href="./fusion-lab.html">Fusion Lab</a><a href="./unified-replay.html">冻结评测与模块消融</a><a href="./unified-author.html">录入独立虚构通知</a></nav>
       <h1>HAIZ Intelligence Unified</h1>
       <p>实时模式在浏览器中运行本地 R9 和 Core。请用虚构通知和身份。</p>
+      <p>生成式教师使用云端离线运行，已归档的实际推理在冻结回放中展示。蒸馏模型尚未训练。</p>
     </header>
     <form className="panel" onSubmit={submit}>
       <fieldset disabled={busy}>
@@ -59,8 +93,27 @@ function App() {
         <button type="submit">实时运行</button>
       </fieldset>
     </form>
+    <details className="panel">
+      <summary>云端教师对照</summary>
+      <p>仅导出当前这条虚构通知。云端离线生成后，把原始结果导入本页。浏览器不会自动发送正文。</p>
+      <button type="button" onClick={()=>void exportTeacher()} disabled={!raw.trim()||!now}>导出虚构通知</button>
+      <label>导入对应的教师结果 <input type="file" accept=".json" disabled={!teacherTicket} onChange={e=>{
+        const file=e.currentTarget.files?.[0];e.currentTarget.value="";if(file) void importTeacher(file);
+      }}/></label>
+      <p role="status">{teacherError}</p>
+      {teacherAnswer&&<><p>{teacherAnswer.variant} · 云端生成 · {(teacherAnswer.ms/1000).toFixed(1)} 秒 {teacherAnswer.error}</p>
+        <pre>{teacherAnswer.raw}</pre></>}
+    </details>
     <p aria-live="polite">{busy?"本地推理中…":error}</p>
     {result&&<section className="panel">
+      <details><summary>Claude 和 R9 的实际通知拆分</summary>
+        {[["Claude",result.claude],["R9",result.r9]].map(([name,output])=>{
+          const graph=output as Result["r9"];
+          return <div key={String(name)}><h3>{String(name)}</h3><ul>{graph.frames.map((f,i)=><li key={i}>
+            {f.role} · {f.span.text}{f.parent==null?"":" · 归属 "+(f.parent+1)}
+          </li>)}</ul></div>;
+        })}
+      </details>
       <h2>学生会看到什么</h2>
       <p>建议基于 {result.unified.anchor}。实时研究配置保留 R9 的时间证据，事项与提醒需学生确认。</p>
       {!result.unified.tasks.length&&<p>没有可建议的新待办。</p>}

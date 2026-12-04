@@ -81,6 +81,31 @@ public class HaizIntakePlugin extends Plugin {
         call.resolve(o);
     }
 
+    @PluginMethod public void reminder(PluginCall call) {
+        if (!BuildConfig.UNIFIED_PRODUCT) { call.reject("仅 Unified 实验版可用"); return; }
+        String id = call.getString("id");
+        if (id == null || !id.matches("[A-Za-z0-9_-]{1,120}")) { call.reject("无效事项"); return; }
+        if (Boolean.TRUE.equals(call.getBoolean("clear", false))) {
+            HaizUnifiedReminder.clear(getContext(), id);
+            call.resolve();
+            return;
+        }
+        Long at = call.getLong("at");
+        android.app.NotificationManager manager = getContext().getSystemService(android.app.NotificationManager.class);
+        if (!manager.areNotificationsEnabled()) {
+            if (Build.VERSION.SDK_INT >= 26) {
+                Intent settings = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, getContext().getPackageName());
+                try { getActivity().startActivity(settings); } catch (ActivityNotFoundException ignored) { }
+            }
+            call.reject("请先允许 HAIZ Unified 的系统通知，再返回设置提醒");
+            return;
+        }
+        if (at == null || at <= System.currentTimeMillis()) { call.reject("请选择未来的提醒时间"); return; }
+        HaizUnifiedReminder.set(getContext(), id, at);
+        call.resolve();
+    }
+
     private static void resolve(PluginCall call, JSONObject o) {
         try { call.resolve(JSObject.fromJSONObject(o)); } catch (Exception e) { call.reject(e.getMessage()); }
     }

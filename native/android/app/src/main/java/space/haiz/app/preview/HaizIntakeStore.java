@@ -130,14 +130,18 @@ final class HaizIntakeStore {
     }
 
     /** the policy, decided before anything is stored (the body never identifies a group); returns a reason code */
-    static synchronized String decide(Context c, String source, String title, String conversation, String subText, String text) {
+    static synchronized String decide(Context c, String source, String title, String conversation, String subText, String text, boolean groupSignal, String shown) {
         SharedPreferences p = prefs(c);
         try {
             JSONArray g = new JSONArray(p.getString("groups", "[]"));
             String[] groups = new String[g.length()];
             for (int i = 0; i < groups.length; i++) groups[i] = g.optString(i, "");
             boolean sourceOn = new JSONObject(p.getString("sources", "{}")).optBoolean(source, false);
-            return HaizIntakePolicy.decide(p.getBoolean("enabled", false), accessGranted(c), sourceOn, groups, text, conversation, title, subText);
+            boolean enabled = p.getBoolean("enabled", false), granted = accessGranted(c);
+            if (BuildConfig.UNIFIED_PRODUCT && ("wechat".equals(source) || "qq".equals(source) || "tim".equals(source))) {
+                return HaizIntakePolicy.decideUnified(enabled, granted, sourceOn, groups, groupSignal, shown, text);
+            }
+            return HaizIntakePolicy.decide(enabled, granted, sourceOn, groups, text, conversation, title, subText);
         } catch (Exception e) { return HaizIntakePolicy.OFF; }
     }
 
@@ -211,12 +215,33 @@ final class HaizIntakeStore {
         } catch (Exception e) { return Long.toHexString(v.hashCode()); }
     }
 
+    // Discard the app-provided sender key after deriving a device-local, group-scoped reference.
+    static synchronized String localActor(Context c, String source, String group, String key) {
+        if (key.length() > 512 || group.isEmpty()) return null;
+        SharedPreferences p = prefs(c);
+        try {
+            String secret = p.getString("actorSecret", null);
+            if (secret == null) {
+                byte[] random = new byte[32];
+                new java.security.SecureRandom().nextBytes(random);
+                secret = android.util.Base64.encodeToString(random, android.util.Base64.NO_WRAP);
+                if (!p.edit().putString("actorSecret", secret).commit()) return null;
+            }
+            javax.crypto.Mac mac = javax.crypto.Mac.getInstance("HmacSHA256");
+            mac.init(new javax.crypto.spec.SecretKeySpec(android.util.Base64.decode(secret, android.util.Base64.NO_WRAP), "HmacSHA256"));
+            byte[] digest = mac.doFinal((source + "\n" + group + "\n" + key).getBytes(StandardCharsets.UTF_8));
+            StringBuilder value = new StringBuilder();
+            for (byte b : digest) value.append(String.format(Locale.ROOT, "%02x", b & 0xff));
+            return value.toString();
+        } catch (Exception ignored) { return null; }
+    }
+
     /** queue one entry; returns it, or null when it is a repeat (same source, group and text within 7 days) */
-    static synchronized JSONObject append(Context c, String source, String group, String text, long at) {
+    static synchronized JSONObject append(Context c, String source, String group, String text, long at, String actor) {
         String body = text == null ? "" : text.trim();
         if (body.isEmpty()) return null;
         if (body.length() > MAX_TEXT) body = body.substring(0, MAX_TEXT);
-        String id = hash(source + "\u0000" + group + "\u0000" + body);
+        String id = hash(source + "\u0000" + group + "\u0000" + body + (actor == null ? "" : "\u0000" + actor));
         SharedPreferences p = prefs(c);
         try {
             JSONArray queue = new JSONArray(p.getString("queue", "[]"));
@@ -224,6 +249,7 @@ final class HaizIntakeStore {
             for (int i = 0; i < seen.length(); i++) if (id.equals(seen.optJSONObject(i).optString("id"))) return null;
             JSONObject e = new JSONObject().put("id", id).put("source", source).put("label", labelOf(source))
                 .put("group", group.length() > 120 ? group.substring(0, 120) : group).put("text", body).put("at", at);
+            if (actor != null) e.put("actor", actor);
             JSONArray next = new JSONArray().put(e);
             for (int i = 0; i < queue.length() && next.length() < MAX_QUEUE; i++) next.put(queue.get(i));
             JSONArray seenNext = new JSONArray().put(new JSONObject().put("id", id).put("at", at));

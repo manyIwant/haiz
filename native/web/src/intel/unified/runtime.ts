@@ -3,7 +3,7 @@ import { makeContext } from "../context";
 import { openFieldModel } from "../fields/runtime";
 import type { SenderContext } from "../sender/context";
 import type { SourceTrust } from "../structure/decode";
-import { allModules, captureUnified, assembleUnified } from "./engine";
+import { frozenUnifiedModules, captureUnified, assembleUnified } from "./engine";
 
 export async function runUnified(raw: string, now: string, history: string[], sender: SenderContext, source: SourceTrust) {
   const context = makeContext({now,group:"Unified Lab"});
@@ -17,8 +17,8 @@ export async function runUnified(raw: string, now: string, history: string[], se
   try {
     const input={raw,context,sender,source};
     const captured=await captureUnified(input,model,model.meta.r10??null,clause);
-    return {unified:assembleUnified(input,captured,{...allModules,coreTime:false}),
-      coreTimeComparison:assembleUnified(input,captured),r9:captured.deep,claude:captured.fast};
+    return {unified:assembleUnified(input,captured,frozenUnifiedModules),
+      coreTimeComparison:assembleUnified(input,captured,{...frozenUnifiedModules,coreTime:true}),r9:captured.deep,claude:captured.fast};
   } finally {
     await model.sess.release();
   }

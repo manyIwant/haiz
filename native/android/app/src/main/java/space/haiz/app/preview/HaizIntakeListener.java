@@ -33,18 +33,24 @@ public class HaizIntakeListener extends NotificationListenerService {
         String shown = !conversation.isEmpty() ? conversation : !sub.isEmpty() ? sub : title;
 
         // discovery lists group titles only, and only while the user's 10-minute window is open
-        if (HaizIntakeStore.looksLikeGroup(group, text)) HaizIntakeStore.discovered(this, source, shown);
+        boolean groupSignal = HaizIntakeStore.looksLikeGroup(group, text);
+        if (groupSignal) HaizIntakeStore.discovered(this, source, shown);
 
-        String reason = HaizIntakeStore.decide(this, source, title, conversation, sub, text);
+        String reason = HaizIntakeStore.decide(this, source, title, conversation, sub, text, groupSignal, shown);
         if (!HaizIntakePolicy.KEPT.equals(reason)) { HaizIntakeStore.count(this, source, reason); return; }
         long postedAt = sbn.getPostTime();
         // Match the selected group exactly before reading message metadata. Debug counts only.
+        String actor = null;
         if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0 && HaizIntakeStore.isExactGroup(this, conversation)
                 && ("wechat".equals(source) || "qq".equals(source) || "tim".equals(source))) {
-            HaizIntakeStore.countShape(this, source, HaizMessagingShape.inspect(n, text, postedAt));
+            HaizMessagingShape.Observed observed = HaizMessagingShape.inspect(n, text, postedAt);
+            HaizIntakeStore.countShape(this, source, observed.signals);
+            if (BuildConfig.UNIFIED_PRODUCT && group && observed.key != null) {
+                actor = HaizIntakeStore.localActor(this, source, conversation, observed.key);
+            }
         }
         long at = postedAt > 0 ? postedAt : System.currentTimeMillis();
-        JSONObject e = HaizIntakeStore.append(this, source, HaizIntakeStore.bareTitle(shown), text, at);
+        JSONObject e = HaizIntakeStore.append(this, source, HaizIntakeStore.bareTitle(shown), text, at, actor);
         HaizIntakeStore.count(this, source, e != null ? HaizIntakePolicy.KEPT : HaizIntakePolicy.DUPLICATE);
         if (e != null) HaizIntakePlugin.emit(e);
     }

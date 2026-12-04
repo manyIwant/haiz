@@ -5,17 +5,19 @@ import { loadClause } from "../r6/ort.mjs";
 import { counts, measure } from "../fusion/metrics.mjs";
 import { matchSpans } from "../r7/scoring.mjs";
 import { makeContext } from "../../web/src/intel/context.ts";
-import { assembleUnified, allModules, captureUnified } from "../../web/src/intel/unified/engine.ts";
+import { assembleUnified, allModules, frozenUnifiedModules, captureUnified } from "../../web/src/intel/unified/engine.ts";
 
-const [filename, oldArchive, r9Path, reportPath] = process.argv.slice(2);
+const [filename, oldArchive, r9Path, reportPath, previousPath, extraRegressionPath] = process.argv.slice(2);
 if (!reportPath) throw new Error("Usage: evaluate SCENARIOS OLD_RESULTS R9_DIR OUT.gz");
 const expected = "98e562ddec2e1fea2d8f6ba6b497c3ef9b10cb4ab78024dea630b416732f768f";
 const payload = readFileSync(filename);
 const hash = createHash("sha256").update(payload).digest("hex");
-if (hash!==expected) throw new Error("Frozen scenario hash mismatch");
+if (hash!==expected && hash!=="f03b3bc512b04a5380ea4e32fd92fdc9ac83a63edfa43493c4c497b2b2eee28e" && hash!==process.env.HAIZ_REVIEWED_SET_SHA256) throw new Error("Frozen scenario hash mismatch");
 const prior = JSON.parse(gunzipSync(readFileSync(oldArchive)));
 const rows = payload.toString().trim().split("\n").map(JSON.parse);
-const regressions = prior.examples.map(({row})=>row);
+const readRows=path=>readFileSync(path,"utf8").trim().split("\n").map(JSON.parse);
+const regressions = [...prior.examples.map(({row})=>row),...(previousPath?readRows(previousPath):[])];
+const extraRegression = extraRegressionPath ? readRows(extraRegressionPath) : [];
 const r9 = await loadClause(r9Path);
 const clause = await loadClause();
 const expectedModel = prior.meta["R9-full"].meta.sha256;
@@ -25,12 +27,12 @@ if (r9.meta.sha256!==expectedModel ||
 }
 const none = {core:false,sender:false,fusion:false,guard:false};
 const variants = {
-  Unified:allModules,
-  "without-Core":{...allModules,core:false},
-  "without-Core-Time":{...allModules,coreTime:false},
-  "without-Sender":{...allModules,sender:false},
-  "without-Fusion":{...allModules,fusion:false},
-  "without-Guard":{...allModules,guard:false},
+  Unified:frozenUnifiedModules,
+  "with-Core-Time":allModules,
+  "without-Core":{...frozenUnifiedModules,core:false},
+  "without-Sender":{...frozenUnifiedModules,sender:false},
+  "without-Fusion":{...frozenUnifiedModules,fusion:false},
+  "without-Guard":{...frozenUnifiedModules,guard:false},
 };
 const names = ["Claude","R9-full",...Object.keys(variants)];
 
@@ -57,6 +59,7 @@ function product(row, result) {
     linked:expectedIds.length?Number(expectedIds.every(id=>actualIds.includes(id))):0,
     falseReview:actualIds.filter(id=>!expectedIds.includes(id)).length,
     conditional:[pending.filter(i=>result.tasks[matches.get(i)]?.reminder==="review").length,pending.length],
+    needsHuman:Number(result.reviews.length>0||result.tasks.some(t=>t.reminder==="review")),
     reminders:result.tasks.filter(t=>t.reminder==="suggested-after-confirmation").length,
     confirmations:result.reviews.length+result.tasks.filter(t=>t.reminder==="review").length,
     subject:row.contextSubject?[Number(result.tasks.some(t=>t.subject?.value===row.contextSubject)),1]:[0,0],
@@ -93,7 +96,7 @@ function summarize(examples) {
     const retained=examples.filter(r=>r.measures[base].value.complete);
     return {correctTime:pair("correctTime"),review:pair("review"),linked:sum("linked"),falseReview:sum("falseReview"),
       conditional:pair("conditional"),subject:pair("subject"),reminders:sum("reminders"),confirmations:sum("confirmations"),
-      writes:sum("writes"),extra:sum("extra"),missing:sum("missing"),retained:[retained.filter(r=>r.measures[n].value.complete).length,retained.length],
+      confirmationMessages:[sum("needsHuman"),s.length],writes:sum("writes"),extra:sum("extra"),missing:sum("missing"),retained:[retained.filter(r=>r.measures[n].value.complete).length,retained.length],
       fixed:examples.filter(r=>!r.measures[base].value.complete&&r.measures[n].value.complete).map(r=>r.id),
       lost:retained.filter(r=>!r.measures[n].value.complete).map(r=>r.id)};
   };
@@ -104,13 +107,16 @@ try {
   const regression=[];
   for (const row of rows) primary.push(await evaluate(row));
   for (const row of regressions) regression.push(await evaluate(row));
+  const additional={};
+  for (const row of extraRegression) (additional[row.split]??=[]).push(await evaluate(row));
   const { metrics, student } = summarize(primary);
   const older = summarize(regression);
   const byCategory = Object.fromEntries([...new Set(rows.map(r=>r.category))].map(k=>[k,
     summarize(primary.filter(e=>e.row.category===k))]));
-  const lab = {mode:"unified",hash,examples:primary,metrics,student,
+  const lab = {mode:"unified",productStudy:hash!==expected,hash,examples:primary,metrics,student,
     regression:{...older,examples:regression,originalHash:prior.hash},
-    byCategory,meta:{clause:clause.meta.sha256,r9:r9.meta.sha256,r9Bytes:r9.meta.bytes},
+    byCategory, historical:Object.fromEntries(Object.entries(additional).map(([k,examples])=>[k,summarize(examples)])),
+    frozenModelConfig:frozenUnifiedModules,meta:{clause:clause.meta.sha256,r9:r9.meta.sha256,r9Bytes:r9.meta.bytes},
     sender:prior.sender,teachers:{}};
   writeFileSync(reportPath,gzipSync(JSON.stringify(lab)+"\n"));
   const compact = m=>Object.fromEntries(names.map(n=>[n,[m[n].complete,m[n].labelComplete,m[n].fields.owned,m[n].highRisk]]));

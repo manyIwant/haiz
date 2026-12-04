@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>独立虚构场景录入 · HAIZ Unified</title>
+<style>
+body {font:16px/1.65 system-ui,sans-serif;color:#16362d;background:#f2f6f3;margin:0}
+main {max-width:58rem;margin:auto;padding:1.4rem}
+textarea {width:100%;min-height:18rem;box-sizing:border-box;padding:.7rem;background:white;border:1px solid #8ba99c;font:inherit}
+button {font:inherit;padding:.45rem .8rem;cursor:pointer}
+code {overflow-wrap:anywhere}
+</style>
+<main>
+<h1>独立虚构场景录入</h1>
+<p>请填写完全虚构的通知与独立标注。输入只留在当前页面，下载动作只生成本机文件。</p>
+<form>
+<label for="cases">评测 TSV</label>
+<textarea id="cases" required spellcheck="false"></textarea>
+<p>每行八列，用 Tab 分隔：编号、场景组、类别、标点、虚构角色、历史目标编号、身份补全学科、答案标注。</p>
+<p>用 <code>CHAT 原文</code> 表示闲聊。<code>T t:明晚八点前 a:交 o:练习纸</code> 表示事项、时间、动作和对象。多个结构用 <code> | </code> 分开。<code>R@0 r:封面写编号</code> 表示归属第一个事项的补充要求。标点选择 <code>standard</code> 或 <code>none</code>。身份未知用 <code>unknown</code>，无历史目标用 <code>no</code>，无科目补全用 <code>-</code>。</p>
+<button type="submit">检查并下载</button>
+<p id="status" role="status"></p>
+</form>
+</main>
+<script>
+const box=document.querySelector('#cases'), status=document.querySelector('#status');
+box.placeholder='user01\tthread01\t普通作业\tstandard\tunknown\tno\t-\tT t:明晚八点前 a:交 o:练习纸';
+document.querySelector('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const rows=box.value.trim().split(/\r?\n/).filter(l=>l.trim()&&!l.startsWith('#')).map(l=>l.split('\t'));
+  const ids=new Set();
+  for (const [i,r] of rows.entries()) {
+    if(r.length!==8||!r.every(s=>s.trim())||!/^[a-zA-Z0-9-]+$/.test(r[0])||ids.has(r[0])||
+       !['standard','none'].includes(r[3])||
+       !/^(teacher|rep|unknown|monitor|peer)(:[^\t]+)?$/.test(r[4])||
+       (r[5]!=='no'&&!ids.has(r[5])) || !/^(CHAT |[TOREFNUDCM](?:\+)?(?:@\d+)? )/.test(r[7])) {
+      status.textContent='第 '+(i+1)+' 条列数、编号、角色、历史引用或标注起始格式有误。';
+      return;
+    }
+    ids.add(r[0]);
+  }
+  if(!ids.size){status.textContent='请输入至少一条通知。';return;}
+  const url=URL.createObjectURL(new Blob([rows.map(r=>r.join('\t')).join('\n')+'\n'],{type:'text/tab-separated-values;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='haiz-independent-cases.tsv';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  status.textContent='已导出 '+ids.size+' 条，待单独复核并冻结。';
+});
+</script>
+</html>

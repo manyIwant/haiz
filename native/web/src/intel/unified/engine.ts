@@ -13,6 +13,7 @@ import type { ChangeProposal, Context, Span } from "../types";
 
 export const allModules = {core:true, sender:true, fusion:true, guard:true};
 export type Modules = typeof allModules & { coreTime?: boolean };
+export const frozenUnifiedModules: Readonly<Modules> = Object.freeze({...allModules,coreTime:false});
 export type UnifiedInput = {
   raw: string;
   context: Context;

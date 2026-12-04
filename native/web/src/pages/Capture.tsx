@@ -1,3 +1,5 @@
+import { unifiedProduct } from "../intel/unified/experiment-flag";
+import type { Role } from "../intel/sender/context";
 /**
  * 收件 · HAIZ Capture (Native 004). One entry for everything that should become an action: chosen
  * class-group notifications, the share sheet, a pasted text, a picture of a notice, voice. Each
@@ -11,7 +13,7 @@ import { go } from "../app/router";
 import { PageHead } from "../ui/PageHead";
 import { Section } from "../ui/Section";
 import { Segmented } from "../ui/controls";
-import { ingest, acceptAll, acceptCandidate, applyProposal, dismiss, ignoreRaw, forgetRaw } from "../services/capture";
+import { ingest, acceptAll, acceptCandidate, applyProposal, dismiss, ignoreRaw, forgetRaw, readLocalActor, setLocalNoticeSender } from "../services/capture";
 import { fmtTime } from "../intel/time";
 import { CHANGE_LABEL, ITEM_KIND_LABEL, type Candidate, type ChangeProposal, type Origin, type Span } from "../intel/types";
 import { SOURCE_NAME, type RawMessage } from "../domain/model";
@@ -112,6 +114,7 @@ function RawCard({ raw, n }: { raw: RawMessage; n: number }) {
         <time>{ago(raw.receivedAt)}</time>
       </div>
       <Marked raw={raw} />
+      {unifiedProduct && <SenderEditor raw={raw}/>}
       {raw.image && <figure className="cap-img">{raw.image.dataUrl && <img src={raw.image.dataUrl} alt="原图" loading="lazy" />}<figcaption>由这张图识别（{raw.image.engine}{raw.image.confidence ? `，平均置信 ${Math.round(raw.image.confidence * 100)}%` : ""}）· 原图只存在本机</figcaption></figure>}
       {r?.irrelevant && <p className="ib-empty">没有需要做的事：{r.irrelevantWhy}</p>}
       {r?.unresolved.map((u) => <AskTerm key={u.term} term={u.term} hint={u.hint} />)}
@@ -126,6 +129,33 @@ function RawCard({ raw, n }: { raw: RawMessage; n: number }) {
       {why && r && <div className="ib-why"><span>{r.tier === "core" ? "规则引擎" : r.tier === "lite" ? "Lite 抽取模型" : "Deep 端侧模型"}，{r.ms.toFixed(r.ms < 10 ? 1 : 0)} ms</span>{r.routeWhy.map((w, i) => <span key={i}>{w}</span>)}{r.rejected?.map((w, i) => <span key={"r" + i} className="cap-rej">校验：{w}</span>)}</div>}
     </li>
   );
+}
+
+function SenderEditor({raw}:{raw:RawMessage}) {
+  const profile=useStore(s=>s.identity?.id);
+  const [role,setRole]=useState<Role|"">("");
+  const [subject,setSubject]=useState("");
+  const [status,setStatus]=useState("");
+  const [busy,setBusy]=useState(false);
+  if (!profile||!readLocalActor(profile,raw.id)) return null;
+  async function save() {
+    setBusy(true);
+    try {
+      await setLocalNoticeSender(raw,role,subject);
+      setStatus(role?"已在本机保存确认角色":"已删除本机角色");
+    } catch (error) { setStatus(String(error)); }
+    finally { setBusy(false); }
+  }
+  return <details><summary>本机确认发信人角色</summary>
+    <div className="ib-add">
+      <label>角色 <select value={role} onChange={e=>setRole(e.target.value as Role|"")}>
+        <option value="">未知或移除确认</option><option value="teacher">教师</option>
+        <option value="representative">课代表</option><option value="monitor">班长</option><option value="peer">同学</option>
+      </select></label>
+      <label>学科 <input maxLength={20} value={subject} onChange={e=>setSubject(e.target.value)}/></label>
+      <button className="ib-act" type="button" disabled={busy} onClick={()=>void save()}>保存</button>
+    </div><small role="status">{status}</small>
+  </details>;
 }
 
 function OriginTag({ o }: { o?: Origin }) { return o && o !== "explicit" ? <em className={"cap-o cap-o--" + o}>{ORIGIN_NAME[o]}</em> : null; }
@@ -145,7 +175,7 @@ function CandidateRow({ raw, c }: { raw: RawMessage; c: Candidate }) {
           <b className="ib-title">{c.title}</b>
           <span className="ib-meta">
             {c.subject && <span>{c.subject.value}<OriginTag o={c.subject.origin} /></span>}
-            <span className={c.when ? "ib-due" : "cap-missing"}>{c.when ? fmtTime(c.when.value) : "时间待确认（原文没有写）"}{c.when && <OriginTag o={c.when.origin} />}</span>
+            <span className={c.when ? "ib-due" : "cap-missing"}>{c.when ? fmtTime(c.when.value) : "时间待确认"}{c.when && <OriginTag o={c.when.origin} />}</span>
             {c.place && <span>{c.place.value}<OriginTag o={c.place.origin} /></span>}
             {c.recipient && <span>交给 {c.recipient.value}</span>}
             {c.scope && <span>{c.scope.value}</span>}

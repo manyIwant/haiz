@@ -1,3 +1,5 @@
+import { HaizIntake, isNative } from "../platform/native";
+import { unifiedProduct } from "../intel/unified/experiment-flag";
 /**
  * 事项详情. What, why, when, where, what to bring, steps (each marked as the notice's, HAIZ's
  * suggestion or the student's own), and the full history back to the original messages.
@@ -22,6 +24,7 @@ export function ItemBody({ id, close }: { id: string; close: () => void }) {
   const [step, setStep] = useState("");
   const [moving, setMoving] = useState(false);
   const [when, setWhen] = useState("");
+  const [remindAt,setRemindAt]=useState("");
   if (!it) return <p className="dt-p">这项事已经不在了。</p>;
   const done = it.status === "done", gone = it.status === "cancelled";
   const o = (k: keyof typeof it.origin) => (it.origin[k] && it.origin[k] !== "explicit" ? <em className="cap-o">{ORIGIN[it.origin[k]!]}</em> : null);
@@ -29,6 +32,7 @@ export function ItemBody({ id, close }: { id: string; close: () => void }) {
     const precision = iso.length > 10 ? "minute" : "day";
     const v: TimeValue = { start: iso, end: null, deadline: it.when?.deadline ?? false, precision, label: "我改的时间" };
     updateItem(it.id, (x) => edit(x, { when: v }, `改到 ${fmtTime(v)}`));
+    if (unifiedProduct&&isNative()) void HaizIntake.reminder({id:it.id,clear:true}).catch(()=>{});
     setMoving(false); toast(`已改到 ${fmtTime(v)}`);
   };
   return (
@@ -43,6 +47,15 @@ export function ItemBody({ id, close }: { id: string; close: () => void }) {
         {it.audience && <div className="dt-row"><span>适用</span><span>{it.audience}{it.appliesToMe === false ? " · 与我无关" : it.appliesToMe ? " · 我在其中" : ""}</span></div>}
         {it.materials.length > 0 && <div className="dt-row"><span>携带</span><span>{it.materials.join("、")}</span></div>}
       </div>
+      {unifiedProduct&&isNative()&&it.status==="active"&&<div className="dt-sub">
+        <span className="t-label">本机提醒</span>
+        <input aria-label="提醒时间" type="datetime-local" value={remindAt} onChange={e=>setRemindAt(e.target.value)}/>
+        <button className="ib-pill" type="button" disabled={!remindAt} onClick={()=>{
+          void HaizIntake.reminder({id:it.id,at:new Date(remindAt).getTime()}).then(()=>toast("已设置本机提醒")).catch(e=>toast(String(e.message??e)));
+        }}>设置或更新提醒</button>
+        <button className="ib-pill" type="button" onClick={()=>{void HaizIntake.reminder({id:it.id,clear:true})
+          .then(()=>toast("已取消本机提醒")).catch(e=>toast(String(e.message??e)));}}>取消提醒</button>
+      </div>}
       {it.requirements.length > 0 && <div className="dt-sub"><span className="t-label">要求与补充</span>{it.requirements.map((r, i) => <p key={i} className="dt-p">{r}</p>)}</div>}
       {(it.steps.length > 0 || !done) && (
         <div className="dt-sub">
@@ -62,10 +75,10 @@ export function ItemBody({ id, close }: { id: string; close: () => void }) {
       )}
       {!gone && (
         <div className="dt-acts">
-          <Button kind={done ? "sec" : "pri"} onClick={() => { updateItem(it.id, (x) => complete(x, !done)); toast(done ? "已恢复为未完成" : "完成了一项", { tone: done ? "plain" : "lit" }); }}>{done ? "恢复未完成" : "完成"}</Button>
+          <Button kind={done ? "sec" : "pri"} onClick={() => { updateItem(it.id, (x) => complete(x, !done)); if (!done&&unifiedProduct&&isNative()) void HaizIntake.reminder({id:it.id,clear:true}).catch(()=>{}); toast(done ? "已恢复为未完成" : "完成了一项", { tone: done ? "plain" : "lit" }); }}>{done ? "恢复未完成" : "完成"}</Button>
           {!done && <Button kind="sec" onClick={() => { setMoving(!moving); setWhen(toLocal(it.when)); }}>改时间</Button>}
           {!done && <Button kind="ghost" icon="focus" onClick={() => { startFocus(25, it.title.slice(0, 12)); close(); go("focus"); }}>专注</Button>}
-          {!done && <Button kind="ghost" onClick={() => { updateItem(it.id, cancel); toast("已取消，历史里可以找回"); }}>取消</Button>}
+          {!done && <Button kind="ghost" onClick={() => { updateItem(it.id, cancel); if (unifiedProduct&&isNative()) void HaizIntake.reminder({id:it.id,clear:true}).catch(()=>{}); toast("已取消，历史里可以找回"); }}>取消</Button>}
         </div>
       )}
       {moving && (

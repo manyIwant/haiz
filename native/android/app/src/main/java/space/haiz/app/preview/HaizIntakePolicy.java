@@ -57,6 +57,19 @@ public final class HaizIntakePolicy {
         return KEPT;
     }
 
+    static String decideUnified(boolean enabled, boolean granted, boolean sourceOn, String[] groups,
+                                boolean groupSignal, String visibleTitle, String text) {
+        if (!enabled) return OFF;
+        if (!granted) return NO_ACCESS;
+        if (!sourceOn) return SOURCE_OFF;
+        if (groups == null || groups.length == 0) return NO_GROUPS;
+        String title = bareTitle(visibleTitle);
+        boolean chosen = false;
+        for (String group : groups) if (group != null && !title.isEmpty() && title.equals(group.trim())) chosen = true;
+        if (!groupSignal || !chosen) return OTHER_CHAT;
+        return text == null || text.trim().isEmpty() ? NOT_TASK : KEPT;
+    }
+
     /** the overall state shown in the app, from the separate facts */
     public static String state(boolean enabled, boolean granted, boolean connected, boolean anySource, int groups) {
         if (!enabled) return "off";

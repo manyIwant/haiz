@@ -238,6 +238,8 @@ function Diagnostics({ nat, onReset }: { nat: IntakeNativeConfig | null; onReset
         <dt>来自来源应用的新通知</dt><dd>{totalSeen ? Object.entries(seen).map(([k, n]) => `${SOURCE_LABEL[k as keyof typeof SOURCE_LABEL] ?? k} ${n} 条（最近 ${since(d.lastAt?.[k])}）`).join("；") : "还没有收到"}</dd>
         {Object.keys(reasons).length > 0 && <><dt>处理结果</dt><dd>{Object.entries(reasons).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${REASON[k] ?? k} ${n}`).join("；")}</dd></>}
         {d.lastReason && <><dt>最近一条</dt><dd>{REASON[d.lastReason] ?? d.lastReason}（{since(d.lastReasonAt)}）</dd></>}
+        {!!Object.keys(d.messagingShape??{}).length&&<><dt>结构化消息覆盖</dt><dd>{Object.entries(d.messagingShape??{}).map(([app,k])=>
+          <div key={app}>{SOURCE_LABEL[app as keyof typeof SOURCE_LABEL]??app} · 已检查 {k.sampled} · 正文对齐 {k.alignedBody??0} · 昵称 {k.displayNamePresent??0} · 发信人键 {k.senderKeyPresent??0} · 消息时间 {k.plausibleTimestamp??0}</div>)}</dd></>}
         <dt>队列里等待导入</dt><dd>{nat?.pending ?? 0}</dd>
         <dt>导入到当前身份</dt><dd>{w.imported ? `共 ${w.imported} 条：新增待确认 ${w.added}，识别为非任务 ${w.notTask}，重复 ${w.duplicate}，合并到已有 ${w.merged}（最近 ${since(w.lastAt)}）` : "还没有"}</dd>
       </dl>

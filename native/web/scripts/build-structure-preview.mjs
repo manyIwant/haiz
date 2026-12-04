@@ -14,6 +14,8 @@ const fusionArg = process.argv.indexOf("--fusion");
 const fusionRoot = fusionArg < 0 ? null : resolve(process.argv[fusionArg + 1]);
 const external = process.argv.includes("--external-diagnostics");
 const unified = process.argv.includes("--unified");
+const product = process.argv.includes("--product-validation");
+if (product && !unified) throw Error("--product-validation requires --unified");
 if (fusionRoot && !fieldsRoot) throw Error("--fusion requires --fields MODEL_DIR");
 if (external && !fusionRoot) throw Error("--external-diagnostics requires --fusion MODEL_DIR");
 if (unified && !fusionRoot) throw Error("--unified requires --fusion MODEL_DIR");
@@ -53,8 +55,9 @@ if (external) {
 }
 if (unified) {
   const lab = resolve(web, "../intel-lab");
-  execFileSync("python3", [resolve(lab,"pretrained/report.py"),"--combined",resolve(lab,"unified/results/unified.json.gz"),
+  execFileSync("python3", [resolve(lab,"pretrained/report.py"),"--combined",resolve(lab,product?"unified/product/results/product-results.gz":"unified/results/unified.json.gz"),
     resolve(out,"unified-replay.html")], {stdio:"inherit"});
+  cpSync(resolve(lab,"unified/product/author.html"),resolve(out,"unified-author.html"));
 }
 cpSync(resolve(out,fusionRoot ? "fusion-lab.html" : fieldsRoot ? "rbt3-fields-lab.html" :
   transformer ? "exp4-continuation-lab.html" : "structure-lab.html"),resolve(out,"index.html"));

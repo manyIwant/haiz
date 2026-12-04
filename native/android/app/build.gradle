@@ -2,6 +2,7 @@ apply plugin: 'com.android.application'
 
 android {
     namespace "space.haiz.app.preview"
+    buildFeatures { buildConfig true }
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "space.haiz.app.preview"
@@ -11,6 +12,8 @@ android {
         // versionCode must only grow: 2105 = 1.5.5 (Flutter), 2106 = 006 preview, 2107 = Native 001, 2108 = Native 002, 2109 = Native 002.1, 2110 = Native 003, 2111 = Native 003.1.
         versionCode Integer.parseInt(System.getenv("HAIZ_VERSION_CODE") ?: "2111")
         versionName System.getenv("HAIZ_VERSION_NAME") ?: "1.8.1-native.003.1"
+        buildConfigField "boolean", "UNIFIED_PRODUCT", "false"
+        manifestPlaceholders = [intakeLabel: "HAIZ 收件", unifiedReminder: "false", appLabel: "@string/app_name", activityLabel: "@string/title_activity_main"]
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         // Native 004: ONNX Runtime ships native code. Phones only (64- and 32-bit ARM); emulators use an ARM image.
         ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
@@ -42,7 +45,12 @@ android {
     packagingOptions { jniLibs { useLegacyPackaging true } }
     buildTypes {
         debug {
-            if (System.getenv("HAIZ_INTEL_LAB") == "1") applicationIdSuffix ".intellab"
+            if (System.getenv("HAIZ_UNIFIED_PRODUCT") == "1") {
+                applicationIdSuffix ".unified"
+                versionNameSuffix "-unified"
+                buildConfigField "boolean", "UNIFIED_PRODUCT", "true"
+                manifestPlaceholders = [intakeLabel: "HAIZ Unified 收件", unifiedReminder: "true", appLabel: "HAIZ Unified", activityLabel: "HAIZ Unified"]
+            } else if (System.getenv("HAIZ_INTEL_LAB") == "1") applicationIdSuffix ".intellab"
         }
         release {
             if (signingFile.exists()) signingConfig signingConfigs.haizPreview
