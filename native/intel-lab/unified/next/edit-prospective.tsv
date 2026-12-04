@@ -1,0 +1,37 @@
+# id	thread	kind	style	actor	needs review	context科目	annotation
+ed01	ed01	简短单事项	none	teacher	no	-	T a:领回 o:场景拍摄的旧尺寸条
+ed02	ed02	两个独立事项无标点	none	teacher	no	-	T a:清点 o:从工具台取来的小型滚轴 | T a:配齐 o:镜盒需要用的薄插销
+ed03	ed03	条件任务无标点	none	teacher	no	-	T c:要是测试纸最左侧仍然发白就 a:改用 o:绿边的备用号码贴
+ed04	ed04	后置条件	none	teacher	no	-	T a:挪开 o:室内舞台旁边的木方凳 c:等抄表员画完圆才挪
+ed05	ed05	复合条件	standard	teacher	no	-	T c:只有绒片已经烘干且签纸朝外才 a:拍下 o:背面的组别编号
+ed06	ed06	两个条件事项	none	teacher	no	-	T c:如果到站签的顶部裂开就 a:补贴 o:备用的空白边条 | T c:发光夹没换电池之前 a:先拿 o:网袋里的分色夹
+ed07	ed07	两个普通事项	standard	teacher	no	-	T t:午操散场前 a:归还 o:侧门借的交通垫板 | T a:登记 o:新发材料的发放次数
+ed08	ed08	附加范围	standard	teacher	no	-	T a:制作 o:展示页中的第三格图样 | R@0 r:在图样边沿补上长度
+ed09	ed09	附加与新事项	standard	teacher	no	-	T a:抄完 o:取景台的校对标记 | R@0 r:只写斜线右侧的内容 | T a:递回 o:玻璃夹里的新封面
+ed10	ed10	动作对象穿插	none	teacher	no	-	T a:把 o:旧借据下方的两个点 u:补在原来的位置
+ed11	ed11	负向前置	none	teacher	no	-	N o:桌沿最厚的那张防滑纸 n:先别 a:折下来
+ed12	ed12	局部否定加任务	standard	teacher	no	-	N n:编号没核查以前不要 a:传 o:样张背面的队列栏 | T a:拿回 o:柜员借来的打印头
+ed13	ed13	局部豁免	standard	teacher	no	-	E e:器材档案已经签过名的同学 f:无须再按指纹 | T a:确认 o:原来的设备名还对不对
+ed14	ed14	暂缓加其他	standard	teacher	no	-	D n:试验推杆的更换暂缓 | T a:起下 o:碟架下面被压歪的序号牌
+ed15	ed15	条件是负向状态	none	teacher	no	-	T c:要是箱里少了两条绑绳才 a:借 o:坡道把手旁的透明套圈
+ed16	ed16	负向词在引号内	standard	teacher	no	-	T a:存档 o:「请勿下拉铜盖」边上的四字提示稿
+ed17	ed17	共享事项	standard	teacher	no	-	T a:聚齐 o:一号储物间的短腕带 | O@0 o:右手边那两条标着旧批的也都收
+ed18	ed18	共享时间	standard	teacher	no	-	T t:光度测试开始前 a:排好 o:吸水盒的目录页 | T+@0 a:照抄 o:换来的蜡线色号
+ed19	ed19	教师闲聊	standard	teacher	no	-	CHAT 刚把地上两条色线都扫掉了，回头看反而更容易找到插座的坐标。
+ed20	ed20	学生闲聊	standard	peer	no	-	CHAT 我昨天一直把壳子抱着，走到过道中间才发现里面的卡都放反了。
+ed21	ed21	未知发信人闲聊	standard	unknown	no	-	CHAT 我们昨天也交过一张走线图，后来才弄清楚那是让前组看的示意。
+ed22	ed22	仅来源传闻	standard	unknown:teacher	no	-	U u:听其他班说挂图的塑料轴今天不能领，他们也没收到原先那条通知
+ed23	ed23	已证实普通代表事项	standard	rep:物理	no	物理	T a:交齐 o:有两个刻度窗口的报告页
+ed24	ed24	标点和表情	standard	teacher	no	-	T a:画好 o:🟪旁边的箭头和转向线 | T a:带回 o:左下角盖着镂板的借用条
+ed25	ed25	连续消息	standard	teacher:美术	no	美术	T t:明天进展厅前 a:提交 o:两色质地图样签
+ed26	ed25	已核实改期	standard	teacher:美术	ed25	美术	M x:两色质地图样签的提交 a:改到 t:周六下午课间
+ed27	ed27	连续消息	standard	teacher:生物	no	生物	T t:周四上操后 a:交回 o:枝端排列观察纸
+ed28	ed27	已核实取消	standard	teacher:生物	ed27	生物	C x:枝端排列观察纸的收取 n:现在取消
+ed29	ed29	独立原文靠前	none	teacher	no	-	T o:左边立住的旧式工作板 a:移回 u:量测角的桌底
+ed30	ed30	整句一个真实任务	standard	teacher	no	-	T a:归还 o:写着停止供水的两张仪器标识
+ed31	ed31	结束提示	standard	teacher	no	-	D o:校对库房标贴的批次申请 n:先停止受理 | T a:留好 o:昨日验尺的三联票
+ed32	ed32	动作对象与前置说明	none	teacher	no	-	T u:需要走侧门的小组先到图书角 a:拿齐 o:今天新做的分组路签
+ed33	ed33	三项抽取	standard	teacher	no	-	T a:压住 o:带透明颗粒的右侧压条 | T a:刻出 o:最下沿的新序号 | T a:换好 o:已经破边的攀援布
+ed34	ed34	豁免后暂缓	standard	teacher	no	-	F e:底座验过重量的班 f:不用另填单 | D n:新式托架的发放等我确认
+ed35	ed35	真实紧随闲聊	standard	teacher	no	-	CHAT 今天有三排镜片终于清干净了，折光比我昨天以为的明显得多。
+ed36	ed36	倒序对象动作	none	teacher	no	-	T o:袋里拴着红头绳扣的校验线 a:绕回 u:那根带硬边的筒子上
