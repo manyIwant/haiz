@@ -198,3 +198,27 @@ TZ=Asia/Shanghai node --import ./native/web/tests/register.mjs "$p/next/clause-w
 ```
 
 [冻结原文](clause-window-prospective.tsv) · [逐条候选、门禁和输出](results/clause-window.gz) · [完整指标](results/clause-window.json) · [校验清单](results/clause-window-sha256.txt)
+
+## 逐事项置信门禁
+
+沿用 `10ed29b1359f3b0e806aa82f6d5ff90f0298b8d486f88605043a8d325151dd7f` 标注集。复用冻结 R9 的扩展解码及 Unified，逐候选训练接受分数。结构特征包括 Core 跨模型重合、R9 字段置信、原文局部语气与事项位置。另一配置叠加候选内字符 1–2 元特征。带附属结构或被其它事项引用者受保护。若有足够反证，该事项降为待核对，保留证据坐标与历史结构。六个模式均使用随机种子 817，校准目标为保持全部旧开发和留出真实候选，再优先压低高风险。
+
+754 条训练通知得到 321 个匹配和 103 个额外候选，60 条旧开发及 186 条旧留出得到 133 个匹配、111 个额外候选。六个配置降低阈值到能拦截误报时，至少一个真实事项会同时受影响。锁定的结构门禁没有触发，参数文件 2,102 字节。新冻 28 条、26 个情境，JSONL SHA-256 为 `b83464d8c6cdd1ce343e0920d6df4c0f80c7b8faff66c16207aae044b193408c`。与 1,394 条可重建训练和留出记录零归一化重合。实际完整 21/28、严格 18/28、事项召回 18/23、额外 3、高风险 1、需确认 10。主集最佳组合和旧回归逐条保留。校准数值显示现有的候选分数尚不能安全替代作用域判断。
+
+[新冻原文](veto-prospective.tsv) · [输出和逐项得分](results/veto-results.gz) · [评分](results/veto-results.json) · [可训练状态及资料](https://github.com/manyIwant/haiz-intelligence-weights/tree/612b77d/unified-candidate-veto)
+
+使用归档的冻结 JSONL 或按 `prepare_training.py` 重建训练资料。Node 与两个模型沿用上述环境。Python 使用 numpy 2.3.5、scikit-learn 1.8.0 和 joblib。
+
+```sh
+p=native/intel-lab/unified
+s="$p/next"
+python -B "$p/prepare.py" /tmp/veto-prospective.jsonl --fixture "$s/veto-prospective.tsv" --count 28
+TZ=Asia/Shanghai node --import ./native/web/tests/register.mjs "$s/capture-veto.mjs" \
+  "$FROZEN_R9_DIR" "$ARCHIVE/risk-corpus.jsonl" 10ed29b1359f3b0e806aa82f6d5ff90f0298b8d486f88605043a8d325151dd7f /tmp/veto-training.gz train
+TZ=Asia/Shanghai node --import ./native/web/tests/register.mjs "$s/capture-veto.mjs" \
+  "$FROZEN_R9_DIR" /tmp/veto-prospective.jsonl b83464d8c6cdd1ce343e0920d6df4c0f80c7b8faff66c16207aae044b193408c /tmp/veto-prospective.gz prospective
+node --import ./native/web/tests/register.mjs "$s/candidate-veto.mjs" features /tmp/veto-training.gz /tmp/veto-features.json
+OPENBLAS_NUM_THREADS=1 python -B "$s/train_veto.py" /tmp/veto-features.json /tmp/veto-model
+node --import ./native/web/tests/register.mjs "$s/candidate-veto.mjs" score /tmp/veto-model/model.json \
+  "$s/results/link-condition-final.gz" /tmp/veto-prospective.gz "$s/results/clause-window.gz" /tmp/veto-results.gz /tmp/veto-results.json
+```
