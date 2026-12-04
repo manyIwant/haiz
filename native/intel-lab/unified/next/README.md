@@ -280,3 +280,25 @@ TZ=Asia/Shanghai node --import ./native/web/tests/register.mjs "$s/route-sequenc
 沿用逐事项门禁归档的 `veto-training.gz`，由 `capture-veto.mjs` 对冻结 TSV 编译结果运行，分别生成校准和前瞻输入。运行 `evaluate-polarity.mjs calibrate CAPTURE.gz LOCK.json`，再运行 `evaluate-polarity.mjs score LOCK.json link-condition-final.gz FRESH.gz FRESH_SHA OUT.gz METRICS.json`。Node 入口沿用 `--import ./native/web/tests/register.mjs`。
 
 [冻结通知](polarity-prospective.tsv) · [校准锁定](results/polarity-lock.json) · [逐条证据](results/polarity-results.gz) · [完整指标](results/polarity-results.json)
+
+## 负向字符作用域
+
+复用源无关 CRFsuite 特征，仅学习否定、暂缓、条件豁免和完成豁免的 BIO 位置。增加 64 条训练与 8 条开发的语义对照。训练对比原 754 条指纹 `10ed29b1359f3b0e806aa82f6d5ff90f0298b8d486f88605043a8d325151dd7f` 及 818 条扩充语料，后者完整输入指纹 `b5cb611fb6dcd9cb57c307d8dadfabdefb5f543bf9fdc46eda6d0d093312b834`。
+
+前瞻 28 条在训练前冻结，JSONL SHA-256 `06a09c9aa670a9a9c63c61fa0b258e4046e201f7455209cf12ff64914191b13e`，与 1,616 条已检查文本无归一化重合。训练对照的 1 个负向候选和扩充模型的 5 个均命中 13 个金标之一。精确角色从 1 到 4。扩充模型在主集找回 19/41 段，旧模型 12/41。校准比较两个模型、四档置信分数和三档任务覆盖，保护引号、单事项语义及作用域外依赖。要求所有原完整判断及真实事项保留，24 种配置皆无可启用的净收益。锁定控制组，前瞻完整 13/28、严格 12/28、事项召回 13/22、错加 16、高风险 6/28、待核对 9/28。
+
+[语义对照](polarity-train.txt) · [新冻结通知](polarity-lane-prospective.tsv) · [校准](results/polarity-lane-lock.json) · [逐条证据](results/polarity-lane-results.gz) · [完整模型、语料和校验](https://github.com/manyIwant/haiz-intelligence-weights/tree/f0af42c/unified-polarity-lane)
+
+复现命令在仓库根运行。两次拟合使用相同 `--suite`，分别传入两个归档语料。回归和主集输入沿用字符序列与实际路由归档。
+
+```sh
+s=native/intel-lab/unified/next
+python -B "$s/train_polarity_lane.py" "$ARCHIVE/polarity-lane-corpus.jsonl" /tmp/polarity-model \
+  --suite calib "$ARCHIVE/polarity-lane-calibration.jsonl" --suite prospective "$ARCHIVE/polarity-lane-prospective.jsonl" \
+  --suite main "$MAIN_JSONL" --suite regression "$REGRESSION_JSONL"
+node --import ./native/web/tests/register.mjs "$s/score-polarity-lane.mjs" calibrate \
+  "$CALIBRATION_CAPTURE" "$OLD_PREDICTIONS" /tmp/polarity-model/predictions.gz /tmp/polarity-lock.json
+node --import ./native/web/tests/register.mjs "$s/score-polarity-lane.mjs" score /tmp/polarity-lock.json \
+  "$OLD_PREDICTIONS" /tmp/polarity-model/predictions.gz "$ARCHIVE/polarity-lane-prospective.gz" \
+  "$s/results/link-condition-final.gz" /tmp/polarity-lane-results.gz /tmp/polarity-lane-results.json
+```
