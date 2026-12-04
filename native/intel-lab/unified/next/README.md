@@ -371,3 +371,19 @@ node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARC
 研究构建可加 `--segments MODEL_DIR`。该目录使用 [已校验模型目录](https://github.com/manyIwant/haiz-intelligence-weights/tree/0a65d4a/unified-semi-markov/lab-bundle)，含 `r9/`、`head.onnx` 和 `verifier.json`。选择「对照半马尔可夫候选」后，浏览器复用一次 R9 窗口编码，通过本机 WASM 得到四种结构方案，再用与评分脚本相同的选择器处理。当前实时比较用扩展 R9。历史最佳主集回放另外含 PyTorch 的条件合并对照。正常 Lab 和正式入口使用原配置。
 
 阻断外网后，用 Chromium 核对了 6 条前瞻修订、2 条不动样本，以及一条跨多个编码窗口、含补充平面字符的长通知。候选事项边界和所用编辑与云端 ONNX 在核对样本逐条相同。两套编码/解码模型和验证器合计 42,410,519 字节。该清单是此运行配置用到的权重，不计其他实验模型。Android 安装包仍用冻结配置，尚未验证真机延迟、耗电或收件。
+
+## 事项级字段归属
+
+对半马尔可夫首选事项的跨度切片，复用同一 R9 隐藏态。双向 GRU 以到事项首尾的距离标注动作、对象及条件。模型使用 818 条训练、68 条开发，种子 817。新冻 28 条情境、26 个会话，指纹 `10e34919ccbacb6b17bc5a55d8f4b1555bba0aa137b5d58f793f8600ffac5332`，与 1,724 条原有记录无完全归一化重合。
+
+| 数据 | 事项匹配数 | 原字段动作对象 | 范围内学习动作对象 | 原精确条件 → 新 |
+| --- | ---: | ---: | ---: | ---: |
+| 新冻 | 27/28 | 5/28 | 15/28 | 2/6→2/6 |
+| 旧主集 | 279/290 | 137/289 | 219/289 | 7/34→15/34 |
+| 旧回归 | 46/51 | 31/51 | 37/51 | 3/5→0/5 |
+
+事项范围固定，新集真实动作精确归属 17→19，真实对象 7→17，提出对象 60→42。只填原先缺失的字段在新集不产生净收益。此版本导出为 331,777 字节的研究头，动态任务长度 1、8、32、96 与 PyTorch 最大误差 2.15e-6。旧回归条件退步，需要在另一次前瞻验证只应用动作对象后再整合。
+
+[新冻原文](frame-field-prospective.tsv) · [实际逐条结果](results/frame-field-results.gz) · [指标](results/frame-field-results.json) · [ONNX 校验](results/frame-field-export.json) · [完整训练权重及候选](https://github.com/manyIwant/haiz-intelligence-weights/tree/c6aa6c6/unified-semi-markov/task-conditioned-fields)
+
+运行 `train_frame_fields.py R9_GRAPH GRAPH_RECIPE TRAIN TRAIN_TOKENS SEGMENT_CANDIDATES OUT_DIR --suite NAME JSONL TOKENS`，分别传入 `prospective`、`main` 和 `regression`。执行 `export_frame_fields.py BEST.pt OUT.onnx` 验证导出，再用 `score-frame-fields.mjs PREDICTIONS.gz NEW.jsonl REGRESSION.jsonl link-condition-final.gz OUT.gz METRICS.json` 评分。输入复用经过校验的实验资源目录和 `replay_segments_onnx.py` 生成的真实首选方案。

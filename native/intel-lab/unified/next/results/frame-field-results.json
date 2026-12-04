@@ -1,0 +1,315 @@
+{
+  "lineage": {
+    "weights": "6d342507f3d564ab2f67f15f5afc4deab39ebfdf08d2597708d83ebc1c81bc55",
+    "modelInput": "e1fb74ea0b9d0f2eec22b639427a1abda488b0f67afdc076a945313adf331cf5",
+    "data": "b5cb611fb6dcd9cb57c307d8dadfabdefb5f543bf9fdc46eda6d0d093312b834",
+    "prospect": "10e34919ccbacb6b17bc5a55d8f4b1555bba0aa137b5d58f793f8600ffac5332",
+    "main": "ecf1af1d13d03de17e9895fd0d2479cacfbc956d207dc4484efbc54c31385583",
+    "regression": "fdb61496c23791788c3ce259726fcb0dae5cca4206cf52c25ef9114f41d87850"
+  },
+  "result": {
+    "prospective": {
+      "Segment": {
+        "actionObject": [
+          5,
+          28
+        ],
+        "condition": [
+          2,
+          6
+        ],
+        "fieldOwners": 31,
+        "invalidEvidence": 0,
+        "matchedTasks": [
+          27,
+          28
+        ],
+        "fields": {
+          "action": {
+            "gold": 28,
+            "attached": 17,
+            "proposed": 49
+          },
+          "object": {
+            "gold": 28,
+            "attached": 7,
+            "proposed": 60
+          },
+          "condition": {
+            "gold": 6,
+            "attached": 2,
+            "proposed": 26
+          }
+        }
+      },
+      "Task-Conditioned": {
+        "actionObject": [
+          15,
+          28
+        ],
+        "condition": [
+          2,
+          6
+        ],
+        "fieldOwners": 43,
+        "invalidEvidence": 0,
+        "matchedTasks": [
+          27,
+          28
+        ],
+        "fields": {
+          "action": {
+            "gold": 28,
+            "attached": 19,
+            "proposed": 46
+          },
+          "object": {
+            "gold": 28,
+            "attached": 17,
+            "proposed": 42
+          },
+          "condition": {
+            "gold": 6,
+            "attached": 2,
+            "proposed": 19
+          }
+        }
+      },
+      "Fill-Missing": {
+        "actionObject": [
+          5,
+          28
+        ],
+        "condition": [
+          2,
+          6
+        ],
+        "fieldOwners": 31,
+        "invalidEvidence": 0,
+        "matchedTasks": [
+          27,
+          28
+        ],
+        "fields": {
+          "action": {
+            "gold": 28,
+            "attached": 17,
+            "proposed": 51
+          },
+          "object": {
+            "gold": 28,
+            "attached": 7,
+            "proposed": 60
+          },
+          "condition": {
+            "gold": 6,
+            "attached": 2,
+            "proposed": 29
+          }
+        }
+      }
+    },
+    "main": {
+      "Segment": {
+        "actionObject": [
+          137,
+          289
+        ],
+        "condition": [
+          7,
+          34
+        ],
+        "fieldOwners": 603,
+        "invalidEvidence": 0,
+        "matchedTasks": [
+          279,
+          290
+        ],
+        "fields": {
+          "action": {
+            "gold": 290,
+            "attached": 221,
+            "proposed": 428
+          },
+          "object": {
+            "gold": 289,
+            "attached": 154,
+            "proposed": 555
+          },
+          "condition": {
+            "gold": 34,
+            "attached": 7,
+            "proposed": 202
+          }
+        }
+      },
+      "Task-Conditioned": {
+        "actionObject": [
+          219,
+          289
+        ],
+        "condition": [
+          15,
+          34
+        ],
+        "fieldOwners": 709,
+        "invalidEvidence": 0,
+        "matchedTasks": [
+          279,
+          290
+        ],
+        "fields": {
+          "action": {
+            "gold": 290,
+            "attached": 239,
+            "proposed": 377
+          },
+          "object": {
+            "gold": 289,
+            "attached": 235,
+            "proposed": 410
+          },
+          "condition": {
+            "gold": 34,
+            "attached": 15,
+            "proposed": 173
+          }
+        }
+      },
+      "Fill-Missing": {
+        "actionObject": [
+          138,
+          289
+        ],
+        "condition": [
+          7,
+          34
+        ],
+        "fieldOwners": 606,
+        "invalidEvidence": 0,
+        "matchedTasks": [
+          279,
+          290
+        ],
+        "fields": {
+          "action": {
+            "gold": 290,
+            "attached": 223,
+            "proposed": 437
+          },
+          "object": {
+            "gold": 289,
+            "attached": 155,
+            "proposed": 560
+          },
+          "condition": {
+            "gold": 34,
+            "attached": 7,
+            "proposed": 219
+          }
+        }
+      }
+    },
+    "regression": {
+      "Segment": {
+        "actionObject": [
+          31,
+          51
+        ],
+        "condition": [
+          3,
+          5
+        ],
+        "fieldOwners": 130,
+        "invalidEvidence": 0,
+        "matchedTasks": [
+          46,
+          51
+        ],
+        "fields": {
+          "action": {
+            "gold": 51,
+            "attached": 38,
+            "proposed": 68
+          },
+          "object": {
+            "gold": 51,
+            "attached": 34,
+            "proposed": 90
+          },
+          "condition": {
+            "gold": 5,
+            "attached": 3,
+            "proposed": 13
+          }
+        }
+      },
+      "Task-Conditioned": {
+        "actionObject": [
+          37,
+          51
+        ],
+        "condition": [
+          0,
+          5
+        ],
+        "fieldOwners": 133,
+        "invalidEvidence": 0,
+        "matchedTasks": [
+          46,
+          51
+        ],
+        "fields": {
+          "action": {
+            "gold": 51,
+            "attached": 41,
+            "proposed": 67
+          },
+          "object": {
+            "gold": 51,
+            "attached": 37,
+            "proposed": 69
+          },
+          "condition": {
+            "gold": 5,
+            "attached": 0,
+            "proposed": 17
+          }
+        }
+      },
+      "Fill-Missing": {
+        "actionObject": [
+          32,
+          51
+        ],
+        "condition": [
+          3,
+          5
+        ],
+        "fieldOwners": 131,
+        "invalidEvidence": 0,
+        "matchedTasks": [
+          46,
+          51
+        ],
+        "fields": {
+          "action": {
+            "gold": 51,
+            "attached": 39,
+            "proposed": 72
+          },
+          "object": {
+            "gold": 51,
+            "attached": 34,
+            "proposed": 90
+          },
+          "condition": {
+            "gold": 5,
+            "attached": 3,
+            "proposed": 17
+          }
+        }
+      }
+    }
+  }
+}
