@@ -105,8 +105,9 @@ if (phase === "calibrate" && args.length === 4) {
   const lock = {selected, settings, controls, meta: capture.meta, data: data.length, lineage, capture: sha(readFileSync(captureFile))};
   writeFileSync(out, JSON.stringify(lock, null, 2) + "\n");
   console.log(JSON.stringify({selected, qualifying: options.length, baseline: controls}));
-} else if (phase === "score" && args.length === 7) {
-  const [lockFile, originalFile, revisedFile, freshFile, archiveFile, out, metrics] = args;
+} else if (phase === "score" && (args.length === 7 || args.length === 8)) {
+  const [lockFile, originalFile, revisedFile, freshFile, archiveFile, out, metrics,
+    expected = "06a09c9aa670a9a9c63c61fa0b258e4046e201f7455209cf12ff64914191b13e"] = args;
   const lock = JSON.parse(readFileSync(lockFile));
   const models = {original: read(originalFile), contrasts: read(revisedFile)};
   const spec = models[lock.selected.name] ?? models.contrasts;
@@ -114,7 +115,7 @@ if (phase === "calibrate" && args.length === 4) {
   if (Object.entries(lock.lineage).some(([name, model]) => models[name].model !== model) ||
     Object.entries(lock.meta).some(([k, v]) => fresh.meta[k] !== v) || lock.meta.r9 !== archive.meta.r9 ||
     lock.meta.clause !== archive.meta.clause || spec.eval.main.hash !== archive.hash ||
-    spec.eval.prospective.hash !== fresh.hash || fresh.hash !== "06a09c9aa670a9a9c63c61fa0b258e4046e201f7455209cf12ff64914191b13e") {
+    spec.eval.prospective.hash !== fresh.hash || fresh.hash !== expected) {
     throw Error("Unexpected polarity model or fixture");
   }
   const lineage = {lock: sha(readFileSync(lockFile)), weights: spec.model, prospective: fresh.hash, main: archive.hash};
@@ -146,5 +147,5 @@ if (phase === "calibrate" && args.length === 4) {
   writeFileSync(metrics, JSON.stringify({lineage, selected: lock.selected, result}, null, 2) + "\n");
   console.log(JSON.stringify(result));
 } else {
-  throw Error("Usage: score-polarity-lane calibrate CAPTURE OLD_PRED NEW_PRED LOCK | score LOCK OLD_PRED NEW_PRED FRESH MAIN OUT METRICS");
+  throw Error("Usage: score-polarity-lane calibrate CAPTURE OLD_PRED NEW_PRED LOCK | score LOCK OLD_PRED NEW_PRED FRESH MAIN OUT METRICS [FRESH_SHA]");
 }

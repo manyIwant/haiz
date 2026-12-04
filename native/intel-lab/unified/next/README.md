@@ -302,3 +302,13 @@ node --import ./native/web/tests/register.mjs "$s/score-polarity-lane.mjs" score
   "$OLD_PREDICTIONS" /tmp/polarity-model/predictions.gz "$ARCHIVE/polarity-lane-prospective.gz" \
   "$s/results/link-condition-final.gz" /tmp/polarity-lane-results.gz /tmp/polarity-lane-results.json
 ```
+
+## 用实际端侧编码图学习作用域
+
+从 APK 提取校验过的 INT8 R9 图，只增加最后一层隐藏态为 ONNX 输出。原模型九组输出在同批 CPU 测试全部逐值一致，权重没有再量化。使用原消息清洗与分词代码生成 UTF-16 证据索引。长通知按现有 128 词元窗口切分，重叠处取距离窗边更远的特征。训练用固定随机种子 817 将 768 维投影到 48，随后训练 CRFsuite。纯字符的负向作用域对照使用完全相同的 818 条训练消息。
+
+新冻 28 条、26 情境，指纹 `bd44d658d16d0804fbcea97c7e60844f6ffad84bdcea5eb32e0b7bcde8c5e67b`，与 1,632 条已检查通知无完整归一化重合。新集负向跨度及角色由 3/10 到 4/10。主集范围命中 19→18，精确角色 12→14。旧 56 条负向范围和角色均由 5/10 到 6/10。历史开发校准无净收益，实际评分保持基线。部署预算需计入完整 PCA 和 CRF 系数，再加原有两个模型；本轮只核验云端图。在手机上验证未完成。
+
+重建时用 `contextual-inputs.mjs VOCAB INPUT.jsonl OUT_TOKENS.json` 为训练、历史校准、前瞻、主评测及旧回归生成输入。运行 `contextual_polarity.py R9_ONNX TRAIN_JSONL TRAIN_TOKENS OUT_DIR --suite NAME JSONL TOKENS`，以 `calib`、`prospective`、`main`、`regression` 为套件名。实际评分使用 `score-polarity-lane.mjs`，追加新集 SHA-256。纯字符对照命令同上一轮，替换前瞻文件和校验。近期文件可直接复用资源分支中的 `unified-contextual-polarity`，包括扩展图、原始 token 输入、完整 PCA 和两套权重。
+
+[新冻结原文](contextual-polarity-prospective.tsv) · [校准对照](results/contextual-polarity-lock.json) · [实际逐条结果](results/contextual-polarity-results.gz) · [机器可读评分](results/contextual-polarity-results.json)
