@@ -16,7 +16,9 @@ report.teacherComparisons = {};
 report.teachers ??= {};
 for (const file of teacherFiles) {
   const teacher=JSON.parse(readFileSync(file));
-  if (teacher.triageSha256) throw new Error("Task disposition runs require the triage scorer");
+  if (teacher.triageSha256||teacher.choicesSha256||teacher.conditionsSha256) {
+    throw new Error("Partial teacher outputs require their task-specific scorer");
+  }
   const spec=specs[teacher.variant];
   const compact=Boolean(teacher.compactSha256);
   const name=(spec ? teacher.variant : "Qwen3-4B")+(compact?"-compact":"");

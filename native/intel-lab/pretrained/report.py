@@ -5,11 +5,12 @@ import sys
 
 root=Path(__file__).resolve().parent
 args=sys.argv[1:]
-triage=None
-if "--triage" in args:
-    flag=args.index("--triage")
-    triage=json.loads(Path(args[flag+1]).read_text())
-    del args[flag:flag+2]
+diagnostics={}
+for flag,key in (("--triage","teacherTriage"),("--choices","teacherChoices"),("--conditions","teacherConditions")):
+    if flag in args:
+        i=args.index(flag)
+        diagnostics[key]=json.loads(Path(args[i+1]).read_text())
+        del args[i:i+2]
 if args[0] == "--combined":
     import gzip
     archive,output,*external=map(Path,args[1:])
@@ -21,10 +22,10 @@ else:
     report["sender"]=json.loads(sender.read_text())
     report["nativeClaude"]=json.loads(claude.read_text())
 report.setdefault("teachers", {})
-if triage:
-    if triage["dataSha256"] != report["hash"]:
-        raise ValueError("Disposition data fingerprint mismatch")
-    report["teacherTriage"]=triage
+for key,diagnostic in diagnostics.items():
+    if diagnostic["dataSha256"] != report["hash"]:
+        raise ValueError(f"{key} data fingerprint mismatch")
+    report[key]=diagnostic
 for file in external:
     prediction=json.loads(file.read_text())
     if report["hash"] != prediction["data_sha256"]:

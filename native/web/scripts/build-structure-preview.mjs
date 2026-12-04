@@ -63,11 +63,17 @@ if (unified) {
       ["unified/product/results/teacher-development.gz","unified-teacher-development.html"],
       ["unified/next/results/evaluation.gz","unified-independent.html"],
       ["unified/next/results/confirmation.gz","unified-confirmation.html"],
+      ["unified/next/results/scope-prospective.gz","unified-scope.html"],
     ] : []),
   ];
   for (const [archive,name] of reports) {
-    const extra=name==="unified-independent.html"?
-      ["--triage",resolve(lab,"unified/next/results/teacher-triage.json")]:[];
+    const extra=name==="unified-independent.html"?[
+      "--triage",resolve(lab,"unified/next/results/teacher-triage.json"),
+      "--choices",resolve(lab,"unified/next/results/teacher-choices.json"),
+      "--conditions",resolve(lab,"unified/next/results/teacher-conditions.json"),
+    ]:name==="unified-scope.html"?[
+      "--conditions",resolve(lab,"unified/next/results/teacher-conditions-prospective.json"),
+    ]:[];
     execFileSync("python3", [resolve(lab,"pretrained/report.py"),"--combined",resolve(lab,archive),resolve(out,name),...extra], {stdio:"inherit"});
   }
   cpSync(resolve(lab,"unified/product/author.html"),resolve(out,"unified-author.html"));

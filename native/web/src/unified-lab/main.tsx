@@ -87,6 +87,7 @@ function App() {
         {import.meta.env.VITE_HAIZ_PRODUCT_VALIDATION==="1"&&<>
           <a href="./unified-independent.html">300 情境与续训回放</a>
           <a href="./unified-confirmation.html">新确认集回放</a>
+          <a href="./unified-scope.html">条件与豁免专项回放</a>
           <a href="./unified-teachers.html">产品集教师回放</a>
           <a href="./unified-teacher-development.html">开发集教师回放</a>
         </>}

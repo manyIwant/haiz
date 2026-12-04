@@ -21,6 +21,7 @@ FROZEN = {
     "98e562ddec2e1fea2d8f6ba6b497c3ef9b10cb4ab78024dea630b416732f768f",
 }
 INDEPENDENT = "ecf1af1d13d03de17e9895fd0d2479cacfbc956d207dc4484efbc54c31385583"
+SCOPE_PROSPECTIVE = "05a8f42204a8c663589ad697fbd68805be7088199ad47cd70d153422819322c3"
 
 
 def request(port, method, key, payload=None):
@@ -44,26 +45,26 @@ def peak_kib(pid):
     return None
 
 
-def infer(port, key, row, compact, triage):
+def infer(port, key, row, compact, triage, adapter):
     from jsonschema import ValidationError
 
     start = time.perf_counter()
     result = request(port, "/v1/chat/completions", key, {
         "model":"HAIZ-teacher",
-        "messages":triage.messages(row) if triage else compact.messages(row) if compact else messages(row),
+        "messages":adapter.messages(row) if adapter else triage.messages(row) if triage else compact.messages(row) if compact else messages(row),
         "chat_template_kwargs":{"enable_thinking":False},
         "temperature":0,
         "seed":42,
-        "max_tokens":24 if triage else 1400,
+        "max_tokens":24 if triage else getattr(adapter,"MAX_TOKENS",24) if adapter else 1400,
         "response_format":{"type":"json_schema","json_schema":{"name":"HAIZ","strict":True,
-                           "schema":triage.SCHEMA if triage else compact.COMPACT if compact else SCHEMA}},
+                           "schema":adapter.schema(row) if adapter else triage.SCHEMA if triage else compact.COMPACT if compact else SCHEMA}},
     })
     elapsed = (time.perf_counter() - start) * 1000
     choice = result["choices"][0]
     raw = choice["message"].get("content") or ""
     try:
         canonical = compact.normalize(raw) if compact else raw
-        decoded = triage.parse(canonical) if triage else parse(canonical, row)
+        decoded = adapter.parse(canonical,row) if adapter else triage.parse(canonical) if triage else parse(canonical, row)
         decoded["ms"] = elapsed
         error = None
     except (ValueError, KeyError, ValidationError) as exc:
@@ -91,20 +92,28 @@ def main():
     mode=cli.add_mutually_exclusive_group()
     mode.add_argument("--compact", action="store_true", help="Compact transport ablation on development cases")
     mode.add_argument("--triage", action="store_true", help="Score disposition only, without task spans")
+    mode.add_argument("--choices", type=Path, help="Choose between existing plans from a frozen local prediction archive")
+    mode.add_argument("--conditions", action="store_true", help="Generate just the exact condition and its action evidence")
     args = cli.parse_args()
-    compact=triage=None
-    if args.compact or args.triage:
+    compact=triage=choices=adapter=None
+    if args.compact or args.triage or args.choices or args.conditions:
         sys.path.insert(0,str(HERE.parent/"next"))
     if args.compact:
         import compact
     if args.triage:
         import triage
+    if args.choices:
+        import teacher_choices as choices
+        adapter=choices
+    if args.conditions:
+        import teacher_condition as adapter
 
     spec = MODELS[args.model]
     if not args.gguf.is_file() or args.gguf.stat().st_size != spec["bytes"] or sha(args.gguf) != spec["sha256"]:
         cli.error("Official GGUF size or SHA-256 verification failed")
     fingerprint = sha(args.cases)
-    if fingerprint not in FROZEN and fingerprint!=INDEPENDENT and not args.input_single:
+    if (fingerprint not in FROZEN and fingerprint!=INDEPENDENT and
+        not (args.conditions and fingerprint==SCOPE_PROSPECTIVE) and not args.input_single):
         cli.error("The input is outside the frozen evaluation sets")
     rows = [json.loads(line) for line in args.cases.read_text().splitlines()]
     if args.input_single:
@@ -115,6 +124,10 @@ def main():
         rows = [row for row in rows if row["id"] in args.only]
         if {row["id"] for row in rows}!=set(args.only):
             cli.error("A selected diagnostic ID was not found")
+    if choices:
+        if args.input_single:
+            cli.error("Candidate selection uses frozen inference only")
+        choices.attach(rows,args.choices,fingerprint)
     runtime = subprocess.check_output([args.server, "--version"], stderr=subprocess.STDOUT, text=True).strip()
     command = [str(args.server.resolve()), "--model", str(args.gguf.resolve()),
                "--host", "127.0.0.1", "--port", str(args.port), "--alias", "HAIZ-teacher",
@@ -132,6 +145,11 @@ def main():
     }
     if triage:
         meta["triageSha256"]=sha(Path(triage.__file__))
+    if choices:
+        meta["choicesSha256"]=sha(Path(choices.__file__))
+        meta["candidateSha256"]=sha(args.choices)
+    if args.conditions:
+        meta["conditionsSha256"]=sha(Path(adapter.__file__))
     partial = args.result.with_suffix(".partial.json")
     predictions = {}
     memory = 0
@@ -165,7 +183,7 @@ def main():
             else:
                 raise TimeoutError("llama-server did not finish loading")
             with ThreadPoolExecutor(max_workers=args.parallel) as pool:
-                pending={pool.submit(infer,args.port,key,row,compact,triage):row["id"]
+                pending={pool.submit(infer,args.port,key,row,compact,triage,adapter):row["id"]
                          for row in rows if row["id"] not in predictions}
                 for result in as_completed(pending):
                     row_id=pending[result]
