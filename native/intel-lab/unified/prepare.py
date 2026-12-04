@@ -13,10 +13,10 @@ spec.loader.exec_module(data)
 def extract(text, field):
     return text.encode("utf-16-le")[field["s"] * 2:field["e"] * 2].decode("utf-16-le")
 
-def prepare():
+def prepare(fixture=directory / "scenarios.tsv", expected_count=36):
     threads = {}
     rows = []
-    for line in (directory / "scenarios.tsv").read_text(encoding="utf-8").splitlines():
+    for line in fixture.read_text(encoding="utf-8").splitlines():
         if not line or line.startswith("#"):
             continue
         idx, thread, kind, style, actor, review, subject, label = line.split("\t")
@@ -43,15 +43,17 @@ def prepare():
             queue.append(dict(id="event-"+idx, title=extract(row["text"], obj), subject=assigned or None,
                               group=group, lastMentionAt=1796025600000, status="active"))
         rows.append(row)
-    assert len(rows) == 36 and len({data.norm(r["text"]) for r in rows}) == 36
+    assert len(rows) == expected_count and len({data.norm(r["text"]) for r in rows}) == expected_count
     return rows
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("output", type=Path)
     p.add_argument("--train", type=Path, nargs="+", default=[])
+    p.add_argument("--fixture", type=Path, default=directory / "scenarios.tsv")
+    p.add_argument("--count", type=int, default=36)
     args = p.parse_args()
-    rows = prepare()
+    rows = prepare(args.fixture, args.count)
     normalized = {data.norm(row["text"]) for row in rows}
     for file in args.train:
         overlap = 0
