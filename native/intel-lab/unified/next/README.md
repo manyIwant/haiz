@@ -387,3 +387,11 @@ node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARC
 [新冻原文](frame-field-prospective.tsv) · [实际逐条结果](results/frame-field-results.gz) · [指标](results/frame-field-results.json) · [ONNX 校验](results/frame-field-export.json) · [完整训练权重及候选](https://github.com/manyIwant/haiz-intelligence-weights/tree/c6aa6c6/unified-semi-markov/task-conditioned-fields)
 
 运行 `train_frame_fields.py R9_GRAPH GRAPH_RECIPE TRAIN TRAIN_TOKENS SEGMENT_CANDIDATES OUT_DIR --suite NAME JSONL TOKENS`，分别传入 `prospective`、`main` 和 `regression`。执行 `export_frame_fields.py BEST.pt OUT.onnx` 验证导出，再用 `score-frame-fields.mjs PREDICTIONS.gz NEW.jsonl REGRESSION.jsonl link-condition-final.gz OUT.gz METRICS.json` 评分。输入复用经过校验的实验资源目录和 `replay_segments_onnx.py` 生成的真实首选方案。
+
+### 仅动作和对象前瞻确认
+
+固定导出的 GRU 头，仅替换同一事项内唯一的动作或对象，原条件、时间、事项拆分及历史字段逐值保留。另冻 24 条通知，JSONL 指纹 `4577e138e48dd1342b84ec839249610fcd8305dfee136435ee376dc4e814a06b`，与 1,752 条先前记录零归一化重合。精确动作对象联合从 5/23 到 10/23，精确对象 6→12，精确动作单项 12→10，条件仍 0/5。主集联合 137→216/289，条件 7/34。旧回归联合 31→37/51，条件保持 3/5。此结果是同一首选事项的字段级复核，待确认能否改善实际候选路由。
+
+[新冻结原文](action-object-confirmation.tsv) · [逐条输出](results/action-object-results.gz) · [指标](results/action-object-results.json) · [实际 ONNX 候选和复现输入](https://github.com/manyIwant/haiz-intelligence-weights/tree/76ae75c/unified-semi-markov/task-conditioned-fields/action-object-only)
+
+使用 `replay_action_object.py ENCODER ENCODER_RECIPE FIELD_HEAD FIELD_RECIPE TRAIN_RECIPE CANDIDATES OUT` 提取实际 ONNX 动作和对象，使用与上一小节相同的 `--suite` 参数，评分时把新确认 SHA-256 追加到 `score-frame-fields.mjs`。生成的原始候选和权重均可使用资源仓库归档。

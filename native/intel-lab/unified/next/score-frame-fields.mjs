@@ -5,11 +5,11 @@ import { counts, measure } from "../../fusion/metrics.mjs";
 import { matchSpans } from "../../r7/scoring.mjs";
 import { valid } from "../../../web/src/intel/fusion/types.ts";
 
-const [file, fixture, oldFixture, archive, out, metrics] = process.argv.slice(2);
-if (!metrics) throw Error("Usage: score-frame-fields PREDICTIONS.gz NEW.jsonl OLD.jsonl MAIN.gz OUT.gz METRICS.json");
+const [file, fixture, oldFixture, archive, out, metrics,
+  fingerprint = "10e34919ccbacb6b17bc5a55d8f4b1555bba0aa137b5d58f793f8600ffac5332"] = process.argv.slice(2);
+if (!metrics) throw Error("Usage: score-frame-fields PREDICTIONS.gz NEW.jsonl OLD.jsonl MAIN.gz OUT.gz METRICS.json [FRESH_SHA]");
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const packed = path => JSON.parse(gunzipSync(readFileSync(path)));
-const fingerprint = "10e34919ccbacb6b17bc5a55d8f4b1555bba0aa137b5d58f793f8600ffac5332";
 const old = packed(archive), preds = packed(file);
 const primary = readFileSync(fixture), regression = readFileSync(oldFixture);
 if (preds.recipe.r9 !== old.meta.r9 || preds.eval.main.hash !== old.hash || preds.eval.prospective.hash !== fingerprint ||
