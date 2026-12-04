@@ -222,3 +222,33 @@ OPENBLAS_NUM_THREADS=1 python -B "$s/train_veto.py" /tmp/veto-features.json /tmp
 node --import ./native/web/tests/register.mjs "$s/candidate-veto.mjs" score /tmp/veto-model/model.json \
   "$s/results/link-condition-final.gz" /tmp/veto-prospective.gz "$s/results/clause-window.gz" /tmp/veto-results.gz /tmp/veto-results.json
 ```
+
+## 字符序列与来源对照
+
+使用 CRFsuite 线性链 CRF 从原文字位预测 BIO 标签。训练输入为 754 条已有虚构标注。联合版共享角色和字段路径，分离版分别学习两条路径。两者均使用相邻字符、双字符、标点以及从训练动作归纳的词表。动作、对象、条件和标点边界以原始 UTF-16 位置复核。CRF 仅生成候选，历史变更、时间继承和附加关系仍需产品引擎决策。
+
+32 条前瞻确认集先冻结（JSONL SHA-256 `1d4526cb2d198df775b1f810571f5bb8b0fe7153bb14ca84887a3f1bb5051fa0`）。带来源的联合 CRF 提议了扩展 R9 漏掉的 19 个事项中的 4 个，2 个有精确动作和对象。原始结构评分的高风险为 18/32，主要来自未经历史门禁的变更误猜。训练分布中 43 条标为正式来源，全部是取消或改期。867 个真实待办均来自训练时来源未知的记录。怀疑来源标签在该训练集编码了角色或采集路径，因此固定语料、超参数和训练程序，单独移除该特征。新冻 30 条通知，JSONL 指纹 `915274a1e2adaa374471ffe54ad63e69040d5a89faba8f0d478442a71cb21d1f`，与 1,454 条重建资料无归一化重合。
+
+| 30 条新通知 | 完整 | 严格 | 事项匹配 / 额外 / 漏掉 | 精确动作和对象 | 高风险消息 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 扩展 R9 + Unified | 20 | 17 | 19 / 8 / 10 | 1 / 29 | 0 |
+| 联合模型含来源 | 15 | 14 | 19 / 4 / 10 | 13 / 29 | 11 |
+| 联合模型移除来源 | 16 | 15 | 22 / 9 / 7 | 14 / 29 | 3 |
+| 两个去源模型的动作对象候选交集 | 13 | 8 | 16 / 3 / 13 | 14 / 29 | 0 |
+
+去源交集在新集覆盖原先 10 个漏项中的 3 个，三者都保留精确动作和对象，其中一个条件归属精确。主集 27 个漏项中，联合去源模型覆盖 22 个，交集覆盖 14 个，8 个有精确动作对象。交集表仅保留两种模型字位完全一致且同意动作对象的候选，未执行 Unified 路由，并丢弃其它结构，因此其原始完整率用于诊断。去源三个模型文件共 3,741,600 字节，可作端侧预算估算。没有测量 Android 推理。当前正验证如何复用联合模型的召回，同时保护基线的来源和历史语义。
+
+[32 条冻结通知](sequence-prospective.tsv) · [30 条冻结通知](source-blind-prospective.tsv) · [初始输出](results/sequence-results.gz) · [带来源对照](results/source-control-results.gz) · [去源候选和对照](results/source-blind-results.gz) · [完整模型和训练记录](https://github.com/manyIwant/haiz-intelligence-weights/tree/8b139dd/unified-character-sequence)
+
+在同一云端 Python 环境安装 `python-crfsuite==0.9.12`。下列命令复现去源对照，去掉 `--omit-source` 复现带来源模型。归档中的 `source-blind-baseline.gz` 由 `capture-veto.mjs` 对相同 30 条运行获得。
+
+```sh
+s=native/intel-lab/unified/next
+python -B "$s/sequence_crf.py" "$ARCHIVE/risk-corpus.jsonl" /tmp/sequence-model --omit-source \
+  --suite main "$ARCHIVE/main.jsonl" --suite prospective "$ARCHIVE/source-blind-prospective.jsonl"
+node --import ./native/web/tests/register.mjs "$s/score-sequence.mjs" /tmp/sequence-model/predictions.gz \
+  "$ARCHIVE/source-blind-prospective.jsonl" "$s/results/link-condition-final.gz" \
+  "$ARCHIVE/source-blind-baseline.gz" /tmp/source-blind-results.gz /tmp/source-blind-results.json
+```
+
+以 `--product-validation` 构建研究 Lab 后打开「事项候选回放」，可按通知文字和类别筛选，检查原输出、局部候选、置信分数及模型分歧。

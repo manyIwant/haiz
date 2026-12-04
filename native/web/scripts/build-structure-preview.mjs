@@ -81,6 +81,10 @@ if (unified) {
     ]:[];
     execFileSync("python3", [resolve(lab,"pretrained/report.py"),"--combined",resolve(lab,archive),resolve(out,name),...extra], {stdio:"inherit"});
   }
+  if (product) {
+    execFileSync("python3", [resolve(lab,"unified/next/research_replay.py"),
+      resolve(lab,"unified/next/results"),resolve(out,"unified-candidates.html")], {stdio:"inherit"});
+  }
   cpSync(resolve(lab,"unified/product/author.html"),resolve(out,"unified-author.html"));
 }
 cpSync(resolve(out,fusionRoot ? "fusion-lab.html" : fieldsRoot ? "rbt3-fields-lab.html" :

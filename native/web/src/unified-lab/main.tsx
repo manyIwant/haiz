@@ -93,6 +93,7 @@ function App() {
           <a href="./unified-condition-linker.html">条件与动作配对回放</a>
           <a href="./unified-linker-prospective.html">18 条配对确认集</a>
           <a href="./unified-linker-merge-audit.html">12 条片段合并核验</a>
+          <a href="./unified-candidates.html">事项候选回放</a>
           <a href="./unified-teachers.html">产品集教师回放</a>
           <a href="./unified-teacher-development.html">开发集教师回放</a>
         </>}
