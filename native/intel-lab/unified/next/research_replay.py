@@ -14,6 +14,8 @@ NAMES = {
     "joint": "联合字符序列模型",
     "factorized": "分离字段和事项模型",
     "agreement": "两种模型共同支持",
+    "Semi-Markov": "半马尔可夫首选",
+    "Local-Edit": "验证器选中的结果",
 }
 ROLES = {"task": "待办", "requirement": "附加要求", "negation": "否定", "uncertain": "待核对",
          "completed_exemption": "完成豁免", "conditional_exemption": "条件豁免",
@@ -57,6 +59,14 @@ def diagnostic(entry):
     elif entry.get("scores"):
         numbers = [f"{item['index'] + 1}（{item['logit']:.3f}）" for item in entry["scores"]]
         extra = f"<p>事项编号与置信分数 {'、'.join(numbers)}</p>"
+    elif "edits" in entry:
+        edit_labels = {"plan": "整段替代", "recover": "从待核对恢复事项", "split": "拆成多个事项",
+                       "add": "补充事项", "suppress": "转为人工核对"}
+        candidates = "".join(
+            f"<li>{edit_labels.get(edit['type'], edit['type'])} · {edit['logit']:.3f}"
+            f"{' · 采用' if i == entry['selected'] else ''}</li>"
+            for i, edit in enumerate(entry["edits"]) if edit["allowed"])
+        extra = f"<h4>可评估编辑</h4><ul>{candidates}</ul>" if candidates else ""
     else:
         extra = ""
     scores = [entry["measures"][name]["value"] for name in entry["outputs"] if name != "Claude"]
@@ -77,6 +87,8 @@ def main():
         ("sequence-results.gz", "字符序列抽取", "比较同时预测事项和字段的模型与分开预测的模型。"),
         ("source-control-results.gz", "来源输入对照", "保留来源作为抽取模型的输入。"),
         ("source-blind-results.gz", "移除来源输入", "候选由原文生成，来源由 Unified 门禁判断。"),
+        ("segment-results.gz", "半马尔可夫联合抽取", "对照原段落和联合解码生成的事项。"),
+        ("edit-results.gz", "候选择优", "检查编辑分数和实际采用的候选。"),
     ]
     sections = []
     link_list = []

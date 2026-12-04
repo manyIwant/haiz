@@ -2,6 +2,9 @@ import { useState, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
 import type { Role } from "../intel/sender/context";
 import { runUnified } from "../intel/unified/runtime";
+import { makeContext } from "../intel/context";
+import type { SenderContext } from "../intel/sender/context";
+import type { runSegmentStudy } from "../intel/unified/segment-runtime";
 import { classifyDirective } from "../intel/unified/directive.mjs";
 import directiveWeights from "../../../intel-lab/unified/next/results/directive.json";
 import "../intelligence-lab/style.css";
@@ -19,6 +22,8 @@ function App() {
   const [source,setSource] = useState(false);
   const [history,setHistory] = useState("");
   const [result,setResult] = useState<Result>();
+  const [segmentMode,setSegmentMode] = useState(false);
+  const [segmentResult,setSegmentResult] = useState<Awaited<ReturnType<typeof runSegmentStudy>>>();
   const [directive,setDirective] = useState<ReturnType<typeof classifyDirective>>();
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState("");
@@ -62,12 +67,22 @@ function App() {
     setBusy(true);
     setError("");
     setResult(undefined);
+    setSegmentResult(undefined);
     setDirective(undefined);
     try {
       const trust=source?"official":"unknown";
-      const next=await runUnified(raw,now,history.split("\n"),role?{
-        state:"confirmed",assignment:{role,subject:subject.trim()||undefined},
-      }:{state:"unknown"},trust);
+      const sender:SenderContext=role?{state:"confirmed",assignment:{role,subject:subject.trim()||undefined}}:{state:"unknown"};
+      const titles=history.split("\n");
+      if (import.meta.env.VITE_HAIZ_SEGMENT_LAB==="1" && segmentMode) {
+        const {runSegmentStudy}=await import("../intel/unified/segment-runtime");
+        const context=makeContext({now,group:"Unified Lab"});
+        context.events=titles.map(s=>s.trim()).filter(Boolean).slice(0,6).map((title,i)=>({
+          id:"history-"+(i+1),title,group:context.group,lastMentionAt:context.now.getTime()-120_000,status:"active",
+        }));
+        setSegmentResult(await runSegmentStudy({raw,context,sender,source:trust}));
+        return;
+      }
+      const next=await runUnified(raw,now,titles,sender,trust);
       setResult(next);
       if (import.meta.env.VITE_HAIZ_PRODUCT_VALIDATION==="1") {
         setDirective(classifyDirective(raw,trust,next.unified.output.frames,directiveWeights));
@@ -116,6 +131,8 @@ function App() {
           <label><input type="checkbox" checked={source} onChange={e=>setSource(e.target.checked)}/> 将通知来源设为独立已核实</label>
         </div>
         <label>已确认历史事项（每行一条）<textarea value={history} onChange={e=>setHistory(e.target.value)} maxLength={1500}/></label>
+        {import.meta.env.VITE_HAIZ_SEGMENT_LAB==="1"&&<label><input type="checkbox" checked={segmentMode}
+          onChange={e=>setSegmentMode(e.target.checked)}/> 对照半马尔可夫候选</label>}
         <button type="submit">实时运行</button>
       </fieldset>
     </form>
@@ -131,6 +148,19 @@ function App() {
         <pre>{teacherAnswer.raw}</pre></>}
     </details>
     <p aria-live="polite">{busy?"本地推理中…":error}</p>
+    {segmentResult&&<section className="panel">
+      <h2>本地结构候选对照</h2>
+      <p>{segmentResult.selected<0?"验证器保留扩展 R9 的建议。":"验证器采纳一处修订。建议仍需人工确认。"}</p>
+      {[[ "扩展 R9", segmentResult.baseline ], [ "候选择优", segmentResult.adjusted ]].map(([name, graph])=>{
+        const output=graph as Result["r9"];
+        return <section key={String(name)}><h3>{String(name)}</h3>
+          {output.frames.length?<ul>{output.frames.map((frame,i)=>
+            <li key={i}>{frame.role} · {frame.span.text} {frame.reviewReason}</li>)}</ul>:<p>无事项结构</p>}
+        </section>;
+      })}
+      <details><summary>四种候选及编辑分数</summary><pre>{JSON.stringify({plans:segmentResult.plans,
+        edits:segmentResult.edits,selected:segmentResult.selected},null,2)}</pre></details>
+    </section>}
     {result&&<section className="panel">
       <details><summary>Claude 和 R9 的实际通知拆分</summary>
         {[["Claude",result.claude],["R9",result.r9]].map(([name,output])=>{

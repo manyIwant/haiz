@@ -365,3 +365,9 @@ OPENBLAS_NUM_THREADS=1 python -B "$s/train_segment_edits.py" /tmp/edit-features.
 node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARCHIVE/edit-candidates.gz" \
   /tmp/edit-verifier/model.json "$ARCHIVE/edit-prospective.gz" "$s/results/link-condition-final.gz" /tmp/edit-results.gz /tmp/edit-results.json
 ```
+
+### Lab 实时离线运行
+
+研究构建可加 `--segments MODEL_DIR`。该目录使用 [已校验模型目录](https://github.com/manyIwant/haiz-intelligence-weights/tree/0a65d4a/unified-semi-markov/lab-bundle)，含 `r9/`、`head.onnx` 和 `verifier.json`。选择「对照半马尔可夫候选」后，浏览器复用一次 R9 窗口编码，通过本机 WASM 得到四种结构方案，再用与评分脚本相同的选择器处理。当前实时比较用扩展 R9。历史最佳主集回放另外含 PyTorch 的条件合并对照。正常 Lab 和正式入口使用原配置。
+
+阻断外网后，用 Chromium 核对了 6 条前瞻修订、2 条不动样本，以及一条跨多个编码窗口、含补充平面字符的长通知。候选事项边界和所用编辑与云端 ONNX 在核对样本逐条相同。两套编码/解码模型和验证器合计 42,410,519 字节。该清单是此运行配置用到的权重，不计其他实验模型。Android 安装包仍用冻结配置，尚未验证真机延迟、耗电或收件。

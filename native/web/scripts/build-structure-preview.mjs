@@ -15,6 +15,9 @@ const fusionRoot = fusionArg < 0 ? null : resolve(process.argv[fusionArg + 1]);
 const external = process.argv.includes("--external-diagnostics");
 const unified = process.argv.includes("--unified");
 const product = process.argv.includes("--product-validation");
+const segmentArg = process.argv.indexOf("--segments");
+if (segmentArg >= 0 && (!product || !process.argv[segmentArg + 1])) throw Error("--segments MODEL_DIR requires --product-validation");
+const segments = segmentArg < 0 ? null : resolve(process.argv[segmentArg + 1]);
 if (product && !unified) throw Error("--product-validation requires --unified");
 if (fusionRoot && !fieldsRoot) throw Error("--fusion requires --fields MODEL_DIR");
 if (external && !fusionRoot) throw Error("--external-diagnostics requires --fusion MODEL_DIR");
@@ -26,7 +29,8 @@ await build({
   define: {"import.meta.env.VITE_HAIZ_FUSION":JSON.stringify(fusionRoot?"1":"0"),
     "import.meta.env.VITE_HAIZ_EXTERNAL_DIAGNOSTICS":JSON.stringify(external?"1":"0"),
     "import.meta.env.VITE_HAIZ_UNIFIED":JSON.stringify(unified?"1":"0"),
-    "import.meta.env.VITE_HAIZ_PRODUCT_VALIDATION":JSON.stringify(product?"1":"0")},
+    "import.meta.env.VITE_HAIZ_PRODUCT_VALIDATION":JSON.stringify(product?"1":"0"),
+    "import.meta.env.VITE_HAIZ_SEGMENT_LAB":JSON.stringify(segments?"1":"0")},
   plugins: [react()],
   build: {
     outDir: out, target: "es2020",
@@ -49,6 +53,11 @@ for (const folder of ["clause", "char-boundary", "structure", ...(transformer ? 
 }
 if (fieldsRoot) cpSync(fieldsRoot,resolve(out,"models/rbt3-fields"),{recursive:true});
 if (fusionRoot) cpSync(fusionRoot,resolve(out,"models/fusion"),{recursive:true});
+if (segments) {
+  mkdirSync(resolve(out,"models/unified-segments"), {recursive:true});
+  for (const name of ["head.onnx","verifier.json"]) cpSync(resolve(segments,name),resolve(out,"models/unified-segments",name));
+  cpSync(resolve(segments,"r9"),resolve(out,"models/rbt3-fields/r9"),{recursive:true});
+}
 if (external) {
   const lab = resolve(web, "../intel-lab/pretrained");
   execFileSync("python3", [resolve(lab,"report.py"),"--combined",resolve(lab,"results/external-comparison.json.gz"),
