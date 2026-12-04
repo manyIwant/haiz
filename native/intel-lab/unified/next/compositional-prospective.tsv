@@ -1,0 +1,31 @@
+# id	thread	kind	style	actor	needs review	context科目	annotation
+au01	au01	带校对回顾的普通事项	standard	teacher	no	-	T a:交回 o:前几天漏盖了班号的流程签
+au02	au02	三事项	standard	teacher	no	-	T a:摆好 o:手工教室的软木楔 | T a:签回 o:活动场地的借位确认条 | T a:抹掉 o:台灯边框的两条蓝色粉痕
+au03	au03	双事项无标点	none	teacher	no	-	T a:核记 o:页眉右侧的扫描批次 | T a:卷好 o:活动室借来的胶带包装纸
+au04	au04	无标点动作与条件	none	teacher	no	-	T c:临时支脚垫上厚纸才抬得动的话 a:换上 o:桌台左边的加厚垫块
+au05	au05	後置条件	none	teacher	no	-	T a:抹去 o:门道上被雨打花的橙线 c:只准在领队把队形移到一侧以后抹
+au06	au06	触发语句含动作	standard	teacher	no	-	T c:要是先前有人把浅边折线稿拿去做封面就 a:找回 o:登记袋里另一份备用样张
+au07	au07	双条件无标点	none	teacher	no	-	T c:左边标号被擦没了就 a:重写 o:倒数第一行的三位号码 | T c:如果旁边夹子悬着没压紧请 a:夹牢 o:地色卡的外角
+au08	au08	附加要求	standard	teacher	no	-	T a:上交 o:金属网架角度测量的记录页 | R@0 r:左下角留出编目格
+au09	au09	前置否定	none	teacher	no	-	N o:门口挂牌底下的细绳头 n:今天不许 a:剪断
+au10	au10	局部否定和另项	standard	teacher	no	-	T a:听写 o:新的问答序号口令 | N n:带旧日期的那份勿 a:另行抄录
+au11	au11	引用内否定	standard	teacher	no	-	T a:把 o:写着免查登记的旧塑封名牌 u:收进对比证据夹
+au12	au12	含编号和引号	none	teacher	no	-	T a:贴回 o:「请勿明示编号」右边的注释稿
+au13	au13	成事回顾	standard	teacher	no	-	CHAT 午后刚把温控箱上的借用标签收好，纸带被我掰了一下就弹得老高。
+au14	au14	闲聊含原话	standard	peer	no	-	CHAT 好像上星期也有人说要拿那张山形图回去贴，不过我看底稿早就补齐了。
+au15	au15	转述	standard	unknown:teacher	no	-	U u:隔壁班群传了要把安全原理条重填一遍的截图，有人收到老师发的全文了吗
+au16	au16	转述与有来源的下一句	standard	teacher	no	-	U u:听说旧木盒先不用登记了但我没核对过 | T a:上交 o:下午演示组的反馈纸
+au17	au17	暂缓	standard	teacher	no	-	D o:维修提示牌的彩照上传 n:先停一停
+au18	au18	暂缓和另一件	standard	teacher	no	-	D n:印新号牌先放缓 | T a:打清 o:已经核验过的短刻度图
+au19	au19	豁免和事项	standard	teacher	no	-	F e:已经将测站夹还给管理员的人 f:不必回去签认 | T a:补上 o:物品台签上的小组色
+au20	au20	无标点豁免	none	rep:化学	no	化学	E e:不参加周五试量任务的小组 f:可以免练通气调节
+au21	au21	共用对象	standard	teacher	no	-	T a:装回 o:上面贴着旧颜色号的木盖 | O@0 o:窗台借来的小尺寸盖也一起
+au22	au22	时间共用	standard	teacher	no	-	T t:最后一节上课之前 a:整理 o:两张带手写数字的实验纸 | T+@0 a:放好 o:靠门借来的护目条
+au23	au23	时间是说明	standard	teacher	no	-	T t:门厅讲解结束后 a:带齐 o:桌上的装订用夹片
+au24	au24	普通两物件合并	standard	teacher	no	-	T a:核验 o:带蓝号的登记条、红角片和白绒夹三件用品
+au25	au25	连续消息	standard	teacher:语文	no	语文	T t:明天晨读前 a:交好 o:转写讨论卡
+au26	au25	历史调整	standard	teacher:语文	au25	语文	M x:转写讨论卡的收取 a:改到 t:周五放学之前
+au27	au27	连续消息	standard	teacher:生物	no	生物	T t:今天课间 a:带回 o:湿度对比复核单
+au28	au27	历史取消	standard	teacher:生物	au27	生物	C x:湿度对比复核单的收取安排 n:取消
+au29	au29	语气不明的要求	none	unknown	no	-	T a:覆上 o:剪过一角的目录封膜
+au30	au30	保留动作对象	standard	teacher	no	-	T a:送到 o:写着 A2 的观察框下面一格 | T a:拍下 o:↙指的位置旁灰色门号
