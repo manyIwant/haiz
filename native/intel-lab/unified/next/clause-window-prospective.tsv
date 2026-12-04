@@ -7,7 +7,7 @@ cw05	cw05	无标点条件	none	teacher	no	-	T c:要是铜夹卡不到纸板背�
 cw06	cw06	后置条件	standard	teacher	no	-	T a:取下 o:橱窗内侧的标签 c:访客导览结束后才可以取 | T a:盖好 o:靠墙的样品盘
 cw07	cw07	附加格式	standard	teacher	no	-	T a:交 o:天文台路线草图 | R@0 r:地面标记画成实线
 cw08	cw08	条件含逗号	standard	teacher	no	-	T c:抽屉里的垫片要是凹了，确认底板没问题才 a:换上 o:浅灰盒里的新件
-cw09	cw09	条件与独立任务	standard	teacher	no	-	T c:热敏纸如果发黑就 a:改用 o:硬壳记录卡 | T a:把 o:铅笔盒 a:放回入口台面
+cw09	cw09	条件与独立任务	standard	teacher	no	-	T c:热敏纸如果发黑就 a:改用 o:硬壳记录卡 | T a:放回 o:入口台面的铅笔盒
 cw10	cw10	共享时间	standard	teacher	no	-	T t:明天下午三点前 a:送回 o:图书角钥匙 | T+@0 a:补填 o:南门书柜借阅统计
 cw11	cw11	否定和独立事项	standard	teacher	no	-	N n:暂时不要 a:合上 o:墙边的保温柜 | T a:核对 o:每个观察格的读数
 cw12	cw12	普通通知与豁免	standard	teacher	no	-	T t:晨读前 a:领取 o:颜色标注练习纸 | F e:昨天在实验台领过的同学 f:不用再来
@@ -17,13 +17,13 @@ cw15	cw15	闲聊	standard	peer	no	-	CHAT 昨天把计量纸折反了，灯一照
 cw16	cw16	闲聊	standard	teacher	no	-	CHAT 刚才已经测完小灯的色温，原来靠门那只比靠窗那只偏黄。
 cw17	cw17	引用与传闻	standard	unknown:teacher	no	-	U u:群外截图说马上寄回防水袋，暂时没看到群里发原通知
 cw18	cw18	独立时间与条件	standard	teacher	no	-	T t:午饭前 a:拍下 o:观测台边缘的坐标贴 | T c:如果灯架晃动明显就 a:挂上 o:软垫防护牌
-cw19	cw19	同物件双动作	standard	teacher	no	-	T a:擦干 o:塑料展签 | T+@0 a:给每张套上透明袋
+cw19	cw19	同物件双动作	standard	teacher	no	-	T a:擦干 o:塑料展签 | T+@0 a:套上 o:透明袋
 cw20	cw20	并列对象	standard	teacher	no	-	T a:收回 o:红卷尺、蓝卡尺和银灰角尺 | R@0 r:把量具塞回对应色的布套
 cw21	cw21	时间状语与主句	standard	teacher	no	-	T t:明天第一班讲解开始前， a:翻转 o:门口的入口方向板
 cw22	cw22	来源与无标点	none	rep:地理	no	地理	T a:抄下 o:展柜温度范围 | T a:绘出 o:角落那组岩石的摆放图
 cw23	cw23	独立出处	standard	teacher	no	-	T l:在屋顶花坛的工具箱里 a:找出 o:白色喷壶 | T l:在侧门边的标记架上 a:摆齐 o:绿地巡查牌
 cw24	cw24	条件豁免	standard	teacher	no	-	E e:声响测试通过的小组 f:不用补录 | T a:关好 o:内侧隔音间
 cw25	cw25	连续消息	standard	teacher:物理	no	物理	T t:明天午休后 a:上交 o:摆球观察册
-cw26	cw25	连续消息	standard	teacher:物理	cw25	物理	M x:摆球观察册的上交 a:改到 t:后天早读后
+cw26	cw25	历史变更	standard	teacher:物理	cw25	物理	M x:摆球观察册的上交 a:改到 t:后天早读后
 cw27	cw27	连续消息	standard	teacher:美术	no	美术	T t:今天晚自习前 a:提交 o:剪影册
-cw28	cw27	连续消息	standard	teacher:美术	cw27	美术	C x:剪影册的提交安排 n:取消
+cw28	cw27	历史变更	standard	teacher:美术	cw27	美术	C x:剪影册的提交安排 n:取消
