@@ -1,0 +1,25 @@
+# id	thread	kind	style	actor	needs review	context科目	annotation
+cp01	cp01	条件执行	standard	teacher	no	-	T c:若传声筒的塑料环盖不上 a:换 o:器材间最右边的备用筒
+cp02	cp02	条件执行	none	rep:物理	no	物理	T c:屏幕显示信道被占用的话 a:按 o:调度柜外侧那个圆形切换键
+cp03	cp03	条件执行	standard	teacher	no	-	T a:把 o:午间义卖的计价纸放回塑封簿 c:前提是彩笔写的金额已经拍了照
+cp04	cp04	条件执行	none	teacher	no	-	T c:只有翻译组看过两页英文说明才 a:印 o:架子上那版折页 | T t:晚上食堂关门前 a:交 o:周值日退卡名单
+cp05	cp05	条件执行	standard	teacher	no	-	T c:要是口令贴给弄皱了 a:拿 o:值班室门边那张整的 | R@0 r:皱的先留袋里
+cp06	cp06	条件执行	none	monitor	no	-	T c:发现绿幕底下的固定夹还松着 a:套 o:更短的铁箍
+cp07	cp07	条件执行	standard	rep:美术	no	美术	T c:老师在云课堂点了校样通过再 a:上传 o:第二版泥塑铭牌图
+cp08	cp08	条件执行	none	teacher	no	-	T c:如果发言页最后一栏印重复而且老师手里没有存档 a:请重新打印 o:空白栏的那页 | T t:明天下午最后一节前 a:还 o:白色工具筐
+cp09	cp09	条件执行	standard	teacher	no	-	T c:除非展演区的无线讲解器修好了否则 a:领 o:带橘色小灯的夹耳话筒
+cp10	cp10	条件执行	standard	teacher	no	-	T t:图书登记结束后 c:磁卡不能读出来的话 a:把 o:借阅卡放到前台左边的小纸格
+cp11	cp11	否定豁免	standard	teacher	no	-	E e:只看模型船发车的人 f:可以不填 o:维修耗材数
+cp12	cp12	否定豁免	none	teacher	no	-	F e:已经收过第一套干花标号的组 f:不用再次登记
+cp13	cp13	否定豁免	standard	teacher	no	-	N n:白灯还闪的时候不要 a:传 o:比色标本原始图
+cp14	cp14	否定豁免	standard	rep:生物	no	生物	T t:明天班会之前 a:交 o:社团签到点位初稿 | F e:已经在线共享过草稿的人 f:免交纸稿
+cp15	cp15	否定豁免	none	teacher	no	-	D n:暂时等器材库安监通知不用领护指架 | T t:周末前 a:抄回 o:同学会改期的三个时间段
+cp16	cp16	否定豁免	standard	teacher	no	-	E e:没有选修合奏录音课程的同学 f:不用参加拾音检查
+cp17	cp17	不确定与闲聊	standard	peer	no	-	U u:据说风筝绳短了就得去领另一套图纸这件事我们还没问老师
+cp18	cp18	不确定与闲聊	standard	peer	no	-	CHAT 昨天要是早知道那盒小旗颜色混了，我就不会把领到的那面拿去贴。
+cp19	cp19	不确定与闲聊	standard	rep:体育	no	-	CHAT 我当时只有等到最后一排的椅子都收好了才看见那张签回票。
+cp20	cp20	不确定与闲聊	none	unknown	no	-	U u:听起来如果第二轮信号坏了就要重填排位表但没有收到正式消息
+cp21	cp21	时间和多事项	standard	teacher	no	-	T t:明天班车驶进北门后 a:把 o:幼苗插牌送到长桌上
+cp22	cp22	时间和多事项	none	rep:历史	no	历史	T t:第五节下课前 a:补齐 o:墙报照片说明 | T t:下一次轮值集合之前 a:印 o:值班室东窗座位图
+cp23	cp23	时间和多事项	standard	teacher	no	-	T t:听完辩论主持词以后 a:清点 o:蓝边护桌布 | R@0 r:卷起来捆三处
+cp24	cp24	时间和多事项	none	teacher	no	-	T t:公布评分的第二天早晨 a:去 o:门厅的签到柜领奖牌贴纸 | T t:周五最后一节之前 a:整理 o:布展剪报背面的双面胶
