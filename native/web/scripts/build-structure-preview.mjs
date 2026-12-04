@@ -66,6 +66,9 @@ if (unified) {
       ["unified/next/results/scope-prospective.gz","unified-scope.html"],
       ["unified/next/results/condition-heads-independent.gz","unified-condition-heads.html"],
       ["unified/next/results/condition-heads-prospective.gz","unified-condition-prospective.html"],
+      ["unified/next/results/link-condition-final.gz","unified-condition-linker.html"],
+      ["unified/next/results/link-condition-prospective-final.gz","unified-linker-prospective.html"],
+      ["unified/next/results/link-condition-merge-audit.gz","unified-linker-merge-audit.html"],
     ] : []),
   ];
   for (const [archive,name] of reports) {

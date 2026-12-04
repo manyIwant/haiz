@@ -111,6 +111,39 @@ HAIZ_CONDITION_PROPOSALS=/tmp/condition-predictions.json \
 
 [新增数据](condition-coverage-train.txt) · [12 条新增核验原文](condition-coverage-audit.tsv) · [训练与消融](results/condition-coverage-matched.gz) · [逐条统一对照](results/condition-coverage-audit.gz)
 
+### 联合学习动作条件与跨度
+
+保持已完成的 R9 Encoder 冻结。使用 754 条人工编写的训练消息、60 条开发消息和种子 817，训练非线性跨度头与双线性关系头。目标既包括事项、条件、动作起止位置，也包括某个条件和哪个动作配对。训练有 123 个正关系，且同一消息中另一个事项的动作可提供负例。关系损失系数为 0.65，第 11 轮选优。另训练无关系损失对照，第 7 轮选优。两个 checkpoint 均包括优化器、学习率计划和 Python、PyTorch 种子状态。
+
+| 330 条冻结通知 | 完整 | 严格 | 事项召回 | 错加 / 遗漏 | 高风险消息 | 需审核 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 冻结 Unified | 237 | 230 | 89.31% | 50 / 31 | 19 | 118 |
+| 上轮条件起止头 | 239 | 232 | 90.00% | 50 / 29 | 19 | 118 |
+| 联合模型及关系分数 | 241 | 234 | 90.69% | 50 / 27 | 19 | 120 |
+| 同一模型移除关系分数 | 241 | 234 | 90.69% | 50 / 27 | 19 | 118 |
+| 只训练跨度的模型 | 241 | 234 | 90.69% | 50 / 27 | 19 | 118 |
+| 新跨度、扩展结构候选与待办判别 | 251 | 243 | 90.34% | 41 / 28 | 18 | 121 |
+
+主集完全正确的事项、条件和动作组合进入候选的覆盖由 2/34 增到 19/34。独立训练的无关系损失对照同样有 19/34，说明这部分提升主要来自跨度模型。经过原有门禁后，冻结 Unified 精确条件归属 0/34，联合模型 8/34，移除关系分数 7/34，单独训练跨度 6/34。联合模型找回 4 条事项，保留主集原正确的 237/237。合用待办分类与扩展候选后，旧 56 条回归保留原正确 44/44，主集保留 235/237。冻结版权重和安装包无变更。
+
+新冻 18 条中，联合模型含 7/12 组完全正确的候选，首三名有 4/12，最终阈值选择到 1/12 个完全正确的事项、条件和动作。该条消息还包含另一个独立豁免，整条保护门禁将它挡下。首三名里的另外三组分别涉及原版切成多个片段（两组）和来源未独立核实（一组）。因此新集最终完整仍为 6/18、精确条件归属 0/12。上轮 24 条确认集完整仍为 11/24，漏事项少一条。对照使用同一套评分器。[新集原文与逐条输出](results/link-condition-prospective-results.gz) · [门禁逐条诊断](results/link-condition-routing-new.json)
+
+在给定条件和动作的正确位置时，18 条新集中有 7 个条件对应多个可能的动作。关系头答对 4/7，按原文距离选最近动作答对 7/7。在主集的 4 个有歧义的条件中，两者均为 4/4。这是使用正确位置的诊断，真实推理仍须预测位置。对预测的跨度直接加距离分数，以及要求两个模型完全同意，均未进一步提高完整正确率。只补充既有事项条件的路线在主集补对 3 个条件，完整数持平，新集仍未补回。
+
+联合研究头为 69,751 参数，ONNX 282,134 字节。ONNX Runtime 与 PyTorch 两份输出的最大绝对差分别约 2.6e-6、2.4e-6。它接收 R9 的共享原文特征，以后接入 Android 仍需要复用 Encoder 隐藏状态的实际验证。
+
+[完整评分](results/link-condition-unified.json) · [精确条件评分](results/link-condition-scope.gz) · [给定位置诊断](results/link-condition-oracle.gz) · [联合 checkpoint](results/link-condition-linked.pt) · [对照 checkpoint](results/link-condition-control.pt) · [ONNX](results/link-condition-head.onnx) · [校验清单](results/link-condition-checksums.txt)
+
+训练与推理可在原云端 CPU 环境复现。冻结的训练输入由 `prepare_training.py` 使用原 R9 记录、`scope-train.txt` 与 `condition-coverage-train.txt` 生成。`link_conditions.py` 接收可训练 R9 checkpoint、词表和预先指定的冻结集。使用 `--epochs 14 --link-loss .65 --suite independent /tmp/independent.jsonl --suite new /tmp/link-condition-prospective.jsonl`；把关系损失设为 0 运行同架构对照。`project_condition_linker.py --mode spans` 将输出转换成既有 Unified 评测入口的数据格式，`HAIZ_CONDITION_PROPOSALS` 指向它。原训练、阈值和逐条候选包含在 [联合归档](results/link-condition-linked.gz) 和 [仅跨度归档](results/link-condition-control.gz)。
+
+### 受限的条件事项片段合并
+
+在两个已训练的模型给出完全相同的事项、条件与动作原文后，尝试合并源自一个条件待办的 R9 片段。首版在回归中把独立的附加要求吞进事项，调整后只合并无分隔标点的相邻结构，并保护有外部引用、时间关系或独立动作的片段。调整后才冻结另一批 12 条通知，指纹 `dc166072e4739f83db56e506bc30b6228fa39823f43ecbc50b1112023104669e`，与此前训练和留出文本零精确重合。新核验集完整从 4/12 提高到 5/12，严格条件原文及归属从 0/8 提高到 2/8。错加事项从 9 降到 8，遗漏从 6 降到 5，高风险仍为 2，待确认仍为 9 条。18 条配对确认集完整仍为 6/18。规则和阈值没有基于这 12 条再调整。
+
+330 条主集中，片段合并单独接入后完整 **242/330**，严格 **235/330**，事项召回 91.03%，错误新增 48，保留 237/237 条原本正确的消息。与扩展候选和待办分类合用后达到 **252/330** 完整、**244/330** 严格、召回 **90.69%**。新增错误事项 39 个，占输出 12.91%；高风险涉及 18/330 条，需确认 121/330 条。合用配置在旧回归完整 45/56，原正确 44/44 保留。主集已参与此前实验分析，新 12 条才是本次门禁调整的前瞻确认。总体还未达到产品验收值。
+
+[最终逐条结果](results/link-condition-final.gz) · [最终指标](results/link-condition-final.json) · [最终精确条件归属](results/link-condition-final-scope.gz) · [12 条前瞻回放](results/link-condition-merge-audit.gz) · [12 条前瞻指标](results/link-condition-merge-audit.json)
+
 ## 复现
 
 在仓库根用同一词表和权重运行。环境变量可以传入已经冻结的新数据和模型指纹。无教师输出参与续训。

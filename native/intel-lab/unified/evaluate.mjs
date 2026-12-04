@@ -6,7 +6,7 @@ import { counts, measure } from "../fusion/metrics.mjs";
 import { matchSpans } from "../r7/scoring.mjs";
 import { makeContext } from "../../web/src/intel/context.ts";
 import { assembleUnified, allModules, frozenUnifiedModules, captureUnified } from "../../web/src/intel/unified/engine.ts";
-import { recoverCondition } from "./next/recover_condition.mjs";
+import { addConditionEvidence,mergeConditionalFragments,recoverCondition } from "./next/recover_condition.mjs";
 
 const [filename, oldArchive, r9Path, reportPath, previousPath, extraRegressionPath] = process.argv.slice(2);
 if (!reportPath) throw new Error("Usage: evaluate SCENARIOS OLD_RESULTS R9_DIR OUT.gz");
@@ -22,6 +22,11 @@ const extraRegression = extraRegressionPath ? readRows(extraRegressionPath) : []
 const proposalPath=process.env.HAIZ_CONDITION_PROPOSALS;
 const proposalBytes=proposalPath?readFileSync(proposalPath):null;
 const proposalData=proposalBytes?JSON.parse(proposalBytes):null;
+if ((proposalData?.fieldOnly||proposalData?.mergeFragments)&&!proposalData.consensus) {
+  throw new Error("Condition scope experiments require model agreement");
+}
+const conditionRoute=proposalData?.fieldOnly?addConditionEvidence:
+  proposalData?.mergeFragments?mergeConditionalFragments:recoverCondition;
 const proposalSuite=proposalData&&Object.values(proposalData.eval).find(s=>s.hash===hash);
 if (proposalData&&(!proposalSuite||proposalSuite.messages.length!==rows.length||
   new Set(proposalSuite.messages.map(row=>row.id)).size!==rows.length)) throw new Error("Condition proposal input fingerprint differs");
@@ -112,7 +117,7 @@ async function evaluate(row) {
   if (proposalRows) {
     const item=proposalRows.get(row.id);
     if (item&&row.text!==item.text) throw new Error("Mismatched condition input: "+row.id);
-    results["Condition-Spans"]=assembleUnified(input,recoverCondition(input,cap,item),frozenUnifiedModules);
+    results["Condition-Spans"]=assembleUnified(input,conditionRoute(input,cap,item),frozenUnifiedModules);
   }
   const outputs = Object.fromEntries(Object.entries(results).map(([name,r])=>[name,{...r.output,name}]));
   const measures = Object.fromEntries(names.map(n=>[n,measure(row,outputs[n])]));

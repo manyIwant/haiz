@@ -1,0 +1,541 @@
+{
+  "dataset": "16a41a1a63982258ee82923752840b87f279f5c28f35fb1178832f541a5aa02d",
+  "conditions": 12,
+  "exactSelected": 1,
+  "exactTop3": 4,
+  "selection": {
+    "not-selected": 11,
+    "protected-language": 1
+  },
+  "top3Route": {
+    "multiple-frames": 2,
+    "source-unverified": 1,
+    "protected-language": 1
+  },
+  "traced": [
+    {
+      "id": "unified-lc01/standard",
+      "text": "如果登记台上的借用纸只剩一半搬来空档案盒里的两份备用单，今天值日结束前抄好工具室的上锁名单。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 14,
+            "text": "如果登记台上的借用纸只剩一半"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "protected-structure",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "conditional_exemption",
+          "span": {
+            "s": 0,
+            "e": 27,
+            "text": "如果登记台上的借用纸只剩一半搬来空档案盒里的两份备用单"
+          }
+        },
+        {
+          "role": "task",
+          "span": {
+            "s": 28,
+            "e": 45,
+            "text": "今天值日结束前抄好工具室的上锁名单"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-lc02/none",
+      "text": "透明袋那个锁扣推不严的话拿架上带卡槽的粗袋黄色签纸别换",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 12,
+            "text": "透明袋那个锁扣推不严的话"
+          },
+          "selected": false,
+          "top3": true,
+          "reason": "not-selected",
+          "oracle": "multiple-frames"
+        }
+      ],
+      "selectedReason": "multiple-frames",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 7,
+            "text": "透明袋那个锁扣"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 7,
+            "e": 12,
+            "text": "推不严的话"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 12,
+            "e": 15,
+            "text": "拿架上"
+          }
+        },
+        {
+          "role": "task",
+          "span": {
+            "s": 15,
+            "e": 21,
+            "text": "带卡槽的粗袋"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 21,
+            "e": 25,
+            "text": "黄色签纸"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 25,
+            "e": 27,
+            "text": "别换"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-lc03/standard",
+      "text": "上传第二次跟读的转写页等语音栏下方出现已核验才传。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 11,
+            "e": 24,
+            "text": "等语音栏下方出现已核验才传"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "source-unverified",
+      "proposalCount": 0,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 15,
+            "text": "上传第二次跟读的转写页等语音栏"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 15,
+            "e": 24,
+            "text": "下方出现已核验才传"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-lc04/none",
+      "text": "卷帘门卡在一半就拉开左边那道折叠挡门下周三午饭前整理班刊改稿的页序",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 8,
+            "text": "卷帘门卡在一半就"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "no-proposal",
+      "proposalCount": 0,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 10,
+            "text": "卷帘门卡在一半就拉开"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 10,
+            "e": 18,
+            "text": "左边那道折叠挡门"
+          }
+        },
+        {
+          "role": "task",
+          "span": {
+            "s": 18,
+            "e": 27,
+            "text": "下周三午饭前整理班"
+          }
+        },
+        {
+          "role": "task",
+          "span": {
+            "s": 27,
+            "e": 33,
+            "text": "刊改稿的页序"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-lc05/standard",
+      "text": "要是旧剪刀抵不到纸边用手工柜中间换过轴的剪刀，发现剩的纸不足二十张再取套了现用标签那一包。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 10,
+            "text": "要是旧剪刀抵不到纸边"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        },
+        {
+          "condition": {
+            "type": "condition",
+            "s": 23,
+            "e": 34,
+            "text": "发现剩的纸不足二十张再"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "multiple-frames",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "uncertain",
+          "span": {
+            "s": 0,
+            "e": 10,
+            "text": "要是旧剪刀抵不到纸边"
+          }
+        },
+        {
+          "role": "task",
+          "span": {
+            "s": 10,
+            "e": 14,
+            "text": "用手工柜"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 14,
+            "e": 16,
+            "text": "中间"
+          }
+        },
+        {
+          "role": "task",
+          "span": {
+            "s": 16,
+            "e": 22,
+            "text": "换过轴的剪刀"
+          }
+        },
+        {
+          "role": "task",
+          "span": {
+            "s": 23,
+            "e": 44,
+            "text": "发现剩的纸不足二十张再取套了现用标签那一包"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-lc06/standard",
+      "text": "如果双面打印条上第一栏还是空的贴还没用过的签领标，贴正面最左边。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 15,
+            "text": "如果双面打印条上第一栏还是空的"
+          },
+          "selected": false,
+          "top3": true,
+          "reason": "not-selected",
+          "oracle": "source-unverified"
+        }
+      ],
+      "selectedReason": "source-unverified",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 16,
+            "text": "如果双面打印条上第一栏还是空的贴"
+          }
+        },
+        {
+          "role": "completed_exemption",
+          "span": {
+            "s": 16,
+            "e": 24,
+            "text": "还没用过的签领标"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 25,
+            "e": 31,
+            "text": "贴正面最左边"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-lc07/none",
+      "text": "上完周四最后一节以后发现样品筐的盖子合不上再取垫子上印短号的筐明天升旗前核对赛场外的收据份数",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 10,
+            "e": 22,
+            "text": "发现样品筐的盖子合不上再"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "source-unverified",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 12,
+            "text": "上完周四最后一节以后发现"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 12,
+            "e": 27,
+            "text": "样品筐的盖子合不上再取垫子上印"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 27,
+            "e": 31,
+            "text": "短号的筐"
+          }
+        },
+        {
+          "role": "task",
+          "span": {
+            "s": 31,
+            "e": 46,
+            "text": "明天升旗前核对赛场外的收据份数"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-lc08/none",
+      "text": "归还运动器材试用卡需等校队负责老师批注了试用时间再还",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 9,
+            "e": 26,
+            "text": "需等校队负责老师批注了试用时间再还"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "multiple-frames",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 6,
+            "text": "归还运动器材"
+          }
+        },
+        {
+          "role": "shared_object",
+          "span": {
+            "s": 6,
+            "e": 26,
+            "text": "试用卡需等校队负责老师批注了试用时间再还"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-lc09/standard",
+      "text": "合办的签到条没印出末尾两格才用办公桌第二层的备用签，只参加远程答问的同学不用签纸条。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 14,
+            "text": "合办的签到条没印出末尾两格才"
+          },
+          "selected": true,
+          "top3": true,
+          "reason": "protected-language",
+          "oracle": "protected-language"
+        }
+      ],
+      "selectedReason": "protected-language",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 9,
+            "text": "合办的签到条没印出"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 9,
+            "e": 25,
+            "text": "末尾两格才用办公桌第二层的备用签"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 26,
+            "e": 41,
+            "text": "只参加远程答问的同学不用签纸条"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-lc10/standard",
+      "text": "如果版式已经确定交活动周的黑白打样稿，如果纸架内有未清掉的碎纸另贴一张待整理的字条。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 8,
+            "text": "如果版式已经确定"
+          },
+          "selected": false,
+          "top3": true,
+          "reason": "not-selected",
+          "oracle": "multiple-frames"
+        },
+        {
+          "condition": {
+            "type": "condition",
+            "s": 19,
+            "e": 31,
+            "text": "如果纸架内有未清掉的碎纸"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "multiple-frames",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 8,
+            "text": "如果版式已经确定"
+          }
+        },
+        {
+          "role": "task",
+          "span": {
+            "s": 8,
+            "e": 18,
+            "text": "交活动周的黑白打样稿"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 19,
+            "e": 23,
+            "text": "如果纸架"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 23,
+            "e": 31,
+            "text": "内有未清掉的碎纸"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 31,
+            "e": 41,
+            "text": "另贴一张待整理的字条"
+          }
+        }
+      ]
+    }
+  ]
+}

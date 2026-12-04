@@ -1,0 +1,1183 @@
+{
+  "dataset": "ecf1af1d13d03de17e9895fd0d2479cacfbc956d207dc4484efbc54c31385583",
+  "conditions": 34,
+  "exactSelected": 14,
+  "exactTop3": 16,
+  "selection": {
+    "not-selected": 20,
+    "accepted": 8,
+    "protected-structure": 3,
+    "multiple-frames": 2,
+    "mismatched-frame-span": 1
+  },
+  "top3Route": {
+    "accepted": 8,
+    "protected-structure": 5,
+    "multiple-frames": 2,
+    "mismatched-frame-span": 1
+  },
+  "traced": [
+    {
+      "id": "unified-s061/standard",
+      "text": "如果借书柜显示续借成功在签到薄写下回库日期。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 11,
+            "text": "如果借书柜显示续借成功"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "multiple-frames",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 7,
+            "text": "如果借书柜显示"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 7,
+            "e": 9,
+            "text": "续借"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 9,
+            "e": 15,
+            "text": "成功在签到薄"
+          }
+        },
+        {
+          "role": "task",
+          "span": {
+            "s": 15,
+            "e": 21,
+            "text": "写下回库日期"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s062/standard",
+      "text": "要是卡槽弹不出来按面板右下角的复位键。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 8,
+            "text": "要是卡槽弹不出来"
+          },
+          "selected": true,
+          "top3": true,
+          "reason": "accepted",
+          "oracle": "accepted"
+        }
+      ],
+      "selectedReason": "accepted",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "uncertain",
+          "span": {
+            "s": 0,
+            "e": 18,
+            "text": "要是卡槽弹不出来按面板右下角的复位键"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s063/none",
+      "text": "只有辅导员已经盖章才扫描推荐页",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 10,
+            "text": "只有辅导员已经盖章才"
+          },
+          "selected": true,
+          "top3": true,
+          "reason": "accepted",
+          "oracle": "accepted"
+        }
+      ],
+      "selectedReason": "accepted",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "uncertain",
+          "span": {
+            "s": 0,
+            "e": 15,
+            "text": "只有辅导员已经盖章才扫描推荐页"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s064/standard",
+      "text": "把合奏录音原稿交一下前提是领队听过整段。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 10,
+            "e": 19,
+            "text": "前提是领队听过整段"
+          },
+          "selected": true,
+          "top3": true,
+          "reason": "accepted",
+          "oracle": "accepted"
+        }
+      ],
+      "selectedReason": "accepted",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 19,
+            "text": "把合奏录音原稿交一下前提是领队听过整段"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s065/standard",
+      "text": "当显示器两次黑屏时换短的转接线。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 9,
+            "text": "当显示器两次黑屏时"
+          },
+          "selected": true,
+          "top3": true,
+          "reason": "accepted",
+          "oracle": "accepted"
+        }
+      ],
+      "selectedReason": "accepted",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 15,
+            "text": "当显示器两次黑屏时换短的转接线"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s066/none",
+      "text": "若桌角固定了装上带护角的桌牌",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 6,
+            "text": "若桌角固定了"
+          },
+          "selected": true,
+          "top3": true,
+          "reason": "accepted",
+          "oracle": "accepted"
+        }
+      ],
+      "selectedReason": "accepted",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 14,
+            "text": "若桌角固定了装上带护角的桌牌"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s067/standard",
+      "text": "报名完后如果队伍超过八个再向器材老师申请额外号码牌。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 12,
+            "text": "报名完后如果队伍超过八个"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "no-proposal",
+      "proposalCount": 0,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 25,
+            "text": "报名完后如果队伍超过八个再向器材老师申请额外号码牌"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s068/standard",
+      "text": "若后门风太大拴住泡沫路牌，明早八点核对借用日期。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 6,
+            "text": "若后门风太大"
+          },
+          "selected": true,
+          "top3": true,
+          "reason": "accepted",
+          "oracle": "accepted"
+        }
+      ],
+      "selectedReason": "accepted",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 12,
+            "text": "若后门风太大拴住泡沫路牌"
+          }
+        },
+        {
+          "role": "task",
+          "span": {
+            "s": 13,
+            "e": 23,
+            "text": "明早八点核对借用日期"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s069/none",
+      "text": "排绿色队列仅当场外集合通道开着",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 5,
+            "e": 15,
+            "text": "仅当场外集合通道开着"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "no-proposal",
+      "proposalCount": 0,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 15,
+            "text": "排绿色队列仅当场外集合通道开着"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s070/standard",
+      "text": "如果十点前停雨铺操场软垫，彩色面向上。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 7,
+            "text": "如果十点前停雨"
+          },
+          "selected": true,
+          "top3": true,
+          "reason": "protected-structure",
+          "oracle": "protected-structure"
+        }
+      ],
+      "selectedReason": "protected-structure",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 12,
+            "text": "如果十点前停雨铺操场软垫"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 13,
+            "e": 18,
+            "text": "彩色面向上"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s071/standard",
+      "text": "未领到借书章的情况下请先交个人借书册。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 10,
+            "text": "未领到借书章的情况下"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "no-proposal",
+      "proposalCount": 0,
+      "base": [
+        {
+          "role": "completed_exemption",
+          "span": {
+            "s": 0,
+            "e": 18,
+            "text": "未领到借书章的情况下请先交个人借书册"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s072/none",
+      "text": "下课之后如果热感条变红更换标着 C 的瓶套",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 4,
+            "e": 11,
+            "text": "如果热感条变红"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "no-proposal",
+      "proposalCount": 0,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 9,
+            "text": "下课之后如果热感条"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 9,
+            "e": 11,
+            "text": "变红"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 11,
+            "e": 13,
+            "text": "更换"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 13,
+            "e": 21,
+            "text": "标着 C 的瓶套"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s073/standard",
+      "text": "要是样品编号重复补写说明，今天放学之前贴好剩余标签。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 8,
+            "text": "要是样品编号重复"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "no-proposal",
+      "proposalCount": 0,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 12,
+            "text": "要是样品编号重复补写说明"
+          }
+        },
+        {
+          "role": "task",
+          "span": {
+            "s": 13,
+            "e": 25,
+            "text": "今天放学之前贴好剩余标签"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s074/standard",
+      "text": "只有自动计时响了一次记第一位同学的成绩。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 10,
+            "text": "只有自动计时响了一次"
+          },
+          "selected": true,
+          "top3": true,
+          "reason": "protected-structure",
+          "oracle": "protected-structure"
+        }
+      ],
+      "selectedReason": "protected-structure",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "conditional_exemption",
+          "span": {
+            "s": 0,
+            "e": 19,
+            "text": "只有自动计时响了一次记第一位同学的成绩"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s075/none",
+      "text": "转交统计箱仓库门没开就先用备用架",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 5,
+            "e": 16,
+            "text": "仓库门没开就先用备用架"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "no-proposal",
+      "proposalCount": 0,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 8,
+            "text": "转交统计箱仓库门"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 8,
+            "e": 16,
+            "text": "没开就先用备用架"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s076/standard",
+      "text": "接到主持人点头以后才拉开左边幕布。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 10,
+            "text": "接到主持人点头以后才"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "no-proposal",
+      "proposalCount": 0,
+      "base": [
+        {
+          "role": "uncertain",
+          "span": {
+            "s": 0,
+            "e": 16,
+            "text": "接到主持人点头以后才拉开左边幕布"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s077/standard",
+      "text": "如果盖板有裂痕交维修申请，裂痕画在方框里。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 7,
+            "text": "如果盖板有裂痕"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "multiple-frames",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 12,
+            "text": "如果盖板有裂痕交维修申请"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 13,
+            "e": 20,
+            "text": "裂痕画在方框里"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s078/none",
+      "text": "广播重复三遍以后通知登记员进场",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 8,
+            "text": "广播重复三遍以后"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "no-proposal",
+      "proposalCount": 0,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 15,
+            "text": "广播重复三遍以后通知登记员进场"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s079/standard",
+      "text": "填校会请示栏等发的状态变成已通过再填。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 6,
+            "e": 18,
+            "text": "等发的状态变成已通过再填"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "no-proposal",
+      "proposalCount": 0,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 11,
+            "text": "填校会请示栏等发的状态"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 11,
+            "e": 18,
+            "text": "变成已通过再填"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s080/standard",
+      "text": "如果考勤入口还没更新截图当天页面状态。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 10,
+            "text": "如果考勤入口还没更新"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "no-proposal",
+      "proposalCount": 0,
+      "base": [
+        {
+          "role": "uncertain",
+          "span": {
+            "s": 0,
+            "e": 18,
+            "text": "如果考勤入口还没更新截图当天页面状态"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s081/none",
+      "text": "片头少了场次号的话重拍前十秒",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 9,
+            "text": "片头少了场次号的话"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "no-proposal",
+      "proposalCount": 0,
+      "base": [
+        {
+          "role": "reschedule",
+          "span": {
+            "s": 0,
+            "e": 9,
+            "text": "片头少了场次号的话"
+          }
+        },
+        {
+          "role": "task",
+          "span": {
+            "s": 9,
+            "e": 14,
+            "text": "重拍前十秒"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s082/standard",
+      "text": "如果替补同意且空出一个座位添加替补席编号。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 13,
+            "text": "如果替补同意且空出一个座位"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "protected-structure",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "conditional_exemption",
+          "span": {
+            "s": 0,
+            "e": 20,
+            "text": "如果替补同意且空出一个座位添加替补席编号"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s083/standard",
+      "text": "除非问卷在晚饭前关闭否则检查新提交项。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 12,
+            "text": "除非问卷在晚饭前关闭否则"
+          },
+          "selected": false,
+          "top3": true,
+          "reason": "not-selected",
+          "oracle": "protected-structure"
+        }
+      ],
+      "selectedReason": "protected-structure",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "conditional_exemption",
+          "span": {
+            "s": 0,
+            "e": 18,
+            "text": "除非问卷在晚饭前关闭否则检查新提交项"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s084/none",
+      "text": "只有看见白标记升起才转动第一块展板",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 10,
+            "text": "只有看见白标记升起才"
+          },
+          "selected": true,
+          "top3": true,
+          "reason": "accepted",
+          "oracle": "accepted"
+        }
+      ],
+      "selectedReason": "accepted",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "uncertain",
+          "span": {
+            "s": 0,
+            "e": 17,
+            "text": "只有看见白标记升起才转动第一块展板"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s085/standard",
+      "text": "若音频文件有回声录补充口白，明早还同学的白色耳机。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 8,
+            "text": "若音频文件有回声"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "multiple-frames",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "uncertain",
+          "span": {
+            "s": 0,
+            "e": 13,
+            "text": "若音频文件有回声录补充口白"
+          }
+        },
+        {
+          "role": "task",
+          "span": {
+            "s": 14,
+            "e": 24,
+            "text": "明早还同学的白色耳机"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s086/standard",
+      "text": "只有某班已经交齐标本封存该班的袋子。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 10,
+            "text": "只有某班已经交齐标本"
+          },
+          "selected": true,
+          "top3": true,
+          "reason": "multiple-frames",
+          "oracle": "multiple-frames"
+        }
+      ],
+      "selectedReason": "multiple-frames",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 10,
+            "text": "只有某班已经交齐标本"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 10,
+            "e": 17,
+            "text": "封存该班的袋子"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s087/none",
+      "text": "如果发现篮球已经漏气标记器材间维修卡",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 10,
+            "text": "如果发现篮球已经漏气"
+          },
+          "selected": true,
+          "top3": true,
+          "reason": "accepted",
+          "oracle": "accepted"
+        }
+      ],
+      "selectedReason": "accepted",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "uncertain",
+          "span": {
+            "s": 0,
+            "e": 18,
+            "text": "如果发现篮球已经漏气标记器材间维修卡"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s088/standard",
+      "text": "若每桌齐了三个人派发组合作业说明。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 8,
+            "text": "若每桌齐了三个人"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "accepted",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 16,
+            "text": "若每桌齐了三个人派发组合作业说明"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s089/standard",
+      "text": "如果检查过绳扣而且没有松动拉开左侧隔离带。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 13,
+            "text": "如果检查过绳扣而且没有松动"
+          },
+          "selected": true,
+          "top3": true,
+          "reason": "protected-structure",
+          "oracle": "protected-structure"
+        }
+      ],
+      "selectedReason": "protected-structure",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "conditional_exemption",
+          "span": {
+            "s": 0,
+            "e": 20,
+            "text": "如果检查过绳扣而且没有松动拉开左侧隔离带"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s090/none",
+      "text": "收走门后的旧挂历当且仅当负责老师同意撤下来",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 8,
+            "e": 21,
+            "text": "当且仅当负责老师同意撤下来"
+          },
+          "selected": false,
+          "top3": true,
+          "reason": "not-selected",
+          "oracle": "protected-structure"
+        }
+      ],
+      "selectedReason": "protected-structure",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 21,
+            "text": "收走门后的旧挂历当且仅当负责老师同意撤下来"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s283/standard",
+      "text": "发现标签还没干换空白候场布袋，夹子和袋号对应。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 7,
+            "text": "发现标签还没干"
+          },
+          "selected": true,
+          "top3": true,
+          "reason": "mismatched-frame-span",
+          "oracle": "mismatched-frame-span"
+        }
+      ],
+      "selectedReason": "mismatched-frame-span",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "uncertain",
+          "span": {
+            "s": 0,
+            "e": 22,
+            "text": "发现标签还没干换空白候场布袋，夹子和袋号对应"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s287/standard",
+      "text": "如果早读前电话线已接好开始试门岗喊话装置，旧接口先标停用。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 11,
+            "text": "如果早读前电话线已接好"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "multiple-frames",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "task",
+          "span": {
+            "s": 0,
+            "e": 16,
+            "text": "如果早读前电话线已接好开始试门岗"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 16,
+            "e": 20,
+            "text": "喊话装置"
+          }
+        },
+        {
+          "role": "requirement",
+          "span": {
+            "s": 21,
+            "e": 28,
+            "text": "旧接口先标停用"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s294/none",
+      "text": "只能在检录结束后拆入口处的两张临时贴纸周四八点前签完场地整理记录",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 8,
+            "text": "只能在检录结束后"
+          },
+          "selected": true,
+          "top3": true,
+          "reason": "multiple-frames",
+          "oracle": "multiple-frames"
+        }
+      ],
+      "selectedReason": "multiple-frames",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "negation",
+          "span": {
+            "s": 0,
+            "e": 8,
+            "text": "只能在检录结束后"
+          }
+        },
+        {
+          "role": "task",
+          "span": {
+            "s": 8,
+            "e": 19,
+            "text": "拆入口处的两张临时贴纸"
+          }
+        },
+        {
+          "role": "task",
+          "span": {
+            "s": 19,
+            "e": 24,
+            "text": "周四八点前"
+          }
+        },
+        {
+          "role": "task",
+          "span": {
+            "s": 24,
+            "e": 32,
+            "text": "签完场地整理记录"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unified-s299/standard",
+      "text": "如果白色屏幕布还挂着先用小号投影托盘，小剧场那组不用备。",
+      "hits": [
+        {
+          "condition": {
+            "type": "condition",
+            "s": 0,
+            "e": 10,
+            "text": "如果白色屏幕布还挂着"
+          },
+          "selected": false,
+          "top3": false,
+          "reason": "not-selected"
+        }
+      ],
+      "selectedReason": "protected-language",
+      "proposalCount": 1,
+      "base": [
+        {
+          "role": "uncertain",
+          "span": {
+            "s": 0,
+            "e": 27,
+            "text": "如果白色屏幕布还挂着先用小号投影托盘，小剧场那组不用备"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -96,6 +96,10 @@ def spans(text,features,heads,kind,maximum,floor):
     if len(x)==0:
         return []
     starts,ends=(heads[kind,side].predict_proba(x)[:,1] for side in range(2))
+    return candidate_spans(text,features,kind,maximum,floor,starts,ends)
+
+
+def candidate_spans(text,features,kind,maximum,floor,starts,ends):
     char=features["chars"]
     offsets=features["offsets"]
     index=[idx for idx,p in enumerate(starts) if p>=floor and text[char[idx,0]] not in CASE_MARKS]

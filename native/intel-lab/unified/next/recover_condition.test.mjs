@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { recoverCondition } from "./recover_condition.mjs";
+import { addConditionEvidence,mergeConditionalFragments,recoverCondition } from "./recover_condition.mjs";
 
 const condition="如果节目单没有场次号";
 const command="换一张纸";
@@ -35,4 +35,39 @@ test("explicit exemption and other frames that depend on the original remain int
   assert.equal(recoverCondition(input,original,proposals),original);
   const withParent={...captured,deep:{frames:[frame,{...frame,parent:0,span:{s:raw.length,e:raw.length+6}}]}};
   assert.equal(recoverCondition(input,withParent,proposals),withParent);
+});
+
+test("confirmed forwarding can supply evidence for an existing task only",()=>{
+  const forwarding={raw,source:"unknown",sender:{state:"confirmed",assignment:{role:"representative"}}};
+  assert.equal(addConditionEvidence(forwarding,captured,proposals),captured);
+  const task={...captured,deep:{frames:[{...frame,role:"task"}]}};
+  const updated=addConditionEvidence(forwarding,task,proposals);
+  assert.equal(updated.deep.frames.length,1);
+  assert.equal(updated.deep.frames[0].role,"task");
+  assert.equal(updated.deep.frames[0].fields[0].text,condition);
+  assert.equal(addConditionEvidence({raw,source:"unknown"},task,proposals),task);
+});
+
+test("one fragmented condition merges without importing an attached outside requirement",()=>{
+  const fragment={...captured,deep:{frames:[
+    {...frame,role:"task",span:span(0,condition.length)},
+    {...frame,role:"requirement",parent:0,span:span(condition.length,raw.length)},
+  ]}};
+  const result=mergeConditionalFragments(input,fragment,proposals);
+  assert.equal(result.deep.frames.length,1);
+  assert.equal(result.deep.frames[0].action.evidence.text,"换");
+  const outside={...fragment,deep:{frames:[...fragment.deep.frames,
+    {...frame,role:"requirement",parent:1,span:{s:raw.length+1,e:raw.length+4}}]}};
+  assert.equal(mergeConditionalFragments(input,outside,proposals),outside);
+});
+
+test("a separate punctuation-delimited requirement cannot be folded into the task",()=>{
+  const notice=raw+"，封面要留白";
+  const extra={s:raw.length+1,e:notice.length,text:"封面要留白"};
+  const request={proposals:[{...candidate,e:notice.length,text:notice}]};
+  const original={...captured,deep:{frames:[
+    {...frame,role:"task"},
+    {...frame,role:"requirement",parent:0,span:extra},
+  ]}};
+  assert.equal(mergeConditionalFragments({...input,raw:notice},original,request),original);
 });
