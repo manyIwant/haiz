@@ -2,6 +2,8 @@ import { useState, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
 import type { Role } from "../intel/sender/context";
 import { runUnified } from "../intel/unified/runtime";
+import { classifyDirective } from "../intel/unified/directive.mjs";
+import directiveWeights from "../../../intel-lab/unified/next/results/directive.json";
 import "../intelligence-lab/style.css";
 import "./style.css";
 
@@ -17,6 +19,7 @@ function App() {
   const [source,setSource] = useState(false);
   const [history,setHistory] = useState("");
   const [result,setResult] = useState<Result>();
+  const [directive,setDirective] = useState<ReturnType<typeof classifyDirective>>();
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState("");
   const [teacherAnswer,setTeacherAnswer]=useState<{variant:string;raw:string;ms:number;error?:string}>();
@@ -59,10 +62,16 @@ function App() {
     setBusy(true);
     setError("");
     setResult(undefined);
+    setDirective(undefined);
     try {
-      setResult(await runUnified(raw,now,history.split("\n"),role?{
+      const trust=source?"official":"unknown";
+      const next=await runUnified(raw,now,history.split("\n"),role?{
         state:"confirmed",assignment:{role,subject:subject.trim()||undefined},
-      }:{state:"unknown"},source?"official":"unknown"));
+      }:{state:"unknown"},trust);
+      setResult(next);
+      if (import.meta.env.VITE_HAIZ_PRODUCT_VALIDATION==="1") {
+        setDirective(classifyDirective(raw,trust,next.unified.output.frames,directiveWeights));
+      }
     } catch (e) {
       setError(e instanceof Error?e.message:String(e));
     } finally {
@@ -77,6 +86,7 @@ function App() {
         <a href="./unified-replay.html">冻结评测与模块消融</a>
         {import.meta.env.VITE_HAIZ_PRODUCT_VALIDATION==="1"&&<>
           <a href="./unified-independent.html">300 情境与续训回放</a>
+          <a href="./unified-confirmation.html">新确认集回放</a>
           <a href="./unified-teachers.html">产品集教师回放</a>
           <a href="./unified-teacher-development.html">开发集教师回放</a>
         </>}
@@ -136,6 +146,12 @@ function App() {
         <p>{reminder[t.reminder]} {t.time?.evidence.text} {t.time?.normalized?.start}</p>
       </article>)}
       {result.unified.reviews.map((r,i)=><article key={i}><h3>{r.evidence.text}</h3><p>{r.reason} {r.target}</p></article>)}
+      {directive&&<details open>
+        <summary>待办判别研究对照</summary>
+        <p>{directive.blocked? "实验配置将该建议转为人工核对。":"实验配置保留冻结 Unified 的建议。"}</p>
+        {directive.evidence&&<p>{directive.evidence.text}</p>}
+        <p>分类分数 {(directive.p*100).toFixed(1)}% · 阈值 {(directive.threshold*100).toFixed(0)}%</p>
+      </details>}
       <details><summary>Claude、R9、Unified 与 Core 时间覆盖对照</summary><pre>{JSON.stringify(result,null,2)}</pre></details>
     </section>}
   </div>;

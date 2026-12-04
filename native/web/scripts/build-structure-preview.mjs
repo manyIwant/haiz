@@ -62,6 +62,7 @@ if (unified) {
       ["unified/product/results/with-teachers.gz","unified-teachers.html"],
       ["unified/product/results/teacher-development.gz","unified-teacher-development.html"],
       ["unified/next/results/evaluation.gz","unified-independent.html"],
+      ["unified/next/results/confirmation.gz","unified-confirmation.html"],
     ] : []),
   ];
   for (const [archive,name] of reports) {

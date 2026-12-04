@@ -5,12 +5,13 @@ const [frozenFile,candidateFile,output,...controls]=process.argv.slice(2);
 if (!output) throw Error("Usage: compare-models BASELINE.gz CONTINUAL.gz REPORT.gz [NAME=OTHER.gz ...]");
 const read=path=>JSON.parse(gunzipSync(readFileSync(path)));
 const baseline=read(frozenFile);
-const trials=[["Continual",read(candidateFile)],...controls.map(arg=>{
+function trial(arg) {
   const eq=arg.indexOf("=");
   if (eq<1) throw Error("Use NAME=PATH to identify each additional model");
   const [name,source="Unified"]=arg.slice(0,eq).split("@");
   return [name,read(arg.slice(eq+1)),source];
-})];
+}
+const trials=[trial(candidateFile.includes("=")?candidateFile:"Continual="+candidateFile),...controls.map(trial)];
 const trialNames=trials.map(([name])=>name);
 if (new Set(trialNames).size!==trialNames.length||trialNames.some(name=>baseline.metrics[name])) {
   throw Error("Duplicate model name");

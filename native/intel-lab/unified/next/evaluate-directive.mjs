@@ -1,36 +1,18 @@
 import { readFileSync,writeFileSync } from "node:fs";
 import { gunzipSync,gzipSync } from "node:zlib";
 import { counts,measure } from "../../fusion/metrics.mjs";
+import { classifyDirective } from "../../../web/src/intel/unified/directive.mjs";
 
 const [modelFile,input,out]=process.argv.slice(2);
 if (!out) throw Error("Usage: evaluate-directive CHECKPOINT BASELINE.gz OUT.gz");
 const checkpoint=JSON.parse(readFileSync(modelFile));
 const report=JSON.parse(gunzipSync(readFileSync(input)));
 const modelName="with-Directive";
-function probability(text) {
-  const chars=[...text.normalize("NFKC").toLowerCase().replace(/\s+/gu," ")];
-  const count=new Map();
-  for (let n=checkpoint.minN;n<=checkpoint.maxN;n++) for (let i=0;i<=chars.length-n;i++) {
-    const f=chars.slice(i,i+n).join("");
-    if (Object.hasOwn(checkpoint.vocabulary,f)) count.set(f,1+(count.get(f)??0));
-  }
-  let norm=0,score=0;
-  for (const [term,n] of count.entries()) {
-    const [idf,weight]=checkpoint.vocabulary[term], x=idf*(1+Math.log(n));
-    score+=x*weight;
-    norm+=x*x;
-  }
-  return 1/(1+Math.exp(-(checkpoint.intercept+(norm?score/Math.sqrt(norm):0))));
-}
-
 function alternate(entry) {
   const row=entry.row;
   const base=entry.outputs.Unified;
   const prior=entry.student.Unified;
-  const p=probability(row.text);
-  const tasks=base.frames.filter(f=>f.role==="task");
-  const blocked=tasks.length===1 && row.sender!=="official" && !base.frames.some(f=>["cancel","reschedule"].includes(f.role)) &&
-    p<checkpoint.threshold;
+  const {p,threshold,blocked,evidence}=classifyDirective(row.text,row.sender,base.frames,checkpoint);
   const adjustment=blocked?"统计模型判定新待办证据弱，保留原文待核对":"任务和历史结构照常进入 Unified";
   const output={...base,name:modelName,frames:base.frames.map(f=>blocked&&f.role==="task"?
       {...f,role:"uncertain",reviewReason:adjustment}:f)};
@@ -47,13 +29,13 @@ function alternate(entry) {
     status.reminders=0;
     status.confirmations++;
     status.needsHuman=1;
-    review.push({evidence:tasks[0].span,role:"uncertain",state:"pending",reason:adjustment});
+    review.push({evidence,role:"uncertain",state:"pending",reason:adjustment});
   }
   entry.outputs[modelName]=output;
   entry.measures[modelName]=measure(row,output);
   entry.student[modelName]={...prior,tasks:blocked?[]:prior.tasks,review,status,extra:blocked?[]:prior.extra,
     missed:blocked?row.frames.filter(f=>f.role==="task").map(f=>row.text.slice(f.s,f.e)):prior.missed,
-    directive:{p,threshold:checkpoint.threshold,blocked,adjustment}};
+    directive:{p,threshold,blocked,adjustment}};
 }
 
 function compare(set) {

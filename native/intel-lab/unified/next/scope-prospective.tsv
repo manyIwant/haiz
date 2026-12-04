@@ -1,0 +1,21 @@
+# id	thread	kind	style	actor	needs review	context科目	annotation
+scope01	scope01	条件执行	none	teacher	no	-	T c:氮气球的拉条要是卡在红线外面就 a:拆下 o:黄色夹板 | T t:周四早读结束时 a:补好 o:材料箱上的回收图
+scope02	scope02	条件执行	standard	rep:生物	no	生物	T c:只有比色样张背面印着空白时间格才 a:添上 o:第一次读数的分钟数 | R@0 r:用黑色细笔
+scope03	scope03	条件执行	standard	teacher	no	-	T a:送回 o:运动队签领单上的备用钥匙 c:要等训练馆的防滑垫都放回架上再送
+scope04	scope04	条件执行	none	monitor	no	-	T c:如果教学屏还亮着而且人员已经全走了 a:关掉 o:门旁的小屏 | T t:后天午休前 a:把 o:窗口布线图交给值日生
+scope05	scope05	条件执行	standard	teacher	no	-	T t:闭馆钟敲完后 c:读者证字迹糊了的话 a:拿 o:签领窗口桌上那张核验页
+scope06	scope06	条件执行	standard	teacher	no	-	T c:北侧矮柜表面干了并且值日单签完才 a:贴 o:安全提醒卡 | R@0 r:标志朝外
+scope07	scope07	豁免	standard	teacher	no	-	E e:没有参加口头复核的组选手 f:可以免写 o:复核发言次序
+scope08	scope08	豁免	standard	teacher	no	-	F e:校友围读席的名字已经核对过的人 f:不必再核对一次
+scope09	scope09	豁免	standard	teacher	no	-	T a:填 o:远足车次是否确认 | E e:今天去参加隔壁学校赛课的同学 f:不用填
+scope10	scope10	豁免	none	rep:语文	no	语文	T t:明天晚饭前 a:送 o:走读访谈页的封皮 | F e:已经用电子版登记过封面的组 f:不用再送纸质封皮
+scope11	scope11	豁免	standard	teacher	no	-	E e:在网上单独参加辅导的同学 f:免到北门等待发号
+scope12	scope12	豁免	standard	teacher	no	-	F e:上周面对面核对并且改过尺码的演员 f:不需要重新核尺码
+scope13	scope13	否定和暂缓	standard	teacher	no	-	N n:曲目顺序确认以前不要 a:发 o:蓝条上写的抽签结果
+scope14	scope14	否定和暂缓	standard	teacher	no	-	D n:开馆日的机位示意图暂缓发布 | T t:明天早操铃响前 a:核对 o:签到牌上的桌号
+scope15	scope15	否定和暂缓	none	teacher	no	-	N n:第二排的书架没有上锁先别 a:放 o:封了膜的路牌样张 | T t:下午两点半前 a:交 o:激光打靶记分单
+scope16	scope16	否定和暂缓	standard	teacher	no	-	N n:旧版借阅码不用 a:贴在 o:这次研学的地图背面
+scope17	scope17	否定和暂缓	standard	teacher	no	-	D n:本周值勤的签名回执暂且不收 | T t:下一节下课之后 a:清理 o:墙上的磁吸夹
+scope18	scope18	来源与回顾	standard	peer	no	-	CHAT 我刚才误以为后门的感应区还开着，带了半天科普牌结果碰不到刷卡的位置。
+scope19	scope19	来源与回顾	none	peer	no	-	U u:听见有人说只有录了旧课表的同学才去领签到夹但我们没有收到原来那条通知
+scope20	scope20	来源与回顾	standard	rep:历史	no	-	CHAT 上次历史展的坐席牌我忘记给四号桌了，散会以后才发现一直在口袋里。

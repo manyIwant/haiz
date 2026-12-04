@@ -108,6 +108,7 @@ def main():
     cli.add_argument("independent",type=Path)
     cli.add_argument("regression",type=Path)
     cli.add_argument("output",type=Path)
+    cli.add_argument("--preserve-recall",action="store_true",help="Require no extra missed tasks on developer calibration")
     args = cli.parse_args()
     development, independent, regression = map(read, (args.development, args.independent, args.regression))
     train = [r for r in development["rows"] if r.get("split") == "train"]
@@ -126,12 +127,13 @@ def main():
         return metrics(calibration, float("inf") if threshold is None else threshold)[0]
     base = stats_at(None)
     valid = [(t, m) for t in thresholds if (m := stats_at(t))["highRiskMessages"] <= base["highRiskMessages"]
-             and m["extra"] <= base["extra"] and not m["lost"]]
+             and m["extra"] <= base["extra"] and not m["lost"]
+             and (not args.preserve_recall or m["missing"] <= base["missing"])]
     selected, cal = max(valid, key=lambda pair: (pair[1]["complete"], pair[1]["strict"], -pair[1]["changed"]))
     threshold = float("inf") if selected is None else selected
     report = {
         "trainingMessages": len(train), "trainingPairs": pairs, "trainingSha256": development["dataSha256"],
-        "modelSha256": development["modelSha256"], "threshold": selected,
+        "modelSha256": development["modelSha256"], "threshold": selected, "preserveRecall":args.preserve_recall,
         "weights": dict(zip(vectorizer.get_feature_names_out(), model.coef_[0], strict=True)),
         "calibration": {"baseline": base, "candidate": cal},
     }
