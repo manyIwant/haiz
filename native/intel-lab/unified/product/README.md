@@ -82,3 +82,5 @@ bash native/intel-lab/unified/product/build-lab-apk.sh "$LAB_MODEL_DIR" "$OUTPUT
 ```
 
 `LAB_MODEL_DIR` 使用资源分支的 [模型目录](https://github.com/manyIwant/haiz-intelligence-weights/tree/0a65d4a/unified-semi-markov/lab-bundle)。构建仅启用独立 debug 包名，产物与签名及校验清单写入指定目录。
+
+**Lab 2112** 在选定事项后附加经核实的动作对象字段。包名和调试签名与前版相同，版本号为 2112，必要权重和验证器共 **42,742,296 字节**。APK SHA-256 为 `af3c40defa076281f1717066d8f50c7a2c7eb459d6692c542f7450336241bfba`。构建脚本使用含 `action-fields.onnx` 的新版模型目录。云端已通过浏览器离线回放、Android 构建与签名。手机上的表现仍待实测。[下载 Lab 2112](https://github.com/manyIwant/haiz-intelligence-weights/blob/dfd1969/unified-semi-markov/android-lab-2112/HAIZ-Unified-Lab.apk) · [新版模型目录](https://github.com/manyIwant/haiz-intelligence-weights/tree/dfd1969/unified-semi-markov/lab-bundle-2112)

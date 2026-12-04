@@ -11,11 +11,13 @@ import { distribution } from "../structure/model";
 import { assembleUnified, captureUnified, frozenUnifiedModules, type UnifiedInput } from "./engine";
 import { changed, editCandidates, selectEdit, type EditModel, type SegmentPlan } from "./segment-routing.mjs";
 import { openFieldModel } from "../fields/runtime";
+import { attachActionEvidence } from "./segment-action.mjs";
 
 const HIDDEN = "/enc/encoder/layer.2/output/LayerNorm/LayerNormalization_output_0";
 const ENCODER = "fd6a4f29e119b17292f7ee837c82528455601a994d7a31ed7eab5281b61a41f9";
 const HEAD = "e1fb74ea0b9d0f2eec22b639427a1abda488b0f67afdc076a945313adf331cf5";
 const VERIFIER = "3208910fc3a8d62e4f32b7ad2940f950ec2267f2dfbd4d3507d97f5299ab8ba0";
+const ACTION_FIELDS = "94b6f907731e04fd874b31ac7ae6fc6e1f710ebbdf04f508d5c4f1996c3acb78";
 const WIDTH = 768;
 const VOCAB = "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c";
 const ROLES = ["outside", "task", "requirement", "shared_object", "completed_exemption", "conditional_exemption",
@@ -176,6 +178,53 @@ async function openStudyEncoder() {
   return {meta, sess, tok: new WordPiece(new TextDecoder().decode(vocab))};
 }
 
+
+async function reviewActionFields(raw: string, target: Graph[], plans: SegmentPlan[], features: Float32Array, folder: string) {
+  const accepted = new Set(target.filter(f => f.role === "task").map(f => f.span.s + "/" + f.span.e));
+  const offsets = points(raw);
+  const positions = new Map(offsets.map((start, i) => [start, i]));
+  const cache = new Map<string, Graph["fields"]>();
+  for (const plan of plans) for (const frame of plan.frames) {
+    const key = frame.span.s + "/" + frame.span.e;
+    if (frame.role === "task" && accepted.has(key)) cache.set(key, []);
+  }
+  if (!cache.size) return target;
+  const bytes = await verified(folder + "action-fields.onnx", ACTION_FIELDS);
+  const session = await openSession("unified-segment-action-fields", isNative() ?
+    {path: "asset:" + folder + "action-fields.onnx"} : {bytes});
+  try {
+    for (const key of cache.keys()) {
+      const [s, e] = key.split("/").map(Number);
+      const start = positions.get(s), end = positions.get(e);
+      if (start === undefined || end === undefined || end <= start) throw Error("动作对象候选坐标不匹配");
+      const length = end - start;
+      const bounds = Float32Array.from({length: length * 2}, (_, i) => {
+        const at = Math.floor(i / 2);
+        return Math.min(24, i % 2 === 0 ? at : length - 1 - at) / 24;
+      });
+      const logits = (await session.run([
+        {name: "features", type: "float32", dims: [1, length, WIDTH], data: features.slice(start * WIDTH, end * WIDTH)},
+        {name: "positions", type: "float32", dims: [1, length, 2], data: bounds},
+      ])).find(t => t.name === "field_logits");
+      if (!logits || logits.data.length !== length * TAGS.length) throw Error("动作对象字段头输出不匹配");
+      const predicted = fieldEvidence(raw, offsets.slice(start, end + 1), logits);
+      const unique = ["action", "object"].flatMap(type => {
+        const evidence = predicted.filter(f => f.type === type);
+        return evidence.length === 1 ? evidence : [];
+      });
+      cache.set(key, unique);
+    }
+    const enriched = plans.map(plan => ({...plan, frames: plan.frames.map(frame => {
+      const newFields = cache.get(frame.span.s + "/" + frame.span.e);
+      if (frame.role !== "task" || !newFields?.length) return frame;
+      return {...frame, fields: [...frame.fields.filter(f => !newFields.some(g => f.type === g.type)), ...newFields]};
+    })}));
+    return target.map((frame, index) => attachActionEvidence(raw, frame, index, enriched));
+  } finally {
+    await session.release();
+  }
+}
+
 export async function runSegmentStudy(input: UnifiedInput) {
   const folder = "models/unified-segments/";
   const [clause, headBytes, verifierBytes] = await Promise.all([
@@ -202,7 +251,9 @@ export async function runSegmentStudy(input: UnifiedInput) {
       const candidates = editCandidates({text: input.raw, sender: input.source}, baseline.output, captured.fast, plans);
       const {selected, scores} = selectEdit(candidates, verifier);
       const revised = selected >= 0 ? changed(baseline.output, candidates[selected]) : baseline.output;
-      return {baseline: baseline.output, adjusted: revised, plans, edits: candidates.map((edit, i) => ({...edit, score: scores[i]})), selected};
+      const adjusted = import.meta.env.VITE_HAIZ_SEGMENT_ACTION === "1" ?
+        {...revised, frames: await reviewActionFields(input.raw, revised.frames, plans, shared.features, folder)} : revised;
+      return {baseline: baseline.output, adjusted, plans, edits: candidates.map((edit, i) => ({...edit, score: scores[i]})), selected};
     } finally {
       await decoder.release();
     }

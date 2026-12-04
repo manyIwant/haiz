@@ -38,3 +38,5 @@ Lab 研究构建已验证新候选模型本地离线运行，必要模型总量 
 只替换动作对象的独立 24 条确认使精确配对 5/23→10/23，旧条件归属保留。下一步在新的冻结数据上验证候选重排是否也能因此受益。[动作对象确认](native/intel-lab/unified/next/README.md#仅动作和对象前瞻确认)
 
 已新增可独立安装的 Android Lab，签名、包名、10 项 Android 单测和 42,410,519 字节必要权重通过检查。Cloud 当前没有连接 vivo S10，真机启动、耗电、延迟和收件仍待测。[Android Lab](native/intel-lab/unified/product/README.md#独立-android-lab)
+
+字段证据改为候选选择后附加。新 24 条回放精确配对 2/23→5/23，结构和风险逐条保留；主集配对 94→185/289。Lab 2112 已构建，必要权重 42,742,296 字节，通过浏览器离线回放及 APK 签名检查。实物手机仍待核验。[选后字段与 APK](native/intel-lab/unified/next/README.md#选择之后附加独立动作对象证据)

@@ -395,3 +395,15 @@ node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARC
 [新冻结原文](action-object-confirmation.tsv) · [逐条输出](results/action-object-results.gz) · [指标](results/action-object-results.json) · [实际 ONNX 候选和复现输入](https://github.com/manyIwant/haiz-intelligence-weights/tree/76ae75c/unified-semi-markov/task-conditioned-fields/action-object-only)
 
 使用 `replay_action_object.py ENCODER ENCODER_RECIPE FIELD_HEAD FIELD_RECIPE TRAIN_RECIPE CANDIDATES OUT` 提取实际 ONNX 动作和对象，使用与上一小节相同的 `--suite` 参数，评分时把新确认 SHA-256 追加到 `score-frame-fields.mjs`。生成的原始候选和权重均可使用资源仓库归档。
+
+## 选择之后附加独立动作对象证据
+
+保持编辑验证器和原选项不变。对已选任务，按完全相同的原文边界寻找结构候选，只采纳通过原文校验、不同候选之间无分歧、且不和条件重叠的一对动作、对象。风险和事项核验仍用相同评分器。作为反向对照，先改字段再运行验证器在同一 24 条中使完整 13→12，真实事项 16→15/23，因此取消对选项的改写。
+
+选后字段在 24 条中动作对象同时正确 2→5/23，主集 94→185/289，旧回归 23→37/51。完整、严格语义、事项召回、错加、高风险与条件原文归属逐条保持。动作对象独立确认的 JSONL 仍用 `4577e138e48dd1342b84ec839249610fcd8305dfee136435ee376dc4e814a06b`，此对照复用该集，不当作另一批新增独立消息。
+
+浏览器与云端 ONNX 在阻断外网下核对 9 条真实执行结果。独立 Android Lab 2112 增加动作对象头，必要模型和验证器合计 42,742,296 字节。签名及云端构建测试通过，Android 真机仍待验证。
+
+[逐条输出](results/post-action-evidence.gz) · [完整指标](results/post-action-evidence.json) · [反向对照及重放资料](https://github.com/manyIwant/haiz-intelligence-weights/tree/dfd1969/unified-semi-markov/task-conditioned-fields/post-routing) · [Android Lab 2112](https://github.com/manyIwant/haiz-intelligence-weights/blob/dfd1969/unified-semi-markov/android-lab-2112/HAIZ-Unified-Lab.apk)
+
+在 `replay_action_object.py` 追加 `--plan-replay OUTPUT.gz --selector-lineage EDIT_CANDIDATES.gz` 为四种原始结构逐条生成动作对象字段，再运行 `attach-action-evidence.mjs UNCHANGED_FIELD_ROUTE.gz DONOR_PLANS.gz OUT.gz METRICS.json`。这一步无需训练新权重。回放目录归档了这两个输入。

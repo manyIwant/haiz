@@ -157,11 +157,13 @@ function App() {
         const output=graph as Result["r9"];
         return <section key={String(name)}><h3>{String(name)}</h3>
           {output.frames.length?<ul>{output.frames.map((frame,i)=>
-            <li key={i}>{frame.role} · {frame.span.text} {frame.reviewReason}</li>)}</ul>:<p>无事项结构</p>}
+            <li key={i}>{frame.role} · {frame.span.text} {frame.reviewReason}
+              {frame.fields.filter(f=>f.type==="action"||f.type==="object").map((f,j)=>
+                <small key={j}> {f.type==="action"?"动作":"对象"} {f.text}</small>)}</li>)}</ul>:<p>无事项结构</p>}
         </section>;
       })}
       <details><summary>四种候选及编辑分数</summary><pre>{JSON.stringify({plans:segmentResult.plans,
-        edits:segmentResult.edits,selected:segmentResult.selected},null,2)}</pre></details>
+        edits:segmentResult.edits,selected:segmentResult.selected,adjusted:segmentResult.adjusted},null,2)}</pre></details>
     </section>}
     {result&&<section className="panel">
       <details><summary>Claude 和 R9 的实际通知拆分</summary>

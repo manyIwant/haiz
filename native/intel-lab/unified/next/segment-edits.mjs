@@ -64,15 +64,16 @@ if (mode === "features" && args.length === 3) {
   const state = {featuresSource: sha(readFileSync(baselineFile)), data: baseline.hash, meta: baseline.meta,
     head: candidate.head, encoder: candidate.encoder, rows};
   writeFileSync(output, JSON.stringify(state) + "\n");
-} else if (mode === "score" && args.length === 6) {
-  const [candidateFile, modelFile, initialFile, archiveFile, output, metrics] = args;
+} else if (mode === "score" && (args.length === 6 || args.length === 7)) {
+  const [candidateFile, modelFile, initialFile, archiveFile, output, metrics,
+    expected="0558f62320c08c7104335dfadc32161d3fb81d3eb800980f48cf8c44f22ce330"] = args;
   const candidate = read(candidateFile), model = JSON.parse(readFileSync(modelFile));
   const initial = read(initialFile), fixed = read(archiveFile);
   if (candidate.eval.prospective.hash !== initial.hash || candidate.eval.main.hash !== fixed.hash ||
       candidate.eval.dev.hash !== model.data || candidate.head !== model.head || candidate.encoder !== model.encoder ||
       candidate.r9 !== model.meta.r9 || fixed.meta.r9 !== model.meta.r9 || fixed.meta.clause !== model.meta.clause ||
       Object.entries(model.meta).some(([k, v]) => v !== initial.meta[k]) ||
-      initial.hash !== "0558f62320c08c7104335dfadc32161d3fb81d3eb800980f48cf8c44f22ce330") {
+      initial.hash !== expected) {
     throw Error("Local-edit evaluation lineage differs");
   }
   const references = {prospective: [initial.examples, "Expanded"], main: [fixed.examples, best],
@@ -86,10 +87,10 @@ if (mode === "features" && args.length === 3) {
       candidates: comparison.data.reduce((n, e) => n + e.edits.length, 0)};
   }
   const lineage = {head: candidate.head, encoder: candidate.encoder, model: sha(readFileSync(modelFile)),
-    prospective: initial.hash, main: fixed.hash};
+    prospective: initial.hash, main: fixed.hash, ...(candidate.field ? {actionObjectHead: candidate.field} : {})};
   writeFileSync(output, gzipSync(JSON.stringify({lineage, summary, sets}) + "\n"));
   writeFileSync(metrics, JSON.stringify({lineage, summary}, null, 2) + "\n");
   console.log(JSON.stringify(summary));
 } else {
-  throw Error("Usage: segment-edits features CANDIDATES.gz DEV_CAPTURE.gz FEATURES.json | score CANDIDATES.gz MODEL.json FRESH.gz MAIN.gz OUT.gz METRICS.json");
+  throw Error("Usage: segment-edits features CANDIDATES.gz DEV_CAPTURE.gz FEATURES.json | score CANDIDATES.gz MODEL.json FRESH.gz MAIN.gz OUT.gz METRICS.json [FRESH_SHA]");
 }

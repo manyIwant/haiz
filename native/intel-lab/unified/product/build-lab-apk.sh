@@ -19,6 +19,7 @@ ln -s "$out/web" native/www
 trap 'if [[ -L native/www && "$(readlink native/www)" == "$out/web" ]]; then unlink native/www; fi' EXIT
 (cd native && ./node_modules/.bin/cap sync android)
 export HAIZ_UNIFIED_SEGMENT_LAB=1
+if [[ -f "$models/action-fields.onnx" ]]; then export HAIZ_VERSION_CODE="${HAIZ_VERSION_CODE:-2112}"; fi
 (cd native/android && "${HAIZ_GRADLE:-./gradlew}" --no-daemon --max-workers 2 :app:assembleDebug :app:testDebugUnitTest)
 apk="$out/HAIZ-Unified-Lab.apk"
 cp native/android/app/build/outputs/apk/debug/app-debug.apk "$apk"
@@ -30,13 +31,16 @@ import hashlib, sys, zipfile
 with zipfile.ZipFile(sys.argv[1]) as apk:
     prefix = "assets/public/models/"
     names = {"clause/model.onnx", "rbt3-fields/r9/model.onnx", "unified-segments/head.onnx", "unified-segments/verifier.json"}
+    optional = "unified-segments/action-fields.onnx"
+    if prefix + optional in apk.namelist():
+        names.add(optional)
     assert {n.removeprefix(prefix) for n in apk.namelist() if n.endswith(".onnx")} == {n for n in names if n.endswith(".onnx")}
     total = 0
     for item in sorted(names):
         data = apk.read(prefix + item)
         total += len(data)
         print(hashlib.sha256(data).hexdigest(), len(data), item)
-    assert total == 42410519 and total < 100_000_000
+    assert total == 42410519 + (331777 if optional in names else 0) and total < 100_000_000
     print("Total", total)
 PY
 (cd "$out" && sha256sum HAIZ-Unified-Lab.apk > SHA256SUMS.txt)
