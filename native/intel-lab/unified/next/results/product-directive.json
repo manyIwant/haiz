@@ -1,0 +1,82 @@
+{
+  "independent": {
+    "n": 28,
+    "Unified": {
+      "complete": 20,
+      "strict": 19,
+      "recall": 0.8260869565217391,
+      "extra": 4,
+      "missing": 4,
+      "highRiskMessages": 2,
+      "extraRate": 0.17391304347826086,
+      "review": [
+        10,
+        28
+      ]
+    },
+    "learned": {
+      "complete": 21,
+      "strict": 20,
+      "recall": 0.8260869565217391,
+      "extra": 3,
+      "missing": 4,
+      "highRiskMessages": 2,
+      "extraRate": 0.13636363636363635,
+      "review": [
+        10,
+        28
+      ]
+    },
+    "retained": [
+      20,
+      20
+    ],
+    "fixed": [
+      "unified-p11/standard"
+    ],
+    "lost": []
+  },
+  "regression": {
+    "n": 56,
+    "Unified": {
+      "complete": 44,
+      "strict": 40,
+      "recall": 0.9019607843137255,
+      "extra": 6,
+      "missing": 5,
+      "highRiskMessages": 1,
+      "extraRate": 0.11538461538461539,
+      "review": [
+        17,
+        56
+      ]
+    },
+    "learned": {
+      "complete": 45,
+      "strict": 41,
+      "recall": 0.9019607843137255,
+      "extra": 5,
+      "missing": 5,
+      "highRiskMessages": 1,
+      "extraRate": 0.09803921568627451,
+      "review": [
+        18,
+        56
+      ]
+    },
+    "retained": [
+      44,
+      44
+    ],
+    "fixed": [
+      "unified-17/standard"
+    ],
+    "lost": []
+  },
+  "modelBytes": 40039,
+  "training": {
+    "heldout": 20,
+    "directiveDropped": 0,
+    "chatStopped": 10
+  }
+}

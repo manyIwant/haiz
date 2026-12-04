@@ -16,9 +16,12 @@ report.teacherComparisons = {};
 report.teachers ??= {};
 for (const file of teacherFiles) {
   const teacher=JSON.parse(readFileSync(file));
+  if (teacher.triageSha256) throw new Error("Task disposition runs require the triage scorer");
   const spec=specs[teacher.variant];
-  const name=spec ? teacher.variant : "Qwen3-4B";
-  if (!["Qwen3-4B","Qwen3-8B"].includes(teacher.model) ||
+  const compact=Boolean(teacher.compactSha256);
+  const name=(spec ? teacher.variant : "Qwen3-4B")+(compact?"-compact":"");
+  if (compact&&sha("./next/compact.py")!==teacher.compactSha256) throw new Error("Compact schema lineage mismatch");
+  if (!["Qwen3-4B","Qwen3-8B","Granite-4.0-H-Micro"].includes(teacher.model) ||
       (!spec&&teacher.variant!=="Qwen3-4B-MLX-6bit") ||
       (spec&&(teacher.files[spec.file]!==spec.sha256||teacher.weightBytes!==spec.bytes)) ||
       report.hash!==teacher.dataSha256 || sha("./teacher_schema.json")!==teacher.schemaSha256 ||
@@ -38,8 +41,10 @@ for (const file of teacherFiles) {
     try {
       const parsed=JSON.parse(raw.raw);
       syntax++;
-      const allQuotes=(Array.isArray(parsed?.frames)?parsed.frames:[]).filter(f=>f).flatMap(f=>
-        [f.quote,...(Array.isArray(f.fields)?f.fields.map(d=>d?.quote):[])]);
+      const allQuotes=compact?(Array.isArray(parsed?.items)?parsed.items:[]).filter(f=>f).flatMap(f=>
+        Object.entries(f).filter(([k])=>!["role","owner","timeFrom","targetId"].includes(k)).map(([,v])=>v))
+        :(Array.isArray(parsed?.frames)?parsed.frames:[]).filter(f=>f).flatMap(f=>
+          [f.quote,...(Array.isArray(f.fields)?f.fields.map(d=>d?.quote):[])]);
       quotes+=allQuotes.length;
       evidenceCorrect+=allQuotes.filter(q=>typeof q==="string"&&q.length>0&&row.text.includes(q)).length;
     } catch { /* Raw generation is preserved even when its JSON is invalid. */ }
@@ -71,7 +76,7 @@ for (const file of teacherFiles) {
   }
   const times=rows.map(r=>teacher.predictions[r.id].ms).sort((a,b)=>a-b);
   const perf={p50:times[Math.floor(times.length*.5)],p95:times[Math.floor(times.length*.95)]};
-  report.teacherComparisons[name]={variant:teacher.variant,peakRssKiB:teacher.peakRssKiB,weightBytes:teacher.weightBytes,
+  report.teacherComparisons[name]={variant:teacher.variant,compact,peakRssKiB:teacher.peakRssKiB,weightBytes:teacher.weightBytes,
     packages:teacher.packages,files:teacher.files,valid:validRows.length,total:rows.length,fullSet:report.examples.length,
     jsonParsed:syntax,evidence:[evidenceCorrect,quotes],complete:recognized,
     strict:validRows.filter(r=>r.measures[name].value.labelComplete).length,perf,

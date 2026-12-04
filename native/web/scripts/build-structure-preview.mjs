@@ -25,7 +25,8 @@ await build({
   configFile: false, root: web, base: "./", publicDir: false,
   define: {"import.meta.env.VITE_HAIZ_FUSION":JSON.stringify(fusionRoot?"1":"0"),
     "import.meta.env.VITE_HAIZ_EXTERNAL_DIAGNOSTICS":JSON.stringify(external?"1":"0"),
-    "import.meta.env.VITE_HAIZ_UNIFIED":JSON.stringify(unified?"1":"0")},
+    "import.meta.env.VITE_HAIZ_UNIFIED":JSON.stringify(unified?"1":"0"),
+    "import.meta.env.VITE_HAIZ_PRODUCT_VALIDATION":JSON.stringify(product?"1":"0")},
   plugins: [react()],
   build: {
     outDir: out, target: "es2020",
@@ -55,8 +56,19 @@ if (external) {
 }
 if (unified) {
   const lab = resolve(web, "../intel-lab");
-  execFileSync("python3", [resolve(lab,"pretrained/report.py"),"--combined",resolve(lab,product?"unified/product/results/product-results.gz":"unified/results/unified.json.gz"),
-    resolve(out,"unified-replay.html")], {stdio:"inherit"});
+  const reports = [
+    [product?"unified/product/results/product-results.gz":"unified/results/unified.json.gz","unified-replay.html"],
+    ...(product ? [
+      ["unified/product/results/with-teachers.gz","unified-teachers.html"],
+      ["unified/product/results/teacher-development.gz","unified-teacher-development.html"],
+      ["unified/next/results/evaluation.gz","unified-independent.html"],
+    ] : []),
+  ];
+  for (const [archive,name] of reports) {
+    const extra=name==="unified-independent.html"?
+      ["--triage",resolve(lab,"unified/next/results/teacher-triage.json")]:[];
+    execFileSync("python3", [resolve(lab,"pretrained/report.py"),"--combined",resolve(lab,archive),resolve(out,name),...extra], {stdio:"inherit"});
+  }
   cpSync(resolve(lab,"unified/product/author.html"),resolve(out,"unified-author.html"));
 }
 cpSync(resolve(out,fusionRoot ? "fusion-lab.html" : fieldsRoot ? "rbt3-fields-lab.html" :

@@ -72,7 +72,16 @@ function App() {
 
   return <div className="unified">
     <header>
-      <nav><a href="./fusion-lab.html">Fusion Lab</a><a href="./unified-replay.html">冻结评测与模块消融</a><a href="./unified-author.html">录入独立虚构通知</a></nav>
+      <nav>
+        <a href="./fusion-lab.html">Fusion Lab</a>
+        <a href="./unified-replay.html">冻结评测与模块消融</a>
+        {import.meta.env.VITE_HAIZ_PRODUCT_VALIDATION==="1"&&<>
+          <a href="./unified-independent.html">300 情境与续训回放</a>
+          <a href="./unified-teachers.html">产品集教师回放</a>
+          <a href="./unified-teacher-development.html">开发集教师回放</a>
+        </>}
+        <a href="./unified-author.html">录入独立虚构通知</a>
+      </nav>
       <h1>HAIZ Intelligence Unified</h1>
       <p>实时模式在浏览器中运行本地 R9 和 Core。请用虚构通知和身份。</p>
       <p>生成式教师使用云端离线运行，已归档的实际推理在冻结回放中展示。蒸馏模型尚未训练。</p>

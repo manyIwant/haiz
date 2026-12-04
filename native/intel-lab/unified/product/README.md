@@ -4,6 +4,8 @@
 
 包名 `space.haiz.app.preview.unified`，桌面名称 **HAIZ Unified**，使用独立的调试签名、应用存储和通知权限，能与正式版并存。保留原产品页面、事项确认和样式。正式版资源和更新清单仍沿用原文件。实验版屏蔽正式更新入口。包内两份 ONNX 共 **42,126,286 字节**，其他教师和研究模型不打包。
 
+APK 及完整续训最佳 checkpoint 已归档到私有权重仓库的独立研究分支。APK 的 SHA-256 是 `de641ea9b7ac53b0ab2b668505776aa8ae930b4ac5b2ed9f2c81d4e257c6dae1`。下载由具备现有访问权的 GitHub 账号完成。[APK](https://github.com/manyIwant/haiz-intelligence-weights/blob/experiment/haiz-unified-product-artifacts/unified-product-r9/HAIZ-Unified-Android.apk) · [归档及校验清单](https://github.com/manyIwant/haiz-intelligence-weights/tree/experiment/haiz-unified-product-artifacts/unified-product-r9)
+
 在实验 App 的收件设置中授权通知读取，开启微信、QQ 或 TIM，并选择虚构测试群。调试收件识别组信号并精确匹配已选群，后续由 Unified 在打开 App 后处理队列。可用结构化键经本机加密散列形成群内标识；缺失时保持未知。Android 报告的通知时间作为当前相对时间参考。消息级发送时间目前仅统计是否存在且合理，不将其当作经过验证的发送时间。
 
 收件卡呈现原文、候选事项、时间依据、推理耗时及人工确认理由。只有在结构化键可用时才显示角色确认。由用户选择角色和学科，映射留在本机。教师角色可产生有原文及历史证据的审核建议，两步确认后才写入。选择待办的「加入」后，在事项详情可为未来时间设置、更新或取消本机提醒。通知只显示通用标题，无聊天内容。Android 使用省电模式下也可能延迟的非精确闹钟。应用数据清除或设备重启后需重新设置提醒。
@@ -34,15 +36,26 @@ Lab 的 [本机独立作者入口](author.html)让用户录入或审核虚构通
 
 ## 官方教师
 
-Cloud 确认为 Linux x86-64、2 个配额核心、8 GiB 内存、无 GPU。已验证 llama.cpp 官方 Linux CPU 包 b12973，提交 `59b716523`。网络权限从受限改为允许公网后，以下三份 GGUF 通过官方文件长度和 SHA-256 复核。没有依赖 Mac，也没有使用商业推理服务。
+Cloud 确认为 Linux x86-64、2 个配额核心、8 GiB 内存、无 GPU。已验证 llama.cpp 官方 Linux CPU 包 b12973，提交 `59b716523`。网络权限从受限改为允许公网后，以下 GGUF 通过官方文件长度和 SHA-256 复核。推理在云端本机离线完成。
 
 | 规格 | 字节 | 固定 revision | SHA-256 |
 | --- | ---: | --- | --- |
 | Qwen3-4B Q4_K_M | 2497280256 | a9a60d009fa7ff9606305047c2bf77ac25dbec49 | 7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5 |
 | Qwen3-4B Q5_K_M | 2889513184 | a9a60d009fa7ff9606305047c2bf77ac25dbec49 | aca596860e8cb40af6539e3f2ea40df305f42515deac56d49c08d39a02e6533f |
 | Qwen3-8B Q4_K_M | 5027783488 | 6a569868d07d3bd59e8b97fb001bf8c0b254bb20 | d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785 |
+| Granite 4.0 H Micro Q4_K_M | 1942564512 | 4a3531463f3d8d2294ee6f629e2f691f15f8f5c3 | bcc78b9b25450101d1ad90d4b9a264e1bac892f534dfb76066f4eec792fdf023 |
 
-许可证 Apache-2.0，GGUF 内含分词器和聊天模板。使用 CPU llama.cpp，主要对照 4B Q4，4B Q5 用于量化对照，8B Q4 用于规模对照。8B 运行时需留出 KV 缓存和工作内存，串行加载。没有把权重纳入 Android 包。另核对了 IBM Granite 4.0 H Micro（混合架构）和 InternLM3 8B 的官方 GGUF 发布页。当前工作区并未下载这两者，不能比较其能力。[Qwen 4B](https://huggingface.co/Qwen/Qwen3-4B-GGUF/tree/a9a60d009fa7ff9606305047c2bf77ac25dbec49) · [Qwen 8B](https://huggingface.co/Qwen/Qwen3-8B-GGUF/tree/6a569868d07d3bd59e8b97fb001bf8c0b254bb20) · [Granite](https://huggingface.co/ibm-granite/granite-4.0-h-micro-GGUF) · [InternLM](https://huggingface.co/internlm/internlm3-8b-instruct-gguf)
+许可证 Apache-2.0，GGUF 内含分词器和聊天模板。使用 CPU llama.cpp，主要对照 4B Q4，4B Q5 用于量化对照，8B Q4 用于规模对照。8B 运行时需留出 KV 缓存和工作内存，串行加载。另实测混合架构 IBM Granite 4.0 H Micro 官方 Q4，规格在 `weights.json`。InternLM3 8B 的发布页已核查，未运行该候选。教师权重不进入 Android 包。[Qwen 4B](https://huggingface.co/Qwen/Qwen3-4B-GGUF/tree/a9a60d009fa7ff9606305047c2bf77ac25dbec49) · [Qwen 8B](https://huggingface.co/Qwen/Qwen3-8B-GGUF/tree/6a569868d07d3bd59e8b97fb001bf8c0b254bb20) · [Granite](https://huggingface.co/ibm-granite/granite-4.0-h-micro-GGUF) · [InternLM](https://huggingface.co/internlm/internlm3-8b-instruct-gguf)
+
+| 云端离线配置 | 通知 | JSON | 证据与结构有效 | 完整 | 原文引用 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3-4B Q4 完整 Schema | 28 | 28 | 3 | 1 | 128/173 |
+| Qwen3-4B Q5 完整 Schema | 4 | 4 | 2 | 2 | 21/22 |
+| Qwen3-8B Q4 完整 Schema | 4 | 4 | 1 | 0 | 24/24 |
+| Qwen3-4B Q5 简化 Schema · 同一开发子集 | 8 | 8 | 3 | 0 | 40/44 |
+| Granite 4.0 H Micro Q4 简化 Schema · 同一开发子集 | 8 | 8 | 0 | 0 | 31/43 |
+
+4B Q4 完整套件生成耗时 p50 约 155 秒、p95 约 432 秒，峰值进程 RSS 5.59 GiB。并发和入参长度影响不同试验的延迟。4B Q5 与 8B Q4 的 4 条完全相同。Qwen3-4B Q5 另外在独立集按固定哈希规则抽取的 66 条消息判断是否存在新增任务，答对 59/66，冻结 Unified 60/66，带轻量分类器的 Unified 62/66。该实验单独评价待办判别。现有结果未观察到足够的完整语言能力增益以开展蒸馏。[产品集教师原始生成](results/with-teachers.gz) · [开发回归原始生成](results/teacher-development.gz) · [单独待办判别](../next/results/teacher-triage.json)
 
 复用归档中的 Schema、三条固定示例、原文校验和统一评分器。JSON 可解析与结构/证据校验分别统计。教师权限及历史目标通过同群和来源门禁。原始生成保存供逐条查看。执行间隔、并发和峰值 RSS 为云端观测，不反映手机工作负载。未启动蒸馏。
 

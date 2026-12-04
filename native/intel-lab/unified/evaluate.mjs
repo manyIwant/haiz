@@ -20,7 +20,15 @@ const regressions = [...prior.examples.map(({row})=>row),...(previousPath?readRo
 const extraRegression = extraRegressionPath ? readRows(extraRegressionPath) : [];
 const r9 = await loadClause(r9Path);
 const clause = await loadClause();
-const expectedModel = prior.meta["R9-full"].meta.sha256;
+const donorPath=process.env.HAIZ_FIELD_DONOR_ARCHIVE;
+const donor=donorPath?JSON.parse(gunzipSync(readFileSync(donorPath))):null;
+if (donor&&(donor.hash!==hash||donor.meta.clause!==clause.meta.sha256||
+    donor.meta.r9!==process.env.HAIZ_FIELD_DONOR_SHA256||donor.meta.r9===r9.meta.sha256)) {
+  throw new Error("Field donor lineage mismatch");
+}
+const donorRows=donor?new Map([...donor.examples,...donor.regression.examples].map(e=>[e.id,e])):null;
+const expandedLattice=process.env.HAIZ_EXPANDED_LATTICE==="1";
+const expectedModel = process.env.HAIZ_CANDIDATE_SHA256 ?? prior.meta["R9-full"].meta.sha256;
 if (r9.meta.sha256!==expectedModel ||
     createHash("sha256").update(readFileSync(r9Path+"/vocab.txt")).digest("hex")!==r9.meta.tokenizerSha256) {
   throw new Error("R9 deployment or vocabulary changed");
@@ -71,7 +79,12 @@ function product(row, result) {
 async function evaluate(row) {
   const ctx = makeContext({now:row.now??"2026-11-29T20:00:00+08:00",events:row.events,group:row.channel??row.events?.[0]?.group??"Regression"});
   const input = {raw:row.text,context:ctx,sender:row.senderContext??{state:"unknown"},source:row.sender};
-  const cap = await captureUnified(input,r9,r9.meta.r10??null,clause);
+  const cap = await captureUnified(input,r9,r9.meta.r10??null,clause,expandedLattice);
+  if (donorRows) {
+    const entry=donorRows.get(row.id);
+    if (!entry||entry.row.text!==row.text||!entry.outputs["R9-full"]) throw new Error("Field donor case mismatch: "+row.id);
+    cap.fieldDonors=[{...entry.outputs["R9-full"],name:"R10-field-donor"}];
+  }
   const results = {
     Claude:assembleUnified(input,{...cap,deep:cap.fast},none),
     "R9-full":assembleUnified(input,cap,none),
@@ -116,7 +129,9 @@ try {
   const lab = {mode:"unified",productStudy:hash!==expected,hash,examples:primary,metrics,student,
     regression:{...older,examples:regression,originalHash:prior.hash},
     byCategory, historical:Object.fromEntries(Object.entries(additional).map(([k,examples])=>[k,summarize(examples)])),
-    frozenModelConfig:frozenUnifiedModules,meta:{clause:clause.meta.sha256,r9:r9.meta.sha256,r9Bytes:r9.meta.bytes},
+    frozenModelConfig:frozenUnifiedModules,meta:{clause:clause.meta.sha256,r9:r9.meta.sha256,r9Bytes:r9.meta.bytes,
+      ...(expandedLattice?{decoder:"expanded-lattice"}:{}),
+      ...(donor?{donor:donor.meta.r9,donorBytes:donor.meta.r9Bytes}:{})},
     sender:prior.sender,teachers:{}};
   writeFileSync(reportPath,gzipSync(JSON.stringify(lab)+"\n"));
   const compact = m=>Object.fromEntries(names.map(n=>[n,[m[n].complete,m[n].labelComplete,m[n].fields.owned,m[n].highRisk]]));

@@ -8,8 +8,8 @@ import type { Frame, GraphField, Segmentation, SourceTrust } from "../structure/
 import type { FieldType, StructureRole } from "../structure/model";
 import { historyScores, structureTokens, type SpanModel } from "./encode";
 
-type Options = { source?:SourceTrust; boundaryAid?:CharacterModel; pipeline?:boolean; noPointer?:boolean };
-const hasTarget = (role:StructureRole) => role==="cancel" || role==="reschedule";
+type Options = { source?:SourceTrust; boundaryAid?:CharacterModel; pipeline?:boolean; noPointer?:boolean; expandedLattice?:boolean };
+const hasTarget = (role:StructureRole):role is "cancel"|"reschedule" => role==="cancel" || role==="reschedule";
 const beginsAction = /^(?:请|先|记得|把)?(?:带|交|领|取|填|去|发|写|换|还|搬|传|提交|核对|完成)/;
 const separator = /[\s，,、。；;！？!?/／\p{Extended_Pictographic}]/u;
 const doubtful = /听说|听人讲|有人讲|转述|我猜|猜测|没证实|未确认|不清楚|不知道|是不是真的|是不是|好像|[？?]/;
@@ -20,7 +20,7 @@ const changeCue = { cancel:/取消|撤销|叫停|作废|不举行|停了|停掉|
 const lp = (x:number) => Math.log(Math.max(.015,x));
 const dot = (a:Float32Array,b:Float32Array) => a.reduce((n,v,i) => n+v*b[i],0)/Math.sqrt(a.length);
 
-function candidatePlans(text:string, boundary:Float32Array, threshold:number, tokens:{s:number}[]) {
+function candidatePlans(text:string, boundary:Float32Array, threshold:number, tokens:{s:number}[], latticeFields:GraphField[]) {
   const rules = clauses(text);
   const cuts = rules.slice(1).map(c=>c.s);
   const seen = new Set<string>();
@@ -58,6 +58,12 @@ function candidatePlans(text:string, boundary:Float32Array, threshold:number, to
     add("合并低置信切点",base.filter(p=>p!==s));
   for (const s of local.filter(s=>!base.includes(s)&&boundary[s]>.28).sort((a,b)=>boundary[b]-boundary[a]).slice(0,4))
     add("调整切点",[...base.filter(p=>Math.abs(s-p)>2),s]);
+  const fieldStarts=latticeFields.filter(f=>(f.type==="action"||f.type==="condition") && local.includes(f.s) &&
+    f.confidence>=.35 && !latticeFields.some(other=>other.s<f.s&&other.e>f.s));
+  for (const field of fieldStarts.sort((a,b)=>b.confidence-a.confidence).slice(0,5)) {
+    add("字段支持切点",[...base.filter(s=>Math.abs(s-field.s)>2),field.s]);
+    add("Core 与字段切点",[...cuts,field.s]);
+  }
   return { plans:out,rules:new Set(cuts) };
 }
 
@@ -112,20 +118,29 @@ function collectFields(text:string, prediction:Awaited<ReturnType<typeof structu
   return fields;
 }
 
-function graphFor(parts:Clause[], fields:GraphField[], model:SpanModel, tokens:Awaited<ReturnType<typeof structureTokens>>, ctx:Context, options:Options) {
+function graphFor(parts:Clause[], fields:GraphField[], model:SpanModel, tokens:Awaited<ReturnType<typeof structureTokens>>, ctx:Context, options:Options,
+                  replace?:{i:number;label:StructureRole}) {
   const frames:Frame[]=[];
+  const alternateRoles:{i:number;label:StructureRole;gap:number}[]=[];
   let structure=0, role=0;
   for (const [i,part] of parts.entries()) {
     const local=fields.filter(f=>f.s>=part.s&&f.e<=part.e);
     const parentIndices=frames.flatMap((f,j)=>f.role==="task" ? [j]:[]);
     const x=tokens.data.get(part.s)??tokens.data.get(tokens.tokens.find(t=>t.s>=part.s&&t.s<part.e)?.s??-1);
     let best=-Infinity, picked:StructureRole="task", confidence=.04, fit=0;
+    const alternatives:{label:StructureRole;value:number}[]=[];
     for (const [j,label] of model.meta.structureRoles.entries()) {
+      if (replace?.i===i&&replace.label!==label) continue;
       const p=x?.role[j]??(label==="task"?.5:.04);
       const bonus=semanticFit(label,part.text,local,parentIndices.length>0);
       const value=lp(p)+(options.pipeline?0:bonus);
       if (value>best) { best=value; picked=label; confidence=p; fit=bonus; }
+      if (options.expandedLattice&&p>=.12&&(!hasTarget(label)||changeCue[label].test(part.text))) {
+        alternatives.push({label,value});
+      }
     }
+    const alternative=alternatives.filter(a=>a.label!==picked).sort((a,b)=>b.value-a.value)[0];
+    if (alternative&&best-alternative.value<=1) alternateRoles.push({i,label:alternative.label,gap:best-alternative.value});
     const frame:Frame={role:picked,span:{s:part.s,e:part.e,text:part.text},fields:local,confidence,parent:null,sharedTime:false};
     if (picked==="task"||picked==="reschedule") {
       const evidence=local.find(f=>f.type==="time"&&readTime(f.text,ctx));
@@ -159,7 +174,7 @@ function graphFor(parts:Clause[], fields:GraphField[], model:SpanModel, tokens:A
     if (fields.some(f=>f.s<part.s&&f.e>part.s)) structure-=.70;
     frames.push(frame);
   }
-  return { frames,role,structure };
+  return { frames,role,structure,alternateRoles };
 }
 
 async function reviewChanges(candidates:Segmentation[], raw:string, ctx:Context, model:SpanModel, source:SourceTrust) {
@@ -209,9 +224,15 @@ export async function decodeContinuation(raw:string, ctx:Context, model:SpanMode
     charOffset+=char.length;
     return {s};
   }) : tokens.tokens;
-  const { plans,rules }=candidatePlans(text,boundary,model.meta.tBoundary??.8,pts);
   const fields=collectFields(text,tokens,model.meta.fields);
+  const { plans,rules }=candidatePlans(text,boundary,model.meta.tBoundary??.8,pts,options.expandedLattice?fields:[]);
   const candidates:Segmentation[]=[];
+  const alternatePlans:{name:string;parts:Clause[];boundary:number;score:number;alternates:ReturnType<typeof graphFor>["alternateRoles"]}[]=[];
+  const append=(name:string,b:number,r:ReturnType<typeof graphFor>)=>{
+    const score=b+.65*r.role+1.03*r.structure-.16*r.frames.length;
+    candidates.push({name,score,terms:{boundary:b,role:r.role,structure:r.structure},frames:r.frames});
+    return score;
+  };
   for (const plan of options.pipeline?plans.slice(0,1):plans) {
     const r=graphFor(plan.parts,fields,model,tokens,ctx,options);
     const set=new Set(plan.parts.slice(1).map(p=>p.s));
@@ -223,8 +244,14 @@ export async function decodeContinuation(raw:string, ctx:Context, model:SpanMode
       if (set.has(s)) b+=lp(p);
       else if (p>=.32) b+=.48*lp(1-p);
     }
-    candidates.push({name:plan.name,score:b+.65*r.role+1.03*r.structure-.16*r.frames.length,
-      terms:{boundary:b,role:r.role,structure:r.structure},frames:r.frames});
+    const score=append(plan.name,b,r);
+    if (r.alternateRoles.length) alternatePlans.push({...plan,boundary:b,score,alternates:r.alternateRoles});
+  }
+  for (const plan of alternatePlans.sort((a,b)=>b.score-a.score).slice(0,3)) {
+    for (const alt of plan.alternates.sort((a,b)=>a.gap-b.gap).slice(0,2)) {
+      const revised=graphFor(plan.parts,fields,model,tokens,ctx,options,alt);
+      append(plan.name+" · 备选角色",plan.boundary,revised);
+    }
   }
   candidates.sort((a,b)=>b.score-a.score);
   await reviewChanges(candidates,raw,ctx,model,options.source??"unknown");

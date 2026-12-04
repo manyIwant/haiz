@@ -20,6 +20,7 @@ FROZEN = {
     "f03b3bc512b04a5380ea4e32fd92fdc9ac83a63edfa43493c4c497b2b2eee28e",
     "98e562ddec2e1fea2d8f6ba6b497c3ef9b10cb4ab78024dea630b416732f768f",
 }
+INDEPENDENT = "ecf1af1d13d03de17e9895fd0d2479cacfbc956d207dc4484efbc54c31385583"
 
 
 def request(port, method, key, payload=None):
@@ -43,29 +44,32 @@ def peak_kib(pid):
     return None
 
 
-def infer(port, key, row):
+def infer(port, key, row, compact, triage):
     from jsonschema import ValidationError
 
     start = time.perf_counter()
     result = request(port, "/v1/chat/completions", key, {
         "model":"HAIZ-teacher",
-        "messages":messages(row),
+        "messages":triage.messages(row) if triage else compact.messages(row) if compact else messages(row),
         "chat_template_kwargs":{"enable_thinking":False},
         "temperature":0,
         "seed":42,
-        "max_tokens":1400,
-        "response_format":{"type":"json_schema","json_schema":{"name":"HAIZ","strict":True,"schema":SCHEMA}},
+        "max_tokens":24 if triage else 1400,
+        "response_format":{"type":"json_schema","json_schema":{"name":"HAIZ","strict":True,
+                           "schema":triage.SCHEMA if triage else compact.COMPACT if compact else SCHEMA}},
     })
     elapsed = (time.perf_counter() - start) * 1000
     choice = result["choices"][0]
     raw = choice["message"].get("content") or ""
     try:
-        decoded = parse(raw, row)
+        canonical = compact.normalize(raw) if compact else raw
+        decoded = triage.parse(canonical) if triage else parse(canonical, row)
         decoded["ms"] = elapsed
         error = None
     except (ValueError, KeyError, ValidationError) as exc:
         decoded, error = None, str(exc)
     return {"raw":raw, "parsed":decoded, "error":error, "ms":elapsed,
+            "canonical":canonical if compact and decoded else None,
             "finishReason":choice.get("finish_reason"), "usage":result.get("usage")}
 
 
@@ -84,12 +88,23 @@ def main():
     cli.add_argument("--resume", action="store_true", help="Resume after validating the partial run manifest")
     cli.add_argument("--only", nargs="+", help="Run designated regression IDs separately")
     cli.add_argument("--input-single", action="store_true", help="Run one fictional input for a live Lab comparison")
+    mode=cli.add_mutually_exclusive_group()
+    mode.add_argument("--compact", action="store_true", help="Compact transport ablation on development cases")
+    mode.add_argument("--triage", action="store_true", help="Score disposition only, without task spans")
     args = cli.parse_args()
+    compact=triage=None
+    if args.compact or args.triage:
+        sys.path.insert(0,str(HERE.parent/"next"))
+    if args.compact:
+        import compact
+    if args.triage:
+        import triage
+
     spec = MODELS[args.model]
     if not args.gguf.is_file() or args.gguf.stat().st_size != spec["bytes"] or sha(args.gguf) != spec["sha256"]:
         cli.error("Official GGUF size or SHA-256 verification failed")
     fingerprint = sha(args.cases)
-    if fingerprint not in FROZEN and not args.input_single:
+    if fingerprint not in FROZEN and fingerprint!=INDEPENDENT and not args.input_single:
         cli.error("The input is outside the frozen evaluation sets")
     rows = [json.loads(line) for line in args.cases.read_text().splitlines()]
     if args.input_single:
@@ -109,12 +124,14 @@ def main():
     if args.no_repack:
         command.append("--no-repack")
     meta = {
-        "model":"Qwen3-"+("8B" if "8b" in args.model else "4B"),"variant":args.model,
+        "model":spec.get("model","Qwen3-"+("8B" if "8b" in args.model else "4B")),"variant":args.model,
         "files":{spec["file"]:spec["sha256"]},"weightBytes":spec["bytes"],"runtime":runtime,
-        "packages":{"llama.cpp":runtime},"dataSha256":fingerprint,"parallel":args.parallel,"repack":not args.no_repack,"scope":"live" if args.input_single else "subset" if args.only else "frozen",
+        "packages":{"llama.cpp":runtime},"dataSha256":fingerprint,"parallel":args.parallel,"compactSha256":sha(Path(compact.__file__)) if compact else None,"repack":not args.no_repack,"scope":"live" if args.input_single else "subset" if args.only else "frozen",
         "ids":[r["id"] for r in rows],"schemaSha256":sha(HERE.parent/"teacher_schema.json"),
         "promptScriptSha256":sha(HERE.parent/"teacher.py"),"runnerSha256":sha(Path(__file__)),
     }
+    if triage:
+        meta["triageSha256"]=sha(Path(triage.__file__))
     partial = args.result.with_suffix(".partial.json")
     predictions = {}
     memory = 0
@@ -148,7 +165,8 @@ def main():
             else:
                 raise TimeoutError("llama-server did not finish loading")
             with ThreadPoolExecutor(max_workers=args.parallel) as pool:
-                pending={pool.submit(infer,args.port,key,row):row["id"] for row in rows if row["id"] not in predictions}
+                pending={pool.submit(infer,args.port,key,row,compact,triage):row["id"]
+                         for row in rows if row["id"] not in predictions}
                 for result in as_completed(pending):
                     row_id=pending[result]
                     predictions[row_id]=result.result()

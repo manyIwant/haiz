@@ -21,7 +21,7 @@ export type UnifiedInput = {
   source: SourceTrust;
 };
 
-type Captured = {inspection: Inspection; fast: Output; deep: Output};
+type Captured = {inspection: Inspection; fast: Output; deep: Output; fieldDonors?: readonly Output[]};
 const changeRole = (f: Graph) => f.role === "cancel" || f.role === "reschedule";
 const negative = /^(?:今晚|今天|明天|已经[^，。；]{0,18}的同学|没[^，。；]{0,18}的同学)?(?:先别|先不要|别再|不用|不必|无需|不要|不许|可免|免交|免做|免带|免拿)/;
 const noRequirement = /^(?:先|暂时|目前)?(?:暂停|停做|等(?:另外|另行)?通知|还没确定)/;
@@ -29,12 +29,13 @@ const protectedRole = new Set(["negation","conditional_exemption","completed_exe
 const exactChange = (f: Graph, p: ChangeProposal) => (p.op === "retract" ? "cancel" : p.op) === f.role;
 type Reminder = "review" | "suggested-after-confirmation" | "retain-words" | "no-time";
 
-export async function captureUnified(input: UnifiedInput, r9: SpanModel, r9Meta: FieldMeta | null, clause: ClauseInputs): Promise<Captured> {
+export async function captureUnified(input: UnifiedInput, r9: SpanModel, r9Meta: FieldMeta | null, clause: ClauseInputs,
+                                     expandedLattice=false): Promise<Captured> {
   const {raw, context, source} = input;
   const inspection = await inspectMessage(raw,context,{clause,timeoutMs:8000});
   const fast = claude("Claude",inspection,context,source);
   const start = performance.now();
-  const decoded = await decodeFieldStudy(raw,context,r9,r9Meta,{source});
+  const decoded = await decodeFieldStudy(raw,context,r9,r9Meta,{source,expandedLattice});
   const deep = {...structural("R9-full",decoded.frames,context,performance.now()-start),rawFields:decoded.rawFields};
   return {inspection,fast,deep};
 }
@@ -88,7 +89,8 @@ export function assembleUnified(input: UnifiedInput, captures: Captured, modules
   const useFast = modules.fusion && trust==="official" && fast.frames.some(validated) && !deep.frames.some(validated);
   const base = useFast?fast:deep;
   if (useFast) notes.push("采用 Claude 的已确认来源历史审核结构");
-  const blend = modules.fusion ? fuseFields(raw,base,[useFast?deep:fast],context,trust) : undefined;
+  const donorFields = captures.fieldDonors?.map(output=>({...output,frames:output.frames.filter(f=>f.role==="task")}));
+  const blend = modules.fusion ? fuseFields(raw,base,[useFast?deep:fast,...(donorFields??[])],context,trust) : undefined;
   const frames = (blend?.output??base).frames.map(f=>({...f}));
   const preferredTimes = new Map<number,SemanticTime>();
   for (const [i,f] of frames.entries()) {
