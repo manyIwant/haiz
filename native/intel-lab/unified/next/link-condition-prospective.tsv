@@ -1,0 +1,19 @@
+# id	thread	kind	style	actor	needs review	context科目	annotation
+lc01	lc01	条件与多事项	standard	teacher	no	-	T c:如果登记台上的借用纸只剩一半 a:搬来 o:空档案盒里的两份备用单 | T t:今天值日结束前 a:抄好 o:工具室的上锁名单
+lc02	lc02	条件与附加要求	none	teacher	no	-	T c:透明袋那个锁扣推不严的话 a:拿 o:架上带卡槽的粗袋 | R@0 r:黄色签纸别换
+lc03	lc03	后置条件	standard	rep:语文	no	语文	T a:上传 o:第二次跟读的转写页 c:等语音栏下方出现已核验才传
+lc04	lc04	条件与多事项	none	teacher	no	-	T c:卷帘门卡在一半就 a:拉开 o:左边那道折叠挡门 | T t:下周三午饭前 a:整理 o:班刊改稿的页序
+lc05	lc05	两个条件待办	standard	teacher	no	-	T c:要是旧剪刀抵不到纸边 a:用 o:手工柜中间换过轴的剪刀 | T c:发现剩的纸不足二十张再 a:取 o:套了现用标签那一包
+lc06	lc06	条件与附加要求	standard	monitor	no	-	T c:如果双面打印条上第一栏还是空的 a:贴 o:还没用过的签领标 | R@0 r:贴正面最左边
+lc07	lc07	条件与时间	none	rep:生物	no	生物	T t:上完周四最后一节以后 c:发现样品筐的盖子合不上再 a:取 o:垫子上印短号的筐 | T t:明天升旗前 a:核对 o:赛场外的收据份数
+lc08	lc08	后置条件	none	teacher	no	-	T a:归还 o:运动器材试用卡 c:需等校队负责老师批注了试用时间再还
+lc09	lc09	条件与豁免	standard	teacher	no	-	T c:合办的签到条没印出末尾两格才 a:用 o:办公桌第二层的备用签 | E e:只参加远程答问的同学 f:不用签纸条
+lc10	lc10	两个条件待办	standard	teacher	no	-	T c:如果版式已经确定 a:交 o:活动周的黑白打样稿 | T c:如果纸架内有未清掉的碎纸 a:另贴 o:一张待整理的字条
+lc11	lc11	否定	standard	teacher	no	-	N n:舞台入口的信号灯没切换之前先别 a:开 o:拍照用的大射灯
+lc12	lc12	豁免	standard	teacher	no	-	F e:昨天跟值日生当面换过三脚架的人 f:不用再留试用记录
+lc13	lc13	传闻	none	peer	no	-	U u:听别人说这边要是看不到电子序号就领新纸之前负责发号的人还没回
+lc14	lc14	闲聊	standard	peer	no	-	CHAT 那次图夹要是早半分钟打开，我也不会等到放课才看见背面那张小图。
+lc15	lc15	时间	standard	teacher	no	-	T t:颁发奖状的音乐放完再 a:搬走 o:外侧收纳格的矮架
+lc16	lc16	无标点双事项	none	teacher	no	-	T t:明早第二节以前 a:追回 o:上次分发的组号磁贴 | T t:晚自习之前 a:把 o:复核好的座次打印一份
+lc17	lc17	暂缓与新事项	standard	rep:美术	no	-	D n:画廊桌签的草案等领队收到分组表再印 | T t:下周二午休之前 a:准备 o:换签的两盒磁钉
+lc18	lc18	时间与附加要求	standard	teacher	no	-	T t:本周五做完试排后 a:把 o:借来的白幕放到靠门的袋子里 | R@0 r:外侧不用再绑绳
