@@ -1,0 +1,121 @@
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import { gunzipSync, gzipSync } from "node:zlib";
+import { loadClause } from "../r6/ort.mjs";
+import { counts, measure } from "../fusion/metrics.mjs";
+import { matchSpans } from "../r7/scoring.mjs";
+import { makeContext } from "../../web/src/intel/context.ts";
+import { assembleUnified, allModules, captureUnified } from "../../web/src/intel/unified/engine.ts";
+
+const [filename, oldArchive, r9Path, reportPath] = process.argv.slice(2);
+if (!reportPath) throw new Error("Usage: evaluate SCENARIOS OLD_RESULTS R9_DIR OUT.gz");
+const expected = "98e562ddec2e1fea2d8f6ba6b497c3ef9b10cb4ab78024dea630b416732f768f";
+const payload = readFileSync(filename);
+const hash = createHash("sha256").update(payload).digest("hex");
+if (hash!==expected) throw new Error("Frozen scenario hash mismatch");
+const prior = JSON.parse(gunzipSync(readFileSync(oldArchive)));
+const rows = payload.toString().trim().split("\n").map(JSON.parse);
+const regressions = prior.examples.map(({row})=>row);
+const r9 = await loadClause(r9Path);
+const clause = await loadClause();
+const expectedModel = prior.meta["R9-full"].meta.sha256;
+if (r9.meta.sha256!==expectedModel ||
+    createHash("sha256").update(readFileSync(r9Path+"/vocab.txt")).digest("hex")!==r9.meta.tokenizerSha256) {
+  throw new Error("R9 deployment or vocabulary changed");
+}
+const none = {core:false,sender:false,fusion:false,guard:false};
+const variants = {
+  Unified:allModules,
+  "without-Core":{...allModules,core:false},
+  "without-Core-Time":{...allModules,coreTime:false},
+  "without-Sender":{...allModules,sender:false},
+  "without-Fusion":{...allModules,fusion:false},
+  "without-Guard":{...allModules,guard:false},
+};
+const names = ["Claude","R9-full",...Object.keys(variants)];
+
+function product(row, result) {
+  const g = row.frames.filter(f=>f.role==="task");
+  const out = result.tasks.map(t=>t.evidence);
+  const matches = matchSpans(g,out);
+  const expectedIds = row.target ? [row.target] : [];
+  const actualIds = result.reviews.filter(r=>r.state==="review").map(r=>r.target).filter(Boolean);
+  const wantedTime = g.flatMap((f,i)=>{
+    const own = f.fields.find(d=>d.type==="time");
+    const target = f.sharedTime&&f.parent!=null ? row.frames[f.parent]?.fields.find(d=>d.type==="time") : own;
+    return target?[[i,target]]:[];
+  });
+  const timeCorrect = wantedTime.filter(([i,f])=>{
+    const t = result.tasks[matches.get(i)]?.time?.evidence;
+    return t?.s===f.s&&t.e===f.e;
+  }).length;
+  const pending = g.flatMap((f,i)=>f.fields.some(d=>d.type==="condition")?[i]:[]);
+  const matchedPred = new Set(matches.values());
+  return {status:{match:matches.size,missing:g.length-matches.size,extra:out.length-matches.size,
+    correctTime:[timeCorrect,wantedTime.length],
+    review:[actualIds.length===expectedIds.length && expectedIds.every(id=>actualIds.includes(id)),1],
+    linked:expectedIds.length?Number(expectedIds.every(id=>actualIds.includes(id))):0,
+    falseReview:actualIds.filter(id=>!expectedIds.includes(id)).length,
+    conditional:[pending.filter(i=>result.tasks[matches.get(i)]?.reminder==="review").length,pending.length],
+    reminders:result.tasks.filter(t=>t.reminder==="suggested-after-confirmation").length,
+    confirmations:result.reviews.length+result.tasks.filter(t=>t.reminder==="review").length,
+    subject:row.contextSubject?[Number(result.tasks.some(t=>t.subject?.value===row.contextSubject)),1]:[0,0],
+    writes:result.automaticWrites},
+    missed:g.filter((_,i)=>!matches.has(i)).map(f=>row.text.slice(f.s,f.e)),
+    extra:out.filter((_,i)=>!matchedPred.has(i)).map(f=>f.text)};
+}
+
+async function evaluate(row) {
+  const ctx = makeContext({now:row.now??"2026-11-29T20:00:00+08:00",events:row.events,group:row.channel??row.events?.[0]?.group??"Regression"});
+  const input = {raw:row.text,context:ctx,sender:row.senderContext??{state:"unknown"},source:row.sender};
+  const cap = await captureUnified(input,r9,r9.meta.r10??null,clause);
+  const results = {
+    Claude:assembleUnified(input,{...cap,deep:cap.fast},none),
+    "R9-full":assembleUnified(input,cap,none),
+    ...Object.fromEntries(Object.entries(variants).map(([name,modules])=>[name,assembleUnified(input,cap,modules)])),
+  };
+  const outputs = Object.fromEntries(Object.entries(results).map(([name,r])=>[name,{...r.output,name}]));
+  const measures = Object.fromEntries(names.map(n=>[n,measure(row,outputs[n])]));
+  return {id:row.id,group:row.group,row,outputs,measures,student:Object.fromEntries(names.map(n=>[n,{
+    tasks:results[n].tasks,review:results[n].reviews,source:results[n].sourceView,decisions:results[n].trace,
+    anchor:results[n].anchor,...product(row,results[n]),
+  }]))};
+}
+
+function summarize(examples) {
+  const metrics=Object.fromEntries(names.map(n=>[n,counts(examples,n)]));
+  const score = n => examples.map(r=>r.student[n].status);
+  const calculate=n=>{
+    const s=score(n);
+    const sum=k=>s.reduce((a,r)=>a+Number(r[k]),0);
+    const pair=k=>[0,1].map(i=>s.reduce((a,r)=>a+Number(r[k][i]),0));
+    const base="R9-full";
+    const retained=examples.filter(r=>r.measures[base].value.complete);
+    return {correctTime:pair("correctTime"),review:pair("review"),linked:sum("linked"),falseReview:sum("falseReview"),
+      conditional:pair("conditional"),subject:pair("subject"),reminders:sum("reminders"),confirmations:sum("confirmations"),
+      writes:sum("writes"),extra:sum("extra"),missing:sum("missing"),retained:[retained.filter(r=>r.measures[n].value.complete).length,retained.length],
+      fixed:examples.filter(r=>!r.measures[base].value.complete&&r.measures[n].value.complete).map(r=>r.id),
+      lost:retained.filter(r=>!r.measures[n].value.complete).map(r=>r.id)};
+  };
+  return {metrics,student:Object.fromEntries(names.map(n=>[n,calculate(n)]))};
+}
+try {
+  const primary=[];
+  const regression=[];
+  for (const row of rows) primary.push(await evaluate(row));
+  for (const row of regressions) regression.push(await evaluate(row));
+  const { metrics, student } = summarize(primary);
+  const older = summarize(regression);
+  const byCategory = Object.fromEntries([...new Set(rows.map(r=>r.category))].map(k=>[k,
+    summarize(primary.filter(e=>e.row.category===k))]));
+  const lab = {mode:"unified",hash,examples:primary,metrics,student,
+    regression:{...older,examples:regression,originalHash:prior.hash},
+    byCategory,meta:{clause:clause.meta.sha256,r9:r9.meta.sha256,r9Bytes:r9.meta.bytes},
+    sender:prior.sender,teachers:{}};
+  writeFileSync(reportPath,gzipSync(JSON.stringify(lab)+"\n"));
+  const compact = m=>Object.fromEntries(names.map(n=>[n,[m[n].complete,m[n].labelComplete,m[n].fields.owned,m[n].highRisk]]));
+  console.log(JSON.stringify({primary:compact(metrics),regression:compact(older.metrics),student},null,2));
+} finally {
+  await clause.sess.release();
+  await r9.sess.release();
+}

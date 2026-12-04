@@ -1,0 +1,37 @@
+# id	thread	kind	style	actor	needs review	context科目	annotation
+01	regular-01	普通作业	standard	teacher:地理	no	-	T t:明天午休前 a:交 o:地理剖面图
+02	regular-02	普通作业	standard	rep:化学	no	化学	T t:今晚九点前 a:补交 o:作业订正单
+03	regular-03	普通作业	standard	teacher:数学	no	-	T t:周五放学前 a:完成 o:英语练习册第三页
+04	regular-04	普通作业	none	unknown	no	-	T t:明天第二节之前 a:带 o:生物手绘卡
+05	regular-05	普通作业	standard	teacher:语文	no	语文	T t:周四早读前 a:交 o:默写作业
+06	regular-06	普通作业	standard	unknown:noisy	no	-	T t:明天下午五点 a:补交 o:试卷封面
+07	complex-07	复杂通知	standard	teacher	no	-	T t:周一放学后 l:图书馆后门 a:归还 o:采访录音笔 | T t:周三午休前 a:提交 o:采访提纲
+08	complex-08	复杂通知	none	teacher	no	-	T t:合唱散场之后 a:收起 o:钢琴罩 | T+@0 a:归还 o:谱架 | R@1 r:最上面那层要空出来
+09	complex-09	复杂通知	standard	monitor	no	-	T t:今天晚自习前 a:交 o:值日交接册 | R@0 r:别忘了写清轮换顺序
+10	complex-10	复杂通知	standard	rep:物理	no	-	T c:要是示波器没电 a:换 o:备用电池 | T t:明天中午 a:交 o:物理预习表
+11	complex-11	复杂通知	none	teacher	no	-	T t:周四课间 a:领 o:合唱谱夹 | O@0 o:蓝色夹页也领 | T t:周四下午四点 a:交 o:节目顺序单
+12	complex-12	复杂通知	standard	unknown	no	-	T t:等动员会结束 a:搬 o:折叠标志牌 l:体育馆器材室
+13	context-13	发信人	standard	teacher:物理	no	物理	T t:明晚七点 a:补交 o:实验作业页
+14	context-14	发信人	standard	rep:历史	no	历史	T t:周五午休前 a:交 o:课堂练习纸
+15	context-15	发信人	standard	peer	no	-	T t:今晚 a:补交 o:课堂照片作业
+16	context-16	发信人	standard	unknown:teacher	no	-	T t:周一早读结束后 a:提交 o:预习作业
+17	chat-17	闲聊	standard	peer	no	-	CHAT 昨天做小灯泡那道题我差点把电路画反了。
+18	chat-18	闲聊	standard	peer	no	-	CHAT 我今天在操场看见一只特别胖的鸽子哈哈哈
+19	chat-19	闲聊	standard	rep:英语	no	-	CHAT 我当年的英语作业本现在还压在书架底下。
+20	chat-20	闲聊	standard	unknown	no	-	CHAT 有人知道那张合影是不是拍糊了？
+21	exempt-21	豁免	standard	teacher	no	-	T t:明天第一节之前 a:上交 o:校史访谈提纲 | F e:在共享文档传过的同学 f:免交 n:不用再传一次
+22	exempt-22	豁免	none	teacher	no	-	T e:摄影组 a:带 o:反光板 | E e:临时替班的同学 f:可以不带 n:不用特意去借
+23	exempt-23	豁免	standard	rep:音乐	no	-	N n:不用再练 a:旧版的伴奏 | T t:周五课前 a:听 o:新版伴奏第三段
+24	exempt-24	豁免	standard	teacher	no	-	T c:如果开放审核入口 a:提交 o:社团换届名单 | D n:原来的签字表先暂停使用
+25	sequence-a	连续消息	standard	teacher:美术	no	-	T t:星期三下午四点 a:交 o:美术纸雕小样
+26	sequence-a	历史变更	standard	teacher:美术	25	-	M x:刚才说的纸雕小样 a:改到 t:星期五放学前
+27	sequence-b	连续消息	standard	teacher	no	-	T t:星期二午休后 a:参加 o:图书角交接
+28	sequence-b	历史变更	standard	peer	no	-	U u:听说 x:图书角交接 a:取消 n:群管理员还不知道是不是真的
+29	sequence-c	连续消息	standard	rep:地理	no	-	T t:星期三放学前 a:交 o:地理图例卡
+30	sequence-c	历史变更	standard	rep:地理	no	-	C x:那份地理图例卡 a:取消 u:了吧
+31	sequence-d	连续消息	standard	teacher	no	-	T t:明天午休开始时 a:参加 o:窗台绿植领养活动
+32	sequence-d	历史变更	standard	teacher	31	-	C x:刚说的窗台绿植领养活动 a:取消 u:了
+33	sequence-e	连续消息	standard	teacher	no	-	T t:周三午休 a:领取 o:软木展示板
+34	sequence-e	历史变更	standard	unknown:teacher	no	-	M x:软木展示板领取 a:改到 t:周四午休
+35	exempt-35	豁免	standard	teacher	no	-	N n:今晚先不要 a:提交 o:社团签约复印件
+36	context-36	发信人	standard	monitor	no	-	T t:周三班会开始前 a:找齐 o:扫把领用登记册

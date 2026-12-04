@@ -18,7 +18,7 @@ button {cursor:pointer}
 .evidence {padding:0 .2em; border:0; text-decoration:underline; text-underline-offset:.22em; text-align:left; overflow-wrap:anywhere}
 button:focus-visible,select:focus-visible,summary:focus-visible {outline:2px solid var(--green); outline-offset:3px}
 .controls {display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:1rem 0}
-.controls label {display:flex; gap:.35rem; align-items:center; flex-wrap:wrap}
+.controls label:not([hidden]) {display:flex; gap:.35rem; align-items:center; flex-wrap:wrap}
 .notice {font-size:clamp(1.12rem,2.5vw,1.55rem); padding:1rem 1.2rem; margin:0 0 1rem; border-left:4px solid var(--green); background:var(--paper); white-space:pre-wrap}
 .grid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem}
 .box {background:var(--paper); border:1px solid var(--edge); border-radius:.55rem; padding:1rem; min-width:0}
@@ -46,6 +46,7 @@ td,th {text-align:left; padding:.32rem .48rem; border-bottom:1px solid var(--edg
 <details open><summary>同评分器汇总</summary><div id="metrics" class="scroll"></div></details>
 <section id="teacher-metrics"></section>
 <div class="controls">
+<label id="dataset-control" hidden>数据集 <select id="dataset"><option value="primary">36 条新场景</option><option value="regression">20 条旧回归</option></select></label>
 <label>通知 <select id="notice"></select></label><button type="button" id="prev" aria-label="上一条">上一条</button><button type="button" id="next" aria-label="下一条">下一条</button>
 </div>
 <div class="controls">
@@ -70,7 +71,10 @@ const teacherNames = {'gliner':'GLiNER 多语言跨度抽取','erlangshen':'二�
 const engineNames = {Claude:'A · Claude Core + Exp.4','R9-full':'B · R9 全参数',
   gliner:'C · GLiNER 2.5','erlangshen':'D · 二郎神 NLI','E-external-span':'E · R9 + GLiNER',
   'F-external-nli':'F · R9 + 二郎神','G-external':'G · Claude + R9 + 外部辅助',
-  'G-Core-only':'消融 · Claude + R9','F-scope-only':'消融 · R9 + 原文门禁'};
+  'G-Core-only':'消融 · Claude + R9','F-scope-only':'消融 · R9 + 原文门禁',
+  Unified:'Unified · 完整配置','without-Core':'消融 · 关闭 Core 校验',
+  'without-Core-Time':'诊断 · 仅关闭 Core 时间覆盖','without-Sender':'消融 · 关闭 Sender Context',
+  'without-Fusion':'消融 · 关闭融合','without-Guard':'消融 · 关闭原文门禁'};
 const modelLabel = id => engineNames[id]??teacherNames[id]??id;
 const reasonZh = {'boundary':'切分边界','time scope':'时间范围','task cardinality or span':'事项数量或范围','shared object':'共享对象','requirement owner':'附加要求归属','inaction promoted to task':'无需执行的内容变成事项','exemption':'豁免','change or source':'变更或来源'};
 const roleZh = {task:'事项',requirement:'附加要求',negation:'否定',conditional_exemption:'条件豁免',completed_exemption:'已完成者豁免',cancel:'取消',reschedule:'改期',shared_object:'共享对象',rumor:'传闻',uncertain:'不确定',defer:'暂缓'};
@@ -180,6 +184,12 @@ function output(parent, row, id) {
   node('h3',modelLabel(id),card);
   const o = row.outputs[id];
   if (!o) {
+    if (id==='Qwen3-4B') {
+      const item=data.teachers['qwen-mlx']?.[row.id];
+      node('p',item?'该条教师输出未通过 Schema 或原文证据校验。':'没有这条消息的真实教师输出。',card);
+      if (item) disclosure(card,'原始输出和错误',item);
+      return;
+    }
     const item = data.teachers[id]?.[row.id];
     if (item) showTeacher(card,row,id,item);
     else node('p','此次没有实际输出。',card,'muted');
@@ -210,6 +220,26 @@ function output(parent, row, id) {
   if (diff?.missing.length) node('p','漏掉的事项　'+diff.missing.map(f=>spanText(f,row.row.text)).join('、'),card,'bad');
   if (diff?.extra.length) node('p','未匹配的候选　'+diff.extra.map(f=>f.span.text).join('、'),card,'bad');
   frames(card,o.frames,row.row.text);
+  if (row.student?.[id]) {
+    const student=row.student[id];
+    node('h3','学生视角',card);
+    if (!student.tasks.length) node('p','没有可建议的新待办。',card);
+    for (const t of student.tasks) {
+      const p=node('p','',card);
+      evidence(p,row.row.text,t.evidence.s,t.evidence.e,t.evidence.text);
+      if (t.subject) p.append(' · '+t.subject.value+(t.subject.origin==='inferred'?'（来自发信人）':''));
+      if (t.audience) p.append(' · 适用 '+t.audience.value);
+      p.append(' · '+({review:'条件待确认','suggested-after-confirmation':'确认后可设置提醒','retain-words':'保留原文时间','no-time':'没有明确时间'})[t.reminder]);
+      if (t.time) p.append('「'+t.time.evidence.text+'」'+(t.time.normalized?.start?' · '+t.time.normalized.start:''));
+      for (const [label,list] of [['附加要求',t.requirements],['豁免',t.exemptions],['条件',t.conditions]]) {
+        if (list?.length) node('div',label+' · '+list.map(x=>x.text).join('、'),p.parentNode,'fields');
+      }
+    }
+    for (const r of student.review) node('p',r.reason+' · '+r.evidence.text+(r.target?' · '+r.target:''),card);
+    if (student.missed.length) node('p','漏事项 · '+student.missed.join('、'),card,'bad');
+    if (student.extra.length) node('p','额外事项 · '+student.extra.join('、'),card,'bad');
+    disclosure(card,'审核、融合和学生候选详情',student);
+  }
   if (data.external?.variants.includes(id)) {
     const trace=node('details',undefined,card);
     node('summary','融合采用和拒绝的原因',trace);
@@ -221,24 +251,30 @@ function output(parent, row, id) {
       if (d.field) evidence(p,row.row.text,d.field.s,d.field.e,d.field.text);
     }
   }
-  if (id==='Claude') disclosure(card,'Core + Exp.4 原生完整输出与证据',data.nativeClaude.predictions[row.id]);
+  if (id==='Claude' && data.nativeClaude?.predictions[row.id]) disclosure(card,'Core + Exp.4 原生完整输出与证据',data.nativeClaude.predictions[row.id]);
+  if (id==='Qwen3-4B') disclosure(card,'Qwen 原始生成',data.teachers['qwen-mlx'][row.id]);
   disclosure(card,'评分用实际输出、候选跨度与日志',o);
 }
+const activeData = () => data.mode==='unified'&&el('dataset').value==='regression'?data.regression:data;
 function render() {
-  const row = data.examples[Number(el('notice').value)];
+  const current=activeData();
+  const row = current.examples[Number(el('notice').value)];
   const c = el('case');
   c.replaceChildren();
   node('blockquote',row.row.text,c,'notice').id = 'current-notice';
   const gold = node('article',undefined,c,'box gold');
   node('h3','正确答案',gold);
+  if (row.row.category) node('p',row.row.category+' · '+row.row.now,gold,'muted');
   frames(gold,row.row.frames,row.row.text);
   if (row.row.target) node('p','历史目标 '+row.row.target,gold);
+  if (row.row.contextSubject) node('p','确认身份可补全学科 · '+row.row.contextSubject,gold);
+  if (row.row.senderContext) disclosure(gold,'已核实来源与发信人上下文',{source:row.row.sender,sender:row.row.senderContext});
   if (row.row.events?.length) disclosure(gold,'当天的历史事项上下文',row.row.events);
   const grid = node('div',undefined,c,'grid');
   output(grid,row,el('left').value);
   output(grid,row,el('right').value);
   el('prev').disabled=Number(el('notice').value)===0;
-  el('next').disabled=Number(el('notice').value)===data.examples.length-1;
+  el('next').disabled=Number(el('notice').value)===current.examples.length-1;
 }
 function renderSender() {
   const x = data.sender.records[Number(el('scenario').value)];
@@ -261,18 +297,25 @@ function renderSender() {
   }
 }
 function option(select,value,label) { const o = node('option',label,select); o.value=value; }
-data.examples.forEach((r,i)=>option(el('notice'),i,r.id+' · '+r.row.text.slice(0,20)));
+function setNotices() {
+  el('notice').replaceChildren();
+  activeData().examples.forEach((r,i)=>option(el('notice'),i,r.id+' · '+r.row.text.slice(0,20)));
+}
+setNotices();
 for (const id of ['left','right']) {
-  const all = data.external ? [...new Set([...Object.keys(engineNames),...names])] : [...names,...Object.keys(teacherNames)];
+  const all = data.mode==='unified' ? [...names,...(data.teacherComparison?['Qwen3-4B']:[])] :
+    data.external ? [...new Set([...Object.keys(engineNames).slice(0,9),...names])] : [...names,...Object.keys(teacherNames)];
   all.forEach(n=>option(el(id),n,modelLabel(n)));
 }
-el('right').value='R9-full';
-if (data.examples[0].outputs.Claude) el('left').value='Claude';
+el('right').value=data.mode==='unified'?'Unified':'R9-full';
+el('left').value=data.mode==='unified'?'R9-full':'Claude';
 for (const id of ['notice','left','right']) el(id).addEventListener('change',render);
 el('prev').addEventListener('click',()=>{el('notice').selectedIndex--;render();});
 el('next').addEventListener('click',()=>{el('notice').selectedIndex++;render();});
 const absent=Object.keys(teacherNames).filter(n=>!data.teachers[n]).map(n=>teacherNames[n]);
-el('status').textContent=data.external?'GLiNER 2.5 与二郎神已经用官方权重离线实测。本页回放固定诊断集的结果。'
+el('status').textContent=data.mode==='unified'?'冻结评测回放。36 条新场景作为主评测。'+
+  (data.teacherComparison?'附有 Mac MLX 教师实际生成。':'Qwen 教师尚无真实输出。')
+  : data.external?'GLiNER 2.5 与二郎神已经用官方权重离线实测。本页回放固定诊断集的结果。'
   : absent.length ? '未运行 '+absent.join('、')+'。这几路结果没有参与汇总。' : '';
 table(el('metrics'),['引擎','完整','任务 F1','字段正确归属','高风险','按需调用'],names.map(n=>{
   const m=data.metrics[n];
@@ -293,6 +336,32 @@ if (data.external) {
     const r=e.deltas[n].relativeR9;
     return [modelLabel(n),r.gained.join('、')||'—',r.regressed.join('、')||'—',r.fieldsUp+'/'+r.fieldsDown,r.highRiskDelta];
   }));
+}
+if (data.mode==='unified') {
+  el('dataset-control').hidden=false;
+  const host=el('teacher-metrics');
+  const link=node('a','打开浏览器实时推理（Fusion Lab 研究构建）',host);
+  link.href='./unified-lab.html';
+  function showUnifiedMetrics() {
+    host.querySelector('.unified-metrics')?.remove();
+    const box=node('div',undefined,host,'unified-metrics scroll');
+    const active=activeData();
+    node('h2',el('dataset').value==='regression'?'旧通知回归':'真实场景与消融',box);
+    const text=x=>x.join('/');
+    table(box,['配置','完整','原正确保留','新增正确','时间证据','科目补全','额外/遗漏事项','审核错误','高风险'],
+      names.map(n=>{
+        const m=active.metrics[n],s=active.student[n];
+        return [modelLabel(n),m.complete+'/'+active.examples.length,text(s.retained),s.fixed.length,text(s.correctTime),
+          s.subject[1]?text(s.subject):'—',s.extra+'/'+s.missing,s.falseReview,m.highRisk];
+      }));
+    if (data.teacherComparison&&active===data) {
+      const t=data.teacherComparison;
+      node('p','Qwen 有效结构 '+t.valid+'/'+t.total+'，完整消息 '+t.complete+'/'+t.total+
+        (t.valid?'。同一有效子集上 R9 完整 '+t.onValidRows['R9-full'].complete+'/'+t.valid+'。':'。'),box);
+    }
+  }
+  el('dataset').addEventListener('change',()=>{setNotices();showUnifiedMetrics();render();});
+  showUnifiedMetrics();
 }
 table(el('sender-metrics'),['引擎','科目','适用人群','历史变更','错误审核'],Object.entries(data.sender.metrics).map(([n,m])=>{
   const fmt = k => m.baseline[k].join('/')+' → '+m.context[k].join('/');

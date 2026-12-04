@@ -166,6 +166,34 @@ final class HaizIntakeStore {
         } catch (Exception ignored) { }
     }
 
+    static synchronized boolean isExactGroup(Context c, String conversation) {
+        if (conversation == null || conversation.isEmpty()) return false;
+        try {
+            JSONArray groups = new JSONArray(prefs(c).getString("groups", "[]"));
+            for (int i = 0; i < groups.length(); i++) if (conversation.equals(groups.optString(i))) return true;
+        } catch (Exception ignored) { }
+        return false;
+    }
+
+    static synchronized void countShape(Context c, String source, int flags) {
+        SharedPreferences p = prefs(c);
+        try {
+            JSONObject d = new JSONObject(p.getString("diag", "{}"));
+            JSONObject shapes = d.optJSONObject("messagingShape");
+            if (shapes == null) shapes = new JSONObject();
+            JSONObject app = shapes.optJSONObject(source);
+            if (app == null) app = new JSONObject();
+            app.put("sampled", app.optLong("sampled") + 1);
+            String[] keys = {"alignedBody", "displayNamePresent", "senderKeyPresent", "plausibleTimestamp"};
+            for (int i = 0; i < keys.length; i++) {
+                if ((flags & (1 << i)) != 0) app.put(keys[i], app.optLong(keys[i]) + 1);
+            }
+            shapes.put(source, app);
+            d.put("messagingShape", shapes);
+            p.edit().putString("diag", d.toString()).apply();
+        } catch (Exception ignored) { }
+    }
+
     static synchronized void connected(Context c, boolean on) {
         SharedPreferences.Editor e = prefs(c).edit().putBoolean("connected", on);
         if (on) e.putLong("connectedAt", System.currentTimeMillis()); else e.putLong("disconnectedAt", System.currentTimeMillis());
