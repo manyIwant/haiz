@@ -1,0 +1,7 @@
+.unified { max-width: 52rem; margin: auto; padding: 1.2rem; }
+.unified nav, .unified-inputs { display:flex; flex-wrap:wrap; gap: .9rem; align-items:center; }
+.unified form label { display:block; margin:.5rem 0; }
+.unified textarea { resize:vertical; min-height:4rem; width:100%; }
+.unified fieldset { border:0; margin:0; padding:0; }
+.unified article { border-top:1px solid currentColor; margin-top:.85rem; padding-top:.4rem; }
+.unified pre { white-space:pre-wrap; overflow-wrap:anywhere; max-height:30rem; overflow:auto; }

@@ -41,7 +41,7 @@ const academic = /作业|补交|练习|草图|试卷|课本|试题|预习|默写
 const scoped = /同学|小组|第[一二三四五六七八九十\d]+组|全班|住校|走读|参加|没参加|仅|只限/;
 type CandidateView = { span: Span; kind?: ItemKind; subject?: Field<string>; audience?: Field<string> };
 
-function taskViews(text: string, items: CandidateView[], ctx: Context, sender: SenderContext) {
+export function taskViews(text: string, items: CandidateView[], ctx: Context, sender: SenderContext) {
   const identity = sender.state === "confirmed" && ["teacher", "representative"].includes(sender.assignment.role)
     ? sender.assignment : undefined;
   const canUseContext = items.length === 1 && !uncertainty.test(text);
@@ -63,7 +63,7 @@ function matchesSubject(subject: string, event: KnownEvent) {
   return event.subject === subject || (!event.subject && event.title.includes(subject));
 }
 
-function reviewChange(span: Span, proposal: ChangeProposal | undefined, ctx: Context, sender: SenderContext,
+export function reviewChange(span: Span, proposal: ChangeProposal | undefined, ctx: Context, sender: SenderContext,
     source: SenderInterpretation["source"]): SenderInterpretation["changes"][number] {
   if (source !== "formal" || sender.state !== "confirmed") return { span, state: "blocked", reason: "来源未达到变更审核条件" };
   if (!proposal || !changeCue.test(span.text) || !ctx.group) return { span, state: "uncertain", reason: "变更原文、关系或群范围不足" };

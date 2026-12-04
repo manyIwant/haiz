@@ -13,14 +13,17 @@ const fieldsRoot = fieldsArg < 0 ? null : resolve(process.argv[fieldsArg + 1]);
 const fusionArg = process.argv.indexOf("--fusion");
 const fusionRoot = fusionArg < 0 ? null : resolve(process.argv[fusionArg + 1]);
 const external = process.argv.includes("--external-diagnostics");
+const unified = process.argv.includes("--unified");
 if (fusionRoot && !fieldsRoot) throw Error("--fusion requires --fields MODEL_DIR");
 if (external && !fusionRoot) throw Error("--external-diagnostics requires --fusion MODEL_DIR");
+if (unified && !fusionRoot) throw Error("--unified requires --fusion MODEL_DIR");
 const transformer = fieldsRoot !== null || process.argv.includes("--transformer");
 if (existsSync(out)) throw new Error("Choose a new output directory");
 await build({
   configFile: false, root: web, base: "./", publicDir: false,
   define: {"import.meta.env.VITE_HAIZ_FUSION":JSON.stringify(fusionRoot?"1":"0"),
-    "import.meta.env.VITE_HAIZ_EXTERNAL_DIAGNOSTICS":JSON.stringify(external?"1":"0")},
+    "import.meta.env.VITE_HAIZ_EXTERNAL_DIAGNOSTICS":JSON.stringify(external?"1":"0"),
+    "import.meta.env.VITE_HAIZ_UNIFIED":JSON.stringify(unified?"1":"0")},
   plugins: [react()],
   build: {
     outDir: out, target: "es2020",
@@ -30,6 +33,7 @@ await build({
       ...(transformer ? { transformer: resolve(web,"exp4-continuation-lab.html") } : {}),
       ...(fieldsRoot ? { fields: resolve(web,"rbt3-fields-lab.html") } : {}),
       ...(fusionRoot ? { fusion: resolve(web,"fusion-lab.html") } : {}),
+      ...(unified ? { unified: resolve(web,"unified-lab.html") } : {}),
     } },
   },
 });
@@ -46,6 +50,11 @@ if (external) {
   const lab = resolve(web, "../intel-lab/pretrained");
   execFileSync("python3", [resolve(lab,"report.py"),"--combined",resolve(lab,"results/external-comparison.json.gz"),
     resolve(out,"external-diagnostics.html")], {stdio:"inherit"});
+}
+if (unified) {
+  const lab = resolve(web, "../intel-lab");
+  execFileSync("python3", [resolve(lab,"pretrained/report.py"),"--combined",resolve(lab,"unified/results/unified.json.gz"),
+    resolve(out,"unified-replay.html")], {stdio:"inherit"});
 }
 cpSync(resolve(out,fusionRoot ? "fusion-lab.html" : fieldsRoot ? "rbt3-fields-lab.html" :
   transformer ? "exp4-continuation-lab.html" : "structure-lab.html"),resolve(out,"index.html"));

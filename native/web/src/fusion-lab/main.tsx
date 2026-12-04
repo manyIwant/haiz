@@ -54,6 +54,7 @@ function App() {
   return <main>
     <header><a href="./rbt3-fields-lab.html">字段实验场</a>
       {import.meta.env.VITE_HAIZ_EXTERNAL_DIAGNOSTICS==="1"&&<a href="./external-diagnostics.html">预训练模型逐条对照</a>}
+      {import.meta.env.VITE_HAIZ_UNIFIED==="1"&&<a href="./unified-lab.html">Unified 实时推理与回放</a>}
       <h1>HAIZ Intelligence Lab · Fusion</h1>
       <p>查看快速解析、深度路由、字段证据及冲突。消息在浏览器内运行。</p></header>
     <form className="panel controls" onSubmit={submit}><h2>校园通知</h2><fieldset disabled={busy}>

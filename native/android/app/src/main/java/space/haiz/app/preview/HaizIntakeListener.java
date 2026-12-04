@@ -37,7 +37,13 @@ public class HaizIntakeListener extends NotificationListenerService {
 
         String reason = HaizIntakeStore.decide(this, source, title, conversation, sub, text);
         if (!HaizIntakePolicy.KEPT.equals(reason)) { HaizIntakeStore.count(this, source, reason); return; }
-        long at = sbn.getPostTime() > 0 ? sbn.getPostTime() : System.currentTimeMillis();
+        long postedAt = sbn.getPostTime();
+        // Match the selected group exactly before reading message metadata. Debug counts only.
+        if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0 && HaizIntakeStore.isExactGroup(this, conversation)
+                && ("wechat".equals(source) || "qq".equals(source) || "tim".equals(source))) {
+            HaizIntakeStore.countShape(this, source, HaizMessagingShape.inspect(n, text, postedAt));
+        }
+        long at = postedAt > 0 ? postedAt : System.currentTimeMillis();
         JSONObject e = HaizIntakeStore.append(this, source, HaizIntakeStore.bareTitle(shown), text, at);
         HaizIntakeStore.count(this, source, e != null ? HaizIntakePolicy.KEPT : HaizIntakePolicy.DUPLICATE);
         if (e != null) HaizIntakePlugin.emit(e);
