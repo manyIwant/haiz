@@ -1,0 +1,4 @@
+ade90f8e7f57ec5d63d42d723d19df003b1c7cde55fabbff4aeb385f6c461b5e  clause-window-prospective.tsv
+5b475caee0dcb4f0aeed4622650d0d0b7d090ae629d70f2bd3c7ea3521f76b24  clause-window.mjs
+28b0ca195edf37889a7c04570ac5f9cf4cf3c17801f92c542f433fa0291e68ba  results/clause-window.gz
+d8cfd5be1a6bbe050ce787bd64daaf49fdfa0e139e1fe33b9ad1a83d60e5512b  results/clause-window.json

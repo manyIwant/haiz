@@ -1,0 +1,281 @@
+{
+  "lineage": {
+    "r9": "c9929fe9f6383cb691fe1d7825d97ffa8a91b3c698014ee135c9585961815483",
+    "vocab": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+    "clause": "02a1798836203b0159322fd220b1684b1e21599d4e247c4d5a9ae07227bddc3f",
+    "prospective": "65c3aefc010de1869081d1208d0808b2762d86fd124943f5b43d3ade040e285a",
+    "previousArchive": "e1546a43b3e5691357bb8d64905d9671c94a9a2c15f2ad35c4dbb7a0e7220960",
+    "main": "ecf1af1d13d03de17e9895fd0d2479cacfbc956d207dc4484efbc54c31385583",
+    "node": "v24.22.3"
+  },
+  "prospective": {
+    "rows": 28,
+    "metrics": {
+      "Unified": {
+        "complete": 11,
+        "strict": 11,
+        "tasks": {
+          "tp": 19,
+          "fp": 10,
+          "fn": 14,
+          "precision": 0.6551724137931034,
+          "recall": 0.5757575757575758,
+          "f1": 0.6129032258064516
+        },
+        "highRisk": 2,
+        "invalidEvidence": 0,
+        "condition": [
+          0,
+          5
+        ],
+        "actions": [
+          7,
+          33
+        ],
+        "needsReview": 8,
+        "retained": [
+          11,
+          11
+        ]
+      },
+      "Window-Split": {
+        "complete": 11,
+        "strict": 11,
+        "tasks": {
+          "tp": 19,
+          "fp": 10,
+          "fn": 14,
+          "precision": 0.6551724137931034,
+          "recall": 0.5757575757575758,
+          "f1": 0.6129032258064516
+        },
+        "highRisk": 2,
+        "invalidEvidence": 0,
+        "condition": [
+          0,
+          5
+        ],
+        "actions": [
+          7,
+          33
+        ],
+        "needsReview": 8,
+        "retained": [
+          11,
+          11
+        ]
+      }
+    },
+    "route": [],
+    "baselineMissing": 14,
+    "baselineMissingWholeCandidate": 0,
+    "baselineMissingWithWindowCandidate": 7,
+    "baselineMissingOnlyWindowCandidate": 7,
+    "baselineMissingWithoutEligibleWindow": 5,
+    "baselineMissingExactActionObject": {
+      "whole": 2,
+      "local": 3,
+      "localOwner": 3
+    },
+    "messagesWithWindows": 21,
+    "medianExtraMs": 187.48697600000014
+  },
+  "main": {
+    "rows": 330,
+    "metrics": {
+      "Unified": {
+        "complete": 237,
+        "strict": 230,
+        "tasks": {
+          "tp": 259,
+          "fp": 50,
+          "fn": 31,
+          "precision": 0.8381877022653722,
+          "recall": 0.8931034482758621,
+          "f1": 0.8647746243739566
+        },
+        "highRisk": 19,
+        "invalidEvidence": 0,
+        "condition": [
+          0,
+          34
+        ],
+        "actions": [
+          93,
+          289
+        ],
+        "needsReview": 118,
+        "retained": [
+          237,
+          237
+        ]
+      },
+      "Condition-Linker-Merge-Combined": {
+        "complete": 252,
+        "strict": 244,
+        "tasks": {
+          "tp": 263,
+          "fp": 39,
+          "fn": 27,
+          "precision": 0.8708609271523179,
+          "recall": 0.906896551724138,
+          "f1": 0.8885135135135135
+        },
+        "highRisk": 18,
+        "invalidEvidence": 0,
+        "condition": [
+          8,
+          34
+        ],
+        "actions": [
+          94,
+          289
+        ],
+        "needsReview": 121,
+        "retained": [
+          235,
+          237
+        ]
+      },
+      "Window-Split": {
+        "complete": 237,
+        "strict": 230,
+        "tasks": {
+          "tp": 259,
+          "fp": 50,
+          "fn": 31,
+          "precision": 0.8381877022653722,
+          "recall": 0.8931034482758621,
+          "f1": 0.8647746243739566
+        },
+        "highRisk": 19,
+        "invalidEvidence": 0,
+        "condition": [
+          0,
+          34
+        ],
+        "actions": [
+          93,
+          289
+        ],
+        "needsReview": 118,
+        "retained": [
+          237,
+          237
+        ]
+      }
+    },
+    "route": [],
+    "baselineMissing": 27,
+    "baselineMissingWholeCandidate": 5,
+    "baselineMissingWithWindowCandidate": 3,
+    "baselineMissingOnlyWindowCandidate": 1,
+    "baselineMissingWithoutEligibleWindow": 21,
+    "baselineMissingExactActionObject": {
+      "whole": 2,
+      "local": 0,
+      "localOwner": 0
+    },
+    "messagesWithWindows": 115,
+    "medianExtraMs": 184.091763000004
+  },
+  "regression": {
+    "rows": 56,
+    "metrics": {
+      "Unified": {
+        "complete": 44,
+        "strict": 40,
+        "tasks": {
+          "tp": 46,
+          "fp": 6,
+          "fn": 5,
+          "precision": 0.8846153846153846,
+          "recall": 0.9019607843137255,
+          "f1": 0.8932038834951457
+        },
+        "highRisk": 1,
+        "invalidEvidence": 0,
+        "condition": [
+          0,
+          5
+        ],
+        "actions": [
+          23,
+          51
+        ],
+        "needsReview": 17,
+        "retained": [
+          44,
+          44
+        ]
+      },
+      "Condition-Linker-Merge-Combined": {
+        "complete": 45,
+        "strict": 41,
+        "tasks": {
+          "tp": 46,
+          "fp": 5,
+          "fn": 5,
+          "precision": 0.9019607843137255,
+          "recall": 0.9019607843137255,
+          "f1": 0.9019607843137255
+        },
+        "highRisk": 1,
+        "invalidEvidence": 0,
+        "condition": [
+          0,
+          5
+        ],
+        "actions": [
+          23,
+          51
+        ],
+        "needsReview": 18,
+        "retained": [
+          44,
+          44
+        ]
+      },
+      "Window-Split": {
+        "complete": 44,
+        "strict": 40,
+        "tasks": {
+          "tp": 46,
+          "fp": 6,
+          "fn": 5,
+          "precision": 0.8846153846153846,
+          "recall": 0.9019607843137255,
+          "f1": 0.8932038834951457
+        },
+        "highRisk": 1,
+        "invalidEvidence": 0,
+        "condition": [
+          0,
+          5
+        ],
+        "actions": [
+          23,
+          51
+        ],
+        "needsReview": 17,
+        "retained": [
+          44,
+          44
+        ]
+      }
+    },
+    "route": [],
+    "baselineMissing": 5,
+    "baselineMissingWholeCandidate": 0,
+    "baselineMissingWithWindowCandidate": 0,
+    "baselineMissingOnlyWindowCandidate": 0,
+    "baselineMissingWithoutEligibleWindow": 3,
+    "baselineMissingExactActionObject": {
+      "whole": 0,
+      "local": 0,
+      "localOwner": 0
+    },
+    "messagesWithWindows": 14,
+    "medianExtraMs": 208.2417160000041
+  }
+}

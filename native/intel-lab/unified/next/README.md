@@ -169,3 +169,32 @@ python "$r/export.py" /tmp/continual-run/best.pt /tmp/continual.jsonl "$FROZEN_R
 ```
 
 回放对照使用 `$ORIGINAL_RECORDS` 替换续训语料。INT8 结果通过校验 `clause-model.json` 和实际权重得到。将该文件给出的 SHA-256 赋给 `HAIZ_CANDIDATE_SHA256`，按相同命令执行评分。重排先用 `oracle-plans.mjs` 从 R9 推理导出各套候选并留存原文、排序依据与评分，再运行 `rerank_plans.py`。R10 作字段提供方时将真实的 R10 推理归档和模型 SHA-256 分别赋给 `HAIZ_FIELD_DONOR_ARCHIVE` 和 `HAIZ_FIELD_DONOR_SHA256`。
+
+## 分句重推与漏项候选诊断
+
+另冻 26 个虚构情境、28 条消息。新集 JSONL SHA-256 为 `65c3aefc010de1869081d1208d0808b2762d86fd124943f5b43d3ade040e285a`，与 834 条可重建 R9 记录及 366 条现有留出通知零归一化重合。恢复时发现原夹具的两条历史消息标为了初始化步骤，在首次模型推理前修正并重新冻结。标准排版的标点来自同一夹具编译器，独立作者尚未核验。
+
+用 APK 提取并校验的原始 R9 和 Core 分别推理整条消息及 2–4 个标点窗口。局部证据使用 UTF-16 坐标映射回原文。独立窗口不学习新参数。候选覆盖沿用现有事项匹配器，同时区分原始字段检出和精确字段归属。对照只允许已核实来源、单一整句任务覆盖多个窗口且每窗 R9 与 Core 都支持独立事项的无时间、条件或历史关联结构进入原门禁。
+
+| 诊断 | 新集冻结 Unified | 主集最佳组合 | 旧回归最佳组合 |
+| --- | ---: | ---: | ---: |
+| 漏项 | 14 | 27 | 5 |
+| 整句 R9 已有匹配候选 | 0 | 5 | 0 |
+| 分句有匹配候选 | 7 | 3 | 0 |
+| 仅分句有匹配候选 | 7 | 1 | 0 |
+| 适用窗口中的漏项有精确动作和对象归属 | 3 | 0 | 0 |
+| 漏项原文不完整落入任一窗口 | 5 | 21 | 3 |
+
+保守对照在三组均没有切换。新集完整和严格均为 11/28，事项召回 19/33，额外 10，高风险消息 2，待确认 8。新集 21 条额外调用的云端 CPU 中位耗时 187 ms。局部跨度可找回分隔清楚的任务候选，但对主集的大多数漏项缺少有效边界。已有整句候选的漏项也应与候选生成错误分开处理。APK 未采用此对照。
+
+从已有研究 APK 提取 `assets/public/models/rbt3-fields/r9/` 到 `$FROZEN_R9_DIR`，准备 Node 依赖，然后执行：
+
+```sh
+p=native/intel-lab/unified
+python -B "$p/prepare.py" /tmp/clause-window.jsonl --fixture "$p/next/clause-window-prospective.tsv" --count 28
+TZ=Asia/Shanghai node --import ./native/web/tests/register.mjs "$p/next/clause-window.mjs" \
+  "$FROZEN_R9_DIR" /tmp/clause-window.jsonl 65c3aefc010de1869081d1208d0808b2762d86fd124943f5b43d3ade040e285a \
+  "$p/next/results/link-condition-final.gz" /tmp/clause-window.gz /tmp/clause-window-metrics.json
+```
+
+[冻结原文](clause-window-prospective.tsv) · [逐条候选、门禁和输出](results/clause-window.gz) · [完整指标](results/clause-window.json) · [校验清单](results/clause-window-sha256.txt)
