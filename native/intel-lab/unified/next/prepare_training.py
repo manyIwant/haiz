@@ -15,7 +15,8 @@ def main():
     p.add_argument("original",type=Path)
     p.add_argument("output",type=Path)
     p.add_argument("--exclusions",type=Path,nargs="+",required=True)
-    p.add_argument("--extra",type=Path,help="Append another independently authored training and dev file")
+    p.add_argument("--extra",type=Path,action="append",default=[],
+                   help="Append an independently authored training and dev file")
     opts=p.parse_args()
     def rows(path):
         return [json.loads(s) for s in path.read_text().splitlines() if s.strip()]
@@ -23,7 +24,7 @@ def main():
     protected={data.norm(r["text"]) for path in opts.exclusions for r in rows(path)}
     seen={data.norm(r["text"]) for r in original}
     extra=[]
-    authored=[HERE/"structure-train.txt"] + ([opts.extra] if opts.extra else [])
+    authored=[HERE/"structure-train.txt",*opts.extra]
     for i,line in enumerate(line for path in authored for line in path.read_text().splitlines()):
         if line.startswith("# "):
             split=line[2:]

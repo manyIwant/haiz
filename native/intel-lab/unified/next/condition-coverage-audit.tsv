@@ -1,0 +1,13 @@
+# id	thread	kind	style	actor	needs review	context科目	annotation
+cc01	cc01	条件与附加要求	standard	teacher	no	-	T c:如果票根左下方缺了日期 a:重新盖 o:存根的空白格 | R@0 r:盖章的时候别压到票号
+cc02	cc02	条件与多事项	none	rep:体育	no	体育	T c:听到第二排已经坐满而且外侧过道开着才 a:移 o:等候区的黄色挡板 | T t:今天球赛开始前 a:确认 o:志愿者的入口分组
+cc03	cc03	后置条件	standard	teacher	no	-	T a:发 o:食堂布置草图到值日群 c:得先让当值老师认过右下角的签号
+cc04	cc04	条件与时间	none	teacher	no	-	T t:闭门口令结束以后 c:防风扣子没锁紧就 a:装上 o:楼梯旁那对连接卡
+cc05	cc05	后置条件	none	monitor	no	-	T a:打开 o:松木板旁边那个观察灯 c:仅在面板的进度条先走满后才可以打开
+cc06	cc06	条件与豁免	standard	teacher	no	-	T c:白色登记条右边找不着档案号再 a:提交 o:重验申请 | E e:今天做线上学术分享的同学 f:不用填申请纸
+cc07	cc07	否定	standard	teacher	no	-	N n:出口登记还没出来就先不要 a:发布 o:红队的结束时间
+cc08	cc08	暂缓	standard	rep:美术	no	-	D n:实物照片先等二楼的展架撤了再发 | T t:本周五下午上课前 a:领取 o:已过审的明信片版本
+cc09	cc09	闲聊	standard	peer	no	-	CHAT 我那年要是知道画框背后是反着锁的，也不至于拧了四次还拿不下来。
+cc10	cc10	传闻	standard	unknown	no	-	U u:大家传说如果灯光组不来就要重新分休息区目前没听到负责人怎么讲
+cc11	cc11	时间	standard	teacher	no	-	T t:等第一个项目的闭幕曲响起以后 a:归还 o:后台借来的便携桌牌
+cc12	cc12	无标点双事项	none	teacher	no	-	T t:明天第三节上课前 a:填 o:临时助教班次 | T t:星期四吃好晚饭 a:取 o:放在收发边柜那份灰色票袋
