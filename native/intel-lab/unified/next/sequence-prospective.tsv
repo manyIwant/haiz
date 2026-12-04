@@ -14,7 +14,7 @@ sq12	sq12	时间和条件	standard	teacher	no	-	T t:纪念册开印之前 c:如�
 sq13	sq13	独立时间	standard	teacher	no	-	T t:下午小组会散会前 a:带齐 o:光圈标尺 | T t:后天下午训练后 a:归还 o:出入库磁卡
 sq14	sq14	共享时间	standard	teacher	no	-	T t:第二次升旗之前 a:检查 o:活动分线的立牌图 | T+@0 a:搬出 o:贴有云图的夹板
 sq15	sq15	共享动作	standard	teacher	no	-	T a:清洁 o:透明拉杆的手持部位 | O@0 o:备用盒内那个短拉杆也一起
-sq16	sq16	贴近口语	none	teacher	no	-	T u:谁管化石展示架的麻烦 a:把 o:柜里用旧的红标签 u:全收回来
+sq16	sq16	贴近口语	none	teacher	no	-	T u:谁管化石展示架的麻烦 u:把 o:柜里用旧的红标签 a:全收回来
 sq17	sq17	贴近口语	standard	teacher	no	-	T u:第二组先 a:理一理 o:散在过道边上的串珠板 | T u:留一个人 a:去领 o:带橡皮边的黑板擦
 sq18	sq18	转述	standard	peer	no	-	U u:听说课后发回陶泥制品，我没在群公告确认收到原话
 sq19	sq19	教师闲聊	standard	teacher	no	-	CHAT 方块样件已经照旧清点过了，上星期那桶的蜡味反而更重。
@@ -23,7 +23,7 @@ sq21	sq21	复合宾语	standard	teacher	no	-	T a:打包 o:透明外壳、橙色�
 sq22	sq22	否定内条件	standard	teacher	no	-	N n:如果问询台临时没人先别 a:打开 o:底层上锁的材料箱
 sq23	sq23	普通时间事件	standard	teacher	no	-	T t:室内演示场开门以后 a:借出 o:两块背景挡板
 sq24	sq24	附加格式	standard	teacher	no	-	T a:填写 o:角度测量记录表 | R@0 r:三次结果分别写在竖栏里
-sq25	sq25	时间和并列分隔	standard	teacher	no	-	T t:最后一轮巡查前 a:取下 o:一楼前台的公用钥匙； | T t:次日开馆后 a:写下 o:玻璃门的异常响声
+sq25	sq25	时间和并列分隔	standard	teacher	no	-	T t:最后一轮巡查前 a:取下 o:一楼前台的公用钥匙 | T t:次日开馆后 a:写下 o:玻璃门的异常响声
 sq26	sq26	来源未知	none	unknown:teacher	no	-	U u:疑似通知说要带露营桌脚回来我先问问谁收到原帖
 sq27	sq27	连续消息	standard	teacher:生物	no	生物	T t:明天晨会前 a:提交 o:窗台盆栽观察卡
 sq28	sq27	历史变更	standard	teacher:生物	sq27	生物	M x:窗台盆栽观察卡的提交时间 a:顺延到 t:后天晨会前
