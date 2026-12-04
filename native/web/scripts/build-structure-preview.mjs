@@ -64,6 +64,8 @@ if (unified) {
       ["unified/next/results/evaluation.gz","unified-independent.html"],
       ["unified/next/results/confirmation.gz","unified-confirmation.html"],
       ["unified/next/results/scope-prospective.gz","unified-scope.html"],
+      ["unified/next/results/condition-heads-independent.gz","unified-condition-heads.html"],
+      ["unified/next/results/condition-heads-prospective.gz","unified-condition-prospective.html"],
     ] : []),
   ];
   for (const [archive,name] of reports) {

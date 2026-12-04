@@ -17,7 +17,7 @@ if (new Set(trialNames).size!==trialNames.length||trialNames.some(name=>baseline
   throw Error("Duplicate model name");
 }
 for (const [,run] of trials) {
-  if (baseline.hash!==run.hash||(baseline.meta.r9===run.meta.r9&&!run.meta.donor&&!run.meta.decoder)||baseline.meta.clause!==run.meta.clause||
+  if (baseline.hash!==run.hash||(baseline.meta.r9===run.meta.r9&&!run.meta.donor&&!run.meta.decoder&&!run.meta.conditionProposals)||baseline.meta.clause!==run.meta.clause||
     JSON.stringify(baseline.frozenModelConfig)!==JSON.stringify(run.frozenModelConfig)) throw Error("Candidate run lineage mismatch");
 }
 

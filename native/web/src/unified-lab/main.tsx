@@ -88,6 +88,8 @@ function App() {
           <a href="./unified-independent.html">300 情境与续训回放</a>
           <a href="./unified-confirmation.html">新确认集回放</a>
           <a href="./unified-scope.html">条件与豁免专项回放</a>
+          <a href="./unified-condition-heads.html">条件事项恢复回放</a>
+          <a href="./unified-condition-prospective.html">24 条条件恢复确认集</a>
           <a href="./unified-teachers.html">产品集教师回放</a>
           <a href="./unified-teacher-development.html">开发集教师回放</a>
         </>}

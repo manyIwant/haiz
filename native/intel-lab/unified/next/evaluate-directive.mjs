@@ -3,15 +3,15 @@ import { gunzipSync,gzipSync } from "node:zlib";
 import { counts,measure } from "../../fusion/metrics.mjs";
 import { classifyDirective } from "../../../web/src/intel/unified/directive.mjs";
 
-const [modelFile,input,out]=process.argv.slice(2);
-if (!out) throw Error("Usage: evaluate-directive CHECKPOINT BASELINE.gz OUT.gz");
+const [modelFile,input,out,sourceModel="Unified",modelName="with-Directive"]=process.argv.slice(2);
+if (!out) throw Error("Usage: evaluate-directive CHECKPOINT BASELINE.gz OUT.gz [INPUT_MODEL [OUTPUT_MODEL]]");
 const checkpoint=JSON.parse(readFileSync(modelFile));
 const report=JSON.parse(gunzipSync(readFileSync(input)));
-const modelName="with-Directive";
+if (!report.metrics[sourceModel]||report.metrics[modelName]) throw Error("Invalid directive comparison model");
 function alternate(entry) {
   const row=entry.row;
-  const base=entry.outputs.Unified;
-  const prior=entry.student.Unified;
+  const base=entry.outputs[sourceModel];
+  const prior=entry.student[sourceModel];
   const {p,threshold,blocked,evidence}=classifyDirective(row.text,row.sender,base.frames,checkpoint);
   const adjustment=blocked?"统计模型判定新待办证据弱，保留原文待核对":"任务和历史结构照常进入 Unified";
   const output={...base,name:modelName,frames:base.frames.map(f=>blocked&&f.role==="task"?
@@ -63,7 +63,7 @@ function compare(set) {
     fixed:newCorrect.map(e=>e.id),lost:set.student[modelName].lost};
 }
 const results={independent:compare(report),regression:compare(report.regression),modelBytes:readFileSync(modelFile).length,
-  training:checkpoint.dev};
+  training:checkpoint.dev,...(sourceModel==="Unified"?{}:{sourceModel,modelName})};
 report.learnedExperiment=results;
 writeFileSync(out,gzipSync(JSON.stringify(report)+"\n"));
 console.log(JSON.stringify(results,null,2));

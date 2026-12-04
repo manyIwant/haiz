@@ -6,6 +6,7 @@ import { counts, measure } from "../fusion/metrics.mjs";
 import { matchSpans } from "../r7/scoring.mjs";
 import { makeContext } from "../../web/src/intel/context.ts";
 import { assembleUnified, allModules, frozenUnifiedModules, captureUnified } from "../../web/src/intel/unified/engine.ts";
+import { recoverCondition } from "./next/recover_condition.mjs";
 
 const [filename, oldArchive, r9Path, reportPath, previousPath, extraRegressionPath] = process.argv.slice(2);
 if (!reportPath) throw new Error("Usage: evaluate SCENARIOS OLD_RESULTS R9_DIR OUT.gz");
@@ -18,6 +19,21 @@ const rows = payload.toString().trim().split("\n").map(JSON.parse);
 const readRows=path=>readFileSync(path,"utf8").trim().split("\n").map(JSON.parse);
 const regressions = [...prior.examples.map(({row})=>row),...(previousPath?readRows(previousPath):[])];
 const extraRegression = extraRegressionPath ? readRows(extraRegressionPath) : [];
+const proposalPath=process.env.HAIZ_CONDITION_PROPOSALS;
+const proposalBytes=proposalPath?readFileSync(proposalPath):null;
+const proposalData=proposalBytes?JSON.parse(proposalBytes):null;
+const proposalSuite=proposalData&&Object.values(proposalData.eval).find(s=>s.hash===hash);
+if (proposalData&&(!proposalSuite||proposalSuite.messages.length!==rows.length||
+  new Set(proposalSuite.messages.map(row=>row.id)).size!==rows.length)) throw new Error("Condition proposal input fingerprint differs");
+const auxiliary=proposalData?.eval.regression;
+if (auxiliary&&(auxiliary.messages.length!==regressions.length||
+  auxiliary.messages.some((entry,i)=>entry.id!==regressions[i].id||entry.text!==regressions[i].text))) {
+  throw new Error("Mismatched regression coverage in condition proposals");
+}
+const proposalRows=proposalSuite?new Map([...proposalSuite.messages,...(auxiliary?.messages??[])].map(row=>[row.id,row])):null;
+if (proposalRows&&rows.some(row=>proposalRows.get(row.id)?.text!==row.text)) {
+  throw new Error("One or more primary condition proposal inputs do not match");
+}
 const r9 = await loadClause(r9Path);
 const clause = await loadClause();
 const donorPath=process.env.HAIZ_FIELD_DONOR_ARCHIVE;
@@ -33,6 +49,9 @@ if (r9.meta.sha256!==expectedModel ||
     createHash("sha256").update(readFileSync(r9Path+"/vocab.txt")).digest("hex")!==r9.meta.tokenizerSha256) {
   throw new Error("R9 deployment or vocabulary changed");
 }
+const fullR9Checkpoint="da2e9cb66c7c73e9020ba96ec79b689e068a85d9e901ddb21a08d62f1a669bc6";
+if (proposalData&&(proposalData.modelSha256!==fullR9Checkpoint||r9.meta.sha256!==prior.meta["R9-full"].meta.sha256||
+  proposalData.vocabSha256!==r9.meta.tokenizerSha256)) throw new Error("Condition span model lineage differs from frozen R9");
 const none = {core:false,sender:false,fusion:false,guard:false};
 const variants = {
   Unified:frozenUnifiedModules,
@@ -42,7 +61,7 @@ const variants = {
   "without-Fusion":{...frozenUnifiedModules,fusion:false},
   "without-Guard":{...frozenUnifiedModules,guard:false},
 };
-const names = ["Claude","R9-full",...Object.keys(variants)];
+const names = ["Claude","R9-full",...Object.keys(variants),...(proposalRows?["Condition-Spans"]:[])];
 
 function product(row, result) {
   const g = row.frames.filter(f=>f.role==="task");
@@ -90,6 +109,11 @@ async function evaluate(row) {
     "R9-full":assembleUnified(input,cap,none),
     ...Object.fromEntries(Object.entries(variants).map(([name,modules])=>[name,assembleUnified(input,cap,modules)])),
   };
+  if (proposalRows) {
+    const item=proposalRows.get(row.id);
+    if (item&&row.text!==item.text) throw new Error("Mismatched condition input: "+row.id);
+    results["Condition-Spans"]=assembleUnified(input,recoverCondition(input,cap,item),frozenUnifiedModules);
+  }
   const outputs = Object.fromEntries(Object.entries(results).map(([name,r])=>[name,{...r.output,name}]));
   const measures = Object.fromEntries(names.map(n=>[n,measure(row,outputs[n])]));
   return {id:row.id,group:row.group,row,outputs,measures,student:Object.fromEntries(names.map(n=>[n,{
@@ -131,6 +155,7 @@ try {
     byCategory, historical:Object.fromEntries(Object.entries(additional).map(([k,examples])=>[k,summarize(examples)])),
     frozenModelConfig:frozenUnifiedModules,meta:{clause:clause.meta.sha256,r9:r9.meta.sha256,r9Bytes:r9.meta.bytes,
       ...(expandedLattice?{decoder:"expanded-lattice"}:{}),
+      ...(proposalBytes?{conditionProposals:createHash("sha256").update(proposalBytes).digest("hex"),conditionRegression:Boolean(auxiliary)}:{}),
       ...(donor?{donor:donor.meta.r9,donorBytes:donor.meta.r9Bytes}:{})},
     sender:prior.sender,teachers:{}};
   writeFileSync(reportPath,gzipSync(JSON.stringify(lab)+"\n"));
