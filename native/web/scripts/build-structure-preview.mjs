@@ -18,10 +18,12 @@ const product = process.argv.includes("--product-validation");
 const segmentArg = process.argv.indexOf("--segments");
 if (segmentArg >= 0 && (!product || !process.argv[segmentArg + 1])) throw Error("--segments MODEL_DIR requires --product-validation");
 const segments = segmentArg < 0 ? null : resolve(process.argv[segmentArg + 1]);
+const segmentApk = process.argv.includes("--segment-apk");
+if (segmentApk && (!unified || !segments)) throw Error("--segment-apk requires --unified and --segments MODEL_DIR");
 if (product && !unified) throw Error("--product-validation requires --unified");
 if (fusionRoot && !fieldsRoot) throw Error("--fusion requires --fields MODEL_DIR");
 if (external && !fusionRoot) throw Error("--external-diagnostics requires --fusion MODEL_DIR");
-if (unified && !fusionRoot) throw Error("--unified requires --fusion MODEL_DIR");
+if (unified && !fusionRoot && !segmentApk) throw Error("--unified requires --fusion MODEL_DIR");
 const transformer = fieldsRoot !== null || process.argv.includes("--transformer");
 if (existsSync(out)) throw new Error("Choose a new output directory");
 await build({
@@ -30,11 +32,12 @@ await build({
     "import.meta.env.VITE_HAIZ_EXTERNAL_DIAGNOSTICS":JSON.stringify(external?"1":"0"),
     "import.meta.env.VITE_HAIZ_UNIFIED":JSON.stringify(unified?"1":"0"),
     "import.meta.env.VITE_HAIZ_PRODUCT_VALIDATION":JSON.stringify(product?"1":"0"),
-    "import.meta.env.VITE_HAIZ_SEGMENT_LAB":JSON.stringify(segments?"1":"0")},
+    "import.meta.env.VITE_HAIZ_SEGMENT_LAB":JSON.stringify(segments?"1":"0"),
+    "import.meta.env.VITE_HAIZ_SEGMENT_APK":JSON.stringify(segmentApk?"1":"0")},
   plugins: [react()],
   build: {
     outDir: out, target: "es2020",
-    rollupOptions: { input: {
+    rollupOptions: { input: segmentApk ? {unified: resolve(web,"unified-lab.html")} : {
       structure: resolve(web,"structure-lab.html"),
       r6: resolve(web,"intelligence-lab.html"),
       ...(transformer ? { transformer: resolve(web,"exp4-continuation-lab.html") } : {}),
@@ -48,7 +51,7 @@ mkdirSync(resolve(out,"ort"), { recursive:true });
 for (const file of ["ort-wasm-simd-threaded.wasm", "ort-wasm-simd-threaded.mjs"]) {
   cpSync(resolve(web,"node_modules/onnxruntime-web/dist",file),resolve(out,"ort",file));
 }
-for (const folder of ["clause", "char-boundary", "structure", ...(transformer ? ["exp4-structure"] : [])]) {
+for (const folder of segmentApk ? ["clause"] : ["clause", "char-boundary", "structure", ...(transformer ? ["exp4-structure"] : [])]) {
   cpSync(resolve(web,"public/models",folder),resolve(out,"models",folder),{ recursive:true });
 }
 if (fieldsRoot) cpSync(fieldsRoot,resolve(out,"models/rbt3-fields"),{recursive:true});
@@ -65,7 +68,7 @@ if (external) {
 }
 if (unified) {
   const lab = resolve(web, "../intel-lab");
-  const reports = [
+  const reports = segmentApk ? [] : [
     [product?"unified/product/results/product-results.gz":"unified/results/unified.json.gz","unified-replay.html"],
     ...(product ? [
       ["unified/product/results/with-teachers.gz","unified-teachers.html"],
@@ -96,5 +99,5 @@ if (unified) {
   }
   cpSync(resolve(lab,"unified/product/author.html"),resolve(out,"unified-author.html"));
 }
-cpSync(resolve(out,fusionRoot ? "fusion-lab.html" : fieldsRoot ? "rbt3-fields-lab.html" :
+cpSync(resolve(out,segmentApk ? "unified-lab.html" : fusionRoot ? "fusion-lab.html" : fieldsRoot ? "rbt3-fields-lab.html" :
   transformer ? "exp4-continuation-lab.html" : "structure-lab.html"),resolve(out,"index.html"));

@@ -1,7 +1,10 @@
 import { openSession, type TensorOut } from "../../services/ort";
+import { isNative } from "../../platform/native";
 import { bertTokens } from "../clause-encode";
 import { loadClauseModel } from "../clause";
-import type { SpanModel } from "../continuation/encode";
+import type { SpanModel, StructureMeta } from "../continuation/encode";
+import type { FieldMeta } from "../fields/decode";
+import { WordPiece } from "../lite/uie";
 import { cleanWithOffsets } from "../experiment/evidence";
 import type { Graph } from "../fusion/types";
 import { distribution } from "../structure/model";
@@ -14,6 +17,7 @@ const ENCODER = "fd6a4f29e119b17292f7ee837c82528455601a994d7a31ed7eab5281b61a41f
 const HEAD = "e1fb74ea0b9d0f2eec22b639427a1abda488b0f67afdc076a945313adf331cf5";
 const VERIFIER = "3208910fc3a8d62e4f32b7ad2940f950ec2267f2dfbd4d3507d97f5299ab8ba0";
 const WIDTH = 768;
+const VOCAB = "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c";
 const ROLES = ["outside", "task", "requirement", "shared_object", "completed_exemption", "conditional_exemption",
   "negation", "defer", "uncertain", "cancel", "reschedule"] as const;
 const FIELDS = ["action", "object", "condition", "time", "negative", "exemption", "audience", "requirement", "target"] as const;
@@ -161,6 +165,17 @@ async function verified(path: string, expected: string) {
   return bytes;
 }
 
+async function openStudyEncoder() {
+  const folder = "models/rbt3-fields/r9/";
+  if (!isNative()) return openFieldModel(folder, "r9-segment-study");
+  const [response, vocab] = await Promise.all([fetch(folder + "clause-model.json"), verified(folder + "vocab.txt", VOCAB)]);
+  if (!response.ok) throw Error("本地编码器配置不可用");
+  const meta = await response.json() as StructureMeta & {r10?: FieldMeta; tokenizerSha256: string};
+  if (meta.sha256 !== ENCODER || meta.tokenizerSha256 !== VOCAB) throw Error("研究编码器指纹不匹配");
+  const sess = await openSession("unified-segment-encoder", {path: "asset:" + folder + "model.onnx"});
+  return {meta, sess, tok: new WordPiece(new TextDecoder().decode(vocab))};
+}
+
 export async function runSegmentStudy(input: UnifiedInput) {
   const folder = "models/unified-segments/";
   const [clause, headBytes, verifierBytes] = await Promise.all([
@@ -168,7 +183,7 @@ export async function runSegmentStudy(input: UnifiedInput) {
   ]);
   if (!clause) throw Error("本地 Exp.4 权重不可用");
   const verifier = JSON.parse(new TextDecoder().decode(verifierBytes)) as EditModel;
-  const encoder = await openFieldModel("models/rbt3-fields/r9/", "r9-segment-study");
+  const encoder = await openStudyEncoder();
   try {
     if (encoder.meta.sha256 !== ENCODER) throw Error("研究编码器指纹不匹配");
     const shared = hiddenFeatures(input.raw, encoder);
@@ -176,7 +191,8 @@ export async function runSegmentStudy(input: UnifiedInput) {
     if (!shared.ready()) throw Error("研究编码器未收到全部窗口");
     const baseline = assembleUnified(input, captured, frozenUnifiedModules);
     if (!shared.characters) return {baseline: baseline.output, adjusted: baseline.output, plans: [], edits: [], selected: -1};
-    const decoder = await openSession("unified-segment-head", {bytes: headBytes});
+    const decoder = await openSession("unified-segment-head", isNative() ?
+      {path: "asset:" + folder + "head.onnx"} : {bytes: headBytes});
     try {
       const tensors = await decoder.run([{name: "features", type: "float32",
         dims: [1, shared.characters, WIDTH], data: shared.features}]);

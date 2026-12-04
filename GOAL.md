@@ -36,3 +36,5 @@ Lab 研究构建已验证新候选模型本地离线运行，必要模型总量 
 事项条件化字段头在 28 条新冻通知上将精确动作对象归属从 5/28 提升至 15/28。旧回归的条件归属有退步，研究字段头尚未进入实时组合。[事项级字段归属](native/intel-lab/unified/next/README.md#事项级字段归属)
 
 只替换动作对象的独立 24 条确认使精确配对 5/23→10/23，旧条件归属保留。下一步在新的冻结数据上验证候选重排是否也能因此受益。[动作对象确认](native/intel-lab/unified/next/README.md#仅动作和对象前瞻确认)
+
+已新增可独立安装的 Android Lab，签名、包名、10 项 Android 单测和 42,410,519 字节必要权重通过检查。Cloud 当前没有连接 vivo S10，真机启动、耗电、延迟和收件仍待测。[Android Lab](native/intel-lab/unified/product/README.md#独立-android-lab)

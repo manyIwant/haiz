@@ -22,7 +22,8 @@ function App() {
   const [source,setSource] = useState(false);
   const [history,setHistory] = useState("");
   const [result,setResult] = useState<Result>();
-  const [segmentMode,setSegmentMode] = useState(false);
+  const segmentApk = import.meta.env.VITE_HAIZ_SEGMENT_APK === "1";
+  const [segmentMode,setSegmentMode] = useState(segmentApk);
   const [segmentResult,setSegmentResult] = useState<Awaited<ReturnType<typeof runSegmentStudy>>>();
   const [directive,setDirective] = useState<ReturnType<typeof classifyDirective>>();
   const [busy,setBusy] = useState(false);
@@ -97,9 +98,10 @@ function App() {
   return <div className="unified">
     <header>
       <nav>
-        <a href="./fusion-lab.html">Fusion Lab</a>
-        <a href="./unified-replay.html">冻结评测与模块消融</a>
-        {import.meta.env.VITE_HAIZ_PRODUCT_VALIDATION==="1"&&<>
+        {!segmentApk&&<><a href="./fusion-lab.html">Fusion Lab</a>
+        <a href="./unified-replay.html">冻结评测与模块消融</a></>}
+        {segmentApk&&<a href="./unified-candidates.html">事项候选回放</a>}
+        {!segmentApk&&import.meta.env.VITE_HAIZ_PRODUCT_VALIDATION==="1"&&<>
           <a href="./unified-independent.html">300 情境与续训回放</a>
           <a href="./unified-confirmation.html">新确认集回放</a>
           <a href="./unified-scope.html">条件与豁免专项回放</a>
@@ -131,7 +133,7 @@ function App() {
           <label><input type="checkbox" checked={source} onChange={e=>setSource(e.target.checked)}/> 将通知来源设为独立已核实</label>
         </div>
         <label>已确认历史事项（每行一条）<textarea value={history} onChange={e=>setHistory(e.target.value)} maxLength={1500}/></label>
-        {import.meta.env.VITE_HAIZ_SEGMENT_LAB==="1"&&<label><input type="checkbox" checked={segmentMode}
+        {!segmentApk&&import.meta.env.VITE_HAIZ_SEGMENT_LAB==="1"&&<label><input type="checkbox" checked={segmentMode}
           onChange={e=>setSegmentMode(e.target.checked)}/> 对照半马尔可夫候选</label>}
         <button type="submit">实时运行</button>
       </fieldset>

@@ -68,3 +68,17 @@ Cloud 确认为 Linux x86-64、2 个配额核心、8 GiB 内存、无 GPU。已�
     python native/intel-lab/pretrained/report.py --combined /tmp/with-teachers.gz /tmp/teacher-review.html
 
 为一条用户在 Lab 录入的虚构通知，导出专用 JSONL 后用上述同一教师入口加 `--input-single`，输出小 JSON 文件再导入 Lab；页面以输入指纹匹配结果。其他实时模型在浏览器本机运行。蒸馏模型区域保留为未训练状态。运行教师须有 Python 3.12、jsonschema 与已校验 llama-server。
+
+## 独立 Android Lab
+
+**HAIZ Unified Lab** 使用独立包名 `space.haiz.app.preview.unifiedlab`，直接启动可输入虚构通知的候选实验场。半马尔可夫头与验证器复用一遍 INT8 R9 编码，通过 Android 原生 ONNX Runtime 运行。候选和编辑评分均可逐条检查。产品包 `space.haiz.app.preview.unified` 可同时安装并用于来源、提醒、通知收件的独立实验。
+
+云端 JDK 21、Android SDK 36 构建通过，10 项 Android 单元测试全部通过。APK 调试签名通过校验，ARM64 和 ARMv7。模型及验证器合计 **42,410,519 字节**。APK SHA-256 为 `298a029766c05469c6b8a748e5ed5f8b6ec5665fb924c190112928ca9b94c6bb`。Android 实际启动、延迟、内存、耗电和 vivo S10 收件测试尚未进行。[下载 APK](https://github.com/manyIwant/haiz-intelligence-weights/blob/3775c88/unified-semi-markov/android-lab/HAIZ-Unified-Lab.apk) · [签名、校验与必要权重清单](https://github.com/manyIwant/haiz-intelligence-weights/tree/3775c88/unified-semi-markov/android-lab)
+
+在含本仓库依赖的研究工作区运行：
+
+```sh
+bash native/intel-lab/unified/product/build-lab-apk.sh "$LAB_MODEL_DIR" "$OUTPUT_DIR"
+```
+
+`LAB_MODEL_DIR` 使用资源分支的 [模型目录](https://github.com/manyIwant/haiz-intelligence-weights/tree/0a65d4a/unified-semi-markov/lab-bundle)。构建仅启用独立 debug 包名，产物与签名及校验清单写入指定目录。

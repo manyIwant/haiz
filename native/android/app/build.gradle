@@ -45,7 +45,11 @@ android {
     packagingOptions { jniLibs { useLegacyPackaging true } }
     buildTypes {
         debug {
-            if (System.getenv("HAIZ_UNIFIED_PRODUCT") == "1") {
+            if (System.getenv("HAIZ_UNIFIED_SEGMENT_LAB") == "1") {
+                applicationIdSuffix ".unifiedlab"
+                versionNameSuffix "-unifiedlab"
+                manifestPlaceholders = [intakeLabel: "HAIZ Unified Lab 收件", unifiedReminder: "false", appLabel: "HAIZ Unified Lab", activityLabel: "HAIZ Unified Lab"]
+            } else if (System.getenv("HAIZ_UNIFIED_PRODUCT") == "1") {
                 applicationIdSuffix ".unified"
                 versionNameSuffix "-unified"
                 buildConfigField "boolean", "UNIFIED_PRODUCT", "true"

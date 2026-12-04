@@ -23,3 +23,4 @@
 - 实时实验场可选半马尔可夫和候选择优，使用同图 R9 隐藏输出及相同选择器。阻断外网的 Chromium 复现 6 条采纳和 2 条对照，通过跨窗口 UTF-16 测试。实时模式必要模型共 42,410,519 字节，打包权重在资源分支 `0a65d4a`。未改 Android 发布或默认引擎。[离线 Lab](native/intel-lab/unified/next/README.md#lab-实时离线运行)
 - 在既有半马尔可夫事项范围内训练双向 GRU 字段头，使用同一 R9 隐藏态和明确的局部边界。新冻 28 条动作对象同时正确 5→15，条件归属 2/6 保持。主集动作对象 137→219/289，条件 7→15/34。旧集动作对象 31→37/51，但精确条件 3→0/5。字段头导出 331,777 字节，长度 1–96 最大数值误差约 2.15e-6。优先验证只替换动作对象的组合，保护既有条件和历史字段。[实际结果](native/intel-lab/unified/next/README.md#事项级字段归属)
 - 只替换动作对象后，另一批新冻 24 条的同任务精确配对 5→10/23。主集 137→216/289，旧集 31→37/51，均保留原条件。新集单独动作归属 12→10，不能直接把字段对照视作整体验收。[24 条确认](native/intel-lab/unified/next/README.md#仅动作和对象前瞻确认)
+- 新构建独立 HAIZ Unified Lab Android 包，包名 `space.haiz.app.preview.unifiedlab`，资源归档 `3775c88`。采用隔离 debug 签名和原生 ONNX Runtime，必要模型与验证器 42,410,519 字节，Android 单元测试 10/10。原实验产品与正式发布渠道保留。真实设备需独立核验。[APK 与复现](native/intel-lab/unified/product/README.md#独立-android-lab)
