@@ -312,3 +312,31 @@ node --import ./native/web/tests/register.mjs "$s/score-polarity-lane.mjs" score
 重建时用 `contextual-inputs.mjs VOCAB INPUT.jsonl OUT_TOKENS.json` 为训练、历史校准、前瞻、主评测及旧回归生成输入。运行 `contextual_polarity.py R9_ONNX TRAIN_JSONL TRAIN_TOKENS OUT_DIR --suite NAME JSONL TOKENS`，以 `calib`、`prospective`、`main`、`regression` 为套件名。实际评分使用 `score-polarity-lane.mjs`，追加新集 SHA-256。纯字符对照命令同上一轮，替换前瞻文件和校验。近期文件可直接复用资源分支中的 `unified-contextual-polarity`，包括扩展图、原始 token 输入、完整 PCA 和两套权重。
 
 [新冻结原文](contextual-polarity-prospective.tsv) · [校准对照](results/contextual-polarity-lock.json) · [实际逐条结果](results/contextual-polarity-results.gz) · [机器可读评分](results/contextual-polarity-results.json)
+
+## 半马尔可夫联合抽取
+
+联合学习非重叠片段的长度、角色、起止和池化表示。选择全序列结构的半马尔可夫路径，加权学习各事项内部动作、对象和条件 BIO 字段。结构训练保留显式否定、豁免和变更角色，未核准历史的变更候选标记为 blocked。训练在实际 APK 的冻结 INT8 R9 上完成，无新教师，818 条虚构训练、68 条开发。PyTorch 2.8.0+cpu，种子 817，AdamW 和余弦调度，训练 10 轮，第 9 轮开发损失最佳。完整最佳和末轮状态均归档。
+
+28 条前瞻冻结确认集 JSONL SHA-256 `140df63d4da73521d654329b15163bfcafd52d119fe6d53567f4c6cdff96da96`，与 1,660 条可获取记录零完全归一化重合。
+
+| 评测 | 对照完整 | 结构头首选完整 | 事项队列召回 | 原漏项的候选覆盖 | 候选与基线的事后上限 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 28 条新确认 | 17 | 15 | 20/30→23/30 | 9/10 | 26/28 |
+| 330 条旧主集 | 252 | 229 | 263/290→279/290 | 24/27 | 313/330 |
+| 56 条旧回归 | 45 | 38 | 46/51→46/51 | 3/5 | 51/56 |
+
+确认集首选精确动作对象由 4/30 到 7/30，精确条件由 0/4 到 2/4。与此同时，错加 6→12、高风险 1→4。主集有 10 个漏项得到精确动作对象候选，初选却产生 74 个错加和 31 个高风险。事后上限用金标选每条现有候选，运行时尚不可达到。上线前仍需要验证更精确的局部路由及条件、归属和历史保护。
+
+导出研究头为 282,634 字节，ONNX Runtime 1.24.3 在长度 8、40 和 128 的双输出最大误差 1.26e-5。端侧共享原编码器可避免重复存储 38 MB，Android 实际延迟待测。
+
+[前瞻原文](segment-prospective.tsv) · [输出、候选与评分](results/segment-results.gz) · [完整指标](results/segment-results.json) · [ONNX 校验](results/segment-export.json) · [完整 checkpoint 与复现输入](https://github.com/manyIwant/haiz-intelligence-weights/tree/2f82706/unified-semi-markov)
+
+```sh
+s=native/intel-lab/unified/next
+OPENBLAS_NUM_THREADS=1 python -B "$s/train_segments.py" "$R9_FEATURE_GRAPH" "$GRAPH_RECIPE" "$TRAIN" "$TRAIN_TOKENS" /tmp/segment-model \
+  --suite prospective "$FROZEN_JSONL" "$FROZEN_TOKENS" --suite main "$MAIN_JSONL" "$MAIN_TOKENS" \
+  --suite regression "$REGRESSION_JSONL" "$REGRESSION_TOKENS"
+python -B "$s/export_segments.py" /tmp/segment-model/best.pt /tmp/segment-model/head.onnx
+node --import ./native/web/tests/register.mjs "$s/score-segments.mjs" /tmp/segment-model/predictions.gz \
+  "$FROZEN_CAPTURE" "$s/results/link-condition-final.gz" /tmp/segment-results.gz /tmp/segment-results.json
+```
