@@ -15,6 +15,7 @@ p {margin:.4rem 0 .85rem}
 small,.muted {color:var(--muted)}
 button,select {font:inherit; padding:.42rem .7rem; border:1px solid var(--edge); border-radius:.35rem; color:var(--green); background:var(--paper)}
 button {cursor:pointer}
+.evidence {padding:0 .2em; border:0; text-decoration:underline; text-underline-offset:.22em; text-align:left; overflow-wrap:anywhere}
 button:focus-visible,select:focus-visible,summary:focus-visible {outline:2px solid var(--green); outline-offset:3px}
 .controls {display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:1rem 0}
 .controls label {display:flex; gap:.35rem; align-items:center; flex-wrap:wrap}
@@ -38,11 +39,12 @@ td,th {text-align:left; padding:.32rem .48rem; border-bottom:1px solid var(--edg
 </style>
 <main>
 <header>
-<h1>校园通知逐条对照</h1>
+<h1>Intelligence Lab · 校园通知逐条对照</h1>
 <p>20 条虚构开发诊断。对照原文、金标、冻结模型输出及字段证据。</p>
 <p id="status" class="muted"></p>
 </header>
 <details open><summary>同评分器汇总</summary><div id="metrics" class="scroll"></div></details>
+<section id="teacher-metrics"></section>
 <div class="controls">
 <label>通知 <select id="notice"></select></label><button type="button" id="prev" aria-label="上一条">上一条</button><button type="button" id="next" aria-label="下一条">下一条</button>
 </div>
@@ -65,9 +67,15 @@ const data = JSON.parse(document.querySelector('#data').textContent);
 const el = id => document.getElementById(id);
 const names = Object.keys(data.metrics);
 const teacherNames = {'gliner':'GLiNER 多语言跨度抽取','erlangshen':'二郎神中文 NLI','qwen-mlx':'Qwen3 本地生成教师','xing':'星辰意图和槽位'};
+const engineNames = {Claude:'A · Claude Core + Exp.4','R9-full':'B · R9 全参数',
+  gliner:'C · GLiNER 2.5','erlangshen':'D · 二郎神 NLI','E-external-span':'E · R9 + GLiNER',
+  'F-external-nli':'F · R9 + 二郎神','G-external':'G · Claude + R9 + 外部辅助',
+  'G-Core-only':'消融 · Claude + R9','F-scope-only':'消融 · R9 + 原文门禁'};
+const modelLabel = id => engineNames[id]??teacherNames[id]??id;
 const reasonZh = {'boundary':'切分边界','time scope':'时间范围','task cardinality or span':'事项数量或范围','shared object':'共享对象','requirement owner':'附加要求归属','inaction promoted to task':'无需执行的内容变成事项','exemption':'豁免','change or source':'变更或来源'};
-const roleZh = {task:'事项',requirement:'附加要求',negation:'否定',conditional_exemption:'条件豁免',completed_exemption:'已完成者豁免',cancel:'取消',reschedule:'改期',object:'共享对象',rumor:'传闻',uncertain:'不确定',defer:'暂缓'};
-const fieldsZh = {action:'动作',object:'对象',time:'时间',location:'地点',audience:'适用人群',condition:'条件',requirement:'附加要求',negation:'否定',exemption:'豁免',target:'变更对象',uncertainty:'不确定表达'};
+const roleZh = {task:'事项',requirement:'附加要求',negation:'否定',conditional_exemption:'条件豁免',completed_exemption:'已完成者豁免',cancel:'取消',reschedule:'改期',shared_object:'共享对象',rumor:'传闻',uncertain:'不确定',defer:'暂缓'};
+const fieldsZh = {task:'事项跨度',action:'动作',object:'对象或材料',time:'时间',location:'地点',audience:'适用人群',condition:'条件',requirement:'附加要求',negative:'否定',negation:'否定',exemption:'豁免',target:'变更对象',uncertainty:'不确定表达'};
+const nliZh = {ENTAILMENT:'支持',NEUTRAL:'证据不足',CONTRADICTION:'与原文矛盾'};
 const roles = {teacher:'确认教师',representative:'确认课代表',monitor:'确认班长',peer:'确认同学',unknown:'未知',spoof:'同名未确认'};
 function node(tag, text, parent, style) {
   const n = document.createElement(tag);
@@ -92,31 +100,89 @@ function disclosure(parent, label, val) {
 function spanText(span, text) {
   return span?.text ?? (span ? text.slice(span.s,span.e) : '');
 }
+function evidence(parent, text, start, end, label) {
+  if (start == null || end == null || start < 0 || end <= start || end > text.length) {
+    node('span',label,parent);
+    return;
+  }
+  const b = node('button',label,parent,'evidence');
+  b.type = 'button';
+  b.title = '高亮原文 ['+start+', '+end+')';
+  b.addEventListener('click',()=>{
+    const quote = el('current-notice');
+    quote.replaceChildren(document.createTextNode(text.slice(0,start)));
+    node('mark',text.slice(start,end),quote);
+    quote.append(text.slice(end));
+    quote.scrollIntoView({block:'nearest'});
+  });
+}
 function frames(parent, items, text) {
   if (!items.length) { node('p','模型没有输出结构。',parent,'muted'); return; }
   const list = node('ol',undefined,parent,'frames');
   items.forEach(item => {
     const entry = node('li',undefined,list);
     const role = roleZh[item.role] ?? item.role;
-    node('strong',role+'　'+spanText(item.span ?? item,text),entry);
+    const s = item.span ?? item;
+    const title = node('strong',role+'　',entry);
+    evidence(title,text,s.s,s.e,spanText(s,text));
     if (item.parent != null) node('div','归属第 '+(item.parent+1)+' 个结构'+(item.sharedTime?'，共享时间':''),entry,'fields');
     if (item.change) node('div','变更 '+item.change.state+' · '+(item.change.candidates?.join('、')||'无历史候选')+' · '+item.change.reason,entry,'fields');
+    if (item.reviewReason) node('div',item.reviewReason,entry,'fields');
     for (const field of item.fields ?? []) {
-      node('div',(fieldsZh[field.type] ?? field.type)+' · '+spanText(field,text)+' ['+field.s+', '+field.e+')',entry,'fields');
+      const p = node('div',(fieldsZh[field.type] ?? field.type)+' · ',entry,'fields');
+      evidence(p,text,field.s,field.e,spanText(field,text));
+      if (field.from) node('small','　'+field.from,p);
     }
     for (const t of item.semanticTimes ?? []) {
       node('div','相对时间 '+JSON.stringify(t.value),entry,'fields');
     }
   });
 }
+function showTeacher(card, row, id, item) {
+  const test = data.external?.stats[row.id];
+  const text = row.row.text;
+  if (id==='gliner'&&test) {
+    node('p','模型输出候选跨度和关系。完整事项评分见融合路线。',card);
+    const info=test.support.char;
+    node('p','精确 '+info.exact.length+' / '+info.fieldTotal+'　候选事项跨度匹配 '+info.taskAnchors[0]+' / '+info.taskAnchors[2],card);
+    for (const [type, spans] of Object.entries(item.output.char.entities)) {
+      if (!spans.length) continue;
+      const p = node('div',(fieldsZh[type]??type)+'　',card,'fields');
+      spans.forEach(f => {
+        const s=[...text].slice(0,f.start).join('').length;
+        const e=[...text].slice(0,f.end).join('').length;
+        evidence(p,text,s,e,f.text+' · '+pc(f.confidence)+'　');
+      });
+    }
+    if (info.missed.length) node('p','未精确找回　'+info.missed.map(f=>(fieldsZh[f.type]??f.type)+'「'+f.text+'」').join('、'),card,'bad');
+    if (info.unconfirmed.length) node('p','类型或范围未与金标精确匹配　'+info.unconfirmed.map(f=>(fieldsZh[f.type]??f.type)+'「'+f.text+'」').join('、'),card,'muted');
+    node('p','结构记录匹配 '+test.joint.matches+' 项，模型返回关系 '+test.joint.relations+' 条。',card);
+    disclosure(card,'字段、记录和关系的原始推理',item);
+  } else if (id==='erlangshen'&&test) {
+    node('p','模型判断命题的正文支持度。发信人权限和审核条件由 Core 判断。',card);
+    const list=node('ul',undefined,card);
+    for (const p of item.output.hypotheses) {
+      const li=node('li',p.hypothesis,list);
+      node('div','实际 '+nliZh[p.actual]+' · 金标 '+nliZh[p.gold]+' · '+pc(p.probabilities[p.actual]),li,p.gold===p.actual?'good':'bad');
+    }
+    const details=node('details',undefined,card);
+    node('summary','基线模型生成的事项与历史候选',details);
+    for (const p of [...test.opinions,...test.history]) {
+      const matches=p.matchesGoldTask??p.goldEvent;
+      node('p',p.id+' · '+p.hypothesis+' '+nliZh[p.actual]+' '+pc(p.probabilities[p.actual])+'。'+
+        (matches?'匹配金标候选。':'候选未匹配金标。'),details,p.actual==='ENTAILMENT'&&!matches?'bad':undefined);
+    }
+    disclosure(card,'原始概率及补充探针',item);
+  } else disclosure(card,'实际辅助输出',item);
+}
 function output(parent, row, id) {
   const card = node('article',undefined,parent,'box');
-  node('h3',teacherNames[id] ?? id,card);
+  node('h3',modelLabel(id),card);
   const o = row.outputs[id];
   if (!o) {
     const item = data.teachers[id]?.[row.id];
-    if (item) disclosure(card,'实际辅助输出',item);
-    else node('p','此次没有实际输出。当前环境未能下载官方权重。',card,'muted');
+    if (item) showTeacher(card,row,id,item);
+    else node('p','此次没有实际输出。',card,'muted');
     return;
   }
   const m = row.measures[id], g = row.row.frames;
@@ -132,7 +198,29 @@ function output(parent, row, id) {
   const lost = mapped(c.owned.filter(v => !m.owned.includes(v)));
   if (gained.length) node('p','新增正确归属　'+gained.join('、'),card,'good');
   if (lost.length) node('p','失去正确归属　'+lost.join('、'),card,'bad');
+  if (data.external?.variants.includes(id)) {
+    const r = row.measures['R9-full'];
+    const improved = mapped(m.owned.filter(v=>!r.owned.includes(v)));
+    const worsened = mapped(r.owned.filter(v=>!m.owned.includes(v)));
+    node('p','同 R9 比较　'+(m.value.complete===r.value.complete?'完整判分持平':m.value.complete?'完整判分改善':'完整判分退步'),card);
+    if (improved.length) node('p','补回字段　'+improved.join('、'),card,'good');
+    if (worsened.length) node('p','丢失字段　'+worsened.join('、'),card,'bad');
+  }
+  const diff=data.external?.stats[row.id].differences[id];
+  if (diff?.missing.length) node('p','漏掉的事项　'+diff.missing.map(f=>spanText(f,row.row.text)).join('、'),card,'bad');
+  if (diff?.extra.length) node('p','未匹配的候选　'+diff.extra.map(f=>f.span.text).join('、'),card,'bad');
   frames(card,o.frames,row.row.text);
+  if (data.external?.variants.includes(id)) {
+    const trace=node('details',undefined,card);
+    node('summary','融合采用和拒绝的原因',trace);
+    for (const n of o.notes??[]) node('p',n,trace,'muted');
+    if (!o.trace?.length) node('p','本条没有候选决策。',trace,'muted');
+    for (const d of o.trace??[]) {
+      const status = {accepted:'采用',rejected:'拒绝',withheld:'待确认',retained:'保留'}[d.status]??d.status;
+      const p=node('p',status+' · '+(d.owner>=0?'结构 '+(d.owner+1)+' · ':'')+d.reason+' ',trace);
+      if (d.field) evidence(p,row.row.text,d.field.s,d.field.e,d.field.text);
+    }
+  }
   if (id==='Claude') disclosure(card,'Core + Exp.4 原生完整输出与证据',data.nativeClaude.predictions[row.id]);
   disclosure(card,'评分用实际输出、候选跨度与日志',o);
 }
@@ -140,7 +228,7 @@ function render() {
   const row = data.examples[Number(el('notice').value)];
   const c = el('case');
   c.replaceChildren();
-  node('blockquote',row.row.text,c,'notice');
+  node('blockquote',row.row.text,c,'notice').id = 'current-notice';
   const gold = node('article',undefined,c,'box gold');
   node('h3','正确答案',gold);
   frames(gold,row.row.frames,row.row.text);
@@ -175,7 +263,8 @@ function renderSender() {
 function option(select,value,label) { const o = node('option',label,select); o.value=value; }
 data.examples.forEach((r,i)=>option(el('notice'),i,r.id+' · '+r.row.text.slice(0,20)));
 for (const id of ['left','right']) {
-  [...names,...Object.keys(teacherNames)].forEach(n=>option(el(id),n,teacherNames[n]??n));
+  const all = data.external ? [...new Set([...Object.keys(engineNames),...names])] : [...names,...Object.keys(teacherNames)];
+  all.forEach(n=>option(el(id),n,modelLabel(n)));
 }
 el('right').value='R9-full';
 if (data.examples[0].outputs.Claude) el('left').value='Claude';
@@ -183,11 +272,28 @@ for (const id of ['notice','left','right']) el(id).addEventListener('change',ren
 el('prev').addEventListener('click',()=>{el('notice').selectedIndex--;render();});
 el('next').addEventListener('click',()=>{el('notice').selectedIndex++;render();});
 const absent=Object.keys(teacherNames).filter(n=>!data.teachers[n]).map(n=>teacherNames[n]);
-el('status').textContent=absent.length ? '未运行 '+absent.join('、')+'。这几路结果没有参与汇总。' : '';
+el('status').textContent=data.external?'GLiNER 2.5 与二郎神已经用官方权重离线实测。本页回放固定诊断集的结果。'
+  : absent.length ? '未运行 '+absent.join('、')+'。这几路结果没有参与汇总。' : '';
 table(el('metrics'),['引擎','完整','任务 F1','字段正确归属','高风险','按需调用'],names.map(n=>{
   const m=data.metrics[n];
-  return [n,m.complete+'/'+data.examples.length,pc(m.task.f1),m.fields.owned+'/'+m.fields.truth,m.highRisk,n.startsWith('E-')||n.startsWith('F-')?m.deepCalls+'/'+data.examples.length:'—'];
+  const routed=['E-route','F-fusion','F-Core-anchor'].includes(n);
+  return [modelLabel(n),m.complete+'/'+data.examples.length,pc(m.task.f1),m.fields.owned+'/'+m.fields.truth,m.highRisk,routed?m.deepCalls+'/'+data.examples.length:'—'];
 }));
+if (data.external) {
+  const e=data.external;
+  const host=el('teacher-metrics');
+  node('h2','辅助模型与理论上限',host);
+  node('p','字符切分下，GLiNER 找回 '+e.gliner.char.exact+'/'+e.gliner.char.gold+' 个精确字段。二郎神命题题答对 '+
+    e.nli.correct+'/'+e.nli.count+'。这两项使用各自能力的评分口径。',host);
+  node('p','逐消息 Oracle '+e.oracle.baseline.complete+' → '+e.oracle.withTeachers.complete+
+    '。正确归属字段 Oracle '+e.oracle.baseline.owned+' → '+e.oracle.withTeachers.owned+
+    '。R9 与 GLiNER 原始精确字段并集 '+e.oracle.rawFieldUnion.join(' → ')+ '（最后一项为金标总数）。',host);
+  const tbl=node('div',undefined,host,'scroll');
+  table(tbl,['路线','相比 R9 修复','相比 R9 退步','补回/失去正确归属字段','高风险变化'],e.variants.map(n=>{
+    const r=e.deltas[n].relativeR9;
+    return [modelLabel(n),r.gained.join('、')||'—',r.regressed.join('、')||'—',r.fieldsUp+'/'+r.fieldsDown,r.highRiskDelta];
+  }));
+}
 table(el('sender-metrics'),['引擎','科目','适用人群','历史变更','错误审核'],Object.entries(data.sender.metrics).map(([n,m])=>{
   const fmt = k => m.baseline[k].join('/')+' → '+m.context[k].join('/');
   return [n,fmt('subject'),fmt('audience'),fmt('target'),m.context.wrongReviews];
