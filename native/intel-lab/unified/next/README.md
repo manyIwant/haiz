@@ -340,3 +340,28 @@ python -B "$s/export_segments.py" /tmp/segment-model/best.pt /tmp/segment-model/
 node --import ./native/web/tests/register.mjs "$s/score-segments.mjs" /tmp/segment-model/predictions.gz \
   "$FROZEN_CAPTURE" "$s/results/link-condition-final.gz" /tmp/segment-results.gz /tmp/segment-results.json
 ```
+
+## 候选择优与结构保护
+
+复用实际端侧尺寸 ONNX 头，从四种全局方案筛选原文支持的局部或整段编辑。验证器使用候选排名、候选间一致性、Core 支持和字段证据。保护历史、共享时间、局部依赖与来源，正向新增建议仍等待人工确认。历史 242 条拟合、116 条校准，847 个可标注候选中 377 个净益，开发集 383 个候选。选择 C=.25、logit 阈值 -0.2910695489。330 条评测和旧 56 条均不参与拟合和阈值选择。
+
+另冻 36 条、34 情境，JSONL SHA-256 `0558f62320c08c7104335dfadc32161d3fb81d3eb800980f48cf8c44f22ce330`，与 1,688 条既有文本零归一化重合。
+
+| 数据 | 完整 | 严格 | 事项召回 | 错加 | 高风险消息 | 待核对 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 新冻 36 条 | 13→16 | 12→14 | 16/35→22/35 | 17→12 | 3→2 | 14→17 |
+| 主集 330 条 | 252→255 | 244→244 | 263/290→263/290 | 39→36 | 18→15 | 121→124 |
+| 旧回归 56 条 | 45→45 | 41→41 | 46/51→46/51 | 5→5 | 1→1 | 18→18 |
+
+新集对照为扩展 R9，主集和回归对照为上一最佳研究配置。保留新集原正确 13/13、主集原正确 252/252 和旧 Unified 原正确 44/44。新集尚未出现动作、对象同时精确归属，提升来自事项拆分和减少误报。结果来自模型实际输出研究回放，独立 APK 仍使用冻结引擎。
+
+[冻结原文](edit-prospective.tsv) · [实际逐条结果](results/edit-results.gz) · [机器可读评分](results/edit-results.json) · [完整验证器、训练特征和四候选](https://github.com/manyIwant/haiz-intelligence-weights/tree/64471cc/unified-semi-markov/edit-routing)
+
+```sh
+s=native/intel-lab/unified/next
+node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" features "$ARCHIVE/edit-candidates.gz" \
+  "$ARCHIVE/edit-development.gz" /tmp/edit-features.json
+OPENBLAS_NUM_THREADS=1 python -B "$s/train_segment_edits.py" /tmp/edit-features.json /tmp/edit-verifier
+node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARCHIVE/edit-candidates.gz" \
+  /tmp/edit-verifier/model.json "$ARCHIVE/edit-prospective.gz" "$s/results/link-condition-final.gz" /tmp/edit-results.gz /tmp/edit-results.json
+```
