@@ -1,0 +1,31 @@
+# id	thread	kind	style	actor	needs review	context科目	annotation
+sb01	sb01	普通通知	standard	teacher	no	-	T t:周三午饭后 a:取回 o:挂图的备用木轴
+sb02	sb02	无标点普通通知	none	teacher	no	-	T t:今晚值日开始之前 a:核对 o:实验预报名选项
+sb03	sb03	双事项	none	teacher	no	-	T a:抹掉 o:装订架侧面的旧序号 | T a:拧紧 o:靠出口那颗短螺钉
+sb04	sb04	双事项时间不同	standard	teacher	no	-	T t:晚饭以前 a:取来 o:带四个孔的盖板 | T t:明天进班后 a:写出 o:现场测试的结论
+sb05	sb05	条件	none	teacher	no	-	T c:主机试亮三次都显示偏暗的话 a:换 o:新拆的长条灯管
+sb06	sb06	后置条件	standard	teacher	no	-	T a:选用 o:上次画的接线图 c:得等器材老师核对端口方向以后再用
+sb07	sb07	双条件	none	teacher	no	-	T c:若连接木架的织带脱线就 a:剪下 o:标签下的线头 | T c:如果孔位也松开了 a:换 o:带两个实心点的插扣
+sb08	sb08	附加要求	standard	teacher	no	-	T a:提交 o:测距工具的操作示意页 | R@0 r:在左上角注明所用档位
+sb09	sb09	附加要求和第二项	standard	teacher	no	-	T a:带来 o:午间读书桌的归还签 | R@0 r:签在细线右边 | T a:整好 o:角落那套取景板
+sb10	sb10	否定	none	teacher	no	-	N n:没等到管理台的确认先不要 a:打印 o:新版入馆批条
+sb11	sb11	局部否定	standard	teacher	no	-	T a:擦掉 o:案板下方的白色粉笔记号 | N n:旁边那蓝点先别 a:擦
+sb12	sb12	豁免	standard	teacher	no	-	E e:巡检卡已补齐印章的组 f:免去第二次登记 | T a:放回 o:底柜里的刻度牌
+sb13	sb13	共享时间	standard	teacher	no	-	T t:明天第二班接班之前 a:送回 o:领过的隔热套 | T+@0 a:领 o:补发的工具柜挂绳
+sb14	sb14	共享对象	standard	teacher	no	-	T a:压住 o:防潮纸的毛边 | O@0 o:倒数第二张的卷角也一样
+sb15	sb15	正式叙述	standard	teacher	no	-	CHAT 刚把门边牌子归到三号架了，整理时还翻到去年磨得很亮的卡托。
+sb16	sb16	同伴叙述	standard	peer	no	-	CHAT 当时我还差点忘了递同意小票，后来班长在窗边等我才带过去。
+sb17	sb17	同伴转述	standard	peer	no	-	U u:听说今晚要重新拍夜行路线图了，谁见过群里发的原话
+sb18	sb18	不确定来源	none	unknown:teacher	no	-	U u:别人给我看了领取酸碱测试片的截图但没有发信人的名字
+sb19	sb19	课代表普通通知	standard	rep:物理	no	物理	T a:借 o:可以测量钝角的透明读数盘
+sb20	sb20	班长独立通知	none	monitor	no	-	T a:摆正 o:队列尾部的提醒标识 | T a:关好 o:最外层的小木门
+sb21	sb21	同伴明确要求	standard	peer	no	-	T a:把 o:借阅架旁的绿封信 u:给我留在原处
+sb22	sb22	来源未知普通任务	standard	unknown	no	-	T a:放回 o:桌脚旁写了名字的折纸桶
+sb23	sb23	连续消息	standard	teacher:化学	no	化学	T t:周二午休后 a:交 o:滤膜吸水的结果纸
+sb24	sb23	已核实变更	standard	teacher:化学	sb23	化学	M x:滤膜吸水的结果纸 a:改到 t:周四晨读前提交
+sb25	sb25	连续消息	standard	teacher:美术	no	美术	T t:周五下午 a:带来 o:纹样颜色的对照本
+sb26	sb25	已核实取消	standard	teacher:美术	sb25	美术	C x:纹样颜色对照本的收取安排 n:现在取消
+sb27	sb27	连续消息	standard	teacher:物理	no	物理	T t:明天下午课间 a:提交 o:陀螺旋转记录条
+sb28	sb27	未核实取消	standard	unknown:teacher	no	-	U u:听说陀螺旋转记录条不用交了，有没有收到老师消息的
+sb29	sb29	符号与动作	standard	teacher	no	-	T a:抄录 o:清单标题右边＃后的三位数字 | T a:连接 o:🟦标记的两只接口
+sb30	sb30	条件与未知角色	none	unknown	no	-	T c:设备编号闪成红色时 a:停用 o:最先领的那部记录仪
