@@ -4,6 +4,7 @@ import { gunzipSync, gzipSync } from "node:zlib";
 import { matchSpans } from "../../r7/scoring.mjs";
 import { counts, measure } from "../../fusion/metrics.mjs";
 import { valid } from "../../../web/src/intel/fusion/types.ts";
+import { agreedTasks } from "./sequence-consensus.mjs";
 
 const task = frame => frame.role === "task";
 const target = ["action", "object", "condition"];
@@ -11,15 +12,6 @@ const read = file => JSON.parse(gunzipSync(readFileSync(file)));
 const exact = (a, b) => a.s === b.s && a.e === b.e && a.type === b.type;
 const best = "Condition-Linker-Merge-Combined";
 const sha = input => createHash("sha256").update(input).digest("hex");
-
-function agree(joint, factorized) {
-  return joint.frames.filter(task).flatMap(frame => {
-    const partner = factorized.frames.find(f => task(f) && exact(f.span, frame.span));
-    if (!partner) return [];
-    const fields = frame.fields.filter(field => partner.fields.some(f => exact(f, field)));
-    return ["action", "object"].every(type => fields.some(f => f.type === type)) ? [{...frame, fields}] : [];
-  });
-}
 
 function diagnose(row, outputs) {
   const gold = row.frames.filter(task);
@@ -74,7 +66,7 @@ function score(examples, baselineName, preds) {
     const {row} = entry;
     const p = preds[index];
     if (row.text !== p.text || row.id !== p.id) throw Error("Sequence output row differs: " + row.id);
-    const agreement = agree(p.outputs.joint, p.outputs.factorized);
+    const agreement = agreedTasks(p.outputs);
     const outputs = {Claude: entry.outputs.Claude, Baseline: entry.outputs[baselineName],
       ...Object.fromEntries(Object.entries(p.outputs).map(([name, result]) => [name, {...result, name, ms: 0}])),
       agreement: {name: "agreement", frames: agreement, starts: agreement.slice(1).map(f => f.span.s), ms: 0}};

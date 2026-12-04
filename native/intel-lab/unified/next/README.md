@@ -252,3 +252,21 @@ node --import ./native/web/tests/register.mjs "$s/score-sequence.mjs" /tmp/seque
 ```
 
 以 `--product-validation` 构建研究 Lab 后打开「事项候选回放」，可按通知文字和类别筛选，检查原输出、局部候选、置信分数及模型分歧。
+
+## 一致候选的实际路由
+
+在已有扩展 R9 的基础上，让两个去源 CRF 都支持的行动和对象进入冻结 Unified 门禁。允许对齐的待核对恢复、分界清楚且不重叠的事项补充，以及保留全部已知范围和原有引用的双事项拆分。路由拒绝来源未核实、历史变更、传闻、相邻否定、时间继承或存在外部归属的候选改写。进入的事项等待确认。
+
+预先冻结 28 条消息、26 个情境，指纹为 `aba0fcad4979971c1ca9f5966e4f039ce69c3a768e4ae2e251874efa4052b9d7`，与已检查的 1,484 条训练和留出消息无归一化重合。新集有 21 个一致候选，没有通过实际路由。实际完整 10/28、严格 9/28、事项召回 19/33、错加 6、高风险 1、待审核 10。主集修复 5 条、未丢失扩展配置原 240 条正确，严格语义 232→237、召回 258/290→263/290、额外 48、高风险 18。旧 56 条维持 44 条完整。这 5 次恢复全是把已有待核对改为待办，拆分没有触发。上一最佳组合在这 5 条里完整 2 条。研究路由还需要在新的独立评测中证明净收益。
+
+`replay_sequence.py` 使用已归档的 `sequence-blind-model`，验证模型和语料指纹，再生成新集和旧回归的实际候选。沿用资源归档 `unified-character-sequence/routing/` 的两个逐条候选文件可直接复测：
+
+```sh
+s=native/intel-lab/unified/next
+TZ=Asia/Shanghai node --import ./native/web/tests/register.mjs "$s/route-sequence.mjs" "$FROZEN_R9_DIR" \
+  "$ARCHIVE/routing/sequence-route-prospective.jsonl" "$ARCHIVE/routing/sequence-route-predictions.gz" \
+  "$ARCHIVE/sequence-blind-model/predictions.gz" "$ARCHIVE/routing/sequence-regression-predictions.gz" \
+  "$s/results/link-condition-final.gz" /tmp/sequence-route-results.gz /tmp/sequence-route-results.json
+```
+
+[新冻结通知](sequence-route-prospective.tsv) · [逐条路由证据](results/sequence-route-results.gz) · [完整指标](results/sequence-route-results.json)

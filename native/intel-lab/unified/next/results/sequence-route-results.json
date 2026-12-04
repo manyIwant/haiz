@@ -1,0 +1,413 @@
+{
+  "lineage": {
+    "prospective": "aba0fcad4979971c1ca9f5966e4f039ce69c3a768e4ae2e251874efa4052b9d7",
+    "regression": "fdb61496c23791788c3ce259726fcb0dae5cca4206cf52c25ef9114f41d87850",
+    "main": "ecf1af1d13d03de17e9895fd0d2479cacfbc956d207dc4484efbc54c31385583",
+    "r9": "c9929fe9f6383cb691fe1d7825d97ffa8a91b3c698014ee135c9585961815483",
+    "clause": "02a1798836203b0159322fd220b1684b1e21599d4e247c4d5a9ae07227bddc3f",
+    "checkpoint": "a497ee10f554c6f97bc6da506cdcaddd3894f07dc9fc6e34c3e174bb5abe4a36",
+    "corpus": "10ed29b1359f3b0e806aa82f6d5ff90f0298b8d486f88605043a8d325151dd7f",
+    "predictions": [
+      "4ed90f2ac516d79b28a60b0a3ecad866bb8b93fde3d406adbf4c12666380d2bf",
+      "ddd391e916467c0ce4fc2de76ba1967919bee27356bd3ce7c81014ae1edbb262",
+      "cb899738621afdec84444529be94a51c009b159fc7606ad7b29403b0f85dc727"
+    ]
+  },
+  "summary": {
+    "prospective": {
+      "metrics": {
+        "Expanded": {
+          "complete": 10,
+          "strict": 9,
+          "task": {
+            "tp": 19,
+            "fp": 6,
+            "fn": 14,
+            "precision": 0.76,
+            "recall": 0.5757575757575758,
+            "f1": 0.6551724137931034
+          },
+          "highRisk": 1,
+          "actions": [
+            5,
+            33
+          ],
+          "condition": [
+            0,
+            4
+          ],
+          "invalidEvidence": 0,
+          "needsReview": 10,
+          "retainedExpanded": [
+            10,
+            10
+          ]
+        },
+        "Windowless-Recovery": {
+          "complete": 10,
+          "strict": 9,
+          "task": {
+            "tp": 19,
+            "fp": 6,
+            "fn": 14,
+            "precision": 0.76,
+            "recall": 0.5757575757575758,
+            "f1": 0.6551724137931034
+          },
+          "highRisk": 1,
+          "actions": [
+            5,
+            33
+          ],
+          "condition": [
+            0,
+            4
+          ],
+          "invalidEvidence": 0,
+          "needsReview": 10,
+          "retainedExpanded": [
+            10,
+            10
+          ]
+        }
+      },
+      "changed": [],
+      "fixed": [],
+      "lost": []
+    },
+    "regression": {
+      "metrics": {
+        "Expanded": {
+          "complete": 44,
+          "strict": 40,
+          "task": {
+            "tp": 46,
+            "fp": 6,
+            "fn": 5,
+            "precision": 0.8846153846153846,
+            "recall": 0.9019607843137255,
+            "f1": 0.8932038834951457
+          },
+          "highRisk": 1,
+          "actions": [
+            23,
+            51
+          ],
+          "condition": [
+            0,
+            5
+          ],
+          "invalidEvidence": 0,
+          "needsReview": 17,
+          "retainedExpanded": [
+            44,
+            44
+          ],
+          "retainedUnified": [
+            44,
+            44
+          ]
+        },
+        "Windowless-Recovery": {
+          "complete": 44,
+          "strict": 40,
+          "task": {
+            "tp": 46,
+            "fp": 6,
+            "fn": 5,
+            "precision": 0.8846153846153846,
+            "recall": 0.9019607843137255,
+            "f1": 0.8932038834951457
+          },
+          "highRisk": 1,
+          "actions": [
+            23,
+            51
+          ],
+          "condition": [
+            0,
+            5
+          ],
+          "invalidEvidence": 0,
+          "needsReview": 17,
+          "retainedExpanded": [
+            44,
+            44
+          ],
+          "retainedUnified": [
+            44,
+            44
+          ]
+        },
+        "Unified": {
+          "complete": 44,
+          "strict": 40,
+          "task": {
+            "tp": 46,
+            "fp": 6,
+            "fn": 5,
+            "precision": 0.8846153846153846,
+            "recall": 0.9019607843137255,
+            "f1": 0.8932038834951457
+          },
+          "highRisk": 1,
+          "actions": [
+            23,
+            51
+          ],
+          "condition": [
+            0,
+            5
+          ],
+          "invalidEvidence": 0,
+          "needsReview": 17,
+          "retainedExpanded": [
+            44,
+            44
+          ],
+          "retainedUnified": [
+            44,
+            44
+          ]
+        },
+        "Condition-Linker-Merge-Combined": {
+          "complete": 45,
+          "strict": 41,
+          "task": {
+            "tp": 46,
+            "fp": 5,
+            "fn": 5,
+            "precision": 0.9019607843137255,
+            "recall": 0.9019607843137255,
+            "f1": 0.9019607843137255
+          },
+          "highRisk": 1,
+          "actions": [
+            23,
+            51
+          ],
+          "condition": [
+            0,
+            5
+          ],
+          "invalidEvidence": 0,
+          "needsReview": 18,
+          "retainedExpanded": [
+            44,
+            44
+          ],
+          "retainedUnified": [
+            44,
+            44
+          ]
+        }
+      },
+      "changed": [],
+      "fixed": [],
+      "lost": []
+    },
+    "main": {
+      "metrics": {
+        "Expanded": {
+          "complete": 240,
+          "strict": 232,
+          "task": {
+            "tp": 258,
+            "fp": 48,
+            "fn": 32,
+            "precision": 0.8431372549019608,
+            "recall": 0.8896551724137931,
+            "f1": 0.8657718120805369
+          },
+          "highRisk": 18,
+          "actions": [
+            93,
+            289
+          ],
+          "condition": [
+            0,
+            34
+          ],
+          "invalidEvidence": 0,
+          "needsReview": 118,
+          "retainedExpanded": [
+            240,
+            240
+          ],
+          "retainedUnified": [
+            234,
+            237
+          ]
+        },
+        "Windowless-Recovery": {
+          "complete": 245,
+          "strict": 237,
+          "task": {
+            "tp": 263,
+            "fp": 48,
+            "fn": 27,
+            "precision": 0.8456591639871383,
+            "recall": 0.906896551724138,
+            "f1": 0.8752079866888519
+          },
+          "highRisk": 18,
+          "actions": [
+            95,
+            289
+          ],
+          "condition": [
+            2,
+            34
+          ],
+          "invalidEvidence": 0,
+          "needsReview": 118,
+          "retainedExpanded": [
+            240,
+            240
+          ],
+          "retainedUnified": [
+            234,
+            237
+          ]
+        },
+        "Unified": {
+          "complete": 237,
+          "strict": 230,
+          "task": {
+            "tp": 259,
+            "fp": 50,
+            "fn": 31,
+            "precision": 0.8381877022653722,
+            "recall": 0.8931034482758621,
+            "f1": 0.8647746243739566
+          },
+          "highRisk": 19,
+          "actions": [
+            93,
+            289
+          ],
+          "condition": [
+            0,
+            34
+          ],
+          "invalidEvidence": 0,
+          "needsReview": 118,
+          "retainedExpanded": [
+            234,
+            240
+          ],
+          "retainedUnified": [
+            237,
+            237
+          ]
+        },
+        "Condition-Linker-Merge-Combined": {
+          "complete": 252,
+          "strict": 244,
+          "task": {
+            "tp": 263,
+            "fp": 39,
+            "fn": 27,
+            "precision": 0.8708609271523179,
+            "recall": 0.906896551724138,
+            "f1": 0.8885135135135135
+          },
+          "highRisk": 18,
+          "actions": [
+            94,
+            289
+          ],
+          "condition": [
+            8,
+            34
+          ],
+          "invalidEvidence": 0,
+          "needsReview": 121,
+          "retainedExpanded": [
+            240,
+            240
+          ],
+          "retainedUnified": [
+            235,
+            237
+          ]
+        }
+      },
+      "changed": [
+        {
+          "id": "unified-s063/none",
+          "operations": [
+            {
+              "type": "recover",
+              "span": {
+                "s": 0,
+                "e": 15,
+                "text": "只有辅导员已经盖章才扫描推荐页"
+              }
+            }
+          ]
+        },
+        {
+          "id": "unified-s076/standard",
+          "operations": [
+            {
+              "type": "recover",
+              "span": {
+                "s": 0,
+                "e": 16,
+                "text": "接到主持人点头以后才拉开左边幕布"
+              }
+            }
+          ]
+        },
+        {
+          "id": "unified-s080/standard",
+          "operations": [
+            {
+              "type": "recover",
+              "span": {
+                "s": 0,
+                "e": 18,
+                "text": "如果考勤入口还没更新截图当天页面状态"
+              }
+            }
+          ]
+        },
+        {
+          "id": "unified-s084/none",
+          "operations": [
+            {
+              "type": "recover",
+              "span": {
+                "s": 0,
+                "e": 17,
+                "text": "只有看见白标记升起才转动第一块展板"
+              }
+            }
+          ]
+        },
+        {
+          "id": "unified-s171/standard",
+          "operations": [
+            {
+              "type": "recover",
+              "span": {
+                "s": 0,
+                "e": 19,
+                "text": "体育组老师说可以开始后打开东侧观众入口"
+              }
+            }
+          ]
+        }
+      ],
+      "fixed": [
+        "unified-s063/none",
+        "unified-s076/standard",
+        "unified-s080/standard",
+        "unified-s084/none",
+        "unified-s171/standard"
+      ],
+      "lost": []
+    }
+  }
+}
