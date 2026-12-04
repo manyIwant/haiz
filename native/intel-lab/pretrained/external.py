@@ -1,10 +1,13 @@
 """Run the same synthetic notices against downloaded, local, frozen weights."""
 import argparse
+import gzip
 import hashlib
+from importlib.metadata import version
 import json
 import os
 from pathlib import Path
 import platform
+import re
 import time
 
 os.environ["HF_HUB_OFFLINE"] = "1"
@@ -23,6 +26,12 @@ FIELDS = {
     "exemption": "允许免做或免交的原文",
     "target": "历史通知中被调整的事项",
 }
+ZH_LABELS = {
+    "task": "校园事项", "action": "应执行的动作", "object": "动作对象或材料",
+    "time": "时间表达", "location": "地点", "condition": "条件范围",
+    "requirement": "附加要求", "audience": "适用人群", "negation": "否定要求",
+    "exemption": "豁免条件或人群", "target": "历史变更对象",
+}
 
 
 def sha256(path):
@@ -35,23 +44,80 @@ def rows_of(path):
 
 
 def gliner(path, device):
-    from gliner2 import GLiNER2
+    from gliner2 import AutoExtractor
+    import torch
 
-    model = GLiNER2.from_pretrained(str(path), local_files_only=True).to(device)
+    model = AutoExtractor.from_pretrained(str(path), local_files_only=True).to(device)
     model.eval()
-    return lambda row: model.extract_entities(
-        row["text"], FIELDS, include_confidence=True, include_spans=True, threshold=0.5,
-    )
+    task_fields = {"task": "一项安排的完整原文片段，含主体动作、对象及限定语，排除豁免、否定和传闻", **FIELDS}
+    schema = model.create_schema()
+    record = schema.structure("campus_notice", mode="natural", anchor="task")
+    for field, description in task_fields.items():
+        record.field(field, description=description)
+    schema.relations({
+        "action_object": "一个应执行动作与它作用的对象之间的关系",
+        "requirement_owner": "附加要求和该要求所约束的主要校园事项",
+        "exemption_scope": "免做条件或适用群体与被免除的事项",
+    })
+
+    def run(row):
+        options = {"include_confidence": True, "include_spans": True, "threshold": 0.5}
+        text = row["text"]
+        with torch.inference_mode():
+            model.set_word_splitter("whitespace")
+            default = model.extract_entities(text, task_fields, **options)
+            model.set_word_splitter("char")
+            chars = model.extract_entities(text, task_fields, **options)
+            localized = model.extract_entities(text, {ZH_LABELS[k]: v for k, v in task_fields.items()}, **options)
+            chinese = {"entities": {k: localized["entities"].get(label, []) for k, label in ZH_LABELS.items()}}
+            joint = model.extract(text, schema, **options)
+        return {"whitespace": default, "char": chars, "zh": chinese, "joint": joint}
+
+    return run
 
 
-def erlangshen(path, device):
+def candidate_claims(example):
+    claims = []
+    events = {e["id"]: e["title"] for e in example["row"].get("events", [])}
+    for engine in ("R9-full", "Claude"):
+        for i, frame in enumerate(example["outputs"][engine]["frames"]):
+            evidence = frame["span"]["text"]
+            role = frame["role"]
+            prefix = f"{engine}/{i}"
+            if role == "task":
+                claims.extend([
+                    {"id": prefix + "/task", "hypothesis": f"这条通知明确安排了一项需要执行的事项：{evidence}。"},
+                    {"id": prefix + "/unconditional", "hypothesis": f"通知明确要求执行「{evidence}」，这项安排不是否定、豁免或传闻。"},
+                ])
+                scoped = re.search(r"([^，。；]*?)(?:可免|免交|免做|免拿|不用|不必|无需)(?:不用|不必|无需)?([\u4e00-\u9fff]{1,12})$", evidence)
+                if scoped:
+                    claim = f"{scoped[1].rstrip('，。；')}必须{scoped[2]}。"
+                    claims.append({"id": prefix + "/affirmative", "hypothesis": claim})
+            elif role in ("conditional_exemption", "completed_exemption", "negation"):
+                claims.append({"id": prefix + "/scope", "hypothesis": f"通知说原文中的这部分涉及不用执行的要求：{evidence}。"})
+            elif role == "uncertain":
+                claims.append({"id": prefix + "/uncertain", "hypothesis": f"通知明确说该信息尚未确认：{evidence}。"})
+            elif role in ("cancel", "reschedule"):
+                operation = "取消" if role == "cancel" else "改期"
+                for event in frame.get("change", {}).get("candidates", [])[:3]:
+                    if event in events:
+                        claims.append({"id": prefix + "/history/" + event,
+                                       "hypothesis": f"这条通知明确{operation}了此前的「{events[event]}」安排。"})
+    return claims
+
+
+def erlangshen(path, device, examples):
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
     tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True, trust_remote_code=False)
-    model = AutoModelForSequenceClassification.from_pretrained(
+    model, info = AutoModelForSequenceClassification.from_pretrained(
         path, local_files_only=True, trust_remote_code=False,
-    ).to(device).eval()
+        output_loading_info=True,
+    )
+    if info["missing_keys"] or info["mismatched_keys"] or info["error_msgs"]:
+        raise ValueError(f"Incomplete Erlangshen checkpoint: {info}")
+    model.to(device).eval()
     if model.config.id2label != {0: "CONTRADICTION", 1: "NEUTRAL", 2: "ENTAILMENT"}:
         raise ValueError("Unexpected label mapping in the published Erlangshen checkpoint")
     probes = {}
@@ -60,15 +126,19 @@ def erlangshen(path, device):
         probes.setdefault(test_id, []).append((gold, hypothesis))
 
     def run(row):
-        results = []
-        for gold, hypothesis in probes[row["id"].split("/", 1)[0]]:
-            inputs = tokenizer(row["text"], hypothesis, truncation=False, return_tensors="pt").to(device)
+        fixed = [{"hypothesis": hypothesis, "gold": gold}
+                 for gold, hypothesis in probes.get(row["id"].split("/", 1)[0], [])]
+        candidates = candidate_claims(examples[row["id"]]) if examples else []
+        claims = fixed + candidates
+        if claims:
+            inputs = tokenizer([row["text"]] * len(claims), [c["hypothesis"] for c in claims],
+                               padding=True, truncation=False, return_tensors="pt").to(device)
             with torch.inference_mode():
-                probabilities = model(**inputs).logits[0].softmax(dim=-1).tolist()
-            labels = {model.config.id2label[i]: probability for i, probability in enumerate(probabilities)}
-            results.append({"hypothesis": hypothesis, "gold": gold, "actual": max(labels, key=labels.get),
-                            "probabilities": labels})
-        return {"hypotheses": results}
+                probabilities = model(**inputs).logits.softmax(dim=-1).tolist()
+            for claim, scores in zip(claims, probabilities, strict=True):
+                labels = {model.config.id2label[i]: probability for i, probability in enumerate(scores)}
+                claim.update(actual=max(labels, key=labels.get), probabilities=labels)
+        return {"hypotheses": fixed, "candidates": candidates}
 
     return run
 
@@ -127,16 +197,24 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--device", choices=["cpu", "mps", "cuda"], default="cpu")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--baseline", type=Path, help="Frozen comparison archive for candidate-level NLI")
     args = parser.parse_args()
     path = args.weights.resolve()
     tensors = sorted(p for p in path.rglob("*") if p.is_file() and p.suffix in {".safetensors", ".bin"})
     if not tensors:
         parser.error(f"No local checkpoint files in {path}")
     files = {p.relative_to(path).as_posix(): sha256(p) for p in tensors}
+    examples = {}
+    if args.baseline:
+        with gzip.open(args.baseline, "rt", encoding="utf-8") as stream:
+            baseline = json.load(stream)
+        if baseline["hash"] != sha256(args.diagnostic):
+            parser.error("The candidate archive and diagnostic file have different SHA-256 values")
+        examples = {row["id"]: row for row in baseline["examples"]}
     if args.model == "gliner":
         run = gliner(path, args.device)
     elif args.model == "erlangshen":
-        run = erlangshen(path, args.device)
+        run = erlangshen(path, args.device, examples)
     elif args.model == "qwen-mlx":
         run = qwen(path)
     else:
@@ -146,7 +224,9 @@ def main():
         start = time.perf_counter()
         value = run(row)
         predictions[row["id"]] = {"ms": (time.perf_counter() - start) * 1e3, "output": value}
-    args.output.write_text(json.dumps({"model": args.model, "weight_sha256": files,
+    modules = {"gliner": ("torch","transformers","gliner2"), "erlangshen": ("torch","transformers")}
+    args.output.write_text(json.dumps({"model": args.model, "device": args.device, "weight_sha256": files,
+        "packages": {m: version(m) for m in modules.get(args.model, ())},
         "data_sha256": sha256(args.diagnostic), "predictions": predictions}, ensure_ascii=False) + "\n")
 
 

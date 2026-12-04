@@ -1,6 +1,7 @@
 import { cpSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 import { build } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -11,12 +12,15 @@ const fieldsArg = process.argv.indexOf("--fields");
 const fieldsRoot = fieldsArg < 0 ? null : resolve(process.argv[fieldsArg + 1]);
 const fusionArg = process.argv.indexOf("--fusion");
 const fusionRoot = fusionArg < 0 ? null : resolve(process.argv[fusionArg + 1]);
+const external = process.argv.includes("--external-diagnostics");
 if (fusionRoot && !fieldsRoot) throw Error("--fusion requires --fields MODEL_DIR");
+if (external && !fusionRoot) throw Error("--external-diagnostics requires --fusion MODEL_DIR");
 const transformer = fieldsRoot !== null || process.argv.includes("--transformer");
 if (existsSync(out)) throw new Error("Choose a new output directory");
 await build({
   configFile: false, root: web, base: "./", publicDir: false,
-  define: {"import.meta.env.VITE_HAIZ_FUSION":JSON.stringify(fusionRoot?"1":"0")},
+  define: {"import.meta.env.VITE_HAIZ_FUSION":JSON.stringify(fusionRoot?"1":"0"),
+    "import.meta.env.VITE_HAIZ_EXTERNAL_DIAGNOSTICS":JSON.stringify(external?"1":"0")},
   plugins: [react()],
   build: {
     outDir: out, target: "es2020",
@@ -38,5 +42,10 @@ for (const folder of ["clause", "char-boundary", "structure", ...(transformer ? 
 }
 if (fieldsRoot) cpSync(fieldsRoot,resolve(out,"models/rbt3-fields"),{recursive:true});
 if (fusionRoot) cpSync(fusionRoot,resolve(out,"models/fusion"),{recursive:true});
+if (external) {
+  const lab = resolve(web, "../intel-lab/pretrained");
+  execFileSync("python3", [resolve(lab,"report.py"),"--combined",resolve(lab,"results/external-comparison.json.gz"),
+    resolve(out,"external-diagnostics.html")], {stdio:"inherit"});
+}
 cpSync(resolve(out,fusionRoot ? "fusion-lab.html" : fieldsRoot ? "rbt3-fields-lab.html" :
   transformer ? "exp4-continuation-lab.html" : "structure-lab.html"),resolve(out,"index.html"));

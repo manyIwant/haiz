@@ -14,7 +14,7 @@ else:
     report=json.loads(comparison.read_text())
     report["sender"]=json.loads(sender.read_text())
     report["nativeClaude"]=json.loads(claude.read_text())
-report["teachers"]={}
+report.setdefault("teachers", {})
 for file in external:
     prediction=json.loads(file.read_text())
     if report["hash"] != prediction["data_sha256"]:

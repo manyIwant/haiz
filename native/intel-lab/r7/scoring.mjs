@@ -6,6 +6,8 @@ const span = (frame) => frame.span ?? frame;
 const overlap = (a,b) => Math.max(0,Math.min(a.e,b.e)-Math.max(a.s,b.s));
 const strong = (a,b) => overlap(a,b) / (Math.max(a.e,b.e)-Math.min(a.s,b.s)) >= .45;
 
+export { match as matchSpans };
+
 function match(gold, output) {
   const used = new Set(), matches = new Map();
   for (const [i, pred] of output.entries()) {
