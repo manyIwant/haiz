@@ -1,0 +1,29 @@
+# id	thread	kind	style	actor	needs review	context科目	annotation
+ff01	ff01	动作对象前置	none	teacher	no	-	T o:彩线孔旁的记录尺 a:先取下来
+ff02	ff02	两个事项无标点	none	teacher	no	-	T a:标注 o:教具箱上新添的三个孔位 | T a:擦净 o:测验纸右边的擦笔印
+ff03	ff03	两个事项常规	standard	teacher	no	-	T a:拆开 o:第三摞传阅纸的细绳结 | T a:量一量 o:纸条留下的空白长度
+ff04	ff04	条件与真动作	none	teacher	no	-	T c:海报边上原印的班名看不全就 a:更换 o:底层抽屉里的备用黑签
+ff05	ff05	条件先行动作	standard	teacher	no	-	T c:如果要把底座送去检查请先 a:拿下 o:钩在台脚上的那段圆杆
+ff06	ff06	后置条件	none	teacher	no	-	T a:搬开 o:摆到画线外面的白模块 c:直到走道没人经过时才搬
+ff07	ff07	多条件	standard	teacher	no	-	T c:要是没看见蓝灯闪 a:重启 o:右侧的备用感应器 | T c:感应编号改成单数以后 a:划去 o:左栏旧编号
+ff08	ff08	共享动作	standard	teacher	no	-	T a:放好 o:拼接桶上蓝色盖板 | O@0 o:靠角落的银框小盖也照办
+ff09	ff09	单事项并列宾语	standard	teacher	no	-	T a:收回 o:带格线的黑色量杯、纸灯套和铜导片
+ff10	ff10	附加要求	standard	teacher	no	-	T a:附上 o:门楣斑纹的近照 | R@0 r:左边标出实测高度
+ff11	ff11	动宾夹叙	none	teacher	no	-	T a:把 o:转角新借的签到架 u:扶到原位置
+ff12	ff12	多词动作	standard	teacher	no	-	T a:拍照存档 o:整叠安全测试的读数卡
+ff13	ff13	时间跨事件	standard	teacher	no	-	T t:第一批观众进门前 a:挪近 o:标有出口图标的木凳 | T+@0 a:打开 o:门背面贴着白色说明的小盒
+ff14	ff14	否定事项	standard	teacher	no	-	N n:漆面没干之前请不要 a:摸 o:门背后的亮边
+ff15	ff15	正向后否定	standard	teacher	no	-	T a:夹紧 o:今天实验用的绿纸条 | N n:收来的蓝纸先别 a:裁开
+ff16	ff16	豁免与事项	standard	teacher	no	-	F e:交过条码登记簿的人 f:不用留样片 | T a:圈好 o:左侧不清楚的印章标号
+ff17	ff17	引用内否定	none	teacher	no	-	T a:拍下 o:写着「不要用尖笔」的草图半页
+ff18	ff18	结束后的叙述	standard	teacher	no	-	CHAT 回来时已经把木盘放进红袋了，靠仓口还有更轻的一套是明天用的。
+ff19	ff19	转述与事项不变	standard	peer	no	-	U u:听说又要检查手绘回路图了，我还在找正式的消息没看见原帖
+ff20	ff20	动作不带显式对象	standard	teacher	no	-	T a:去领 o:贴纸
+ff21	ff21	课程发信人	standard	rep:生物	no	生物	T a:对比 o:墙上两张树皮观察片
+ff22	ff22	作业正常通知	standard	teacher:语文	no	语文	T t:明天下午练读前 a:交 o:秋景整理草稿
+ff23	ff22	取消	standard	teacher:语文	ff22	语文	C x:秋景整理草稿的收取指定 n:取消
+ff24	ff24	作业正常通知	standard	teacher:地理	no	地理	T t:星期四晚饭后 a:提交 o:台地坡向图卡
+ff25	ff24	改期	standard	teacher:地理	ff24	地理	M x:台地坡向图卡的提交时间 a:改到 t:周五午餐之前
+ff26	ff26	符号和长宾语	standard	teacher	no	-	T a:归档 o:🟢下边那张括着 V3 的变光测试凭条
+ff27	ff27	序列触发	standard	teacher	no	-	T c:等场内温控仪稳定了才 a:抬出 o:多余的吸水棉盒 | T a:擦净 o:看板上的细笔标记
+ff28	ff28	同一对象的后续处理	standard	teacher	no	-	T a:清除 o:临时页底边的多余印迹 | R@0 r:并把这一页折到文件盒最里面
