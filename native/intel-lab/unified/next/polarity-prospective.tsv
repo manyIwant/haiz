@@ -9,13 +9,13 @@ pl07	pl07	条件为真任务	none	teacher	no	-	T c:要是纤维板没有明显�
 pl08	pl08	事项为负词对象	standard	teacher	no	-	T a:画出 o:写着不要停留的图示原型
 pl09	pl09	引号内负词	standard	teacher	no	-	T a:提交 o:关于「勿留空格」的说明样稿
 pl10	pl10	否定状态	none	teacher	no	-	T c:玻璃下边没露出固定钉的话 a:找来 o:登记台上的黑头卡尺
-pl11	pl11	任务动作否定语义	standard	teacher	no	-	T a:禁止使用 o:本周发放的透明胶盖
+pl11	pl11	任务动作否定语义	standard	teacher	no	-	N n:禁止 a:使用 o:本周发放的透明胶盖
 pl12	pl12	豁免与有效待办	standard	teacher	no	-	E e:轮过早班的同学 f:不用来补签 | T a:写下 o:中午临时改过的频段号
 pl13	pl13	豁免否定含前项	standard	teacher	no	-	T a:搬出 o:套有织带的演示管 | F e:前面已验过的班 f:无须补签第二页
 pl14	pl14	暂缓	none	teacher	no	-	D o:贴海报用的宽夹采购 n:暂缓办理
 pl15	pl15	带新任务的暂缓	standard	teacher	no	-	D n:今天先暂停 o:机柜标签打印 | T a:理齐 o:已经裁出的登记卡
 pl16	pl16	强取消与任务	standard	teacher	no	-	D n:场地没开放前暂停 a:转运 o:黄色短栏板 | T a:挂好 o:给来访者的临时地图
-pl17	pl17	引用并肯定	standard	teacher	no	-	T t:明早会前 a:照常收齐 o:臂章审核单 | N n:旧通知上的不要交今天作废
+pl17	pl17	引用并肯定	standard	teacher	no	-	T t:明早会前 a:照常收齐 o:臂章审核单 | U u:旧通知上的不要交今天作废
 pl18	pl18	聊天反事实	standard	peer	no	-	CHAT 早知道就不拿那个脆纸盒了，我进门前只托了一下就开裂了。
 pl19	pl19	聊天引用	standard	teacher	no	-	CHAT 原来墙上那纸条写的不要搬动是对园艺组说的，我刚才也看错了位置。
 pl20	pl20	来源未知转述	standard	unknown:teacher	no	-	U u:听说班级已经不用补领冷藏盒了，我想问还有没有别的确认
