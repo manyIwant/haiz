@@ -1,0 +1,87 @@
+{
+  "lineage": {
+    "selection": "4240082821ca160b9b351d3f172a8dd53b12944b4dadb96a8d25e52238a3f2af",
+    "fresh": "6e07d60fc849b9f672d30c48b828a5a728807b49d4b56b85099c3cb85c2bf3c4",
+    "main": "ecf1af1d13d03de17e9895fd0d2479cacfbc956d207dc4484efbc54c31385583",
+    "models": {
+      "r9": "c9929fe9f6383cb691fe1d7825d97ffa8a91b3c698014ee135c9585961815483",
+      "clause": "02a1798836203b0159322fd220b1684b1e21599d4e247c4d5a9ae07227bddc3f",
+      "vocab": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+    }
+  },
+  "selected": "control",
+  "summary": {
+    "prospective": {
+      "control": {
+        "complete": 17,
+        "strict": 15,
+        "task": {
+          "tp": 11,
+          "fp": 6,
+          "fn": 10,
+          "precision": 0.6470588235294118,
+          "recall": 0.5238095238095238,
+          "f1": 0.5789473684210527
+        },
+        "highRisk": 6,
+        "invalidEvidence": 0,
+        "needsReview": 16,
+        "altered": 0,
+        "retained": [
+          17,
+          17
+        ],
+        "droppedTasks": 0,
+        "falseSuppression": 6
+      }
+    },
+    "main": {
+      "control": {
+        "complete": 252,
+        "strict": 244,
+        "task": {
+          "tp": 263,
+          "fp": 39,
+          "fn": 27,
+          "precision": 0.8708609271523179,
+          "recall": 0.906896551724138,
+          "f1": 0.8885135135135135
+        },
+        "highRisk": 18,
+        "invalidEvidence": 0,
+        "needsReview": 121,
+        "altered": 0,
+        "retained": [
+          252,
+          252
+        ],
+        "droppedTasks": 0,
+        "falseSuppression": 14
+      }
+    },
+    "regression": {
+      "control": {
+        "complete": 45,
+        "strict": 41,
+        "task": {
+          "tp": 46,
+          "fp": 5,
+          "fn": 5,
+          "precision": 0.9019607843137255,
+          "recall": 0.9019607843137255,
+          "f1": 0.9019607843137255
+        },
+        "highRisk": 1,
+        "invalidEvidence": 0,
+        "needsReview": 18,
+        "altered": 0,
+        "retained": [
+          45,
+          45
+        ],
+        "droppedTasks": 0,
+        "falseSuppression": 1
+      }
+    }
+  }
+}

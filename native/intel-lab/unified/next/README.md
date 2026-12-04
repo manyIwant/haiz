@@ -270,3 +270,13 @@ TZ=Asia/Shanghai node --import ./native/web/tests/register.mjs "$s/route-sequenc
 ```
 
 [新冻结通知](sequence-route-prospective.tsv) · [逐条路由证据](results/sequence-route-results.gz) · [完整指标](results/sequence-route-results.json)
+
+## 否定词与动作的局部作用域
+
+本轮使用 246 条历史标注校准「否定操作先于同一窗口动作」证据。保留引号、条件边界、已有动作归属和历史结构。对比快层或负向字段支持的门禁，以及兼容 3、7、10 字符间距的对照。候选只有在不丢失历史开发匹配事项、完整结构和证据的条件下采用。
+
+只有证据复核或 3 字距的两种路由在历史开发均不触发。7 字距在开发去掉一个误报，另损失一个真实事项。10 字距总共损失两个真实事项。选择控制组。32 条前瞻通知 JSONL SHA-256 `6e07d60fc849b9f672d30c48b828a5a728807b49d4b56b85099c3cb85c2bf3c4`，与 1,512 条已审查记录无完全归一化重合。新集没有候选满足局部作用域条件，原配置 17/32 完整、15/32 严格、事项召回 11/21、错加 6、高风险 6、待核对 16。主集 14 个因非执行表述造成的风险中，2 个能找到受限的动作邻距证据。直接学习负向结构的边界是下一项实验。
+
+沿用逐事项门禁归档的 `veto-training.gz`，由 `capture-veto.mjs` 对冻结 TSV 编译结果运行，分别生成校准和前瞻输入。运行 `evaluate-polarity.mjs calibrate CAPTURE.gz LOCK.json`，再运行 `evaluate-polarity.mjs score LOCK.json link-condition-final.gz FRESH.gz FRESH_SHA OUT.gz METRICS.json`。Node 入口沿用 `--import ./native/web/tests/register.mjs`。
+
+[冻结通知](polarity-prospective.tsv) · [校准锁定](results/polarity-lock.json) · [逐条证据](results/polarity-results.gz) · [完整指标](results/polarity-results.json)
