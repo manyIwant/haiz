@@ -84,6 +84,33 @@ Qwen3-8B Q4 改用只输出条件与触发行动的 Schema，运行原通知、�
 
 [逐条对照](results/condition-heads-independent.gz) · [指标与回归](results/condition-heads-metrics.json) · [24 条实际结果](results/condition-heads-prospective.gz) · [训练及模型权重](results/condition-heads-proposals.gz) · [ONNX](results/condition-heads.onnx) · [ONNX 校验](results/condition-heads.json)
 
+复现使用原始 R9 checkpoint、冻结词表及固定训练输入。将早期 56 条回归导出为 JSONL 后，可以追加 `--suite regression /tmp/regression.jsonl`，使评测对旧消息也实际预测。下列命令里的冻结文件先按各自协议导出。
+
+```sh
+p=native/intel-lab/unified
+python "$p/prepare.py" /tmp/conditional-prospective.jsonl \
+  --fixture "$p/next/conditional-proposal-prospective.tsv" --count 24
+python "$p/next/prepare_training.py" "$ORIGINAL_RECORDS" /tmp/conditional-train.jsonl \
+  --extra "$p/next/scope-train.txt" \
+  --exclusions /tmp/independent.jsonl /tmp/conditional-prospective.jsonl /tmp/scope-prospective.jsonl
+python "$p/next/conditional_proposals.py" "$R9_CHECKPOINT" "$FROZEN_R9_DIR/vocab.txt" \
+  /tmp/conditional-train.jsonl /tmp/condition-predictions.json \
+  --checkpoint-sha da2e9cb66c7c73e9020ba96ec79b689e068a85d9e901ddb21a08d62f1a669bc6 \
+  --suite independent /tmp/independent.jsonl --suite prospective /tmp/conditional-prospective.jsonl
+python "$p/next/export_condition_heads.py" /tmp/condition-predictions.json /tmp/condition-heads.onnx
+HAIZ_CONDITION_PROPOSALS=/tmp/condition-predictions.json \
+  HAIZ_REVIEWED_SET_SHA256=ecf1af1d13d03de17e9895fd0d2479cacfbc956d207dc4484efbc54c31385583 \
+  TZ=Asia/Shanghai node --import ./native/web/tests/register.mjs "$p/evaluate.mjs" \
+  /tmp/independent.jsonl native/intel-lab/pretrained/results/diagnostics.json.gz \
+  "$FROZEN_R9_DIR" /tmp/condition-output.gz /tmp/previous.jsonl
+```
+
+### 增加不同类型的条件与反例
+
+再次增加 46 条独立编写的训练通知和 8 条开发通知，覆盖后置条件、并列条件、作用域结束、普通时间、否定豁免及消息来源。训练总量从 708 到 754，合并数据指纹 `10ed29b1359f3b0e806aa82f6d5ff90f0298b8d486f88605043a8d325151dd7f`。对照同时测试新增开发数据与原始 52 条固定校准数据。两种配置均选出 0.76 阈值，主集精确条件由 2 倒退至 0，24 条确认集中各有一个精确组合进入候选，却未通过最终选择。另冻结 12 条专项核验，原配置和扩充配置均未找回 6 个条件中的任一个，完整均为 6/12。已有权重和候选保持独立。此轮多样性扩充没有解决长期目标所需的召回问题。
+
+[新增数据](condition-coverage-train.txt) · [12 条新增核验原文](condition-coverage-audit.tsv) · [训练与消融](results/condition-coverage-matched.gz) · [逐条统一对照](results/condition-coverage-audit.gz)
+
 ## 复现
 
 在仓库根用同一词表和权重运行。环境变量可以传入已经冻结的新数据和模型指纹。无教师输出参与续训。

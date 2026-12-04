@@ -271,6 +271,7 @@ def main():
     cli.add_argument("--checkpoint-sha",required=True)
     cli.add_argument("--relational",choices=("partition","crossfit"),help="Train a separate relation scorer on held-out training groups")
     cli.add_argument("--span-floor",type=float,default=.08,help="Minimum endpoint probability before building the lattice")
+    cli.add_argument("--calibration",type=Path,help="Use the dev split of a fixed comparison corpus")
     cli.add_argument("--suite",nargs=2,metavar=("NAME","JSONL"),action="append",required=True)
     args=cli.parse_args()
     if not 0<args.span_floor<1:
@@ -285,8 +286,10 @@ def main():
     tokenizer=BertTokenizerFast(vocab_file=str(args.vocab),do_lower_case=True)
     data=rows(args.training)
     train_split=[r for r in data if r["split"]=="train"]
-    dev=[r for r in data if r["split"]=="dev"]
-    if {r["group"] for r in train_split}&{r["group"] for r in dev}:
+    dev=[r for r in (rows(args.calibration) if args.calibration else data) if r["split"]=="dev"]
+    if not dev or {r["group"] for r in train_split}&{r["group"] for r in dev} or (
+        {key(r["text"]) for r in train_split}&{key(r["text"]) for r in dev}
+    ):
         raise ValueError("Calibration and training use distinct composition groups")
     features=encode(model,tokenizer,train_split)
     relation=None
@@ -316,6 +319,7 @@ def main():
     result={"seed":SEED,"modelSha256":args.checkpoint_sha,"vocabSha256":digest(args.vocab),
             "versions":{"torch":torch.__version__,"sklearn":sklearn.__version__},"spanFloor":args.span_floor,
             "dataSha256":digest(args.training),"trainingMessages":len(train_split),"threshold":threshold,
+            "calibrationDataSha256":digest(args.calibration or args.training),"calibrationMessages":len(dev),
             "calibration":table,"heads":{
                 f"{kind}-{NAME[side]}":{"weight":h.coef_[0].tolist(),"intercept":h.intercept_[0]}
                 for (kind,side),h in heads.items()},"eval":{}}
