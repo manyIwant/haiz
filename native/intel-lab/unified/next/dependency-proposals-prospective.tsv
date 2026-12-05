@@ -1,0 +1,21 @@
+# id	thread	category	style	sender	review	subject	annotation
+dp01	dp01	串联动作	none	teacher	no	-	T a:磨开 o:木制试卷夹上的一条灰边 | T a:传给 o:后排临时来接材料的两个组
+dp02	dp02	同句多个动作	none	teacher	no	-	T a:洗掉 o:消光板窄侧留下的灰笔线 | T a:取回 o:桌面后方粘了两张黄贴的对照瓶
+dp03	dp03	后置触发与陈述范围	standard	teacher	no	-	T a:合起 o:短纹透明收纳袋 c:看到读数板原来的白格亮了再合
+dp04	dp04	条件连写同时有真动作	none	teacher	no	-	T c:冷却盒的上板能合拢再 a:拔出 o:带有蓝钢尾的小挡条 | T a:擦干 o:两个箱子间滴下来的润滑水
+dp05	dp05	方式紧挨动作	none	teacher	no	-	T a:打包 o:靠门边有裂点的灰蓝色取样架 | R@0 r:有棱的一端要用方泡棉压紧
+dp06	dp06	方式及其他独立行动	standard	teacher	no	-	T a:送去 o:车轮台临时装上的深黄挂针 | R@0 r:先把针管原配的细塞装回 | T a:核准 o:夹在书架右脚的新名单
+dp07	dp07	禁令与动作侧邻	none	teacher	no	-	N n:不用 a:贴牢压角片上的编号纸 | T a:包紧 o:刚从木车后部拆下来的尾贴轮
+dp08	dp08	豁免边界	standard	teacher	no	-	E e:已经核准白表第三列的人 f:免补这一张 | T a:抄好 o:活动板上显示的边栏文字
+dp09	dp09	历史真事项训练	standard	teacher:物理	no	物理	T t:下节课开始前 a:归还 o:白木尺的横断面检查页
+dp10	dp09	正式调整时限	standard	teacher:物理	dp09	物理	M x:白木尺横断面检查页的归还 a:改到 t:周二早操结束时
+dp11	dp11	历史目标确定	standard	teacher:美术	no	美术	T t:明天晚自习开始前 a:提交 o:蓝灰调色饼半边的标签纸
+dp12	dp11	未知传闻	standard	unknown	no	-	U u:听说蓝灰调色饼那张标签改成周四收了但没有找到发布的人
+dp13	dp13	时间只能独立归属	none	teacher	no	-	T t:这周五午练开始以前 a:收拢 o:挂在矮条下的紫色旧线牌 | T t:下周一晨读以后 a:补交 o:旧吊环强度对照的第五码页
+dp14	dp14	真实引用中的谓词	standard	teacher	no	-	T a:遮住 o:印着「免做登记」的对照格左边部分 | T a:录下 o:架面还亮着的两个小蓝点
+dp15	dp15	动作成语结合	standard	teacher	no	-	T a:靠稳 o:方口试水管中最长的那支 | T a:套牢 o:大软袋里翻出来的一对细弯帽
+dp16	dp16	暂缓尾缀	standard	teacher	no	-	D n:替换一楼标图的旧棕条这一步先缓一缓 | T a:装入 o:箱子边拴着的细网片
+dp17	dp17	过去描述无待办	standard	peer	no	-	CHAT 试台上那颗水晶珠昨天中午已经换过位置了，蓝漆条还留在原来的线边。
+dp18	dp18	来源待核验无真实指令	standard	unknown	no	-	U u:远端门把手要拆下来了吗我记得之前说可以留着
+dp19	dp19	同词不同动作结构	standard	teacher	no	-	T a:切平 o:黄棕木铰边的三个凸口 | T a:切平 o:斜靠在滤满台上的厚海绵角
+dp20	dp20	有动作字段的附加规范	standard	teacher	no	-	T a:扣好 o:有两块调色网格的薄罩壳 | R@0 r:涂蓝的夹口保持朝内
