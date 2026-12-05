@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAIZ POST 第一辑 · 雕刻版</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../samples/sample.css">
+<style>
+  main { max-width: 1240px; }
+  h2 { font-size: 28px; font-weight: 650; margin: 72px 0 6px; }
+  .sheet { background: #26282b; padding: 48px 40px; margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 40px 30px; }
+  .sheet figure { margin: 0; }
+  .sheet canvas { width: 100%; height: auto; display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.35)); }
+  .sheet figcaption { color: #a9a49a; font-size: 11px; line-height: 1.55; margin-top: 10px; }
+  .sheet figcaption b { color: #e9e4d8; font-weight: 600; }
+  .strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 18px; }
+  .strip figure { margin: 0; }
+  .strip canvas { width: 100%; height: auto; display: block; }
+  .strip figcaption { font-size: 11px; color: var(--ink-3); margin-top: 6px; }
+  .big { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; margin-top: 22px; }
+  .big canvas { width: 100%; height: auto; display: block; }
+  .note { font-size: 12px; color: var(--ink-3); line-height: 1.7; }
+</style>
+</head>
+<body>
+<header><a href="./index.html">← 第二轮</a><span>HAIZ POST · 第一辑 · 雕刻引擎 0.2</span></header>
+<main>
+  <h1>第一辑：一张钢板，一种专色。</h1>
+  <p>第二代邮票不再是矢量图形的拼贴，而是模拟凹版雕刻：每一根平行线的粗细随画面明暗变化，线条被地形“推”出起伏；下面垫一层颗粒感的专色（像孔版印刷），套印有一点错位；纸有纤维和颗粒。画面全部由种子生成，同一个种子永远刻出同一枚。面值是路上的真实天数，没有日期时写“号”。</p>
+
+  <section class="sheet" id="series"></section>
+
+  <h2>一枚邮票的四层</h2>
+  <p class="note">纸 → 专色网点（错位） → 雕刻线（线宽 = 明暗，位移 = 起伏） → 框、字与面值。邮票工坊里的“印刷”就是把这四层按顺序压下去。</p>
+  <div class="strip" id="layers"></div>
+
+  <h2>刻刀在走：雕刻进度</h2>
+  <p class="note">双联邮票的“未来半枚”寄出时只有专色草图，之后每过一天刻上一段线，抵达那天刻完。下图是同一枚在 0%、15%、40%、70%、100% 时的样子。</p>
+  <div class="strip" id="progress"></div>
+
+  <h2>放大看线</h2>
+  <div class="big"><canvas id="zoom"></canvas><p class="note" id="zoomNote">线宽从 0.06 到 0.96 个线距连续变化；最亮处断开，露出纸色。月相那一枚的明暗来自寄出当天的真实月相（引擎根据日期计算），属于“实”的数据；其余画面都是“艺术意象”，不冒充真实天气或事件。</p></div>
+
+  <h2>同一个画面，六种油墨</h2>
+  <section class="sheet" id="inks"></section>
+</main>
+<script type="module">
+import { composeV2, renderIntaglio, SCENES, INKS, W, H, fmt } from "./engrave.js";
+await document.fonts.load('700 12px "HAIZ Sans"'); await document.fonts.load('400 12px "HAIZ Sans"'); await document.fonts.ready;
+const SERIES = [
+  { seed: 1101, scene: "sunset", ink: "dusk", frame: "rule", item: { title: "开学那天的海", send: "2026-09-01T08:10:00+08:00", arrive: "2027-01-20T08:00:00+08:00" } },
+  { seed: 1102, scene: "moon", ink: "night", frame: "band", item: { title: "期中考前一晚", send: "2026-11-05T21:40:00+08:00", arrive: "2026-11-12T08:00:00+08:00" } },
+  { seed: 1103, scene: "pendulum", ink: "harbor", frame: "rule", item: { title: "单摆实验", send: "2026-10-14T15:20:00+08:00", arrive: "2026-12-14T15:20:00+08:00" } },
+  { seed: 1104, scene: "waves", ink: "lamp", frame: "bleed", item: { title: "双缝", send: "2026-10-21T10:00:00+08:00", arrive: "2026-11-30T10:00:00+08:00" } },
+  { seed: 1105, scene: "flask", ink: "jade", frame: "band", item: { title: "第一次滴定", send: "2026-09-25T14:05:00+08:00", arrive: "2026-10-25T14:05:00+08:00" } },
+  { seed: 1106, scene: "leaf", ink: "umber", frame: "rule", item: { title: "叶脉标本", send: "2026-10-03T09:30:00+08:00", arrive: "2027-04-03T09:30:00+08:00" } },
+  { seed: 1107, scene: "glyph", ink: "umber", frame: "band", item: { title: "给期末的我", keyChar: "等", send: "2026-12-05T22:15:00+08:00", arrive: "2027-01-15T08:00:00+08:00" } },
+  { seed: 1108, scene: "typhoon", ink: "harbor", frame: "bleed", item: { title: "停课的那天", send: "2026-09-16T07:00:00+08:00" } },
+  { seed: 1109, scene: "desklamp", ink: "night", frame: "rule", item: { title: "晚修第三节", send: "2026-11-27T21:05:00+08:00", arrive: "2026-12-27T21:05:00+08:00" } },
+];
+function make(d) { return composeV2({ seed: d.seed, mode: "free", item: d.item, choices: { scene: d.scene, ink: d.ink, frame: d.frame } }); }
+function canvasOf(spec, opts = {}) { const tex = renderIntaglio(spec, { scale: opts.scale || 2, ...opts }); const c = document.createElement("canvas"); c.width = tex.width; c.height = tex.height; const g = c.getContext("2d"); g.clip(perf(c.width / W)); g.drawImage(tex, 0, 0); return c; }
+function perf(k) { // 齿孔
+  const p = new Path2D(); const r = 6 * k, step = 18 * k, w = W * k, h = H * k; p.rect(0, 0, w, h);
+  for (let x = step / 2; x < w; x += step) { p.moveTo(x + r, 0); p.arc(x, 0, r, 0, Math.PI * 2); p.moveTo(x + r, h); p.arc(x, h, r, 0, Math.PI * 2); }
+  for (let y = step / 2; y < h; y += step) { p.moveTo(r, y); p.arc(0, y, r, 0, Math.PI * 2); p.moveTo(w + r, y); p.arc(w, y, r, 0, Math.PI * 2); }
+  return p;
+}
+// evenodd 用于挖齿孔
+CanvasRenderingContext2D.prototype._clip = CanvasRenderingContext2D.prototype.clip;
+CanvasRenderingContext2D.prototype.clip = function (p, rule) { return p instanceof Path2D ? this._clip(p, rule || "evenodd") : this._clip(p); };
+
+const series = document.getElementById("series");
+for (const d of SERIES) {
+  const spec = make(d); const f = document.createElement("figure"); f.appendChild(canvasOf(spec));
+  const dates = spec.send ? `实 · 寄出 ${fmt(spec.send)}` + (spec.arrive ? ` · 抵达 ${fmt(spec.arrive)}` : " · 无抵达日（面值为“号”）") : "";
+  f.insertAdjacentHTML("beforeend", `<figcaption><b>${SCENES[spec.scene].name}</b>　${INKS[spec.ink].name} · ${spec.frame}<br>${d.item.title}<br>${dates}<br>seed ${spec.seed} · ${spec.engine}</figcaption>`);
+  series.appendChild(f);
+}
+// 四层
+const base = make(SERIES[0]);
+const L = [["纸", { engrave: 0, spot: 0, noText: 1 }], ["专色网点", { engrave: 0, spot: 1 }], ["雕刻线", { engrave: 1, spot: 0 }], ["合成", { engrave: 1, spot: 1 }], ["抵达后", { engrave: 1, spot: 1, postmark: "2027-01-20T08:00:00+08:00", reply: "还在", replyW: 700 }]];
+for (const [name, o] of L) { const f = document.createElement("figure"); f.appendChild(canvasOf(base, o)); f.insertAdjacentHTML("beforeend", `<figcaption>${name}</figcaption>`); document.getElementById("layers").appendChild(f); }
+const pr = make(SERIES[2]);
+for (const e of [0, 0.15, 0.4, 0.7, 1]) { const f = document.createElement("figure"); f.appendChild(canvasOf(pr, { engrave: e })); f.insertAdjacentHTML("beforeend", `<figcaption>${Math.round(e * 100)}%</figcaption>`); document.getElementById("progress").appendChild(f); }
+// 放大
+{ const spec = make(SERIES[1]); const tex = renderIntaglio(spec, { scale: 6 }); const z = document.getElementById("zoom"); z.width = 900; z.height = 700; z.getContext("2d").drawImage(tex, 300, 300, 900, 700, 0, 0, 900, 700); }
+// 油墨
+for (const ink of Object.keys(INKS)) { const spec = composeV2({ seed: 1201, mode: "free", item: SERIES[5].item, choices: { scene: "leaf", ink, frame: "rule" } }); const f = document.createElement("figure"); f.appendChild(canvasOf(spec)); f.insertAdjacentHTML("beforeend", `<figcaption><b>${INKS[ink].name}</b>　纸 ${INKS[ink].paper} · 墨 ${INKS[ink].ink} · 专色 ${INKS[ink].spot}</figcaption>`); document.getElementById("inks").appendChild(f); }
+window.__ready = true;
+</script>
+</body>
+</html>

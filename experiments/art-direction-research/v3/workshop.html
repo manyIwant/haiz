@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>HAIZ POST · 邮票工坊（可亲手操作）</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../proto/proto.css">
+<style>
+  .phone { touch-action: none; user-select: none; -webkit-user-select: none; }
+  #st { position: absolute; inset: 0; width: 390px; height: 844px; }
+  #top { position: absolute; left: 24px; right: 96px; top: 60px; z-index: 5; pointer-events: none; }
+  #top .k { font-size: 11px; letter-spacing: .1em; color: var(--ink-3); }
+  #top .h { font-size: 22px; font-weight: 640; margin-top: 6px; line-height: 1.3; }
+  #top .s { font-size: 12.5px; color: var(--ink-2); margin-top: 6px; line-height: 1.6; }
+  .dark #top .k { color: rgba(233,228,216,.55); } .dark #top .h { color: #f1ece0; } .dark #top .s { color: rgba(233,228,216,.75); }
+  #sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--paper); border-top: 1px solid var(--hair); padding: 14px 20px 30px; max-height: 440px; overflow: auto; transition: transform .35s cubic-bezier(.2,1,.3,1); }
+  #sheet.hide { transform: translateY(110%); }
+  .tabs { display: flex; gap: 22px; font-size: 15px; margin-bottom: 12px; }
+  .tabs span { color: var(--ink-3); font-weight: 300; cursor: pointer; padding-bottom: 4px; }
+  .tabs span.on { color: var(--ink); font-weight: 700; border-bottom: 2px solid var(--lamp); }
+  .row { position: static; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; grid-template-columns: none; }
+  .row .lab { font-size: 11px; color: var(--ink-3); width: 34px; flex: none; letter-spacing: .06em; }
+  .chip { font: inherit; font-size: 12.5px; border: 1px solid var(--hair); background: none; border-radius: 14px; padding: 4px 11px; cursor: pointer; color: var(--ink); }
+  .chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .sw { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--hair); cursor: pointer; display: inline-grid; grid-template-columns: 1fr 1fr; overflow: hidden; padding: 0; }
+  .sw.on { outline: 2px solid var(--lamp); outline-offset: 2px; }
+  .sw i { display: block; }
+  .go { display: block; width: 100%; margin-top: 12px; font: inherit; font-size: 16px; font-weight: 640; padding: 13px; border-radius: 26px; border: 0; background: var(--ink); color: var(--paper); cursor: pointer; }
+  .go.sec { background: none; color: var(--ink); border: 1px solid var(--hair); font-weight: 400; font-size: 14px; padding: 9px; }
+  .cands { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .cands figure { margin: 0; cursor: pointer; border-radius: 6px; padding: 4px; }
+  .cands figure.on { background: var(--lamp-soft); }
+  .cands canvas { width: 100%; display: block; }
+  .cands figcaption { font-size: 10.5px; color: var(--ink-2); margin-top: 4px; text-align: center; }
+  .why { font-size: 11.5px; color: var(--ink-2); line-height: 1.7; margin-top: 8px; }
+  .why .real { color: var(--ink); } .why .cand { color: var(--ink-3); }
+  .why b { font-weight: 640; }
+  .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; perspective: 800px; }
+  .card { position: relative; aspect-ratio: 300 / 372; cursor: pointer; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,1.4,.4,1); }
+  .card.flip { transform: rotateY(180deg); }
+  .card > * { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 3px; }
+  .card .back { background: #ddd6c7 repeating-linear-gradient(45deg, rgba(0,0,0,.04) 0 2px, transparent 2px 7px); display: grid; place-items: center; font-size: 11px; letter-spacing: .2em; color: #8b8577; box-shadow: 0 3px 8px rgba(0,0,0,.12); }
+  .card canvas { width: 100%; height: 100%; transform: rotateY(180deg); }
+  .card.on canvas { outline: 2px solid var(--lamp); outline-offset: 3px; }
+  input.t, textarea.t { font: inherit; font-size: 16px; width: 100%; border: 0; border-bottom: 1px solid var(--hair); background: none; padding: 8px 0; color: var(--ink); outline: none; }
+  textarea.t { font-size: 14px; height: 70px; resize: none; }
+  .fl { font-size: 11px; color: var(--ink-3); margin-top: 12px; letter-spacing: .06em; }
+  .note { font-size: 11px; color: var(--ink-3); line-height: 1.6; margin-top: 8px; }
+  .skip { position: absolute; right: 22px; top: 62px; z-index: 7; font-size: 12px; color: var(--ink-3); cursor: pointer; background: none; border: 0; font-family: inherit; }
+  .dark .skip { color: rgba(233,228,216,.5); }
+  #range { width: 100%; }
+  .ctlbar { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); font: 12px var(--font); color: #555; background: rgba(255,255,255,.8); padding: 6px 14px; border-radius: 16px; display: flex; gap: 12px; }
+  .ctlbar button { font: inherit; border: 0; background: none; cursor: pointer; color: #333; }
+</style>
+</head>
+<body>
+<div class="phone" id="ph">
+  <canvas id="st" width="780" height="1688"></canvas>
+  <div class="status"><span>22:15</span><span class="sys"><b></b><i></i></span></div>
+  <div id="top"><div class="k" id="tk"></div><div class="h" id="th"></div><div class="s" id="ts"></div></div>
+  <button class="skip" id="skip">跳过这一步</button>
+  <div id="sheet"></div>
+  <div class="homebar"></div>
+</div>
+<div class="ctlbar"><button id="snd">声音：开</button><span id="stepname"></span><button id="restart">从头再来</button></div>
+<script src="./vendor/spectral.js"></script>
+<script type="module">
+import { createMedia, W, H } from "./media.js";
+import { drawPlate, pack, fmt, rng, hashStr, MOTIFS, GROUNDS, LAYOUTS, INKSETS } from "./plate.js";
+import { smart, random, SERIES, inkOf, seriesName, daysBetween, ENGINE } from "./compose.js";
+import { World, Piece, drawPiece, drawFibers } from "./paper.js";
+import { seamPath } from "../future-post/stamp.js";
+import { clamp, lerp, ease, sound } from "../kit/kit.js";
+await document.fonts.load('700 12px "HAIZ Sans"'); await document.fonts.load('800 200px "HAIZ Sans"'); await document.fonts.load('300 12px "HAIZ Sans"'); await document.fonts.ready;
+
+// ───────── 渲染与缓存 ─────────
+const off = document.createElement("canvas"); const M = createMedia(off, { scale: 2 });
+const plates = new Map(), texes = new Map();
+const specKey = (s) => JSON.stringify([s.seed, s.series, s.layout, s.ground, s.motifs, s.glyph, s.ink, s.title, s.send, s.arrive, s.doodle?.length || 0, s.doodleV || 0]);
+function plateOf(spec) { const k = specKey(spec); if (!plates.has(k)) { if (plates.size > 30) plates.clear(); plates.set(k, pack(drawPlate(spec), SERIES[spec.series].medium)); } return plates.get(k); }
+let lastPlate = null;
+function tex(spec, o = {}, cache = true) {
+  const k = specKey(spec) + JSON.stringify(o);
+  if (cache && texes.has(k)) return texes.get(k);
+  const p = plateOf(spec); if (p !== lastPlate) { M.setPlate(p); lastPlate = p; }
+  const ink = inkOf(spec); const medium = SERIES[spec.series].medium;
+  M.render({ medium, seed: spec.seed, ...ink, dark: ink.dark, misreg: spec.misreg || [1.1, -0.7], spacing: 2.5, angle: spec.angle || 0, relief: medium === "emboss" ? 15 : 9, exposure: 1.2, wash: 1, ...o });
+  const c = document.createElement("canvas"); c.width = off.width; c.height = off.height; c.getContext("2d").drawImage(off, 0, 0);
+  if (cache) { if (texes.size > 60) texes.delete(texes.keys().next().value); texes.set(k, c); }
+  return c;
+}
+// 未来半枚在路上的状态：f = 0（寄出时的草图）→ 1（抵达）
+function grow(spec, f) {
+  const m = SERIES[spec.series].medium;
+  if (m === "intaglio") return { progress: f };
+  if (m === "riso") return { layers: [clamp((f - 0.62) * 2.7), clamp((f - 0.28) * 2.7), clamp(0.35 + f * 1.8)] };
+  if (m === "emboss") return { relief: 1.5 + 13.5 * f };
+  return { exposure: 0.12 + 1.08 * f };
+}
+
+// ───────── 声音与触感（示意） ─────────
+let AC = null; const ac = () => (AC ||= new (window.AudioContext || window.webkitAudioContext)());
+let SND = true;
+function noise(dur, f0, f1, gain, q = 1.2) { if (!SND) return; try { const a = ac(), len = Math.max(1, a.sampleRate * dur), b = a.createBuffer(1, len, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); const s = a.createBufferSource(); s.buffer = b; const f = a.createBiquadFilter(); f.type = "bandpass"; f.Q.value = q; f.frequency.setValueAtTime(f0, a.currentTime); f.frequency.exponentialRampToValueAtTime(f1, a.currentTime + dur); const g = a.createGain(); g.gain.value = gain; s.connect(f).connect(g).connect(a.destination); s.start(); } catch {} }
+const fx = {
+  pop() { noise(0.035, 3200, 1800, 0.5, 2); navigator.vibrate?.(4); },        // 齿孔断开
+  thump() { noise(0.22, 140, 60, 1.0); navigator.vibrate?.(28); },
+  roll() { noise(0.12, 500, 700, 0.12); },
+  swish() { noise(0.35, 900, 2600, 0.18); },
+  stitch() { noise(0.05, 2400, 3000, 0.35, 3); navigator.vibrate?.(6); },
+  bell() { if (SND) { sound.enabled = true; sound.bell(); } },
+  three() { if (SND) { sound.enabled = true; sound.three(); } navigator.vibrate?.([6, 84, 6, 174, 18]); },
+};
+
+// ───────── 舞台 ─────────
+const ph = document.getElementById("ph"), cv = document.getElementById("st"), g = cv.getContext("2d"); const DPR = 2;
+const $ = (id) => document.getElementById(id);
+const sheet = $("sheet");
+function hint(k, h, s) { $("tk").textContent = k; $("th").textContent = h; $("ts").innerHTML = s || ""; }
+const STAGES = {
+  paper: { bg: "#f3f1ea", dark: false },
+  bench: { bg: "#e6e1d6", dark: false },
+  steel: { bg: "#17191c", dark: true, glow: "rgba(226,134,42,.18)" },
+  studio: { bg: "#dcd8cf", dark: false, glow: "rgba(255,255,255,.5)" },
+  raking: { bg: "#2a2622", dark: true, glow: "rgba(255,220,170,.16)" },
+  sun: { bg: "#efe3c4", dark: false, glow: "rgba(255,244,210,.9)" },
+  mat: { bg: "#2f4a42", dark: true, grid: true },
+  desk: { bg: "#1b2230", dark: true, glow: "rgba(226,134,42,.22)" },
+};
+let stage = STAGES.paper;
+function drawBg(t) {
+  g.setTransform(DPR, 0, 0, DPR, 0, 0); g.fillStyle = stage.bg; g.fillRect(0, 0, 390, 844);
+  if (stage.glow) { const rg = g.createRadialGradient(195, 330, 10, 195, 360, 420); rg.addColorStop(0, stage.glow); rg.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = rg; g.fillRect(0, 0, 390, 844); }
+  if (stage.grid) { g.strokeStyle = "rgba(255,255,255,.07)"; g.lineWidth = 1; for (let x = 15; x < 390; x += 30) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 844); g.stroke(); } for (let y = 15; y < 844; y += 30) { g.beginPath(); g.moveTo(0, y); g.lineTo(390, y); g.stroke(); } g.strokeStyle = "rgba(255,255,255,.14)"; for (let x = 15; x < 390; x += 150) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 844); g.stroke(); } }
+  ph.classList.toggle("dark", stage.dark); ph.style.color = stage.dark ? "#e9e4d8" : "";
+}
+function blit(t, cx, cy, s, rot = 0, alpha = 1, shadow = 0.3) { g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.globalAlpha = alpha; g.translate(cx, cy); g.rotate(rot); g.scale(s, s); if (shadow) { g.shadowColor = `rgba(0,0,0,${shadow})`; g.shadowBlur = 18; g.shadowOffsetY = 8; } g.drawImage(t, -W / 2, -H / 2, W, H); g.restore(); }
+
+// ───────── 状态 ─────────
+const now = new Date();
+const S = {
+  step: "letter",
+  letter: { to: "date", arrive: "2026-12-14", title: "月考前一晚", body: "", event: "月考出成绩" },
+  mode: "smart", cands: [], pick: 0, spec: null, packs: [], packSeed: Date.now() % 100000, flipped: [false, false, false],
+  drawing: false, print: { p: 0, pass: 0, mis: [[0, 0], [0, 0], [0, 0]], relief: 0, light: [-0.5, -0.6, 0.65], exposure: 0, wash: 0 },
+  postmark: null, reply: "还在", replyW: 100, stitch: 0, day: 0,
+};
+function letterObj() { const L = S.letter; return { title: L.title, send: now.toISOString(), arrive: L.to === "date" ? new Date(L.arrive + "T08:00:00+08:00").toISOString() : null }; }
+
+// ───────── 第 0 步：写信（日常：克制） ─────────
+function stepLetter() {
+  S.step = "letter"; stage = STAGES.paper; $("skip").style.display = "none";
+  hint("未来信箱", "写给未来的自己", "先写信，再做邮票。");
+  sheet.classList.remove("hide"); sheet.style.maxHeight = "560px";
+  const L = S.letter;
+  sheet.innerHTML = `
+    <div class="fl">寄往</div>
+    <div class="row"><button class="chip ${L.to === "date" ? "on" : ""}" data-to="date">一个日子</button><button class="chip ${L.to === "event" ? "on" : ""}" data-to="event">一件事发生时</button></div>
+    ${L.to === "date" ? `<input class="t" type="date" id="arr" value="${L.arrive}">` : `<input class="t" id="ev" value="${L.event}"><div class="note">寄往事件：当系统发现“可能是这件事”时，只会给你一个<b>候选</b>，要你确认后信才算抵达。日期未定，路上天数显示为“号”。</div>`}
+    <div class="fl">标题</div><input class="t" id="tt" value="${L.title}">
+    <div class="fl">正文（只有未来的你能看）</div><textarea class="t" id="bd" placeholder="写点什么……">${L.body}</textarea>
+    <div class="note">寄出时间取现在（实）：${fmt(now.toISOString())} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}。</div>
+    <button class="go" id="go">做一枚邮票</button>`;
+  sheet.querySelectorAll("[data-to]").forEach((b) => (b.onclick = () => { save(); L.to = b.dataset.to; stepLetter(); }));
+  const save = () => { L.title = $("tt").value; L.body = $("bd").value; if ($("arr")) L.arrive = $("arr").value; if ($("ev")) L.event = $("ev").value; };
+  $("go").onclick = () => { save(); stepCompose(); };
+}
+
+// ───────── 第 1 步：制版（智能 / 自由 / 随机） ─────────
+function thumb(spec) { const t = tex(spec, grow(spec, 1)); const c = document.createElement("canvas"); c.width = 300; c.height = 372; c.getContext("2d").drawImage(t, 0, 0, 300, 372); return c; }
+function stepCompose() {
+  S.step = "compose"; stage = STAGES.bench; $("skip").style.display = "none";
+  const letter = letterObj();
+  if (!S.cands.length) S.cands = smart(letter);
+  if (!S.spec) S.spec = { ...S.cands[0] };
+  sheet.classList.remove("hide"); sheet.style.maxHeight = "430px";
+  renderComposeSheet();
+}
+function renderComposeSheet() {
+  const letter = letterObj();
+  const tabs = `<div class="tabs">${[["smart", "智能"], ["free", "自由"], ["random", "随机"]].map(([k, n]) => `<span data-m="${k}" class="${S.mode === k ? "on" : ""}">${n}</span>`).join("")}</div>`;
+  let body = "";
+  if (S.mode === "smart") {
+    hint("制版 · 智能", "从你的信里读出三种做法", "点一张选中。标<b>实</b>的是真实数据；标<b>候选</b>的是从标题里猜的，可以改。");
+    body = `<div class="cands" id="cands"></div><div class="why" id="why"></div>`;
+  } else if (S.mode === "free") {
+    hint("制版 · 自由", "自己决定每一层", "开启“在版上画”后，直接在上面的邮票上画线：你画的线会被雕刻、加网、压印或晒出来。");
+    const sp = S.spec; const ser = SERIES[sp.series];
+    const chips = (lab, key, opts, cur, names) => `<div class="row"><span class="lab">${lab}</span>${opts.map((o) => `<button class="chip ${o === cur ? "on" : ""}" data-k="${key}" data-v="${o}">${names ? names[o] : o}</button>`).join("")}</div>`;
+    body = chips("系列", "series", Object.keys(SERIES), sp.series, Object.fromEntries(Object.entries(SERIES).map(([k, v]) => [k, v.name.slice(3)])))
+      + chips("版式", "layout", ser.layouts, sp.layout, Object.fromEntries(Object.entries(LAYOUTS).map(([k, v]) => [k, v.name])))
+      + (sp.layout === "glyph" ? `<div class="row"><span class="lab">字</span><input class="t" id="gl" maxlength="1" value="${sp.glyph || "下"}" style="width:60px;font-size:22px"></div>` : "")
+      + chips("主图", "motif", ["none", ...Object.keys(MOTIFS)], sp.motifs?.[0] || "none", { none: "无", ...Object.fromEntries(Object.entries(MOTIFS).map(([k, v]) => [k, v.name])) })
+      + chips("背景", "ground", ser.grounds, sp.ground, Object.fromEntries(Object.entries(GROUNDS).map(([k, v]) => [k, v.name])))
+      + `<div class="row"><span class="lab">油墨</span>${INKSETS[sp.series].map((ink, i) => `<button class="sw ${i === sp.ink ? "on" : ""}" data-ink="${i}" title="${ink.name}"><i style="background:${ink.paper}"></i><i style="background:${ink.ink1}"></i><i style="background:${ink.ink2}"></i><i style="background:${ink.ink3 || ink.ink2}"></i></button>`).join("")}</div>`
+      + `<div class="row"><span class="lab">手绘</span><button class="chip ${S.drawing ? "on" : ""}" id="draw">在版上画</button><button class="chip" id="clr">清除</button><button class="chip" id="reseed">换一个种子</button></div>`;
+  } else {
+    hint("制版 · 随机", "翻开一张，看看是什么", "每一包三张。组合受品质规则约束；同一个种子永远得到同一枚。");
+    if (!S.packs.length) S.packs = [0, 1, 2].map((i) => random(letter, S.packSeed + i));
+    body = `<div class="packs" id="packs">${S.packs.map((p, i) => `<div class="card ${S.flipped[i] ? "flip" : ""} ${S.spec && S.spec.seed === p.seed ? "on" : ""}" data-i="${i}"><div class="back">HAIZ POST</div></div>`).join("")}</div><div class="why" id="why"></div><button class="go sec" id="more">再开一包</button>`;
+  }
+  sheet.innerHTML = tabs + body + `<button class="go" id="go">就这枚，去印</button>`;
+  sheet.querySelectorAll("[data-m]").forEach((b) => (b.onclick = () => { S.mode = b.dataset.m; S.drawing = false; if (S.mode === "smart") S.spec = { ...S.cands[S.pick] }; renderComposeSheet(); }));
+  if (S.mode === "smart") {
+    const box = $("cands"); S.cands.forEach((c, i) => { const f = document.createElement("figure"); if (i === S.pick) f.className = "on"; f.appendChild(thumb(c)); f.insertAdjacentHTML("beforeend", `<figcaption>${seriesName(c)}</figcaption>`); f.onclick = () => { S.pick = i; S.spec = { ...c }; renderComposeSheet(); }; box.appendChild(f); });
+    showWhy(S.cands[S.pick]);
+  } else if (S.mode === "free") {
+    sheet.querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => { const k = b.dataset.k, v = b.dataset.v; const sp = S.spec;
+      if (k === "series") { sp.series = v; const ser = SERIES[v]; if (!ser.layouts.includes(sp.layout)) sp.layout = ser.layouts[0]; if (!ser.grounds.includes(sp.ground)) sp.ground = ser.grounds[0]; sp.ink = 0; }
+      else if (k === "motif") sp.motifs = v === "none" ? ["none"] : [v]; else sp[k] = v;
+      sp.why = ["自由创作：每一层都由你决定"]; renderComposeSheet(); }));
+    sheet.querySelectorAll("[data-ink]").forEach((b) => (b.onclick = () => { S.spec.ink = +b.dataset.ink; renderComposeSheet(); }));
+    if ($("gl")) $("gl").oninput = (e) => { S.spec.glyph = e.target.value || "下"; };
+    $("draw").onclick = () => { S.drawing = !S.drawing; renderComposeSheet(); };
+    $("clr").onclick = () => { S.spec.doodle = []; S.spec.doodleV = (S.spec.doodleV || 0) + 1; };
+    $("reseed").onclick = () => { S.spec.seed = (S.spec.seed * 48271) % 2147483647; };
+  } else {
+    sheet.querySelectorAll(".card").forEach((cd) => { const i = +cd.dataset.i; const t = thumb(S.packs[i]); cd.appendChild(t);
+      cd.onclick = () => { if (!S.flipped[i]) { S.flipped[i] = true; cd.classList.add("flip"); fx.swish(); } S.spec = { ...S.packs[i] }; sheet.querySelectorAll(".card").forEach((x) => x.classList.toggle("on", x === cd)); showWhy(S.spec); }; });
+    $("more").onclick = () => { S.packSeed += 3; S.packs = []; S.flipped = [false, false, false]; renderComposeSheet(); };
+    if (S.spec) showWhy(S.spec);
+  }
+  $("go").onclick = () => stepPrint();
+}
+function showWhy(spec) { const el = $("why"); if (!el || !spec) return; el.innerHTML = (spec.why || []).map((w) => { const real = /（实）|实）/.test(w); const cand = /候选|猜|认出/.test(w); return `<div class="${real ? "real" : cand ? "cand" : ""}">${real ? "<b>实</b>　" : cand ? "<b>候选</b>　" : "　　"}${w}</div>`; }).join("") + `<div class="cand">${seriesName(spec)} · ${LAYOUTS[spec.layout].name} · ${inkOf(spec).name}</div>`; }
+// 在版上画：把指针坐标换算到版的坐标
+const PREV = { cx: 195, cy: 292, s: 0.56 };
+function toPlate(x, y) { return [(x - PREV.cx) / PREV.s + W / 2, (y - PREV.cy) / PREV.s + H / 2]; }
+
+// ───────── 第 2 步：印刷（每种媒介一种手感） ─────────
+const PR = { cx: 195, cy: 400, s: 0.78 };
+function stepPrint() {
+  S.step = "print"; S.drawing = false; const m = SERIES[S.spec.series].medium; S.print = { p: 0, pass: 0, mis: [[0, 0], [0, 0], [0, 0]], relief: 0, light: [-0.5, -0.6, 0.65], exposure: 0, wash: 0, done: false, path: [] };
+  sheet.classList.add("hide"); $("skip").style.display = "";
+  stage = { intaglio: STAGES.steel, riso: STAGES.studio, emboss: STAGES.raking, cyanotype: STAGES.sun }[m];
+  if (m === "intaglio") hint("印刷 · 雕版", "向下拖动压印滚筒", "纸从钢板和滚筒之间走过，线一行一行出现。<br>过去半枚印满；未来半枚只留专色草图，在路上一天天刻完。");
+  if (m === "riso") hint("印刷 · 孔版 · 第 1 块版", "从左往右推滚筒", "三块版、三种油墨，一层一层叠。推得越歪，套印错位越大：这是你的手留下的签名。");
+  if (m === "emboss") hint("印刷 · 压印", "按住邮票，压得越久越深", "松手后移动指针，光会跟着走（手机上跟随倾斜）。");
+  if (m === "cyanotype") hint("印刷 · 蓝晒", "按住，让阳光照在纸上", "挡住光的物件会留白。晒完再来回擦洗，黄绿色会变成普鲁士蓝。");
+}
+function printState() {
+  const m = SERIES[S.spec.series].medium, P = S.print; const spec = { ...S.spec, misreg: m === "riso" ? null : S.spec.misreg };
+  if (m === "intaglio") return { past: { progress: P.p }, fut: { progress: 0 }, cache: false };
+  if (m === "riso") { const L = [P.pass > 2 ? 1 : 0, P.pass > 1 ? 1 : 0, P.pass > 0 ? 1 : 0]; return { past: { layers: L, mis: true }, fut: { layers: L.map((v, i) => (i === 2 ? v * 0.6 : 0)), mis: true } }; }
+  if (m === "emboss") return { past: { relief: P.relief, light: P.light }, fut: { relief: Math.min(P.relief, 1.5), light: P.light }, cache: false };
+  return { past: { exposure: P.exposure, wash: P.wash }, fut: { exposure: Math.min(P.exposure, 0.12), wash: P.wash }, cache: false };
+}
+// 把整枚拆成两半来画（同一张纸，沿时间缝）
+let seam = null;
+function seamPts(spec) { return seamPath({ send: spec.send }, W, H); }
+function halfClip(side, x0 = 0) { const pts = side === "past" ? [[-2, -2], ...seam, [-2, H + 2]] : [[W + 2, -2], ...seam, [W + 2, H + 2]]; const p = new Path2D(); p.moveTo(pts[0][0] - x0, pts[0][1]); for (const q of pts) p.lineTo(q[0] - x0, q[1]); p.closePath(); return p; }
+function drawDiptych(cx, cy, s, pastT, futT, { rot = 0, alpha = 1, shadow = 0.35, seamLine = 0.5 } = {}) {
+  g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.globalAlpha = alpha; g.translate(cx, cy); g.rotate(rot); g.scale(s, s); g.translate(-W / 2, -H / 2);
+  if (shadow) { g.save(); g.shadowColor = `rgba(0,0,0,${shadow})`; g.shadowBlur = 24; g.shadowOffsetY = 10; g.drawImage(pastT, 0, 0, W, H); g.restore(); }
+  g.save(); g.clip(halfClip("past")); g.drawImage(pastT, 0, 0, W, H); g.restore();
+  g.save(); g.clip(halfClip("future")); g.drawImage(futT, 0, 0, W, H); g.restore();
+  if (seamLine) { g.strokeStyle = "rgba(0,0,0,.25)"; g.setLineDash([2, 3]); g.lineWidth = 0.8; g.globalAlpha = alpha * seamLine; g.beginPath(); seam.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.stroke(); g.setLineDash([]); }
+  g.restore();
+}
+function misSpec(spec, mi) { return { ...spec, misreg: [mi[1][0], mi[1][1]] }; }
+function drawPrint(t) {
+  const m = SERIES[S.spec.series].medium, P = S.print; seam = seamPts(S.spec);
+  const st = printState(); const spec = m === "riso" ? misSpec(S.spec, P.mis) : S.spec;
+  const pastT = tex(spec, st.past.mis ? { layers: st.past.layers } : st.past, st.cache !== false);
+  const futT = tex(spec, st.fut.mis ? { layers: st.fut.layers } : st.fut, st.cache !== false);
+  // 纸张底：整版的纸边
+  g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.fillStyle = inkOf(S.spec).paper; g.shadowColor = "rgba(0,0,0,.3)"; g.shadowBlur = 20; g.fillRect(PR.cx - W * PR.s / 2 - 22, PR.cy - H * PR.s / 2 - 22, W * PR.s + 44, H * PR.s + 44); g.restore();
+  if (m === "riso" && P.drum != null && P.pass < 3) { // 正在推的这一块版：只在滚筒走过的地方出现
+    const nxt = [P.pass + 1 > 2 ? 1 : 0, P.pass + 1 > 1 ? 1 : 0, 1]; const mi = P.mis.map((x) => x.slice()); const spec2 = misSpec(S.spec, mi);
+    const pastN = tex(spec2, { layers: nxt }, false), futN = tex(spec2, { layers: nxt.map((v, i) => (i === 2 ? v * 0.6 : 0)) }, false);
+    drawDiptych(PR.cx, PR.cy, PR.s, pastT, futT, { shadow: 0 });
+    g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.beginPath(); g.rect(0, 0, P.drum, 844); g.clip(); g.setTransform(1, 0, 0, 1, 0, 0); g.restore();
+    g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.beginPath(); g.rect(0, 0, P.drum, 844); g.clip(); drawDiptychRaw(PR.cx, PR.cy, PR.s, pastN, futN); g.restore();
+    // 滚筒
+    g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); const ink = inkOf(S.spec); const col = [ink.ink3, ink.ink2, ink.ink1][P.pass]; const lg = g.createLinearGradient(P.drum - 16, 0, P.drum + 16, 0); lg.addColorStop(0, "rgba(0,0,0,0)"); lg.addColorStop(0.5, col); lg.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = lg; g.globalAlpha = 0.85; g.fillRect(P.drum - 16, PR.cy - H * PR.s / 2 - 40, 32, H * PR.s + 80); g.restore();
+  } else drawDiptych(PR.cx, PR.cy, PR.s, pastT, futT, { shadow: 0 });
+  // 雕版滚筒
+  if (m === "intaglio" && P.p < 1) { const y = PR.cy - H * PR.s / 2 + P.p * H * PR.s; g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); const lg = g.createLinearGradient(0, y - 18, 0, y + 18); lg.addColorStop(0, "rgba(255,240,210,0)"); lg.addColorStop(0.45, "rgba(220,224,230,.95)"); lg.addColorStop(0.55, "rgba(120,124,130,.95)"); lg.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = lg; g.fillRect(PR.cx - W * PR.s / 2 - 40, y - 18, W * PR.s + 80, 36); g.fillStyle = "#e2862a"; g.fillRect(PR.cx + W * PR.s / 2 + 30, y - 10, 6, 20); g.restore(); }
+  // 压印：按住时的压力圈
+  if (m === "emboss" && P.holding) { g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.strokeStyle = "rgba(255,220,170,.6)"; g.lineWidth = 2; g.beginPath(); g.arc(P.hx, P.hy, 20 + P.relief * 2, 0, Math.PI * 2 * (P.relief / 15)); g.stroke(); g.restore(); }
+  // 蓝晒：太阳与水
+  if (m === "cyanotype") { g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); if (P.holding) { const rg = g.createRadialGradient(P.hx, P.hy, 0, P.hx, P.hy, 260); rg.addColorStop(0, "rgba(255,250,220,.35)"); rg.addColorStop(1, "rgba(255,250,220,0)"); g.fillStyle = rg; g.fillRect(0, 0, 390, 844); }
+    if (P.exposure > 0.9 && P.wash < 1) { g.fillStyle = "rgba(60,110,160,.18)"; for (const [x, y, r] of P.drops || []) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } } g.restore(); }
+  // 下方的进度与按钮
+}
+function drawDiptychRaw(cx, cy, s, pastT, futT) { g.save(); g.translate(cx, cy); g.scale(s, s); g.translate(-W / 2, -H / 2); g.save(); g.clip(halfClip("past")); g.drawImage(pastT, 0, 0, W, H); g.restore(); g.save(); g.clip(halfClip("future")); g.drawImage(futT, 0, 0, W, H); g.restore(); g.restore(); }
+function printDone() {
+  const P = S.print; if (P.done) return; P.done = true; fx.three();
+  sheet.classList.remove("hide"); sheet.style.maxHeight = "200px";
+  const m = SERIES[S.spec.series].medium;
+  sheet.innerHTML = `<div class="why">${m === "riso" ? `三块版的套印错位：${P.mis.map((x) => Math.hypot(x[0], x[1]).toFixed(1)).join(" / ")} 像素（来自你推滚筒时的手）` : m === "emboss" ? `压印深度 ${P.relief.toFixed(1)}` : m === "cyanotype" ? `曝光 ${P.exposure.toFixed(2)} · 水洗 ${Math.round(P.wash * 100)}%` : "压印完成"}</div><button class="go" id="go">撕下来</button>`;
+  $("go").onclick = () => stepTear();
+}
+
+// ───────── 第 3 步：撕取（纸张物理） ─────────
+const TK = 0.62; let world = null, ours = null, neighbor = null, nbTex = null;
+function stepTear() {
+  S.step = "tear"; stage = STAGES.mat; sheet.classList.add("hide"); $("skip").style.display = "";
+  hint("撕取", "按住邮票，往外撕", "齿孔会一孔一孔地断开。慢慢撕，撕口会留下纤维。");
+  const w = W * TK, h = H * TK; world = new World(); world.bounds = { x: -400, y: 40, w: 1200, h: 780 };
+  neighbor = world.add(new Piece("nb", 195 - w - 20, 320, w, h, 4, 5)); neighbor.nodes.forEach((n) => (n.pin = true)); neighbor.locked = true;
+  ours = world.add(new Piece("ours", 195 - 20, 320, w, h, 4, 5));
+  world.perforate(neighbor, neighbor.nx, ours, 0, { strength: 7, seed: S.spec.seed });
+  world.onBreak = (q, left) => { fx.pop(); if (left === 0) setTimeout(tearDone, 500); };
+  nbTex = tex({ ...S.spec, seed: S.spec.seed + 1 }, grow(S.spec, 1));
+}
+function finalPast() { const st = printState(); const m = SERIES[S.spec.series].medium; const spec = m === "riso" ? misSpec(S.spec, S.print.mis) : S.spec; return tex(spec, m === "riso" ? { layers: [1, 1, 1] } : m === "intaglio" ? { progress: 1 } : m === "emboss" ? { relief: Math.max(S.print.relief, 4), light: S.print.light } : { exposure: Math.max(0.4, S.print.exposure), wash: Math.max(S.print.wash, 0.2) }); }
+function futAt(f) { const m = SERIES[S.spec.series].medium; const spec = m === "riso" ? misSpec(S.spec, S.print.mis) : S.spec; const o = grow(S.spec, f); if (m === "emboss") o.light = S.print.light; if (m === "cyanotype") o.wash = 1; return tex(spec, o); }
+let wholeTex = null;
+function composeWhole(pastT, futT) { const c = document.createElement("canvas"); c.width = W * 2; c.height = H * 2; const x = c.getContext("2d"); x.scale(2, 2); seam = seamPts(S.spec); x.save(); x.clip(halfClip("past")); x.drawImage(pastT, 0, 0, W, H); x.restore(); x.save(); x.clip(halfClip("future")); x.drawImage(futT, 0, 0, W, H); x.restore(); return c; }
+function drawTear() {
+  if (!wholeTex) wholeTex = composeWhole(finalPast(), futAt(0));
+  world.step();
+  drawPiece(g, neighbor, nbTex, { dpr: DPR, shadow: 0.2 });
+  drawPiece(g, ours, wholeTex, { dpr: DPR });
+  g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); drawFibers(g, world, inkOf(S.spec).paper); g.restore();
+  const left = world.remaining(), all = world.perfs.length; g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.fillStyle = "rgba(233,228,216,.6)"; g.font = '12px "HAIZ Sans"'; g.fillText(`齿孔 ${all - left} / ${all}`, 24, 790); g.restore();
+}
+function tearDone() { if (S.step !== "tear") return; fx.three(); stepSplit(); }
+
+// ───────── 第 4 步：沿时间缝分离，贴上信封，寄出 ─────────
+const SK = 0.86; let past = null, fut = null, pastClipL = null, futClipL = null;
+function stepSplit() {
+  S.step = "split"; stage = STAGES.mat; seam = seamPts(S.spec);
+  hint("分离", "拉住未来半枚，沿时间缝分开", "缝的形状来自寄出那一刻的日、时、分（实）。过去半枚留下，未来半枚上路。");
+  world = new World(); world.bounds = { x: 6, y: 96, w: 378, h: 700 };
+  const x0 = 195 - (W * SK) / 2, y0 = 300;
+  past = world.add(new Piece("past", x0, y0, 170 * SK, H * SK, 4, 6)); past.nodes.forEach((n) => (n.pin = true)); past.locked = true;
+  fut = world.add(new Piece("fut", x0 + 130 * SK, y0, 170 * SK, H * SK, 4, 6));
+  world.perforate(past, past.nx, fut, 0, { strength: 6, seed: S.spec.seed + 7 });
+  world.onBreak = (q, left) => { fx.pop(); if (left === 0) setTimeout(splitDone, 400); };
+  // 局部坐标里的裁剪（按 SK 缩放）
+  const mk = (side, x0l) => { const pts = side === "past" ? [[-2, -2], ...seam, [-2, H + 2]] : [[W + 2, -2], ...seam, [W + 2, H + 2]]; const p = new Path2D(); pts.forEach(([x, y], i) => (i ? p.lineTo((x - x0l) * SK, y * SK) : p.moveTo((x - x0l) * SK, y * SK))); p.closePath(); return p; };
+  pastClipL = mk("past", 0); futClipL = mk("future", 130);
+  S.pastT = finalPast(); S.fut0 = futAt(0);
+}
+function drawSplit() {
+  world.step();
+  drawPiece(g, past, S.pastT, { dpr: DPR, clip: pastClipL, sx: 0, sy: 0, sw: 170 * 2, sh: H * 2 });
+  drawPiece(g, fut, S.fut0, { dpr: DPR, clip: futClipL, sx: 130 * 2, sy: 0, sw: 170 * 2, sh: H * 2 });
+  g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); drawFibers(g, world, inkOf(S.spec).paper); g.restore();
+}
+// 寄出：贴邮票、按住贴紧、上滑
+const ENV = { x: 195, y: 560, w: 320, h: 196 };
+function splitDone() { if (S.step !== "split") return; S.step = "post"; S.post = { phase: "stick", fx: fut.center()[0], fy: fut.center()[1], rot: fut.angle(), s: SK, stuck: 0, fly: 0, t0: performance.now(), px: past.center()[0], py: past.center()[1] };
+  hint("寄出", "把未来半枚贴到信封右上角", "过去半枚已经收进存根簿。贴好以后按住贴紧，再往上滑寄出。"); }
+const BOX = () => ({ x: ENV.x + ENV.w / 2 - 44, y: ENV.y - ENV.h / 2 + 62, s: 0.3 });
+function drawEnvelope(x, y, s, a = 1, rot = 0) {
+  g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.globalAlpha = a; g.translate(x, y); g.rotate(rot); g.scale(s, s);
+  g.save(); g.shadowColor = "rgba(0,0,0,.35)"; g.shadowBlur = 24; g.shadowOffsetY = 10; g.fillStyle = "#ece5d5"; g.fillRect(-ENV.w / 2, -ENV.h / 2, ENV.w, ENV.h); g.restore();
+  g.fillStyle = "#9a978e"; g.font = '11px "HAIZ Sans"'; g.fillText("致", -ENV.w / 2 + 22, 18);
+  g.fillStyle = "#151513"; g.font = '640 18px "HAIZ Sans"'; const L = S.letter; g.fillText(L.to === "date" ? `${+L.arrive.slice(5, 7)}月${+L.arrive.slice(8)}日 的我` : `“${L.event}”时的我`, -ENV.w / 2 + 22, 44);
+  g.fillStyle = "#9a978e"; g.font = '10px "HAIZ Sans"'; g.fillText(L.to === "date" ? "抵达条件　日期 · 实" : "抵达条件　事件 · 发生时由你确认（候选）", -ENV.w / 2 + 22, 64);
+  g.strokeStyle = "rgba(0,0,0,.15)"; g.setLineDash([3, 3]); g.strokeRect(ENV.w / 2 - 44 - 30, -ENV.h / 2 + 62 - 60, 60, 120); g.setLineDash([]);
+  g.restore();
+}
+function drawPost(t) {
+  const P = S.post; const B = BOX();
+  if (P.phase === "stick" && !P.dragging) { P.rot *= 0.88; P.fx += (clamp(P.fx, 90, 300) - P.fx) * 0.15; P.fy += (clamp(P.fy, 200, 380) - P.fy) * 0.15; P.s += (0.7 - P.s) * 0.1; }
+  // 存根簿（左下）
+  const sk = ease.inOut(clamp((performance.now() - P.t0) / 700));
+  g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.fillStyle = "rgba(255,255,255,.07)"; g.fillRect(16, 700, 110, 110); g.fillStyle = "rgba(233,228,216,.55)"; g.font = '11px "HAIZ Sans"'; g.fillText("存根簿", 22, 822); g.restore();
+  g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); const px = lerp(P.px, 62, sk), py = lerp(P.py, 755, sk), ps = lerp(SK, 0.26, sk); g.translate(px, py); g.scale(ps, ps); g.translate(-85, -H / 2); g.save(); g.clip(halfClip("past")); g.drawImage(S.pastT, 0, 0, W, H); g.restore(); g.restore();
+  const fly = P.fly; const ey = ENV.y - ease.in(fly) * 700, es = 1 - fly * 0.6, er = -fly * 0.2;
+  drawEnvelope(ENV.x, ey, es, 1, er);
+  // 未来半枚
+  let fx_ = P.fx, fy_ = P.fy, fs = P.s, fr = P.rot;
+  if (P.phase !== "stick") { fx_ = ENV.x + (B.x - ENV.x) * es; fy_ = ey + (B.y - ENV.y) * es; fs = B.s * es * (1 - 0.05 * P.squish); fr = er; }
+  g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.translate(fx_, fy_); g.rotate(fr); g.scale(fs, fs); g.translate(-215, -H / 2); if (P.phase === "stick" && P.dragging) { g.shadowColor = "rgba(0,0,0,.4)"; g.shadowBlur = 30; g.shadowOffsetY = 20; } g.save(); g.clip(halfClip("future")); g.drawImage(S.fut0, 0, 0, W, H); g.restore(); g.restore();
+  if (P.phase === "press") { g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.strokeStyle = "#e2862a"; g.lineWidth = 2; g.beginPath(); g.arc(B.x, B.y, 46, -Math.PI / 2, -Math.PI / 2 + P.stuck * Math.PI * 2); g.stroke(); g.restore(); }
+  if (P.phase === "swipe") { g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.strokeStyle = "#e2862a"; g.lineWidth = 1.4; g.beginPath(); g.moveTo(ENV.x, ENV.y - 120); g.bezierCurveTo(ENV.x + 60, ENV.y - 260, ENV.x + 40, ENV.y - 380, ENV.x - 10, ENV.y - 470); g.globalAlpha = 0.5 + 0.5 * Math.sin(t * 4); g.stroke(); g.restore(); }
+  if (P.fly >= 1 && !P.gone) { P.gone = true; setTimeout(stepRoad, 400); }
+}
+
+// ───────── 第 5 步：路上（回到日常：克制） ─────────
+function stepRoad() {
+  S.step = "road"; stage = STAGES.paper; $("skip").style.display = "none"; const days = daysBetween(letterObj().send, letterObj().arrive);
+  S.days = days || 8; S.day = 0;
+  hint("信箱", "路上", "");
+  sheet.classList.remove("hide"); sheet.style.maxHeight = "300px";
+  sheet.innerHTML = `<div class="fl">审核用：拖动来模拟日子过去（正式版由真实日期驱动）</div><input type="range" id="range" min="0" max="${S.days}" step="0.01" value="0"><div class="note">${days ? `寄出 ${fmt(letterObj().send)} · 抵达 ${fmt(letterObj().arrive)}　<b>实</b>` : "寄往事件：抵达日未定，路上天数用“号”表示"}</div><button class="go" id="go">（审核）直接到抵达那天</button>`;
+  $("range").oninput = (e) => { const d = +e.target.value; if (Math.floor(d) !== Math.floor(S.day)) fx.stitch(); S.day = d; };
+  $("go").onclick = () => stepArrive();
+}
+function drawRoad() {
+  const d = Math.floor(S.day), f = clamp(d / S.days); const ft = futAt(Math.round(f * 20) / 20);
+  g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  g.fillStyle = "#151513"; g.font = '640 18px "HAIZ Sans"'; const L = S.letter; g.fillText(L.to === "date" ? `给 ${+L.arrive.slice(5, 7)}月${+L.arrive.slice(8)}日 的我` : `给“${L.event}”时的我`, 24, 158);
+  g.fillStyle = "#9a978e"; g.font = '12px "HAIZ Sans"'; g.fillText(`${L.title} · ${seriesName(S.spec)}`, 24, 180);
+  g.fillText("还有", 24, 236); g.fillStyle = "#151513"; g.font = '200 72px "HAIZ Sans"'; g.fillText(String(S.days - d), 22, 306); g.fillStyle = "#9a978e"; g.font = '13px "HAIZ Sans"'; g.fillText("天", 24 + String(S.days - d).length * 40, 304);
+  for (let i = 0; i < S.days; i++) { g.fillStyle = i < d ? "#151513" : "rgba(21,21,19,.13)"; g.fillRect(24 + i * (150 / S.days), 336, 150 / S.days - 4, i < d ? 3 : 1); }
+  g.fillStyle = "#9a978e"; g.font = '11px "HAIZ Sans"'; g.fillText(`未来半枚 · 第 ${d} / ${S.days} 天`, 214, 488);
+  g.translate(290, 330); g.scale(0.5, 0.5); g.translate(-215, -H / 2); g.save(); g.shadowColor = "rgba(0,0,0,.15)"; g.shadowBlur = 12; g.shadowOffsetY = 4; g.clip(halfClip("future")); g.drawImage(ft, 0, 0, W, H); g.restore();
+  g.restore();
+}
+
+// ───────── 第 6 步：抵达、邮戳、回信 ─────────
+const AR = { cx: 220, cy: 400, s: 0.86 };
+function stepArrive() {
+  S.step = "arrive"; stage = STAGES.desk; sheet.classList.add("hide"); $("skip").style.display = ""; S.arr = { phase: "open", t0: performance.now(), open: 0 };
+  hint("抵达", "点信封，打开它", `抵达 ${S.letter.to === "date" ? fmt(letterObj().arrive) + "（实）" : "：事件已由你确认"}`);
+  S.futFull = futAt(1); S.postmark = null; S.replyW = 100;
+}
+function futFinal() { // 未来半枚 + 邮戳 + 回信
+  const c = document.createElement("canvas"); c.width = W * 2; c.height = H * 2; const x = c.getContext("2d"); x.drawImage(S.futFull, 0, 0); x.scale(2, 2);
+  if (S.postmark) { const [px, py, pr] = S.postmark; x.save(); x.translate(px, py); x.rotate(pr); x.globalAlpha = 0.82; x.strokeStyle = x.fillStyle = "#1d1d1b"; x.lineWidth = 1.6; x.beginPath(); x.arc(0, 0, 42, 0, 7); x.stroke(); x.lineWidth = 0.6; x.beginPath(); x.arc(0, 0, 35, 0, 7); x.stroke(); x.textAlign = "center"; x.font = '400 9px "HAIZ Sans"'; x.fillText("抵 达", 0, -12); x.font = '700 12px "HAIZ Sans"'; x.fillText(S.letter.to === "date" ? fmt(letterObj().arrive) : fmt(new Date().toISOString()), 0, 5); x.font = '400 7px "HAIZ Sans"'; x.fillText("实 · HAIZ POST", 0, 18); x.lineWidth = 1; for (let k = 0; k < 4; k++) { x.beginPath(); for (let xx = 46; xx < 130; xx += 2) { const y = -14 + k * 9 + 2.5 * Math.sin(xx * 0.12); xx === 46 ? x.moveTo(xx, y) : x.lineTo(xx, y); } x.stroke(); } x.restore(); }
+  if (S.replyW > 100 || S.arr?.phase === "reply") { x.save(); x.translate(232, 118); x.rotate(-0.08); x.textAlign = "center"; x.font = `${Math.round(S.replyW)} 30px "HAIZ Sans"`; x.fillStyle = "#1d1d1b"; x.globalAlpha = 0.9; x.fillText(S.reply, 0, 0); x.restore(); }
+  return c;
+}
+function drawArrive(t) {
+  const A = S.arr;
+  if (A.phase === "open") { const k = ease.out(clamp((performance.now() - A.t0) / 900)); drawEnvelope(ENV.x, lerp(-200, 430, k), 1, 1, 0); return; }
+  const k = ease.out(clamp((performance.now() - A.t1) / 700));
+  if (k < 1) drawEnvelope(ENV.x, lerp(430, 980, k), 1, 1 - k, 0);
+  const ff = A.final || (A.final = futFinal());
+  g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.translate(AR.cx, lerp(500, AR.cy, k)); g.scale(AR.s, AR.s); g.translate(-215, -H / 2); g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 26; g.shadowOffsetY = 12; g.save(); g.clip(halfClip("future")); g.drawImage(ff, 0, 0, W, H); g.restore(); g.restore();
+  if (A.phase === "mark" && A.hover) { g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.strokeStyle = "rgba(233,228,216,.5)"; g.setLineDash([3, 4]); g.beginPath(); g.arc(A.hover[0], A.hover[1], 42 * AR.s, 0, 7); g.stroke(); g.restore(); }
+  if (A.slam) { const r = clamp((performance.now() - A.slam) / 500); if (r < 1) { g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.strokeStyle = "#e2862a"; g.globalAlpha = 1 - r; g.lineWidth = 2; g.beginPath(); g.arc(A.sx, A.sy, 40 + r * 90, 0, 7); g.stroke(); g.restore(); } }
+}
+function toFut(x, y) { return [(x - AR.cx) / AR.s + 215, (y - AR.cy) / AR.s + H / 2]; }
+function arriveOpened() { const A = S.arr; A.phase = "mark"; A.t1 = performance.now(); fx.swish(); hint("抵达 · 邮戳", "点一下邮票，盖上抵达邮戳", "邮戳上的日期是信真正抵达的那天（实）。"); }
+function markDone() { const A = S.arr; A.phase = "reply"; A.final = null; hint("回信", "按住下面的按钮，把回信压进去", "按得越久，压得越深：字重从 100 到 760。和“确认让字变粗”是同一种语言。");
+  sheet.classList.remove("hide"); sheet.style.maxHeight = "220px";
+  sheet.innerHTML = `<div class="fl">回信（一两个字）</div><input class="t" id="rp" maxlength="3" value="${S.reply}"><button class="go" id="hold">按住压印</button><button class="go sec" id="nx">好了，去重逢</button>`;
+  $("rp").oninput = (e) => { S.reply = e.target.value || " "; A.final = null; };
+  const hb = $("hold"); let raf = 0, t0 = 0; const tick = () => { S.replyW = Math.min(760, S.replyW + 9); A.final = null; if (S.replyW < 760) raf = requestAnimationFrame(tick); };
+  hb.onpointerdown = (e) => { e.preventDefault(); fx.roll(); t0 = performance.now(); raf = requestAnimationFrame(tick); }; hb.onpointerup = hb.onpointerleave = () => { cancelAnimationFrame(raf); if (t0) fx.thump(); t0 = 0; };
+  $("nx").onclick = () => stepReunion(); }
+
+// ───────── 第 7 步：重逢（吸附、缝合） ─────────
+function stepReunion() {
+  S.step = "reunion"; stage = STAGES.desk; sheet.classList.add("hide"); S.ffinal = futFinal(); S.stitch = 0;
+  S.re = { px: 80, py: 700, ps: 0.3, snapped: false, snapT: 0, stitches: [], done: false };
+  // 缝合点：沿时间缝每隔 8 像素一针
+  const pts = []; for (let i = 0; i < seam.length - 1; i++) { const [ax, ay] = seam[i], [bx, by] = seam[i + 1]; const L = Math.hypot(bx - ax, by - ay); for (let d = 0; d < L; d += 8) pts.push([ax + (bx - ax) * d / L, ay + (by - ay) * d / L]); }
+  S.re.pts = pts.filter((_, i) => i % 1 === 0);
+  hint("重逢", "把存根里的过去半枚拖过来", "两条撕口只能和彼此对上。");
+}
+const RU = { cx: 195, cy: 380, s: 0.86 };
+function drawReunion(t) {
+  const R = S.re;
+  // 未来半枚固定在中间偏右
+  g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.translate(RU.cx, RU.cy); g.scale(RU.s, RU.s); g.translate(-W / 2, -H / 2); g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 26; g.shadowOffsetY = 12; g.save(); g.clip(halfClip("future")); g.drawImage(S.ffinal, 0, 0, W, H); g.restore(); g.restore();
+  // 过去半枚
+  let px = R.px, py = R.py, ps = R.ps;
+  if (R.snapped) { const k = ease.out(clamp((performance.now() - R.snapT) / 350)); px = lerp(R.sx, RU.cx, k); py = lerp(R.sy, RU.cy, k); ps = lerp(R.ss, RU.s, k); }
+  g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.translate(px, py); g.scale(ps, ps); g.translate(-W / 2, -H / 2); if (!R.snapped) { g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 26; g.shadowOffsetY = 12; } g.save(); g.clip(halfClip("past")); g.drawImage(S.pastT, 0, 0, W, H); g.restore(); g.restore();
+  // 目标提示
+  if (!R.snapped) { g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.translate(RU.cx, RU.cy); g.scale(RU.s, RU.s); g.translate(-W / 2, -H / 2); g.strokeStyle = "rgba(226,134,42,.5)"; g.setLineDash([4, 5]); g.lineWidth = 1.5; g.beginPath(); seam.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.stroke(); g.restore(); }
+  // 缝线
+  if (R.snapped) {
+    g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.translate(RU.cx, RU.cy); g.scale(RU.s, RU.s); g.translate(-W / 2, -H / 2);
+    const n = R.stitches.length; g.strokeStyle = "#e2862a"; g.lineWidth = 1.8; g.shadowColor = "#e2862a"; g.shadowBlur = R.done ? 10 + 6 * Math.sin(t * 5) : 4;
+    g.beginPath(); for (let i = 0; i < n; i++) { const [x, y] = R.pts[i]; const o = i % 2 ? 5 : -5; i ? g.lineTo(x + o, y) : g.moveTo(x + o, y); } g.stroke();
+    g.shadowBlur = 0; g.fillStyle = "rgba(20,15,10,.6)"; for (let i = 0; i < n; i++) { const [x, y] = R.pts[i]; g.beginPath(); g.arc(x + (i % 2 ? 5 : -5), y, 1.1, 0, 7); g.fill(); }
+    if (!R.done && n < R.pts.length) { const [x, y] = R.pts[n]; g.strokeStyle = "rgba(233,228,216,.7)"; g.setLineDash([2, 3]); g.beginPath(); g.arc(x, y, 9, 0, 7); g.stroke(); }
+    g.restore();
+  }
+}
+function toRU(x, y) { return [(x - RU.cx) / RU.s + W / 2, (y - RU.cy) / RU.s + H / 2]; }
+function reunionDone() { const R = S.re; R.done = true; fx.bell(); hint("重逢", `同一枚邮票，走过 ${S.days || "若干"} 天`, "它会收进相册，带着这条缝。");
+  sheet.classList.remove("hide"); sheet.style.maxHeight = "200px"; sheet.innerHTML = `<button class="go" id="go">收进相册</button>`; $("go").onclick = () => stepAlbum(); }
+
+// ───────── 第 8 步：相册 ─────────
+function stepAlbum() {
+  S.step = "album"; stage = STAGES.paper; sheet.classList.remove("hide"); sheet.style.maxHeight = "160px"; $("skip").style.display = "none";
+  hint("信箱 · 相册", seriesName(S.spec), "这一枚的 spec（可复现）已随信保存。");
+  const c = document.createElement("canvas"); c.width = W * 2; c.height = H * 2; const x = c.getContext("2d"); x.scale(2, 2); x.save(); x.clip(halfClip("past")); x.drawImage(S.pastT, 0, 0, W, H); x.restore(); x.save(); x.clip(halfClip("future")); x.drawImage(S.ffinal, 0, 0, W, H); x.restore(); x.strokeStyle = "#e2862a"; x.lineWidth = 1.8; x.beginPath(); S.re.pts.forEach(([px, py], i) => { const o = i % 2 ? 5 : -5; i ? x.lineTo(px + o, py) : x.moveTo(px + o, py); }); x.stroke();
+  S.albumTex = c; S.albumOthers = [0, 1, 2, 3, 4].map((i) => thumb(random(letterObj(), 900 + i * 7)));
+  const json = JSON.stringify({ engine: ENGINE, seed: S.spec.seed, series: S.spec.series, layout: S.spec.layout, ground: S.spec.ground, motifs: S.spec.motifs, glyph: S.spec.glyph, ink: S.spec.ink, misreg: S.print.mis, doodle: (S.spec.doodle || []).length + " 笔" });
+  sheet.innerHTML = `<div class="note" style="word-break:break-all">${json}</div><button class="go sec" id="again">再做一枚</button>`; $("again").onclick = () => { S.spec = null; S.cands = []; wholeTex = null; stepCompose(); };
+}
+function drawAlbum() { const slots = [[80, 250], [195, 250], [310, 250], [80, 420], [195, 420], [310, 420]]; slots.forEach(([x, y], i) => { const t = i === 4 ? S.albumTex : S.albumOthers[i > 4 ? i - 1 : i]; if (!t) return; blit(t, x, y, 0.33, 0, 1, 0.12); if (i === 4) { g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.strokeStyle = "#e2862a"; g.strokeRect(x - 56, y - 68, 112, 136); g.restore(); } }); }
+
+// ───────── 输入 ─────────
+function pos(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * 390 / r.width, (e.clientY - r.top) * 844 / r.height]; }
+let down = null;
+cv.addEventListener("pointerdown", (e) => {
+  const [x, y] = pos(e); down = { x, y, t: performance.now(), lx: x, ly: y }; cv.setPointerCapture(e.pointerId);
+  if (S.step === "compose" && S.drawing) { const [px, py] = toPlate(x, y); S.spec.doodle = S.spec.doodle || []; S.spec.doodle.push({ pts: [[px, py]], w: 7, layer: "tone", v: 0.95 }); S.spec.doodleV = (S.spec.doodleV || 0) + 1; }
+  if (S.step === "print") { const P = S.print, m = SERIES[S.spec.series].medium;
+    if (m === "riso" && P.pass < 3) { P.drum = x; P.path = [[x, y]]; }
+    if (m === "emboss" || m === "cyanotype") { P.holding = true; P.hx = x; P.hy = y; if (m === "cyanotype" && P.exposure > 0.9) P.holding = false; }
+  }
+  if (S.step === "tear" || S.step === "split") world.grab(x, y);
+  if (S.step === "post") { const P = S.post; if (P.phase === "stick" && Math.hypot(x - P.fx, y - P.fy) < 120) { P.dragging = true; P.ox = P.fx - x; P.oy = P.fy - y; } if (P.phase === "press") P.pressing = true; }
+  if (S.step === "arrive") { const A = S.arr; if (A.phase === "open") arriveOpened(); else if (A.phase === "mark") { const [lx, ly] = toFut(x, y); if (lx > 150 && lx < 300 && ly > 0 && ly < H) { S.postmark = [lx, ly, -0.3 + Math.random() * 0.4]; A.final = null; A.slam = performance.now(); A.sx = x; A.sy = y; fx.thump(); setTimeout(markDone, 700); } } }
+  if (S.step === "reunion") { const R = S.re; if (!R.snapped && Math.hypot(x - R.px, y - R.py) < 90) { R.drag = true; R.ox = R.px - x; R.oy = R.py - y; } }
+});
+cv.addEventListener("pointermove", (e) => {
+  const [x, y] = pos(e);
+  if (S.step === "arrive" && S.arr.phase === "mark") S.arr.hover = [x, y];
+  if (S.step === "print") { const P = S.print, m = SERIES[S.spec.series].medium; if (m === "emboss" && !P.holding && P.relief > 0) { P.light = [(x - PR.cx) / 200, (y - PR.cy) / 300, 0.6]; } }
+  if (!down) return;
+  if (S.step === "compose" && S.drawing) { const st = S.spec.doodle[S.spec.doodle.length - 1]; st.pts.push(toPlate(x, y)); S.spec.doodleV++; }
+  if (S.step === "print") { const P = S.print, m = SERIES[S.spec.series].medium;
+    if (m === "intaglio" && !P.done) { const top = PR.cy - H * PR.s / 2; const np = clamp((y - top) / (H * PR.s)); if (np > P.p) { if (Math.floor(np * 12) > Math.floor(P.p * 12)) fx.roll(); P.p = np; } if (P.p >= 0.999) printDone(); }
+    if (m === "riso" && P.drum != null && P.pass < 3) { P.drum = Math.max(P.drum, x); P.path.push([x, y]); if (Math.random() < 0.15) fx.roll(); }
+    if (m === "emboss" || m === "cyanotype") { P.hx = x; P.hy = y; }
+    if (m === "cyanotype" && P.exposure > 0.9 && P.wash < 1) { const d = Math.hypot(x - down.lx, y - down.ly); P.wash = Math.min(1, P.wash + d / 1400); P.drops = P.drops || []; if (Math.random() < 0.3) P.drops.push([x + (Math.random() - 0.5) * 30, y + (Math.random() - 0.5) * 30, 2 + Math.random() * 6]); if (P.drops.length > 60) P.drops.shift(); if (Math.random() < 0.06) fx.swish(); if (P.wash >= 1) printDone(); }
+  }
+  if (S.step === "tear" || S.step === "split") world.move(x, y);
+  if (S.step === "post") { const P = S.post; if (P.dragging) { P.fx = x + P.ox; P.fy = y + P.oy; const B = BOX(); P.s = lerp(SK, B.s, clamp(1 - Math.hypot(P.fx - B.x, P.fy - B.y) / 300)); P.rot *= 0.95; } if (P.phase === "swipe" && down.y - y > 30) P.swiping = Math.min(1, (down.y - y) / 160); }
+  if (S.step === "reunion") { const R = S.re; if (R.drag) { R.px = x + R.ox; R.py = y + R.oy; R.ps = lerp(0.3, RU.s, clamp(1 - Math.hypot(R.px - RU.cx, R.py - RU.cy) / 400)); if (Math.hypot(R.px - RU.cx, R.py - RU.cy) < 26) { R.drag = false; R.snapped = true; R.snapT = performance.now(); R.sx = R.px; R.sy = R.py; R.ss = R.ps; fx.three(); hint("缝合", "沿着缝从上往下划", "每划过一个针位，缝上一针。"); } }
+    else if (R.snapped && !R.done) { const [lx, ly] = toRU(x, y); const nx = R.pts[R.stitches.length]; if (nx && Math.hypot(lx - nx[0], ly - nx[1]) < 16) { R.stitches.push(1); fx.stitch(); if (R.stitches.length >= R.pts.length) reunionDone(); } } }
+  down.lx = x; down.ly = y;
+});
+const up = () => {
+  if (S.step === "print") { const P = S.print, m = SERIES[S.spec.series].medium;
+    if (m === "riso" && P.drum != null && P.pass < 3) { if (P.drum > PR.cx + W * PR.s / 2) { // 一块版推完：套印错位 = 这次推的垂直偏差
+        const ys = P.path.map((q) => q[1]); const mean = ys.reduce((a, b) => a + b, 0) / ys.length; const dev = Math.sqrt(ys.reduce((a, b) => a + (b - mean) ** 2, 0) / ys.length); const slope = (P.path[P.path.length - 1][1] - P.path[0][1]) / Math.max(1, P.path[P.path.length - 1][0] - P.path[0][0]);
+        const mis = [clamp(slope * 8, -3.5, 3.5), clamp(dev / 12, 0, 3.5) * (P.pass % 2 ? -1 : 1)]; P.mis[2 - P.pass] = mis; S.spec.misreg = P.mis[1];
+        P.pass++; fx.thump(); P.drum = null; if (P.pass >= 3) printDone(); else hint(`印刷 · 孔版 · 第 ${P.pass + 1} 块版`, "再从左往右推一次", `第 ${P.pass} 块版的套印偏差：${Math.hypot(mis[0], mis[1]).toFixed(1)} 像素。`); } else P.drum = null; }
+    if (m === "emboss" && P.holding) { P.holding = false; if (P.relief > 3) { fx.thump(); printDone(); } }
+    if (m === "cyanotype" && P.holding) { P.holding = false; if (P.exposure > 0.9) hint("印刷 · 蓝晒", "来回擦洗，显出蓝色", "未洗的蓝晒是黄绿色；水洗掉多余的感光液后才变成普鲁士蓝。"); }
+  }
+  if (S.step === "tear" || S.step === "split") world.release();
+  if (S.step === "post") { const P = S.post; if (P.dragging) { P.dragging = false; const B = BOX(); if (Math.hypot(P.fx - B.x, P.fy - B.y) < 60) { P.phase = "press"; fx.soft?.(); hint("寄出", "按住邮票，贴紧", ""); } } if (P.phase === "press") P.pressing = false; if (P.phase === "swipe" && P.swiping > 0.5) { P.flying = true; fx.swish(); } }
+  if (S.step === "reunion") S.re.drag = false;
+  down = null;
+};
+cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+
+// ───────── 主循环 ─────────
+let last = performance.now();
+function frame(t) {
+  const dt = Math.min(0.05, (t - last) / 1000); last = t; const T = t / 1000;
+  drawBg(T);
+  if (S.step === "compose") { const sp = S.spec; if (sp) { const m = SERIES[sp.series].medium; const tx = tex(sp, grow(sp, 1), !S.drawing || !down); blit(tx, PREV.cx, PREV.cy, PREV.s, 0, 1, 0.22); if (S.drawing) { g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.strokeStyle = "#e2862a"; g.setLineDash([4, 4]); g.strokeRect(PREV.cx - W * PREV.s / 2 - 4, PREV.cy - H * PREV.s / 2 - 4, W * PREV.s + 8, H * PREV.s + 8); g.restore(); } } }
+  if (S.step === "print") { const P = S.print, m = SERIES[S.spec.series].medium;
+    if (m === "emboss" && P.holding) { P.relief = Math.min(15, P.relief + dt * 12 * (1 + P.relief / 10)); if (Math.random() < 0.1) navigator.vibrate?.(3); }
+    if (m === "cyanotype" && P.holding && P.exposure < 1.2) { P.exposure = Math.min(1.2, P.exposure + dt * 0.5); }
+    drawPrint(T); }
+  if (S.step === "tear") drawTear();
+  if (S.step === "split") drawSplit();
+  if (S.step === "post") { const P = S.post; if (P.phase === "press" && P.pressing) { P.stuck = Math.min(1, P.stuck + dt * 2.2); P.squish = 1; if (P.stuck >= 1) { P.phase = "swipe"; P.squish = 0; fx.thump(); hint("寄出", "往上滑，寄出", "信封会沿着下文线飞走。"); } } else P.squish = 0; if (P.flying) P.fly = Math.min(1, P.fly + dt * 1.4); drawPost(T); }
+  if (S.step === "road") drawRoad();
+  if (S.step === "arrive") drawArrive(T);
+  if (S.step === "reunion") drawReunion(T);
+  if (S.step === "album") drawAlbum();
+  $("stepname").textContent = S.step; S.fps = 0.9 * (S.fps || 60) + 0.1 / Math.max(dt, 1e-3);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// 跳过：任何一步都可以直接得到结果
+$("skip").onclick = () => {
+  if (S.step === "print") { const P = S.print, m = SERIES[S.spec.series].medium; P.p = 1; P.pass = 3; P.relief = 12; P.exposure = 1.1; P.wash = 1; printDone(); }
+  else if (S.step === "tear") stepSplit();
+  else if (S.step === "split") { world.perfs.forEach((q) => (q.broken = true)); splitDone(); }
+  else if (S.step === "post") { S.post.phase = "swipe"; S.post.flying = true; }
+  else if (S.step === "arrive") { if (S.arr.phase === "open") arriveOpened(); S.postmark = S.postmark || [228, 230, -0.2]; S.replyW = 640; stepReunion(); }
+  else if (S.step === "reunion") { const R = S.re; R.snapped = true; R.snapT = performance.now(); R.sx = R.px; R.sy = R.py; R.ss = R.ps; R.stitches = R.pts.map(() => 1); reunionDone(); }
+};
+$("snd").onclick = (e) => { SND = !SND; e.target.textContent = "声音：" + (SND ? "开" : "关"); };
+$("restart").onclick = () => location.reload();
+
+// 审核与截帧：?step=… 直接进入某一步
+window.__W = () => world; window.__S = S; window.__go = { stepLetter, stepCompose, stepPrint, stepTear, stepSplit, stepRoad, stepArrive, stepReunion, stepAlbum };
+const q = new URLSearchParams(location.search);
+if (q.get("silent")) SND = false;
+stepLetter();
+if (q.get("step")) { stepCompose(); if (q.get("mode")) { S.mode = q.get("mode"); renderComposeSheet(); } const st = q.get("step"); if (st !== "compose") window.__go["step" + st[0].toUpperCase() + st.slice(1)](); }
+window.__ready = true;
+</script>
+</body>
+</html>
