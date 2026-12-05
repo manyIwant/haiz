@@ -426,3 +426,22 @@ node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARC
 运行 `compositional_corpus.py TRAIN OUT RECIPE --exclude HOLDOUT...` 生成数据。然后按「半马尔可夫联合抽取」复现，增加 `--steps 69`，改用本节训练数据和冻结集。用 `compare-compositional.mjs CONTROL.gz AUGMENTED.gz OUT.json` 核对候选覆盖。
 
 [新冻结集](compositional-prospective.tsv) · [对照及候选覆盖](results/compositional-comparison.json) · [完整训练状态与输出](https://github.com/manyIwant/haiz-intelligence-weights/tree/7203b0d/unified-semi-markov/compositional-training)
+
+## 双路候选择优
+
+对两个共享 R9 的结构头分别保留四种方案。每个模型减去首选方案分数，再按相对分数合并候选。两路碰巧给出同一编辑时，作为一致性特征。沿用 242 条历史拟合与 116 条校准消息，另冻 24 条前瞻，JSONL SHA-256 `5d5a218288593988accc22a6a4f8e21ad07987c64f41e32b0aa4ec94d15cb1bb`。双路有 1,328 个拟合候选、539 个净益候选。验证器选择 C=.25 与 logit 阈值 -0.4208062749。
+
+| 评测 | 配置 | 完整 | 严格 | 真匹配 | 错加 | 高风险 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 新 24 条 | 扩展 R9 | 12 | 11 | 16 | 9 | 1 |
+| 新 24 条 | 原选择器 | 11 | 10 | 15 | 10 | 1 |
+| 新 24 条 | 双路选择器 | 12 | 11 | 16 | 9 | 1 |
+| 主集 330 条 | 原选择器 | 255 | 244 | 263 | 36 | 15 |
+| 主集 330 条 | 双路选择器 | 252 | 242 | 262 | 38 | 16 |
+| 旧回归 56 条 | 两套选择器 | 45 | 41 | 46 | 5 | 1 |
+
+双路新集修复一条、丢失一条原完整通知。主集 78 条原不完整中，双路编辑有正确选项 62 条，仅 7 条符合现有保护，实际修复 2 条。18 条原高风险消息都有可消除风险的候选，但保护之后保持原召回的仅 3 条。增加模型规模无助于这部分门禁损失。保留旧选择器，后续以局部图改写替换整句切换。
+
+`dual-segment-candidates.mjs` 合成候选文件，`segment-edits.mjs features` 与 `train_segment_edits.py` 重新拟合，`segment-edits.mjs score` 用新冻结指纹复测。审计脚本 `audit-segment-edits.mjs ROUTES.gz OUT.json` 统计有候选、允许及采纳三个阶段。
+
+[前瞻集](dual-segment-prospective.tsv) · [主集和前瞻指标](results/dual-segment-dual-results.json) · [门禁覆盖](results/dual-segment-dual-audit.json) · [完整拟合器和输出归档](https://github.com/manyIwant/haiz-intelligence-weights/tree/00622e0/unified-semi-markov/dual-routing)
