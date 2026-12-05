@@ -555,3 +555,13 @@ node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARC
 运行 `edit_opportunity_bank.py CORPUS OUT RECIPE --exclude HOLDOUTS...`，用同一冻结模型生成新候选。用 `dense-edit-data.mjs augmentation CAPTURE.gz CANDIDATES.gz LOCKED_MODEL.json OUT.gz` 及 `merge_edit_bank.py HISTORY.gz HISTORY.jsonl ADD.gz ADD.jsonl OUT.gz OUT.jsonl` 合并拟合候选，再沿用比较脚本。合并与编码阶段均检查指纹或输入一致。
 
 [20 条新冻通知](bank-edit-prospective.tsv) · [输入、完整拟合器与对照](https://github.com/manyIwant/haiz-intelligence-weights/tree/c6396da/unified-semi-markov/augmented-edit-verification)
+
+## 独立中文依存证据
+
+用 Stanza 1.10.1 实际分析固定的简体 GSDSimp 1.10.0 nocharlm，保留原 UTF-16 范围，分开记录模型的归一化词元与原文。依存特征比较替换前后的动词、并列、对象弧、否定和越界弧。模型只运行在云端，使用相同历史拟合及校准。
+
+另冻 20 条，JSONL SHA-256 `77dce2f9c0e9c5b8492ef50aac775eacee765a6bd3dc000181c2be2250efb81f`。动词覆盖动作 22/25，边界相同 15/25，动作有金标对象弧 12/25。8 个非待办片段中 6 个有句法谓词，单独用谓词不能判断是否执行。数值加句法在前瞻多匹配 1 个真事项，完整与严格 9/20、额外 5、高风险 2，主集仍损失 1 个原正确。上下文加句法在新集零改写，主集完整 257、严格 245、真匹配 264、额外 36、高风险 15、需核对 125，保留 255/255 原正确，旧回归 45/56。先锁定此模型另行前瞻确认，目前不进入 Lab。
+
+先运行 `stanza_dependencies.py STANZA_DIR OUT.gz --suite NAME INPUT.jsonl` 采集依存弧，再用 `attach_dependency_features.py EDITS.gz DEPENDENCIES.gz FEATURES.gz`，其余训练和评分同上一轮。Stanza 原发布者的校验来自 `resources_1.10.0.json`，训练归档也保存了完整模型哈希与拟合器。资源工作树提交 `d013456` 保存待同步的完整数据与实际输出。
+
+[20 条冻结通知](syntax-edit-prospective.tsv) · [Stanford Stanza 模型仓库](https://huggingface.co/stanfordnlp/stanza-zh-hans)
