@@ -493,3 +493,13 @@ node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARC
 运行 `attachment-history.mjs DEV_CAPTURE.gz PLANS.gz LOCKED_SELECTOR.json HISTORY.gz`，将 `--history HISTORICAL.jsonl HISTORICAL.tokens.json HISTORY.gz` 加入原训练命令。两种头的阈值来自开发集。之后沿用同样的实际候选重放及评分命令。
 
 [20 条冻结通知](attachment-history-prospective.tsv) · [实际跨度数据、拟合器与评分归档](https://github.com/manyIwant/haiz-intelligence-weights/tree/7fb00a7/unified-semi-markov/attachment-on-decoded-spans)
+
+## 混合作用域的局部冲突审计
+
+尝试从已有结构候选拆分一条粗待办。非执行部分必须在同一原文范围内，剩余任务需要独立的动作和对象，不得吞掉来源、条件、时间或原引用。主集稳定配置 11 个非执行冲突中 9 个在候选里有同位置非执行角色，2 个原任务还同时覆盖真事项。验证后的可用提议一共 10 个，均为单片段降级。其中 2 个有净益，只有 1 个会去掉高风险且保留召回。校准的 116 条只有一个提议且损失真事项，24 个规则无一启用。
+
+新冻 16 条，JSONL SHA-256 `f8b1c60809a33ef68132f483d1106f1a9f8905f734e16e8833345a98681410b6`。实际没有修正提议，仍是完整与严格 5/16、真匹配 9/17、错加 7、高风险 4、待核对 8。单纯使用现有全句候选不足以解决混合作用域，下一轮在原粗待办内单独学习可执行和非执行边界。
+
+用 `conflict-data.mjs history DEV_CAPTURE.gz PLANS.gz LOCKED_SELECTOR.json OUT.gz` 和 `conflict-data.mjs evaluation STABLE_RESULTS.gz PLANS.gz LOCKED_SELECTOR.json OUT.gz` 导出，再运行 `conflict-audit.mjs HISTORY.gz EVALUATION.gz REPORT.json`。
+
+[新冻结的混合通知](conflict-prospective.tsv) · [逐条候选和未启用的校准](https://github.com/manyIwant/haiz-intelligence-weights/tree/627a050/unified-semi-markov/conflict-boundaries)
