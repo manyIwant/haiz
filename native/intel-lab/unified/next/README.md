@@ -535,3 +535,13 @@ node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARC
 用 `entailment_probe.py MODEL_DIR TSV PROBE.json` 运行独立对照。真实候选通过 `entailment-proposals.mjs history|replay INPUT.gz HISTORICAL_FRAMES.gz OUT.gz` 导出，再用 `entailment_routes.py MODEL_DIR HISTORY.gz FROZEN.gz OUT.gz REPORT.json` 复现。模型目录保存原发布的校验文件、配置、分词表与量化模型。资源归档记录下载版本和完整评分。
 
 [冻结断言](task-entailment-prospective.tsv) · [发布模型](https://huggingface.co/Horizon-Labs/multilingual-zeroshot-small/tree/414e20d3dcea7913b217342cb7913bfde65a6537) · [真实概率和完整路由对照](https://github.com/manyIwant/haiz-intelligence-weights/tree/a65bee7/unified-semi-markov/open-entailment-probe)
+
+## 候选差异的稠密证据
+
+锁定现有路由，只重评通过原保护的替代候选，保持原来源、时间和历史结构约束。数值对照使用既有编辑特征。上下文项从相同端侧 R9 隐藏态池化被替换及新增的片段，比较变化后的特征和前后差值，12 维 PCA 只在历史拟合上训练。两路均用历史 242 条中 69 个候选拟合、116 条中 62 个候选校准。
+
+新冻 20 条 JSONL SHA-256 为 `a0e70a9b3244a265b6cc37a12d9d2597a83d6bd1c404fc5e59dafc4cb01841a0`。两种配置均未在前瞻改写，完整与严格 6/20，真匹配 14、额外 12、高风险 3、待核对 9。主集数值配置完整 256、严格 244、真匹配 264、额外 37、高风险 15，损失 1 条先前正确结果。上下文配置完整 255、严格 243、真匹配 264、额外 38、高风险 15，损失 2 条先前正确结果。旧回归保持 45/56。原研究仍维持 255/330 完整、严格 244、错加 36。下一轮需要更多覆盖可修复错误的正负编辑训练对。
+
+先用 `dense-edit-data.mjs history|evaluation CAPTURE.gz CANDIDATES.gz LOCKED_MODEL.json OUT.gz` 生成数据，再用 `train_dense_edits.py ENCODER RECIPE HISTORY.gz HISTORY.jsonl HISTORY.tokens.json EVAL.gz OUTPUT --suite NAME JSONL TOKENS`。包含阶段无候选输入的走查，空套件输出原路由。
+
+[20 条前瞻通知](dense-edit-prospective.tsv) · [全拟合器、校准与逐条结果](https://github.com/manyIwant/haiz-intelligence-weights/tree/9290d42/unified-semi-markov/dense-edit-verification)
