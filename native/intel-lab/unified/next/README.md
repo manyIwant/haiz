@@ -473,3 +473,13 @@ node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARC
 在候选中设置 `"splice":"protect-attachments"`，以 `residual-features` 导出拟合计数，随后使用 `residual-transfer-score` 和固定的原残差模型执行诊断，其他参数与 `residual-score` 一致。
 
 [22 条冻结通知](splice-attachment-prospective.tsv) · [冻结参数和实际输出](https://github.com/manyIwant/haiz-intelligence-weights/tree/f06d092/unified-semi-markov/attachment-guard)
+
+## 学习事项和附加要求的父项关系
+
+沿用经过 APK 校验的 R9 编码器。从 622 个训练片段和 51 个开发片段学习区分独立事项与附加要求。片段均值、父项均值及两者的交互为上下文输入，对照只看几何距离。训练同时比较根和所有前序事项，有 310 个训练正例和 21 个开发正例。用独立开发集学得的零错误链接阈值 2.478027135 固定回放。
+
+新冻 18 条 JSONL SHA-256 `56d83ccd5386884d6be3d40a86c7d008fd6873a50b2fb55a156a5478ce64d492`。在给定金标边界时，几何对照正确 8/17，关系头 13/17，其中父项匹配 9/9，独立片段误连 4 个。上一轮 22 条中，关系头正确 12/15、父项匹配 8/9、误连 2 个。实际输出仅允许核验来源、没有条件时限或反向引用的普通任务转为附加要求。启用结构头共识时，新集完整 9→8、严格 8→7、真匹配 17→16，错加 6、高风险 1。主集和旧回归保持 255 和 45 条完整。单独使用关系头在主集少报一个额外事项，同样不能保住前瞻召回。现有选择器维持。下一轮用历史真实解码跨度与易混淆独立事项训练，减少已知边界带来的偏差。
+
+使用 `train_attachment.py ENCODER RECIPE CORPUS TOKENS OUT --candidates PLANS.gz --suite NAME INPUT TOKENS`。用 `replay_attachment.py ENCODER OUT STABLE.gz RELATIONS.gz --suite NAME INPUT TOKENS` 重放真输出，再用 `score-attachment.mjs STABLE.gz RELATIONS.gz PLANS.gz RESULTS.gz REPORT.json` 统计安全配置和召回变化。
+
+[18 条冻结通知](attachment-head-prospective.tsv) · [两个完整训练状态、输入、校准与逐条实际结果](https://github.com/manyIwant/haiz-intelligence-weights/tree/24c29c8/unified-semi-markov/attachment-head)
