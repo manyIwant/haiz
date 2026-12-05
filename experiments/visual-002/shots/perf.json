@@ -1,0 +1,82 @@
+{
+  "when": "2026-12-05T02:51:39.519Z",
+  "renderer": "headless Chromium, SwiftShader (software GL) — real GPUs are much faster",
+  "rows": [
+    {
+      "path": "unity/web.html",
+      "viewport": "1440x900",
+      "frameMs": 164.3,
+      "calls": 54,
+      "tris": 99214,
+      "geos": 44,
+      "tex": 21
+    },
+    {
+      "path": "unity/app.html",
+      "viewport": "430x880",
+      "frameMs": 79.5,
+      "calls": 26,
+      "tris": 80262,
+      "geos": 44,
+      "tex": 17
+    },
+    {
+      "path": "directions/a-leaf.html",
+      "viewport": "1440x900",
+      "frameMs": 84.7,
+      "calls": 32,
+      "tris": 32006,
+      "geos": 30,
+      "tex": 8
+    },
+    {
+      "path": "directions/c-paper.html",
+      "viewport": "1440x900",
+      "frameMs": 83.3,
+      "calls": 49,
+      "tris": 12070,
+      "geos": 26,
+      "tex": 21
+    },
+    {
+      "path": "lab#leaf",
+      "perf": "生成 3 ms · 3,328 三角面 · 帧 68.9 ms"
+    },
+    {
+      "path": "lab#branch",
+      "perf": "生成 87 ms · 15,188 三角面 · 帧 71.1 ms"
+    },
+    {
+      "path": "lab#drupe",
+      "perf": "生成 68 ms · 12,128 三角面 · 帧 71.1 ms"
+    },
+    {
+      "path": "lab#paving",
+      "perf": "生成 9455 ms · 28,812 三角面 · 帧 283.3 ms"
+    },
+    {
+      "path": "lab#inkstone",
+      "perf": "生成 237 ms · 75,860 三角面 · 帧 186.1 ms"
+    },
+    {
+      "path": "lab#seal",
+      "perf": "生成 142 ms · 3,562 三角面 · 帧 59.8 ms"
+    },
+    {
+      "path": "lab#taihu",
+      "perf": "生成 342 ms · 20,472 三角面 · 帧 110.0 ms"
+    },
+    {
+      "path": "lab#sheet",
+      "perf": "生成 94 ms · 4,412 三角面 · 帧 84.7 ms"
+    },
+    {
+      "path": "lab#carbon",
+      "perf": "生成 24 ms · 10,092 三角面 · 帧 101.7 ms"
+    },
+    {
+      "path": "lab#fold",
+      "perf": "生成 11 ms · 84 三角面 · 帧 59.8 ms"
+    }
+  ]
+}
