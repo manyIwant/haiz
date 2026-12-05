@@ -1,0 +1,31 @@
+# id	thread	category	style	sender	review	subject	annotation
+hp01	hp01	连续消息	standard	teacher:物理	no	物理	T t:下周三早操前 a:收起 o:铁片风力实验的浅色记录卡
+hp02	hp01	正规取消	standard	teacher:物理	hp01	物理	C x:铁片风力实验的浅色记录卡收取 n:取消
+hp03	hp03	连续消息	standard	teacher:美术	no	美术	T t:明晚第一次点名后 a:提交 o:眉弓侧边阴影的两张试画稿
+hp04	hp03	正式改期	standard	teacher:美术	hp03	美术	M x:眉弓侧边阴影的两张试画稿提交 a:移到 t:后天午自习刚开始时
+hp05	hp05	连续消息	standard	teacher:地理	no	地理	T t:第三节练习之前 a:归档 o:南段堤岸落差校准的图表
+hp06	hp05	同群却无正确目标	standard	teacher:地理	no	地理	C x:东北角水面漂移的第一张曲线表 n:取消
+hp07	hp07	连续消息	standard	teacher:英语	no	英语	T t:这周四晚操前 a:上交 o:路标音节拆分的背诵页
+hp08	hp07	同班不同英文任务	standard	teacher:英语	no	英语	M x:人行横杆标语补译的取样表 a:改到 t:周五最后一节课
+hp09	hp09	连续消息	standard	teacher:物理	no	物理	T t:明天午饭前 a:交齐 o:升降杆间距的黑底实验草图
+hp10	hp09	简写名称的合法改期	standard	teacher:物理	hp09	物理	M x:升降杆间距实验草图 a:推迟到 t:周五午饭前
+hp11	hp11	连续消息	standard	teacher:化学	no	化学	T t:今天下晚课以前 a:上交 o:灰泥净化对照的玻璃片序号
+hp12	hp11	有同群记录却是传闻	standard	peer	no	-	U u:我听说灰泥净化对照的玻璃片序号不用交了但老师没提过
+hp13	hp13	连续消息	standard	teacher:物理	no	物理	T t:今天课间操之后 a:收齐 o:圆盘浮力的黑点标号页
+hp14	hp13	直接指代正确任务	standard	teacher:物理	hp13	物理	M x:刚才布置的那项 a:改到 t:明天第二节课结束时
+hp15	hp15	连续消息	standard	teacher:物理	no	物理	T t:下午放学前 a:归还 o:没涂边的木试件备份样
+hp16	hp15	连续消息	standard	teacher:物理	no	物理	T t:明天放学前 a:递交 o:细杆固定档位的检测记录
+hp17	hp15	有两个历史候选的指代	standard	teacher:物理	no	物理	M x:刚才那项 a:改到 t:周六第二次自习前
+hp18	hp18	连续消息	standard	teacher:语文	no	语文	T t:下周一中午前 a:提交 o:旧街招标字体对照册
+hp19	hp18	与新事项相邻的正式取消	standard	teacher:语文	hp18	语文	C x:旧街招标字体对照册的提交 n:取消 | T a:装好 o:图书角窗旁的折页盘
+hp20	hp20	连续消息	standard	teacher:英语	no	英语	T t:明天第一节课前 a:上交 o:计算牌英文翻译的签名页
+hp21	hp20	相似标题错误目标	standard	teacher:英语	no	英语	C x:计算牌英文注音的漏字记录 n:取消
+hp22	hp22	连续消息	standard	teacher:物理	no	物理	T t:下周三最后一次练习前 a:交齐 o:薄铝导光槽左右边的长度表
+hp23	hp22	改期时另一个旧题关键词	standard	teacher:物理	no	物理	M x:细轴反弹值登记页 a:改到 t:周二第四节课前 | T a:收齐 o:薄铝导光槽左右边的长度表
+hp24	hp24	连续消息	standard	teacher:美术	no	美术	T t:今天午饭后 a:递交 o:橙布长边高光图的纸样版
+hp25	hp24	同科正式改期	standard	teacher:美术	hp24	美术	M x:橙布长边高光图的纸样版 a:改到 t:下周二第一次上课铃前
+hp26	hp26	带标题引语的测试	standard	teacher	no	-	T a:临摹 o:写着「取消放大」的橡胶板标签 | T a:补挂 o:转架左边丢掉的折角板
+hp27	hp27	连续消息	standard	teacher:化学	no	化学	T t:周二讲评前 a:呈交 o:半宽铜皿残渣称重的明细纸
+hp28	hp27	不确定的老师转述	standard	teacher:化学	no	化学	U u:同事说过半宽铜皿残渣称重的明细纸可能取消了我还没核对
+hp29	hp29	连续消息	standard	teacher:物理	no	物理	T t:第三次集合前 a:交回 o:槽壁压差的彩页记录
+hp30	hp29	明确取消另一项	standard	teacher:物理	no	物理	C x:静态弹簧出厂色号的说明 n:撤销
