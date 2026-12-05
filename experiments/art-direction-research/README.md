@@ -10,6 +10,10 @@
 | 页面 | 地址 |
 |---|---|
 | 可浏览的提案（主文件） | `/experiments/art-direction-research/index.html` |
+| **第三轮展示页** | `/experiments/art-direction-research/v3/index.html` |
+| 第三轮 · 邮票工坊（可亲手操作，`?step=` 跳步，`?silent=1` 静音） | `v3/workshop.html` |
+| 第三轮 · 四个系列 · 同一张版四种媒介 | `v3/series.html` |
+| 第三轮 · 复刻实验 R1–R6（原件对照） | `v3/replicas.html` |
 | **第二轮展示页** | `/experiments/art-direction-research/v2/index.html` |
 | 第二轮 · 仪式原型（32 秒，`?t=秒` 冻结） | `v2/ritual.html` |
 | 第二轮 · 第一辑邮票（雕刻引擎 0.2） | `v2/stamps.html` |
@@ -66,3 +70,17 @@ tools/               font.py（取字体子集）、frames.mjs（截分镜帧）
 重新生成：`python3 tools/font.py`（改了文字后）· `node tools/frames.mjs`（改了原型后，需本地服务器）· `node tools/report.mjs`（改了档案后）。
 
 所有示例中的人名、班级、通知内容均为虚构。
+
+## 第三轮文件（`v3/`）
+
+| 文件 | 作用 |
+|---|---|
+| `media.js` | WebGL2 媒介渲染器：雕版（抖动线雕）、孔版（网点 + Kubelka-Munk 叠色）、压印（法线 + 侧光 + 烫金）、蓝晒（曝光 + 水洗） |
+| `plate.js` | 制版：15 主图、8 背景、6 版式、多套油墨；五层“版”（明暗、起伏、套色、第三墨、线稿） |
+| `compose.js` | 智能 / 随机构图与系列规则；每条理由标注“实”或“候选”；spec 可复现（`haiz-post/0.3`） |
+| `paper.js` | Verlet 纸张物理：齿孔连桥、撕裂、纤维 |
+| `refs-cc0/` | 史密森尼国家邮政博物馆开放获取（CC0）原件 10 张 |
+| `vendor/spectral.js` | spectral.js 3.0.0（MIT，附 LICENSE） |
+| `shots/` | 工坊四种媒介逐步截图 |
+
+授权原则：CC0 图像直接使用；MIT 代码随许可证引入；无许可证的代码只学习方法、自己实现。
