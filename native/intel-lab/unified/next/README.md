@@ -565,3 +565,11 @@ node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARC
 先运行 `stanza_dependencies.py STANZA_DIR OUT.gz --suite NAME INPUT.jsonl` 采集依存弧，再用 `attach_dependency_features.py EDITS.gz DEPENDENCIES.gz FEATURES.gz`，其余训练和评分同上一轮。Stanza 原发布者的校验来自 `resources_1.10.0.json`，训练归档也保存了完整模型哈希与拟合器。资源工作树提交 `d013456` 保存待同步的完整数据与实际输出。
 
 [20 条冻结通知](syntax-edit-prospective.tsv) · [Stanford Stanza 模型仓库](https://huggingface.co/stanfordnlp/stanza-zh-hans)
+
+## 锁定依存验证器的第二次前瞻
+
+固定依存与未加依存两组拟合器、阈值和路由。24 条新冻通知，JSONL SHA-256 `ce0c9463642bfd3954825beb10d5b54065d47e30221f76dc2aead51f06ad172f`。数值与上下文四组均在新集零改写，完整与严格均 7/24，真实匹配 15、错加 14、高风险 2、待核对 11。句法模型在 29 个真实动作中重叠 19 个，边界完全重合 15 个，14 个动作有直接对象弧与金标相合。主集改善仍未得到第二批独立结果支持，保持 Lab 2112。
+
+用 `replay_dense_edits.py ENCODER SAVED_DIR EVALUATION.gz OUTPUT --suite NAME RAW TOKENS` 重放原模型，不重新拟合。需传入有无依存的对应候选文件。完整新旧对照在资源工作树提交 `80bebd7`。
+
+[24 条独立原文](syntax-confirm-prospective.tsv)
