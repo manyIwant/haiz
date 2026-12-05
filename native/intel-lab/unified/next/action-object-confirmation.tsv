@@ -1,0 +1,25 @@
+# id	thread	kind	style	actor	needs review	context科目	annotation
+ao01	ao01	对象前置	none	teacher	no	-	T o:向西面墙的淡灰记录纸 a:取下来
+ao02	ao02	动宾间插入成分	standard	teacher	no	-	T a:把 o:课程组前天借来的短距角度仪 u:放进第二个抽屉
+ao03	ao03	两个事项无标点	none	teacher	no	-	T a:划出 o:滑轨不能接入的两处点位 | T a:夹稳 o:新调好的短游标
+ao04	ao04	两个事项分隔	standard	teacher	no	-	T a:翻出 o:牌架后面遗漏的进场条 | T a:抄好 o:讲台旁公示的后勤补给号
+ao05	ao05	条件带内部动作	none	teacher	no	-	T c:如果要撕开标签检验背面就先 a:贴牢 o:剩下三页散开的细防水条
+ao06	ao06	后置条件	none	teacher	no	-	T a:截去 o:软带末尾多出来的半格 c:先确认绳套的外框完全定住才截
+ao07	ao07	两个条件事项	standard	teacher	no	-	T c:桌子的脚轮卡住时 a:换上 o:备用的大扁夹 | T c:玻璃底纹还露出来的话 a:盖上 o:透明的窄防潮盖
+ao08	ao08	共享动作	standard	teacher	no	-	T a:归好 o:展示柜中间的铁环 | O@0 o:最边上那只淡蓝隔环也一样
+ao09	ao09	对象列举	standard	teacher	no	-	T a:交回 o:红边压线板、一节防刮罩和一对导光片
+ao10	ao10	多词动作	standard	teacher	no	-	T a:逐项核验 o:传话筒外面用水笔标的格数
+ao11	ao11	独立时间和非执行	standard	teacher	no	-	T t:下午四点以前 a:关好 o:边柜的分隔盖 | N n:电阻箱的外套先别 a:带回
+ao12	ao12	否定是对象	none	teacher	no	-	T a:复印 o:写着请勿将夹板送进来的入口指示
+ao13	ao13	豁免附普通任务	standard	teacher	no	-	F e:测过水盘深度的小组 f:无须补测 | T a:拿齐 o:摆好待取的软刷套
+ao14	ao14	暂缓	standard	teacher	no	-	D o:光线屏幕的新的卷边校验 n:下午再看
+ao15	ao15	条件和要件	standard	teacher	no	-	T c:只有观察台的拉杆已经抬起才能 a:画 o:最上层那格投影轮廓 | R@0 r:横线末尾留一点供下节课测量
+ao16	ao16	普通附加	standard	teacher	no	-	T a:拍照发回 o:练习页的棱镜示意图 | R@0 r:把临时换的视角写到页首
+ao17	ao17	转述含动作	standard	peer	no	-	U u:我听说计数图要改填实测值，还没找到班主任的正式通知
+ao18	ao18	聊天带动作	standard	teacher	no	-	CHAT 刚交过透明套的检查签了，晚来的人把它放进原先写错号的方袋里。
+ao19	ao19	来源课代表	standard	rep:化学	no	化学	T a:找出 o:带有绿色气泡标记的小量瓶
+ao20	ao20	有表情的对象	standard	teacher	no	-	T a:挪动 o:🟡左侧标 A1 的扁木托 | T a:擦掉 o:亮面纸右下角的墨迹
+ao21	ao21	连续消息	standard	teacher:物理	no	物理	T t:明天吃完午饭前 a:提交 o:速度图网格表
+ao22	ao21	历史改期	standard	teacher:物理	ao21	物理	M x:速度图网格表的提交 a:改到 t:后天第二节课下课前
+ao23	ao23	标准普通对象	standard	teacher	no	-	T a:焊接示范 o:隔热板上最短的可拆式支脚
+ao24	ao24	无标点已完成豁免	none	teacher	no	-	F e:已经完成透明套复核的组 f:可免复写标签

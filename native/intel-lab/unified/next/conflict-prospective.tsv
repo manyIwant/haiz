@@ -1,0 +1,17 @@
+# id	thread	category	style	sender	review	subject	annotation
+pc01	pc01	免做与独立事项	none	teacher	no	-	E e:把两边槽宽都记清的同学 f:免画槽口示意图 | T a:夹好 o:边上没有图案的磨砂纸
+pc02	pc02	暂缓叠着真指令	none	teacher	no	-	D n:复刻带圆肩的卡模先缓一缓 | T a:移开 o:中空架上还剩的一卷白绒线
+pc03	pc03	禁止和仍需完成	standard	teacher	no	-	N n:不要 a:上紧存放桌角的深黄铜架 | T a:贴回 o:挪过位置的两张粗条形码
+pc04	pc04	禁止语句是铭牌	standard	teacher	no	-	T a:重打 o:写着「不要上紧」的那张弧形铭牌 | T a:找到 o:更早印的方形定位圈
+pc05	pc05	先做事项再豁免	none	teacher	no	-	T a:寄回 o:切片玻璃桌上的灰色定位框 | F e:先前确认过振动值的同学 f:不用填这项记录
+pc06	pc06	同对象与合法条件	standard	teacher	no	-	T c:玻璃撑片完全冷下来才 a:背回 o:右侧的蜡膜托盘 | T a:扫净 o:下板凹角的粉屑
+pc07	pc07	完成情况叙述	standard	teacher	no	-	CHAT 老谭下午说明面小镜已经收稳了，留下的那句不用塞隔棉得等他回来确认。
+pc08	pc08	疑问与待核验	standard	unknown	no	-	U u:真要取消明天早上归还棉绳收纳板吗我没有在通知里找到
+pc09	pc09	先取消后保留另一事项	standard	teacher:物理	no	物理	T t:本周二自习以前 a:呈交 o:末组侧向振荡测量页
+pc10	pc09	已知目标取消	standard	teacher:物理	pc09	物理	C x:末组侧向振荡测量页的呈交 n:取消 | T a:补回 o:下一组需要用的斜墙弹力标
+pc11	pc11	附加材料规范	standard	teacher	no	-	T a:封存 o:完好的三联油印稿 | R@0 r:封袋边沿再按一遍别留大缝
+pc12	pc12	延期和另外计划	standard	teacher:美术	no	美术	T t:今天晚课结束前 a:上交 o:斜边镂刻图的纸稿
+pc13	pc12	正式改期与即时事项	standard	teacher:美术	pc12	美术	M x:斜边镂刻图纸稿的上交 a:移到 t:下周首次午休 | T a:收走 o:桌架左下格的毛头笔
+pc14	pc14	禁止后出现另一约束	standard	teacher	no	-	N n:不要 a:撤走靠近观察窗的金边标签 | T c:如果记录表已签字就 a:归还 o:灰底塑面节拍盘
+pc15	pc15	引用中的条件字样	standard	teacher	no	-	T a:裁平 o:印着「检查合格再入内」的细白底牌 | T a:换上 o:背墙新挂的方形厚片
+pc16	pc16	复原与免领	standard	rep:生物	no	生物	F e:带了同款细口接水壶的小组 f:免领备用水壶 | T a:拔掉 o:工作台左边没有固定的微型箍

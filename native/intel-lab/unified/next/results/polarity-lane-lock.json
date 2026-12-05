@@ -1,0 +1,641 @@
+{
+  "selected": {
+    "name": "control",
+    "confidence": 2,
+    "coverage": 1
+  },
+  "settings": [
+    {
+      "name": "original",
+      "confidence": 0.25,
+      "coverage": 0.65,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "original",
+      "confidence": 0.25,
+      "coverage": 0.8,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "original",
+      "confidence": 0.25,
+      "coverage": 0.92,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "original",
+      "confidence": 0.45,
+      "coverage": 0.65,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "original",
+      "confidence": 0.45,
+      "coverage": 0.8,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "original",
+      "confidence": 0.45,
+      "coverage": 0.92,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "original",
+      "confidence": 0.65,
+      "coverage": 0.65,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "original",
+      "confidence": 0.65,
+      "coverage": 0.8,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "original",
+      "confidence": 0.65,
+      "coverage": 0.92,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "original",
+      "confidence": 0.8,
+      "coverage": 0.65,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "original",
+      "confidence": 0.8,
+      "coverage": 0.8,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "original",
+      "confidence": 0.8,
+      "coverage": 0.92,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "contrasts",
+      "confidence": 0.25,
+      "coverage": 0.65,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "contrasts",
+      "confidence": 0.25,
+      "coverage": 0.8,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "contrasts",
+      "confidence": 0.25,
+      "coverage": 0.92,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "contrasts",
+      "confidence": 0.45,
+      "coverage": 0.65,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "contrasts",
+      "confidence": 0.45,
+      "coverage": 0.8,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "contrasts",
+      "confidence": 0.45,
+      "coverage": 0.92,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "contrasts",
+      "confidence": 0.65,
+      "coverage": 0.65,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "contrasts",
+      "confidence": 0.65,
+      "coverage": 0.8,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "contrasts",
+      "confidence": 0.65,
+      "coverage": 0.92,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "contrasts",
+      "confidence": 0.8,
+      "coverage": 0.65,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "contrasts",
+      "confidence": 0.8,
+      "coverage": 0.8,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    },
+    {
+      "name": "contrasts",
+      "confidence": 0.8,
+      "coverage": 0.92,
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "invalidEvidence": 0,
+      "highRisk": 20,
+      "falseSuppressions": 13,
+      "retained": [
+        53,
+        53
+      ],
+      "matchedLost": 0,
+      "needsReview": 120,
+      "changed": []
+    }
+  ],
+  "controls": {
+    "complete": 53,
+    "strict": 49,
+    "task": {
+      "tp": 260,
+      "fp": 202,
+      "fn": 110,
+      "precision": 0.5627705627705628,
+      "recall": 0.7027027027027027,
+      "f1": 0.625
+    },
+    "invalidEvidence": 0,
+    "highRisk": 20,
+    "falseSuppressions": 13,
+    "retained": [
+      53,
+      53
+    ],
+    "matchedLost": 0,
+    "needsReview": 120
+  },
+  "meta": {
+    "r9": "c9929fe9f6383cb691fe1d7825d97ffa8a91b3c698014ee135c9585961815483",
+    "clause": "02a1798836203b0159322fd220b1684b1e21599d4e247c4d5a9ae07227bddc3f",
+    "vocab": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+  },
+  "data": 246,
+  "lineage": {
+    "original": "0c5e2d4b2050be7df6cec647429f06ffed22726c95128cc8a33b421adad31678",
+    "contrasts": "1dc7ecfe53e8f5e446b1bf48af78d1073e6789b60e18bd3888321acd5929ce16"
+  },
+  "capture": "8b45cd420a318752bb2a27fa7b94c0c12d4118a3e046b980b4b1b4c88a39d164"
+}

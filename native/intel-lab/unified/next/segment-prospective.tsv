@@ -1,0 +1,29 @@
+# id	thread	kind	style	actor	needs review	context科目	annotation
+sg01	sg01	无标点双事项	none	teacher	no	-	T a:拆下 o:靠储液桶的备用握把 | T a:贴上 o:借来器材的橙色号码签
+sg02	sg02	无标点双事项	none	teacher	no	-	T a:点清 o:染料纸背面的列号 | T a:交回 o:按类别装订好的草样
+sg03	sg03	无标点条件加一项	none	teacher	no	-	T c:要是隔热套开口还松着就 a:翻出 o:后柜那个带别针的套子 | T a:检查 o:台面另一只漏斗
+sg04	sg04	条件叠加格式	standard	teacher	no	-	T c:如果表面留下黑点才 a:复画 o:标签版的右上图样 | R@0 r:编号写在内圈靠下
+sg05	sg05	后置条件	none	teacher	no	-	T a:按住 o:短槽里的试验夹 c:等光带由白变红才可以按
+sg06	sg06	否定后真任务	standard	teacher	no	-	N n:刻度页检查完前先不要 a:提交 o:试装图 | T a:收齐 o:从隔壁班借来的铅条
+sg07	sg07	共享时间	standard	teacher	no	-	T t:午休值守员换班前 a:拿走 o:窗下的样本箱 | T+@0 a:补贴 o:回收架上空缺的小组贴
+sg08	sg08	共享动作	standard	teacher	no	-	T a:试推 o:门洞下面的双孔件 | O@0 o:窗边那块旧磁板也一样
+sg09	sg09	先后事件时间	standard	teacher	no	-	T t:演示最后一用具收回后 a:贴好 o:通话筒上的检修签
+sg10	sg10	两条独立时间	standard	teacher	no	-	T t:放学铃响之前 a:发回 o:演示片的登记条 | T t:周五午饭后 a:核对 o:临时质量统计单
+sg11	sg11	来源未知聊天	standard	unknown	no	-	CHAT 原先以为温度条是沾进了水里，下午走过去看才知道反了方向。
+sg12	sg12	教师闲聊含动作	standard	teacher	no	-	CHAT 给临时来访的人演示了双孔胶片怎么装，最后那一下还是弹回来了。
+sg13	sg13	同伴询问	standard	peer	no	-	U u:谁听说要去领一套红色的过滤夹，我要先问一下负责的同学
+sg14	sg14	豁免与任务	standard	teacher	no	-	T a:填写 o:小车测试台的安全观察栏 | E e:已经留过测试号的班 f:不用重写
+sg15	sg15	无标点豁免	none	teacher	no	-	F e:下午领过压痕工具的同学 f:不必再到登记室签收
+sg16	sg16	多项不同动作	standard	teacher	no	-	T a:拧松 o:台座内侧的小型滚轮 | T a:推开 o:密封着的纸箱盖 | T a:带回 o:各组的备用系绳
+sg17	sg17	对象多词英文	standard	teacher	no	-	T a:抄写 o:纸筒上 ABC-203 的品类号 | T a:描出 o:☀旁最近的刻痕
+sg18	sg18	动作间接物	none	teacher	no	-	T a:给 o:已经登记过的水笔 u:套上绿色防滑套
+sg19	sg19	转述与另项	standard	teacher	no	-	U u:有人传冬季读本今天不查了我还没收到通知 | T a:带上 o:今天课上统一用的波形纸
+sg20	sg20	来源上下文	standard	rep:化学	no	化学	T a:带回 o:交接用那台错位的试量器 | T a:登记 o:各自刚验的试管数量
+sg21	sg21	连续消息	standard	teacher:地理	no	地理	T t:明天下操前 a:上交 o:河床分界标注卡
+sg22	sg21	连续改期	standard	teacher:地理	sg21	地理	M x:河床分界标注卡的上交 a:改到 t:后天午饭前
+sg23	sg23	连续消息	standard	teacher:语文	no	语文	T t:星期五下午 a:提交 o:朗诵轮次顺序稿
+sg24	sg23	连续取消	standard	teacher:语文	sg23	语文	C x:朗诵轮次顺序稿的收表安排 n:取消
+sg25	sg25	对象前置	none	teacher	no	-	T o:右边挂着的旧折光贴 a:全部摘下来
+sg26	sg26	条件语境	standard	teacher	no	-	T a:拍下 o:更新后的横梁数据牌 c:当安全窗那盏灯亮蓝色的时候
+sg27	sg27	静态否定	standard	teacher	no	-	N n:这周先不 a:使用 o:模型街口的旧施工标尺
+sg28	sg28	真正动作和附加方法	standard	teacher	no	-	T a:归还 o:打过校验码的亮面卡片 | R@0 r:留完整包装袋免得牌面磨损

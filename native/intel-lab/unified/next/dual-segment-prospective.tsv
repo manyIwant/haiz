@@ -1,0 +1,25 @@
+# id	thread	category	style	sender	review	subject	annotation
+ds01	ds01	条件与两事项	none	teacher	no	-	T c:要是胶罩宽边还露着铜丝就 a:盖住 o:测试台的出线孔 | T a:拿回 o:上午借来的备用接头
+ds02	ds02	后置条件	none	teacher	no	-	T a:转动 o:装订桌下的旧轮盘 c:看见编号稳定了再转
+ds03	ds03	三事项	standard	teacher	no	-	T a:合好 o:值班桌旁的空药盒 | T a:复核 o:第三组抄的转向数字 | T a:带回 o:质检条的备用样张
+ds04	ds04	混合否定	standard	teacher	no	-	N n:盖着蓝章的封条今天不用 a:取走 | T a:留下 o:柜台发的退换证明
+ds05	ds05	局部否定无标点	none	teacher	no	-	T a:交到 o:换过封套的点检纸 | N n:旧防尘套先别 a:拆开
+ds06	ds06	转述后有真实事项	standard	teacher	no	-	U u:听说宣传支架拆早了我没有核实 | T a:带来 o:昨天课上画的门楣简图
+ds07	ds07	非任务聊天	standard	peer	no	-	CHAT 昨天抄完台架上的移动示意了，回来路上才发觉我记错了朝向。
+ds08	ds08	正式叙述	standard	teacher	no	-	CHAT 刚检查过墙上那几张借据了，最早那页不是负责人盖的章。
+ds09	ds09	引用中的否定	standard	teacher	no	-	T a:印一张 o:带着「不用贴标签」字样的图例
+ds10	ds10	动作对象倒序	none	teacher	no	-	T o:窗台借来的六角调光片 a:装回去
+ds11	ds11	长对象	standard	teacher	no	-	T a:归档 o:展示位编号右边附的不完整原始检查凭证
+ds12	ds12	附加要求	standard	teacher	no	-	T a:上交 o:新的进出换岗表 | R@0 r:按实际次序写在第二排
+ds13	ds13	已完成豁免	standard	teacher	no	-	F e:在工具架上已经验过刻度的人 f:不用重复核验 | T a:领好 o:金色手写框号条
+ds14	ds14	未核实豁免	none	unknown:teacher	no	-	U u:有人说不用填写领用时间了我还没看到原通知
+ds15	ds15	暂缓并独立事项	standard	teacher	no	-	D n:周末演示箱的借用暂缓 | T a:补盖 o:备用物资节选表上的反向章
+ds16	ds16	课堂正式通知	standard	rep:化学	no	化学	T a:扫描 o:台面放着的蓝色参考记录页
+ds17	ds17	无标点两项	none	teacher	no	-	T a:卸掉 o:从内侧折断的筛架圆杆 | T a:核对 o:前门借用的透明券
+ds18	ds18	独立日期	standard	teacher	no	-	T t:午休点到之前 a:退回 o:有彩点的定向细带 | T t:明天第二次集合后 a:复查 o:有编号的旧登记页
+ds19	ds19	共享时间	standard	teacher	no	-	T t:星期四晚饭后 a:拿齐 o:每班新的尺寸比较条 | T+@0 a:交到 o:侧边领用台的核验栏
+ds20	ds20	同一动作两个对象	standard	teacher	no	-	T a:挂上 o:新来的竖形读数板 | O@0 o:展台左边的说明板也一并
+ds21	ds21	连续消息	standard	teacher:物理	no	物理	T t:明天午饭前 a:提交 o:折射角变化小表
+ds22	ds21	历史改期	standard	teacher:物理	ds21	物理	M x:折射角变化小表的提交 a:改到 t:后天早会前
+ds23	ds23	连续消息	standard	teacher:地理	no	地理	T t:今天自习前 a:交回 o:地层颜色观察签
+ds24	ds23	历史取消	standard	teacher:地理	ds23	地理	C x:地层颜色观察签的收取安排 n:取消

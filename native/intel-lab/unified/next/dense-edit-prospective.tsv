@@ -1,0 +1,21 @@
+# id	thread	category	style	sender	review	subject	annotation
+de01	de01	并列且时限位置不同	none	teacher	no	-	T t:午练最后十分钟以前 a:缠好 o:脱下来的浅灰档绳 | T a:清点 o:零件台左上方收来的包边片
+de02	de02	简短两个对象	none	teacher	no	-	T a:收紧 o:上层用来固定号码条的软带 | T a:抄完 o:打样台背后的两行光度值
+de03	de03	只有录像条件下执行	standard	teacher	no	-	T c:如果右端的微型表针确实停住才 a:拣出 o:两个未压条的捕光片 | T a:折齐 o:工具台靠里的三张纸角
+de04	de04	后置条件嵌入工具	none	teacher	no	-	T a:推入 o:辨认卡号码最小的那一片 c:等导轨前面的白点重新亮起来再推
+de05	de05	两项相同动词不同对象	standard	teacher	no	-	T a:挪走 o:蓝夹旁碰倒的灰色外框 | T a:挪走 o:资料展台靠外沿的薄铁挡板
+de06	de06	并列附属材料	standard	teacher	no	-	T a:粘上 o:细布卷的替换说明 | R@0 r:文字面对着这一侧的灯帘 | T a:校对 o:门外旧托架的九位编号
+de07	de07	有据可查的拒绝与真任务	standard	teacher	no	-	N n:别 a:拆下暂存在夹层里的锁槽支脚 | T a:抽出 o:最外端已经松下来的斜贴条
+de08	de08	两种豁免不同人员	standard	teacher	no	-	E e:手里还留了绕绳卡的小组 f:免领备用卡 | F e:上午登记了转盘角度的人 f:不用再写一遍 | T a:收拢 o:旁边米灰色的连号垫格
+de09	de09	暂缓和事项未分隔	none	teacher	no	-	D n:重新画细夹框的转向记号暂缓 | T a:拉回 o:正在侧板后头挡住纸箱的胶扣
+de10	de10	纯说明	standard	teacher	no	-	CHAT 架面上那条曲线和左后角的墨块早课的时候就一起换过了。
+de11	de11	转述是聊天	standard	peer	no	-	U u:跨栏那边听说要把发亮的起点牌都换掉我没看到通知
+de12	de12	引用禁令仍是实物	standard	teacher	no	-	T a:编号 o:抄了「不要松手」的小木片 | T a:贴牢 o:校验纸右手边用红漆划出来的格子
+de13	de13	条件和两项连写	none	teacher	no	-	T c:要是玻璃锁边已经扣住就 a:收回 o:细笔描错的托臂号页 | T a:称好 o:试材箱窄侧剩余的透明颗粒
+de14	de14	时间浮动不能跨任务	standard	teacher	no	-	T t:今晚班会以前 a:擦干 o:左下三个支座的水印 | T t:后天第二次排练以前 a:填全 o:反光滤膜记录表
+de15	de15	两项共时明确	standard	teacher	no	-	T t:下周三午饭以前 a:转交 o:桥板连接片的强度页 | T+@0 a:统计 o:西光角内待替换的薄螺母
+de16	de16	正式历史前项	standard	teacher:物理	no	物理	T t:周四午休开始之前 a:收齐 o:穿孔木标的不同行距登记
+de17	de16	同组正式改期	standard	teacher:物理	de16	物理	M x:穿孔木标的不同行距登记收齐 a:改在 t:周五延时服务以后
+de18	de18	正式历史前项	standard	teacher:英语	no	英语	T t:明天下午放学前 a:递交 o:壁灯下展陈说明的前两页
+de19	de18	未确认来源的转述	standard	unknown	no	-	U u:听人说壁灯下展陈说明的递交好像取消了等英语老师确认
+de20	de20	事项和强调方式	standard	teacher	no	-	T a:折起 o:靠左那张衬了小软格的挡光罩 | R@0 r:只能折到预印的淡线处

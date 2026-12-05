@@ -1,0 +1,29 @@
+# id	thread	kind	style	actor	needs review	context科目	annotation
+cv01	cv01	双事项	standard	teacher	no	-	T t:第三节铃响之前 a:推回 o:播音机的小车 | T a:核验 o:柜台上的音频清册
+cv02	cv02	双事项	none	teacher	no	-	T a:领走 o:现成的邮戳样品 | T a:装好 o:捆过的画筒
+cv03	cv03	否定后有任务	standard	teacher	no	-	N n:手册封页眼下不要 a:替换 o:有蓝线的那版 | T a:复印 o:里面第二张索引
+cv04	cv04	任务后有否定	standard	teacher	no	-	T a:登记 o:还缺的坐标编号 | N n:旧版平面图先不要 a:交到 o:前台档案员手上
+cv05	cv05	双否定	standard	teacher	no	-	N n:暂不 a:回收 o:工作间的折叠鞋套 | N n:没有我通知也别 a:分发 o:新的替换袋
+cv06	cv06	豁免后有任务	standard	teacher	no	-	F e:昨天确认过灯位的同学 f:不用重查 | T a:清点 o:仍未贴标的桌脚
+cv07	cv07	豁免含动作	standard	teacher	no	-	E e:道具轮已提前卸完的小组 f:无需留人再拆一遍 | T a:挪好 o:墙旁的空箱
+cv08	cv08	条件含否定	none	teacher	no	-	T c:接线槽里面如果没有黑扣就 a:添上 o:小工具兜边的木扣
+cv09	cv09	条件和另项	standard	teacher	no	-	T c:只有质量卡盖过红章才 a:录入 o:木条实测长度 | T t:傍晚开馆前 a:送回 o:多拿的登记磁扣
+cv10	cv10	同伴闲聊	standard	peer	no	-	CHAT 我原先也想把便条卷成筒，后来发现塞在透明套里好找得多。
+cv11	cv11	教师闲聊	standard	teacher	no	-	CHAT 刚把窗格编号核对完了，南头那两个老是容易看颠倒。
+cv12	cv12	同伴话转述	standard	peer	no	-	U u:听说拱桥模型的脚垫要全换掉，问了巡场的人还没核实
+cv13	cv13	来源未定	none	unknown:teacher	no	-	U u:有人猜说试题样本马上要交回门边还没看到通知
+cv14	cv14	普通带物	standard	teacher	no	-	T t:后天早读前 a:带 o:用来编号的水性黑笔
+cv15	cv15	普通修改	standard	teacher	no	-	T a:把 o:图纸左侧的刻度单位 u:换成毫米
+cv16	cv16	附加要求	standard	teacher	no	-	T a:上交 o:化学短实验的步骤卡 | R@0 r:观测栏只留实测值和单位
+cv17	cv17	共享动作	standard	teacher	no	-	T a:洗净 o:试色小滚刷 | O@0 o:储物台上那副旧托架也算
+cv18	cv18	共享时间	standard	teacher	no	-	T t:周四中午以前 a:拼完 o:封套边缘的编号图案 | T+@0 a:盖上 o:右上角的图案章
+cv19	cv19	转述与新事项	standard	teacher	no	-	U u:你们说周四的讲评延后这件事我还没核实 | T t:今天课间 a:提交 o:原定的一页笔记
+cv20	cv20	来源和学科	standard	rep:生物	no	生物	T a:更正 o:器材瓶的容量栏 | R@0 r:把小数保留到一位
+cv21	cv21	疑问	standard	peer	no	-	U u:我们是不是要把字卡交到算术室？我问的是地点
+cv22	cv22	只是叙述	standard	teacher	no	-	CHAT 班牌本来说要另找一个人带过去，门边的同学刚才已经顺路送到了。
+cv23	cv23	连续消息	standard	teacher:地理	no	地理	T t:明天第二节课前 a:上交 o:谷地图册
+cv24	cv23	历史变更	standard	teacher:地理	cv23	地理	M x:谷地图册的上交 a:改到 t:下周一早读前
+cv25	cv25	连续消息	standard	teacher:历史	no	历史	T t:今天放学后 a:提交 o:地方年表小卡
+cv26	cv25	历史变更	standard	peer	no	-	U u:隔壁说地方年表小卡不收了，但我们还没问过老师
+cv27	cv27	先后条件	standard	teacher	no	-	T a:拔掉 o:手写板上的白色转接头 c:听到设备员报出序号后才能拔
+cv28	cv28	并列否定条件	standard	teacher	no	-	N n:有水印的那摞报告先别 a:装进 o:展用透明袋 | T c:如果外壳已干就 a:套上 o:对应的编号卡

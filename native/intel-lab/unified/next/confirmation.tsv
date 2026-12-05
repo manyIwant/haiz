@@ -1,0 +1,33 @@
+# id	thread	kind	style	actor	needs review	context科目	annotation
+c01	c01	任务判别	standard	rep:生物	no	生物	T a:传 o:叶绿体实验的第二张流程图 t:下周例会之前
+c02	c02	任务判别	standard	peer	no	-	CHAT 我昨天发错过一张蛙鸣录音，传出去才发现开头是电车进站。
+c03	c03	任务判别	standard	peer	no	-	T t:彩排结束后 a:把 o:屏风的金属拉环交给值日台
+c04	c04	任务判别	standard	teacher	no	-	CHAT 前年的科普讲桌下面也有个金属把手，我差点把它当成旧水龙头。
+c05	c05	任务判别	standard	rep:数学	no	数学	T o:抛物线那张订正页 a:放进 u:讲台旁的银色盒子 t:明天午休铃响前
+c06	c06	任务判别	standard	peer	no	-	CHAT 昨晚抄了半天方格数字，原来最左边那列只是序号。
+c07	c07	任务判别	none	unknown:noisy	no	-	T t:早操集合之前 a:拿一下 o:第二张流程单
+c08	c08	任务判别	standard	peer	no	-	CHAT 老公告栏原来也有一排圆钉，我下午路过的时候才注意到。
+c09	c09	多事项	none	teacher	no	-	T t:今天离开前 a:取下 o:报告厅的活动挂绳 | T t:明天第三节下课后 a:领 o:宣传讲解稿
+c10	c10	多事项	standard	monitor	no	-	T t:升旗礼结束后 a:关好 o:棋室的小窗 | T+@0 a:补齐 o:棋盘袋的扣子
+c11	c11	多事项	none	rep:美术	no	美术	T t:体育课前 a:抹净 o:陶艺台面的木屑 | T t:下午第一节之前 a:擦好 o:夹着半张草稿的布挡板 | R@1 r:布边要折进去
+c12	c12	多事项	standard	teacher	no	-	T a:搬动 o:挂在左墙的登记册 | R@0 r:只换位置不要揭封条 | T t:本周三晚上六点前 a:回收 o:门外的红绶带
+c13	c13	多事项	standard	teacher	no	-	T t:志愿活动开场前 a:点数 o:电源线 | O@0 o:备机连接扣也数一下 | T t:课间操之后 a:复核 o:画框编号
+c14	c14	多事项	none	teacher	no	-	T t:星期四午饭前 a:还 o:借去声音社的折叠话筒支架 | T t:星期五午饭前 a:交 o:校车窗号校对表
+c15	c15	多事项	standard	monitor	no	-	T a:打开 o:二层楼梯的展示灯 | R@0 r:开关旁边的胶条留着 | T a:拿回 o:昨天借去电影社的短插排
+c16	c16	多事项	none	teacher	no	-	T t:放学铃一响 a:刷 o:点名屏上的三班名单 | T t:明早第一节之前 a:补交 o:防尘布的签名页
+c17	c17	条件与豁免	standard	teacher	no	-	T c:如果显微镜台面上的绿色按钮亮了 a:插好 o:侧边的备用连接条
+c18	c18	条件与豁免	standard	teacher	no	-	T a:贴 o:扎染布样的成分图 c:前提是布样晾干了
+c19	c19	条件与豁免	none	rep:历史	no	历史	T c:要是查阅证没带 a:拿 o:临时查阅条 | T t:明天午休之前 a:拍 o:两张校史楼外景
+c20	c20	条件与豁免	standard	teacher	no	-	T c:只有透光板的插口松了才 a:换 o:桌底带橙标的线 | R@0 r:用塑料盒装旧线
+c21	c21	条件与豁免	standard	teacher	no	-	E e:戴了矫正镜的同学 f:不用试戴 o:蓝色防风镜
+c22	c22	条件与豁免	standard	teacher	no	-	F e:昨天已经测过小风量的同学 f:不用再测一遍
+c23	c23	条件与豁免	standard	teacher	no	-	N n:先别登记 o:补测时间 | T t:明早体育课前 a:填 o:前往器材室的人数
+c24	c24	条件与豁免	standard	rep:英语	no	英语	T t:周三晚自习开始前 a:补交 o:明信片初稿 | F e:已经交过扫描件的同学 f:不用再交一遍
+c25	c25	来源与变更	standard	peer	no	-	U u:听说丝网印刷的展示换到图书馆地下室了但负责老师还没发话
+c26	c26	来源与变更	standard	teacher	no	-	T t:明天第二节下课前 a:归还 o:木作课借出去的测距尺
+c27	c27	来源与变更	standard	teacher	no	-	T t:下周二午休 a:上交 o:剪报展的讲解词
+c28	c27	来源与变更	standard	teacher	c27	-	M x:剪报展的讲解词 a:改在 t:周三第二节下课之后 u:再交
+c29	c29	来源与变更	standard	teacher	no	-	T t:周五放学后 a:整理 o:布艺室绳结档案
+c30	c29	来源与变更	standard	peer	no	-	U u:听班外同学说 o:布艺室绳结档案 u:不用整理了也不知道准不准
+c31	c31	来源与变更	standard	teacher	no	-	T t:周三返校前 a:递交 o:纸桥展示的线稿
+c32	c31	来源与变更	standard	teacher	c31	-	C x:纸桥展示的线稿 a:取消 u:上交

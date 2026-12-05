@@ -1,0 +1,25 @@
+# id	thread	category	style	sender	review	subject	annotation
+sc01	sc01	两项并列	none	teacher	no	-	T a:拧牢 o:开槽台旁边的带牙螺栓 | T a:带回 o:油布下面没编号的盒盖
+sc02	sc02	语序动作和对象	standard	teacher	no	-	T a:夹顺 o:压角机器左边一列散线 | T a:印出 o:桌框内部交错的两排线纹
+sc03	sc03	后置限制	none	teacher	no	-	T a:套好 o:短弧形胶皮条 c:等凹槽外的粉灯不再闪才套
+sc04	sc04	去掉误解的条件	standard	teacher	no	-	T c:要是拼贴盘上面的灰珠已经倒干净就 a:放回 o:四个有蓝边的挡圈 | T a:洗掉 o:矮凳两侧没有刷匀的字迹
+sc05	sc05	附加要求	standard	teacher	no	-	T a:送还 o:散光练习用的白框 | R@0 r:框内的任选件原样塞回去
+sc06	sc06	要求与第二真事项	none	teacher	no	-	T a:夹住 o:翻页桌跟前带波纹的小样 | R@0 r:只有涂了暗号的面朝上 | T a:摊平 o:挂在底下的对照滤布
+sc07	sc07	来源确认与否定	standard	teacher	no	-	N n:不要 a:缠上沾到墨珠的紫绳 | T a:拣齐 o:靠外边掉下来的红丝纸
+sc08	sc08	豁免和真实事项	standard	teacher	no	-	E e:带了片状调校尺的小组 f:免领备用尺 | T a:涂白 o:风箱上排靠左的旧贴块
+sc09	sc09	已完成豁免与正向	none	teacher	no	-	F e:小角度复测完成的组 f:不用再填登记格 | T a:确认 o:布托末端适合挂起的两个金属环
+sc10	sc10	暂缓换成待办	none	teacher	no	-	D n:换下试卷框的细胶条先别急 | T a:整理 o:小号铁罐里面堆满的圆木牌
+sc11	sc11	聊天回顾	standard	teacher	no	-	CHAT 车道尽头的分流胶条我早上确认过没问题，登记台也有人擦干了。
+sc12	sc12	未确认转述	standard	peer	no	-	U u:听说带鸭舌角的材料今早停止领取了这事是真的吗
+sc13	sc13	双任务同一动词	none	teacher	no	-	T a:补画 o:紫色留样卡上漏掉的第一条槽线 | T a:补画 o:样张右上角的空心星号
+sc14	sc14	共用日期	standard	teacher	no	-	T t:下周一午操前 a:关好 o:测压铰点箱边上的分隔片 | T+@0 a:抄回 o:旧修补方案的后两个行号
+sc15	sc15	不同日期不同事项	standard	teacher	no	-	T t:明天第二节自习以后 a:递交 o:升降板边条的订货页 | T t:周五午饭以前 a:归还 o:装档卡的时候借走的银笔
+sc16	sc16	历史先通知	standard	teacher:地理	no	地理	T t:第三次预铃前 a:收齐 o:台风眼模型观测位置的小图
+sc17	sc16	历史正式取消	standard	teacher:地理	sc16	地理	C x:台风眼模型观测位置小图的收取 n:取消
+sc18	sc18	历史先下达	standard	teacher:美术	no	美术	T t:下午第一次练笔之前 a:递交 o:角度不同的弧纹试画纸
+sc19	sc18	历史单一改期	standard	teacher:美术	sc18	美术	M x:角度不同的弧纹试画纸的递交 a:移到 t:明天午休还有十分钟时
+sc20	sc20	真实通知中引用风险词	standard	teacher	no	-	T a:数清 o:背面写了「不准翻开」的号码板 | T a:磨亮 o:薄框外圈朝右的一段短枝
+sc21	sc21	附加包装	standard	teacher	no	-	T a:装回 o:放在箱盖前边的四块透光瓦 | R@0 r:每两块之间垫一小块旧海绵
+sc22	sc22	低信任附带时间	standard	unknown	no	-	U u:窄丝线的打孔票好像明晚要重新盖章我还没有看到相关说明
+sc23	sc23	限制与相邻动作对象	none	teacher	no	-	T c:只要板凳头的胶标还在就 a:查对 o:下面垫着的黄布一码 | T a:翻出 o:画面第三层成排的一字纹
+sc24	sc24	不同动作同一个对象词	standard	teacher	no	-	T a:修复 o:放在旧垫底下的褐色挂锁 | T a:收齐 o:墙边还没发下去的铜色挂锁

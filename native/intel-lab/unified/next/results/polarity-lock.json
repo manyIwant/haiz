@@ -1,0 +1,123 @@
+{
+  "selected": "control",
+  "metrics": {
+    "control": {
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "highRisk": 20,
+      "invalidEvidence": 0,
+      "needsReview": 120,
+      "altered": 0,
+      "retained": [
+        53,
+        53
+      ],
+      "droppedTasks": 0,
+      "falseSuppression": 13
+    },
+    "corroborated": {
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "highRisk": 20,
+      "invalidEvidence": 0,
+      "needsReview": 120,
+      "altered": 0,
+      "retained": [
+        53,
+        53
+      ],
+      "droppedTasks": 0,
+      "falseSuppression": 13
+    },
+    "gap-3": {
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 260,
+        "fp": 202,
+        "fn": 110,
+        "precision": 0.5627705627705628,
+        "recall": 0.7027027027027027,
+        "f1": 0.625
+      },
+      "highRisk": 20,
+      "invalidEvidence": 0,
+      "needsReview": 120,
+      "altered": 0,
+      "retained": [
+        53,
+        53
+      ],
+      "droppedTasks": 0,
+      "falseSuppression": 13
+    },
+    "gap-7": {
+      "complete": 54,
+      "strict": 50,
+      "task": {
+        "tp": 259,
+        "fp": 201,
+        "fn": 111,
+        "precision": 0.5630434782608695,
+        "recall": 0.7,
+        "f1": 0.6240963855421687
+      },
+      "highRisk": 20,
+      "invalidEvidence": 0,
+      "needsReview": 122,
+      "altered": 2,
+      "retained": [
+        53,
+        53
+      ],
+      "droppedTasks": 1,
+      "falseSuppression": 13
+    },
+    "gap-10": {
+      "complete": 53,
+      "strict": 49,
+      "task": {
+        "tp": 258,
+        "fp": 201,
+        "fn": 112,
+        "precision": 0.5620915032679739,
+        "recall": 0.6972972972972973,
+        "f1": 0.6224366706875754
+      },
+      "highRisk": 20,
+      "invalidEvidence": 0,
+      "needsReview": 122,
+      "altered": 2,
+      "retained": [
+        53,
+        53
+      ],
+      "droppedTasks": 2,
+      "falseSuppression": 13
+    }
+  },
+  "messages": 246,
+  "data": "10ed29b1359f3b0e806aa82f6d5ff90f0298b8d486f88605043a8d325151dd7f",
+  "meta": {
+    "r9": "c9929fe9f6383cb691fe1d7825d97ffa8a91b3c698014ee135c9585961815483",
+    "clause": "02a1798836203b0159322fd220b1684b1e21599d4e247c4d5a9ae07227bddc3f",
+    "vocab": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+  },
+  "calibrationPredictions": "8b45cd420a318752bb2a27fa7b94c0c12d4118a3e046b980b4b1b4c88a39d164"
+}

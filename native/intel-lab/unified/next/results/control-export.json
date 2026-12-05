@@ -1,0 +1,119 @@
+{
+  "epoch": 1,
+  "checkpointSha256": "d67c8d5ec5648f41bde1cf12320b8aa559299a274c2d67b755657ac486aaa95a",
+  "fp32MaxDelta": 1.33514404296875e-05,
+  "int8": {
+    "role_logits": {
+      "MAE": 0.05936592072248459,
+      "max": 0.275942325592041,
+      "argmaxAgreement": 1.0
+    },
+    "kind_logits": {
+      "MAE": 0.045044686645269394,
+      "max": 0.14225870370864868,
+      "argmaxAgreement": 1.0
+    },
+    "boundary_logits": {
+      "MAE": 0.08235467970371246,
+      "max": 0.4151926040649414,
+      "argmaxAgreement": 0.9947643979057592
+    },
+    "structure_logits": {
+      "MAE": 0.05034467205405235,
+      "max": 0.3630073070526123,
+      "argmaxAgreement": 0.9755671902268761
+    },
+    "field_logits": {
+      "MAE": 0.06578612327575684,
+      "max": 0.3925279974937439,
+      "argmaxAgreement": 0.981675392670157
+    },
+    "shared_logits": {
+      "MAE": 0.03303102031350136,
+      "max": 0.1338711678981781,
+      "argmaxAgreement": 0.9912739965095986
+    },
+    "relation_query": {
+      "MAE": 0.023169152438640594,
+      "max": 0.1369761824607849
+    },
+    "relation_key": {
+      "MAE": 0.04368306323885918,
+      "max": 0.2928234338760376
+    },
+    "history_logits": {
+      "MAE": 0.029289619997143745,
+      "max": 0.0737348198890686,
+      "argmaxAgreement": 1.0
+    }
+  },
+  "devCount": 36,
+  "quantizedTensors": 30,
+  "name": "replay-control-deployed",
+  "bytes": 38325180,
+  "sha256": "d4abf614b4f52a8a36fca13ba00f933c68d9f192665d3092c746c5c11b6292e9",
+  "roles": [
+    "item",
+    "attach",
+    "none",
+    "reschedule",
+    "cancel",
+    "retract",
+    "amend",
+    "exempt"
+  ],
+  "kinds": [
+    "homework",
+    "exam",
+    "deadline",
+    "bring",
+    "event",
+    "notice"
+  ],
+  "maxLen": 64,
+  "boundaryMaxLen": 128,
+  "tBoundary": 0.35,
+  "t": {
+    "none": 0.6,
+    "item": 0.6,
+    "op": 0.6,
+    "attach": 0.7,
+    "kind": 0.5
+  },
+  "outputs": [
+    "role_logits",
+    "kind_logits",
+    "boundary_logits",
+    "structure_logits",
+    "field_logits",
+    "shared_logits",
+    "relation_query",
+    "relation_key",
+    "history_logits"
+  ],
+  "structureRoles": [
+    "task",
+    "shared_object",
+    "requirement",
+    "completed_exemption",
+    "conditional_exemption",
+    "negation",
+    "defer",
+    "uncertain",
+    "cancel",
+    "reschedule"
+  ],
+  "fields": [
+    "action",
+    "object",
+    "time",
+    "requirement",
+    "audience",
+    "negative",
+    "condition",
+    "target"
+  ],
+  "relationWidth": 16,
+  "tokenizerSha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+  "quantization": "int8_per_axis"
+}

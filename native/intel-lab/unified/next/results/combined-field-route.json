@@ -1,0 +1,201 @@
+{
+  "lineage": {
+    "head": "e1fb74ea0b9d0f2eec22b639427a1abda488b0f67afdc076a945313adf331cf5",
+    "encoder": "fd6a4f29e119b17292f7ee837c82528455601a994d7a31ed7eab5281b61a41f9",
+    "model": "3208910fc3a8d62e4f32b7ad2940f950ec2267f2dfbd4d3507d97f5299ab8ba0",
+    "prospective": "4577e138e48dd1342b84ec839249610fcd8305dfee136435ee376dc4e814a06b",
+    "main": "ecf1af1d13d03de17e9895fd0d2479cacfbc956d207dc4484efbc54c31385583",
+    "actionObjectHead": "94b6f907731e04fd874b31ac7ae6fc6e1f710ebbdf04f508d5c4f1996c3acb78"
+  },
+  "summary": {
+    "prospective": {
+      "metrics": {
+        "Baseline": {
+          "complete": 9,
+          "strict": 7,
+          "task": {
+            "tp": 10,
+            "fp": 13,
+            "fn": 13,
+            "precision": 0.43478260869565216,
+            "recall": 0.43478260869565216,
+            "f1": 0.43478260869565216
+          },
+          "highRisk": 1,
+          "invalidEvidence": 0,
+          "condition": [
+            0,
+            5
+          ],
+          "actionObject": [
+            1,
+            23
+          ],
+          "retained": [
+            9,
+            9
+          ],
+          "needsReview": 8
+        },
+        "Local-Edit": {
+          "complete": 12,
+          "strict": 10,
+          "task": {
+            "tp": 15,
+            "fp": 10,
+            "fn": 8,
+            "precision": 0.6,
+            "recall": 0.6521739130434783,
+            "f1": 0.625
+          },
+          "highRisk": 1,
+          "invalidEvidence": 0,
+          "condition": [
+            0,
+            5
+          ],
+          "actionObject": [
+            3,
+            23
+          ],
+          "retained": [
+            9,
+            9
+          ],
+          "needsReview": 10
+        }
+      },
+      "changed": [
+        "unified-ao03/none",
+        "unified-ao04/standard",
+        "unified-ao07/standard"
+      ],
+      "candidates": 82
+    },
+    "main": {
+      "metrics": {
+        "Baseline": {
+          "complete": 252,
+          "strict": 244,
+          "task": {
+            "tp": 263,
+            "fp": 39,
+            "fn": 27,
+            "precision": 0.8708609271523179,
+            "recall": 0.906896551724138,
+            "f1": 0.8885135135135135
+          },
+          "highRisk": 18,
+          "invalidEvidence": 0,
+          "condition": [
+            8,
+            34
+          ],
+          "actionObject": [
+            94,
+            289
+          ],
+          "retained": [
+            252,
+            252
+          ],
+          "needsReview": 121
+        },
+        "Local-Edit": {
+          "complete": 255,
+          "strict": 244,
+          "task": {
+            "tp": 263,
+            "fp": 36,
+            "fn": 27,
+            "precision": 0.8795986622073578,
+            "recall": 0.906896551724138,
+            "f1": 0.8930390492359932
+          },
+          "highRisk": 15,
+          "invalidEvidence": 0,
+          "condition": [
+            8,
+            34
+          ],
+          "actionObject": [
+            94,
+            289
+          ],
+          "retained": [
+            252,
+            252
+          ],
+          "needsReview": 124
+        }
+      },
+      "changed": [
+        "unified-s095/standard",
+        "unified-s108/standard",
+        "unified-s116/standard",
+        "unified-s173/standard"
+      ],
+      "candidates": 973
+    },
+    "regression": {
+      "metrics": {
+        "Baseline": {
+          "complete": 45,
+          "strict": 41,
+          "task": {
+            "tp": 46,
+            "fp": 5,
+            "fn": 5,
+            "precision": 0.9019607843137255,
+            "recall": 0.9019607843137255,
+            "f1": 0.9019607843137255
+          },
+          "highRisk": 1,
+          "invalidEvidence": 0,
+          "condition": [
+            0,
+            5
+          ],
+          "actionObject": [
+            23,
+            51
+          ],
+          "retained": [
+            45,
+            45
+          ],
+          "needsReview": 18
+        },
+        "Local-Edit": {
+          "complete": 45,
+          "strict": 41,
+          "task": {
+            "tp": 46,
+            "fp": 5,
+            "fn": 5,
+            "precision": 0.9019607843137255,
+            "recall": 0.9019607843137255,
+            "f1": 0.9019607843137255
+          },
+          "highRisk": 1,
+          "invalidEvidence": 0,
+          "condition": [
+            0,
+            5
+          ],
+          "actionObject": [
+            23,
+            51
+          ],
+          "retained": [
+            45,
+            45
+          ],
+          "needsReview": 18
+        }
+      },
+      "changed": [],
+      "candidates": 167
+    }
+  }
+}

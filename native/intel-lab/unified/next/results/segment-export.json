@@ -1,0 +1,33 @@
+{
+  "checkpoint": "92cf0bae961cc32c13b9b917b077b3fd3c963df85222cd577220c3c5bf1bac2f",
+  "sha256": "e1fb74ea0b9d0f2eec22b639427a1abda488b0f67afdc076a945313adf331cf5",
+  "bytes": 282634,
+  "parity": [
+    {
+      "batch": 2,
+      "characters": 8,
+      "diffs": [
+        4.0531158447265625e-06,
+        3.337860107421875e-06
+      ]
+    },
+    {
+      "batch": 1,
+      "characters": 40,
+      "diffs": [
+        4.5299530029296875e-06,
+        3.814697265625e-06
+      ]
+    },
+    {
+      "batch": 1,
+      "characters": 128,
+      "diffs": [
+        1.2576580047607422e-05,
+        4.291534423828125e-06
+      ]
+    }
+  ],
+  "opset": 17,
+  "ort": "1.24.3"
+}

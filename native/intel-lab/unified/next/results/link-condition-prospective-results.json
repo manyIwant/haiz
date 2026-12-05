@@ -1,0 +1,823 @@
+{
+  "independent": {
+    "R9-full": {
+      "n": 18,
+      "complete": 6,
+      "strict": 5,
+      "recall": 0.6,
+      "fields": 12,
+      "attachments": [
+        2,
+        3
+      ],
+      "shareObject": [
+        0,
+        0
+      ],
+      "shareTime": [
+        0,
+        0
+      ],
+      "extra": 12,
+      "missed": 8,
+      "extraMessages": 9,
+      "highRiskMessages": 1,
+      "falseHistory": 0,
+      "requiresReview": [
+        9,
+        18
+      ],
+      "time": [
+        4,
+        9
+      ],
+      "completeThreads": [
+        6,
+        18
+      ],
+      "strictThreads": [
+        5,
+        18
+      ],
+      "retained": [
+        6,
+        6
+      ],
+      "fixed": [],
+      "lost": [],
+      "taskFalsePositiveRate": 0.5
+    },
+    "Unified": {
+      "n": 18,
+      "complete": 6,
+      "strict": 5,
+      "recall": 0.6,
+      "fields": 12,
+      "attachments": [
+        2,
+        3
+      ],
+      "shareObject": [
+        0,
+        0
+      ],
+      "shareTime": [
+        0,
+        0
+      ],
+      "extra": 12,
+      "missed": 8,
+      "extraMessages": 9,
+      "highRiskMessages": 1,
+      "falseHistory": 0,
+      "requiresReview": [
+        9,
+        18
+      ],
+      "time": [
+        4,
+        9
+      ],
+      "completeThreads": [
+        6,
+        18
+      ],
+      "strictThreads": [
+        5,
+        18
+      ],
+      "retained": [
+        6,
+        6
+      ],
+      "fixed": [],
+      "lost": [],
+      "taskFalsePositiveRate": 0.5
+    },
+    "Condition-Linker": {
+      "n": 18,
+      "complete": 6,
+      "strict": 5,
+      "recall": 0.6,
+      "fields": 12,
+      "attachments": [
+        2,
+        3
+      ],
+      "shareObject": [
+        0,
+        0
+      ],
+      "shareTime": [
+        0,
+        0
+      ],
+      "extra": 12,
+      "missed": 8,
+      "extraMessages": 9,
+      "highRiskMessages": 1,
+      "falseHistory": 0,
+      "requiresReview": [
+        9,
+        18
+      ],
+      "time": [
+        4,
+        9
+      ],
+      "completeThreads": [
+        6,
+        18
+      ],
+      "strictThreads": [
+        5,
+        18
+      ],
+      "retained": [
+        6,
+        6
+      ],
+      "fixed": [],
+      "lost": [],
+      "taskFalsePositiveRate": 0.5
+    },
+    "Condition-Linker-Spans": {
+      "n": 18,
+      "complete": 6,
+      "strict": 5,
+      "recall": 0.6,
+      "fields": 12,
+      "attachments": [
+        2,
+        3
+      ],
+      "shareObject": [
+        0,
+        0
+      ],
+      "shareTime": [
+        0,
+        0
+      ],
+      "extra": 12,
+      "missed": 8,
+      "extraMessages": 9,
+      "highRiskMessages": 1,
+      "falseHistory": 0,
+      "requiresReview": [
+        9,
+        18
+      ],
+      "time": [
+        4,
+        9
+      ],
+      "completeThreads": [
+        6,
+        18
+      ],
+      "strictThreads": [
+        5,
+        18
+      ],
+      "retained": [
+        6,
+        6
+      ],
+      "fixed": [],
+      "lost": [],
+      "taskFalsePositiveRate": 0.5
+    },
+    "Condition-Linker-Control": {
+      "n": 18,
+      "complete": 6,
+      "strict": 5,
+      "recall": 0.6,
+      "fields": 12,
+      "attachments": [
+        2,
+        3
+      ],
+      "shareObject": [
+        0,
+        0
+      ],
+      "shareTime": [
+        0,
+        0
+      ],
+      "extra": 12,
+      "missed": 8,
+      "extraMessages": 9,
+      "highRiskMessages": 1,
+      "falseHistory": 0,
+      "requiresReview": [
+        9,
+        18
+      ],
+      "time": [
+        4,
+        9
+      ],
+      "completeThreads": [
+        6,
+        18
+      ],
+      "strictThreads": [
+        5,
+        18
+      ],
+      "retained": [
+        6,
+        6
+      ],
+      "fixed": [],
+      "lost": [],
+      "taskFalsePositiveRate": 0.5
+    },
+    "Condition-Linker-Near": {
+      "n": 18,
+      "complete": 6,
+      "strict": 5,
+      "recall": 0.6,
+      "fields": 12,
+      "attachments": [
+        2,
+        3
+      ],
+      "shareObject": [
+        0,
+        0
+      ],
+      "shareTime": [
+        0,
+        0
+      ],
+      "extra": 12,
+      "missed": 8,
+      "extraMessages": 9,
+      "highRiskMessages": 1,
+      "falseHistory": 0,
+      "requiresReview": [
+        9,
+        18
+      ],
+      "time": [
+        4,
+        9
+      ],
+      "completeThreads": [
+        6,
+        18
+      ],
+      "strictThreads": [
+        5,
+        18
+      ],
+      "retained": [
+        6,
+        6
+      ],
+      "fixed": [],
+      "lost": [],
+      "taskFalsePositiveRate": 0.5
+    },
+    "Condition-Linker-Agreement": {
+      "n": 18,
+      "complete": 6,
+      "strict": 5,
+      "recall": 0.6,
+      "fields": 12,
+      "attachments": [
+        2,
+        3
+      ],
+      "shareObject": [
+        0,
+        0
+      ],
+      "shareTime": [
+        0,
+        0
+      ],
+      "extra": 12,
+      "missed": 8,
+      "extraMessages": 9,
+      "highRiskMessages": 1,
+      "falseHistory": 0,
+      "requiresReview": [
+        9,
+        18
+      ],
+      "time": [
+        4,
+        9
+      ],
+      "completeThreads": [
+        6,
+        18
+      ],
+      "strictThreads": [
+        5,
+        18
+      ],
+      "retained": [
+        6,
+        6
+      ],
+      "fixed": [],
+      "lost": [],
+      "taskFalsePositiveRate": 0.5
+    },
+    "Condition-Linker-Fields": {
+      "n": 18,
+      "complete": 6,
+      "strict": 5,
+      "recall": 0.6,
+      "fields": 12,
+      "attachments": [
+        2,
+        3
+      ],
+      "shareObject": [
+        0,
+        0
+      ],
+      "shareTime": [
+        0,
+        0
+      ],
+      "extra": 12,
+      "missed": 8,
+      "extraMessages": 9,
+      "highRiskMessages": 1,
+      "falseHistory": 0,
+      "requiresReview": [
+        9,
+        18
+      ],
+      "time": [
+        4,
+        9
+      ],
+      "completeThreads": [
+        6,
+        18
+      ],
+      "strictThreads": [
+        5,
+        18
+      ],
+      "retained": [
+        6,
+        6
+      ],
+      "fixed": [],
+      "lost": [],
+      "taskFalsePositiveRate": 0.5
+    }
+  },
+  "regression": {
+    "R9-full": {
+      "n": 56,
+      "complete": 42,
+      "strict": 39,
+      "recall": 0.9019607843137255,
+      "fields": 111,
+      "attachments": [
+        4,
+        7
+      ],
+      "shareObject": [
+        1,
+        3
+      ],
+      "shareTime": [
+        0,
+        2
+      ],
+      "extra": 8,
+      "missed": 5,
+      "extraMessages": 8,
+      "highRiskMessages": 2,
+      "falseHistory": 0,
+      "requiresReview": [
+        16,
+        56
+      ],
+      "time": [
+        34,
+        44
+      ],
+      "completeThreads": [
+        37,
+        51
+      ],
+      "strictThreads": [
+        34,
+        51
+      ],
+      "retained": [
+        42,
+        42
+      ],
+      "fixed": [],
+      "lost": [],
+      "taskFalsePositiveRate": 0.14814814814814814
+    },
+    "Unified": {
+      "n": 56,
+      "complete": 44,
+      "strict": 40,
+      "recall": 0.9019607843137255,
+      "fields": 111,
+      "attachments": [
+        4,
+        7
+      ],
+      "shareObject": [
+        1,
+        3
+      ],
+      "shareTime": [
+        0,
+        2
+      ],
+      "extra": 6,
+      "missed": 5,
+      "extraMessages": 6,
+      "highRiskMessages": 1,
+      "falseHistory": 0,
+      "requiresReview": [
+        17,
+        56
+      ],
+      "time": [
+        34,
+        44
+      ],
+      "completeThreads": [
+        39,
+        51
+      ],
+      "strictThreads": [
+        35,
+        51
+      ],
+      "retained": [
+        42,
+        42
+      ],
+      "fixed": [
+        "notice-12/standard",
+        "unified-35/standard"
+      ],
+      "lost": [],
+      "taskFalsePositiveRate": 0.11538461538461539
+    },
+    "Condition-Linker": {
+      "n": 56,
+      "complete": 44,
+      "strict": 40,
+      "recall": 0.9019607843137255,
+      "fields": 111,
+      "attachments": [
+        4,
+        7
+      ],
+      "shareObject": [
+        1,
+        3
+      ],
+      "shareTime": [
+        0,
+        2
+      ],
+      "extra": 6,
+      "missed": 5,
+      "extraMessages": 6,
+      "highRiskMessages": 1,
+      "falseHistory": 0,
+      "requiresReview": [
+        17,
+        56
+      ],
+      "time": [
+        34,
+        44
+      ],
+      "completeThreads": [
+        39,
+        51
+      ],
+      "strictThreads": [
+        35,
+        51
+      ],
+      "retained": [
+        44,
+        44
+      ],
+      "fixed": [],
+      "lost": [],
+      "taskFalsePositiveRate": 0.11538461538461539
+    },
+    "Condition-Linker-Spans": {
+      "n": 56,
+      "complete": 44,
+      "strict": 40,
+      "recall": 0.9019607843137255,
+      "fields": 111,
+      "attachments": [
+        4,
+        7
+      ],
+      "shareObject": [
+        1,
+        3
+      ],
+      "shareTime": [
+        0,
+        2
+      ],
+      "extra": 6,
+      "missed": 5,
+      "extraMessages": 6,
+      "highRiskMessages": 1,
+      "falseHistory": 0,
+      "requiresReview": [
+        17,
+        56
+      ],
+      "time": [
+        34,
+        44
+      ],
+      "completeThreads": [
+        39,
+        51
+      ],
+      "strictThreads": [
+        35,
+        51
+      ],
+      "retained": [
+        44,
+        44
+      ],
+      "fixed": [],
+      "lost": [],
+      "taskFalsePositiveRate": 0.11538461538461539
+    },
+    "Condition-Linker-Control": {
+      "n": 56,
+      "complete": 44,
+      "strict": 40,
+      "recall": 0.9019607843137255,
+      "fields": 111,
+      "attachments": [
+        4,
+        7
+      ],
+      "shareObject": [
+        1,
+        3
+      ],
+      "shareTime": [
+        0,
+        2
+      ],
+      "extra": 6,
+      "missed": 5,
+      "extraMessages": 6,
+      "highRiskMessages": 1,
+      "falseHistory": 0,
+      "requiresReview": [
+        17,
+        56
+      ],
+      "time": [
+        34,
+        44
+      ],
+      "completeThreads": [
+        39,
+        51
+      ],
+      "strictThreads": [
+        35,
+        51
+      ],
+      "retained": [
+        44,
+        44
+      ],
+      "fixed": [],
+      "lost": [],
+      "taskFalsePositiveRate": 0.11538461538461539
+    },
+    "Condition-Linker-Near": {
+      "n": 56,
+      "complete": 44,
+      "strict": 40,
+      "recall": 0.9019607843137255,
+      "fields": 111,
+      "attachments": [
+        4,
+        7
+      ],
+      "shareObject": [
+        1,
+        3
+      ],
+      "shareTime": [
+        0,
+        2
+      ],
+      "extra": 6,
+      "missed": 5,
+      "extraMessages": 6,
+      "highRiskMessages": 1,
+      "falseHistory": 0,
+      "requiresReview": [
+        17,
+        56
+      ],
+      "time": [
+        34,
+        44
+      ],
+      "completeThreads": [
+        39,
+        51
+      ],
+      "strictThreads": [
+        35,
+        51
+      ],
+      "retained": [
+        44,
+        44
+      ],
+      "fixed": [],
+      "lost": [],
+      "taskFalsePositiveRate": 0.11538461538461539
+    },
+    "Condition-Linker-Agreement": {
+      "n": 56,
+      "complete": 44,
+      "strict": 40,
+      "recall": 0.9019607843137255,
+      "fields": 111,
+      "attachments": [
+        4,
+        7
+      ],
+      "shareObject": [
+        1,
+        3
+      ],
+      "shareTime": [
+        0,
+        2
+      ],
+      "extra": 6,
+      "missed": 5,
+      "extraMessages": 6,
+      "highRiskMessages": 1,
+      "falseHistory": 0,
+      "requiresReview": [
+        17,
+        56
+      ],
+      "time": [
+        34,
+        44
+      ],
+      "completeThreads": [
+        39,
+        51
+      ],
+      "strictThreads": [
+        35,
+        51
+      ],
+      "retained": [
+        44,
+        44
+      ],
+      "fixed": [],
+      "lost": [],
+      "taskFalsePositiveRate": 0.11538461538461539
+    },
+    "Condition-Linker-Fields": {
+      "n": 56,
+      "complete": 44,
+      "strict": 40,
+      "recall": 0.9019607843137255,
+      "fields": 111,
+      "attachments": [
+        4,
+        7
+      ],
+      "shareObject": [
+        1,
+        3
+      ],
+      "shareTime": [
+        0,
+        2
+      ],
+      "extra": 6,
+      "missed": 5,
+      "extraMessages": 6,
+      "highRiskMessages": 1,
+      "falseHistory": 0,
+      "requiresReview": [
+        17,
+        56
+      ],
+      "time": [
+        34,
+        44
+      ],
+      "completeThreads": [
+        39,
+        51
+      ],
+      "strictThreads": [
+        35,
+        51
+      ],
+      "retained": [
+        44,
+        44
+      ],
+      "fixed": [],
+      "lost": [],
+      "taskFalsePositiveRate": 0.11538461538461539
+    }
+  },
+  "runs": {
+    "Condition-Linker": {
+      "meta": {
+        "clause": "02a1798836203b0159322fd220b1684b1e21599d4e247c4d5a9ae07227bddc3f",
+        "r9": "c9929fe9f6383cb691fe1d7825d97ffa8a91b3c698014ee135c9585961815483",
+        "r9Bytes": 38325180,
+        "conditionProposals": "4effa8cc550ce9400db55d6e339d13658f2dc4dd8240aaf489f4f48d5495915a",
+        "conditionRegression": true
+      },
+      "primaryHash": "16a41a1a63982258ee82923752840b87f279f5c28f35fb1178832f541a5aa02d"
+    },
+    "Condition-Linker-Spans": {
+      "meta": {
+        "clause": "02a1798836203b0159322fd220b1684b1e21599d4e247c4d5a9ae07227bddc3f",
+        "r9": "c9929fe9f6383cb691fe1d7825d97ffa8a91b3c698014ee135c9585961815483",
+        "r9Bytes": 38325180,
+        "conditionProposals": "9cb7fc397f5dbe01a27641d4864153aaaf818728ec0a4ba7992bc18d121b1a05",
+        "conditionRegression": true
+      },
+      "primaryHash": "16a41a1a63982258ee82923752840b87f279f5c28f35fb1178832f541a5aa02d"
+    },
+    "Condition-Linker-Control": {
+      "meta": {
+        "clause": "02a1798836203b0159322fd220b1684b1e21599d4e247c4d5a9ae07227bddc3f",
+        "r9": "c9929fe9f6383cb691fe1d7825d97ffa8a91b3c698014ee135c9585961815483",
+        "r9Bytes": 38325180,
+        "conditionProposals": "c4ecf5a3a63fefacf89ea1254abc3138a6f6b6ee0670a7ce30f1f1037667ef70",
+        "conditionRegression": true
+      },
+      "primaryHash": "16a41a1a63982258ee82923752840b87f279f5c28f35fb1178832f541a5aa02d"
+    },
+    "Condition-Linker-Near": {
+      "meta": {
+        "clause": "02a1798836203b0159322fd220b1684b1e21599d4e247c4d5a9ae07227bddc3f",
+        "r9": "c9929fe9f6383cb691fe1d7825d97ffa8a91b3c698014ee135c9585961815483",
+        "r9Bytes": 38325180,
+        "conditionProposals": "25a6d63b7b58e231c2796b7405e5b26ed9a064ba9e5ae4d2dcd369b81da4b9c3",
+        "conditionRegression": true
+      },
+      "primaryHash": "16a41a1a63982258ee82923752840b87f279f5c28f35fb1178832f541a5aa02d"
+    },
+    "Condition-Linker-Agreement": {
+      "meta": {
+        "clause": "02a1798836203b0159322fd220b1684b1e21599d4e247c4d5a9ae07227bddc3f",
+        "r9": "c9929fe9f6383cb691fe1d7825d97ffa8a91b3c698014ee135c9585961815483",
+        "r9Bytes": 38325180,
+        "conditionProposals": "93523a792fa97fe7e53ccfd6a1003e3f2f4539e352b6a53a97d963929812c85b",
+        "conditionRegression": true
+      },
+      "primaryHash": "16a41a1a63982258ee82923752840b87f279f5c28f35fb1178832f541a5aa02d"
+    },
+    "Condition-Linker-Fields": {
+      "meta": {
+        "clause": "02a1798836203b0159322fd220b1684b1e21599d4e247c4d5a9ae07227bddc3f",
+        "r9": "c9929fe9f6383cb691fe1d7825d97ffa8a91b3c698014ee135c9585961815483",
+        "r9Bytes": 38325180,
+        "conditionProposals": "117f0d71a0c2699a99666e7dd095c8eb11bfe2c5cd35ae79b7cd35e4caec1bbf",
+        "conditionRegression": true
+      },
+      "primaryHash": "16a41a1a63982258ee82923752840b87f279f5c28f35fb1178832f541a5aa02d"
+    }
+  }
+}

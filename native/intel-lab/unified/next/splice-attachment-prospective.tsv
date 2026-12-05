@@ -1,0 +1,23 @@
+# id	thread	category	style	sender	review	subject	annotation
+ap01	ap01	附加方式	standard	teacher	no	-	T a:移交 o:水文台的窄管样件 | R@0 r:用剩下的棕色短纸裹好棱角
+ap02	ap02	方式与事项并列	standard	teacher	no	-	T a:归还 o:打孔用的黄铜定位片 | R@0 r:统一放到写着乙组的方格内 | T a:测一遍 o:第三个木件的凹沿深度
+ap03	ap03	条件与附加说明	standard	teacher	no	-	T c:要是本周借用单已经盖章就 a:收回 o:小凳上的双口喷瓶 | R@0 r:瓶嘴需要朝里
+ap04	ap04	时间和附加方式	standard	teacher	no	-	T t:后天第一节课之前 a:送回 o:刻字试样的塑料短套 | R@0 r:拿柜里米黄色的袋子装
+ap05	ap05	无标点方式继承	none	teacher	no	-	T a:擦净 o:靠内一侧的温针 | R@0 r:只用浅色干布
+ap06	ap06	两个独立动作	none	teacher	no	-	T a:收齐 o:方形信号片上的松紧带 | T a:量一下 o:前门横栏最下面的窄缝
+ap07	ap07	两个带时限的动作	standard	teacher	no	-	T t:明晚点名之前 a:核对 o:水位调查的末尾两栏 | T t:下次练习开始以前 a:旋紧 o:最外侧的红色调节旋钮
+ap08	ap08	并列附加方式	standard	teacher	no	-	T a:放回 o:有刻痕的玻璃细杠 | R@0 r:按标记数字从小到大排 | T a:封住 o:上一批没有用完的漆浆 | R@2 r:盒口先贴一层半透明纸
+ap09	ap09	条件与另项	standard	teacher	no	-	T c:如果右边栏已显示完成就 a:留存 o:还未套印的灰色分布草图 | T a:记下 o:走道上边吊牌的宽度
+ap10	ap10	后置条件	none	teacher	no	-	T a:抄写 o:操作架下边压的蓝色数列表 c:等隔壁座位上的小绿灯闪过再抄
+ap11	ap11	已执行说明	standard	teacher	no	-	CHAT 又看到一句写着用纸裹好边沿的说明，不过防尘条早上已经被我捆回柜里了。
+ap12	ap12	转述	standard	unknown	no	-	U u:据说短柄摇杆放回去要先拆外套这是真的假的
+ap13	ap13	否定与真实指令	standard	teacher	no	-	N n:还没装箍的扁盘不要 a:端上来 | T a:称一下 o:升降架右边的灰色块
+ap14	ap14	暂缓及后续	standard	teacher	no	-	D n:缠新刻度绳暂缓 | T a:校对 o:转盘右边的现有尺寸
+ap15	ap15	豁免	standard	rep:生物	no	生物	E e:显微框已经编号的同学 f:免领彩色记号棒 | T a:确认 o:新备用细棒的长度
+ap16	ap16	共同时间	standard	teacher	no	-	T t:第三次广播以前 a:挂好 o:刚拆封的圆角识别牌 | T+@0 a:扫清 o:白线里面早先滚落的铁屑
+ap17	ap17	引号内的否定	standard	teacher	no	-	T a:补回 o:印了「请勿触摸」的角标纸 | R@0 r:对齐弯角下边的褐色记号
+ap18	ap18	同群连续	standard	teacher:物理	no	物理	T t:本周四第二节课以前 a:递交 o:惯性转臂平衡记录
+ap19	ap18	同群改期	standard	teacher:物理	ap18	物理	M x:惯性转臂平衡记录的递交 a:推迟到 t:本周五自习刚开始时
+ap20	ap20	同群先收	standard	teacher:美术	no	美术	T t:明天上午最后一节课后 a:上交 o:彩边石版纹样
+ap21	ap20	同群后取消	standard	teacher:美术	ap20	美术	C x:彩边石版纹样的上交 n:取消
+ap22	ap22	指令和用途说明	standard	teacher	no	-	T a:捡齐 o:准备拿来稳住抽拉板的生胶小片 | R@0 r:只留没有折痕的

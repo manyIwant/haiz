@@ -39,7 +39,7 @@ Cloud 重试 Hugging Face 官方模型 API 时 CONNECT 返回 403，已授权私
     PYTHONDONTWRITEBYTECODE=1 python "$p/prepare.py" /tmp/haiz-unified-scenarios.jsonl
     hf download Qwen/Qwen3-4B-MLX-6bit --revision "$QWEN_REV" --local-dir /path/to/official-qwen
     python "$p/teacher.py" /path/to/official-qwen /tmp/haiz-unified-scenarios.jsonl /tmp/haiz-qwen.json
-    TZ=Asia/Shanghai node --import ./native/web/tests/register.mjs "$p/compare-teacher.mjs" "$p/results/unified.json.gz" /tmp/haiz-qwen.json /tmp/haiz-with-teacher.json.gz
+    TZ=Asia/Shanghai node --import ./native/web/tests/register.mjs "$p/compare-teacher.mjs" "$p/results/unified.json.gz" /tmp/haiz-with-teacher.json.gz /tmp/haiz-qwen.json
     python native/intel-lab/pretrained/report.py --combined /tmp/haiz-with-teacher.json.gz /tmp/unified-with-teacher.html
 
 ## 复现与研究页面

@@ -1,0 +1,29 @@
+# id	thread	kind	style	actor	needs review	context科目	annotation
+pn01	pn01	对象前置否定	none	teacher	no	-	N o:桌上带小缺口的黄牌 n:下午之前先别 a:取走
+pn02	pn02	正负分离	standard	teacher	no	-	N n:箱面破了的那张不要 a:录入 o:材料借用网 | T a:拍下 o:应急材料的余量卡
+pn03	pn03	正负无标点	none	teacher	no	-	T a:发回 o:新版的高度换算条 | N n:之前写错的编号今天别 a:重发
+pn04	pn04	豁免作用域	standard	teacher	no	-	T a:盖好 o:低温实验的备用杯 | E e:已经试扣过蓝盖的小组 f:无须来换第二套
+pn05	pn05	暂缓作用域	standard	teacher	no	-	D o:玻璃拱门的承重试验 n:先缓一下 | T a:收好 o:写了负荷的三张测试签
+pn06	pn06	已完成豁免	none	teacher	no	-	F e:保管员已经点头放行的同学 f:不用再去操场边登记
+pn07	pn07	引用内否定	standard	teacher	no	-	T a:画好 o:「请勿用手遮住光点」的提示标志
+pn08	pn08	对象内否定	standard	teacher	no	-	T a:剪下 o:印着不要回收四个字的软纸边
+pn09	pn09	动作后面引用	standard	teacher	no	-	T a:找到 o:写着「先别翻」的双层挂册 | T a:放入 o:最里面的立式卡筒
+pn10	pn10	前置负向条件转正	none	teacher	no	-	T c:如果折叠门的保险扣还没插稳就 a:贴上 o:试验桌前的警示棕条
+pn11	pn11	正向条件独立否定	standard	teacher	no	-	T c:拿到正式样本才 a:录入 o:行标测验纸 | N n:桌面旧版别 a:录进去
+pn12	pn12	双重非执行	standard	teacher	no	-	N n:书架顶盒暂不 a:拆装 | N n:后槽的小铁钩也不要 a:拔出来
+pn13	pn13	聊天	standard	peer	no	-	CHAT 原本提醒我别把短夹压弯，结果昨天风一吹它就掉到下边了。
+pn14	pn14	转述	standard	unknown:teacher	no	-	U u:隔壁组说不用领坡度垫块了，你们有人看见领用通知吗
+pn15	pn15	无标点附加要求	none	teacher	no	-	T a:画出 o:玻璃柜底角的备用挂孔 | R@0 r:镜像出来的虚线不用一并描出
+pn16	pn16	否定处为动作	standard	teacher	no	-	N n:请勿 a:捏住 o:声响装置外侧的试验拨片
+pn17	pn17	发信人不是教师	standard	rep:地理	no	地理	N n:手写量标先不要 a:贴 o:走道中间的大白板
+pn18	pn18	同行确认	standard	teacher	no	-	T a:勾好 o:写着无需现场校对的右侧表项
+pn19	pn19	多事项无否定	standard	teacher	no	-	T a:拆下 o:收纳车侧面的小竖杆 | T a:带走 o:垫在支撑角里的两张纸片
+pn20	pn20	混合否定语气	none	teacher	no	-	N n:没有核对到数量之前不要 a:添加 o:别组的旧纸条 | T t:今天午饭前 a:上交 o:确认过的蓝单
+pn21	pn21	独立时间触发	standard	teacher	no	-	T t:航模彩排结束以后 a:关好 o:收音器后边的轻夹盖
+pn22	pn22	双事项时间共享	standard	teacher	no	-	T t:明天第一节走班前 a:扫完 o:签到表底面的编号 | T+@0 a:装好 o:临时发的软壳盒
+pn23	pn23	任务靠近完成描述	standard	teacher	no	-	T a:递回 o:已经逐个核对过的工具号签
+pn24	pn24	迟延或命令切换	standard	teacher	no	-	D n:对接扳片今天先暂缓 a:拼装 | T a:清走 o:挡在过道拐角的旧木框
+pn25	pn25	连续消息	standard	teacher:生物	no	生物	T t:明早自习前 a:交 o:果实横切比较页
+pn26	pn25	历史变更	standard	teacher:生物	pn25	生物	M x:果实横切比较页的上交 a:改到 t:周五饭后
+pn27	pn27	连续消息	standard	teacher:物理	no	物理	T t:明天上操后 a:送来 o:透镜光斑速查表
+pn28	pn27	历史取消	standard	teacher:物理	pn27	物理	C x:透镜光斑速查表的收表安排 n:取消

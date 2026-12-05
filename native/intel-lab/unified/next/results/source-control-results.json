@@ -1,0 +1,234 @@
+{
+  "lineage": {
+    "data": {
+      "main": "ecf1af1d13d03de17e9895fd0d2479cacfbc956d207dc4484efbc54c31385583",
+      "prospective": "915274a1e2adaa374471ffe54ad63e69040d5a89faba8f0d478442a71cb21d1f"
+    },
+    "corpus": "10ed29b1359f3b0e806aa82f6d5ff90f0298b8d486f88605043a8d325151dd7f",
+    "predictions": "34aea2a40478ea92185719668ab73358c6673e89ad4c3bb1e46124f8508940b6",
+    "mainBaseline": "e1546a43b3e5691357bb8d64905d9671c94a9a2c15f2ad35c4dbb7a0e7220960",
+    "prospectiveBaseline": "dfcd94b7f0dbfa5ed0bc9be6afc25b2c62af61e03114dcc633625b8c1fad4046"
+  },
+  "results": {
+    "prospective": {
+      "messages": 30,
+      "baselineMissing": 10,
+      "results": {
+        "Baseline": {
+          "complete": 20,
+          "strict": 17,
+          "tasks": {
+            "tp": 19,
+            "fp": 8,
+            "fn": 10,
+            "precision": 0.7037037037037037,
+            "recall": 0.6551724137931034,
+            "f1": 0.6785714285714286
+          },
+          "actions": [
+            1,
+            29
+          ],
+          "conditions": [
+            0,
+            5
+          ],
+          "invalidEvidence": 0,
+          "highRisk": 0,
+          "baselineMissingMatched": 0,
+          "baselineMissingExactActionObject": 0,
+          "baselineMissingRawActionObject": 0,
+          "baselineMissingExactCondition": 0
+        },
+        "joint": {
+          "complete": 15,
+          "strict": 14,
+          "tasks": {
+            "tp": 19,
+            "fp": 4,
+            "fn": 10,
+            "precision": 0.8260869565217391,
+            "recall": 0.6551724137931034,
+            "f1": 0.7307692307692307
+          },
+          "actions": [
+            13,
+            29
+          ],
+          "conditions": [
+            0,
+            5
+          ],
+          "invalidEvidence": 0,
+          "highRisk": 11,
+          "baselineMissingMatched": 4,
+          "baselineMissingExactActionObject": 2,
+          "baselineMissingRawActionObject": 2,
+          "baselineMissingExactCondition": 0
+        },
+        "factorized": {
+          "complete": 8,
+          "strict": 8,
+          "tasks": {
+            "tp": 3,
+            "fp": 2,
+            "fn": 26,
+            "precision": 0.6,
+            "recall": 0.10344827586206896,
+            "f1": 0.17647058823529413
+          },
+          "actions": [
+            1,
+            29
+          ],
+          "conditions": [
+            0,
+            5
+          ],
+          "invalidEvidence": 0,
+          "highRisk": 20,
+          "baselineMissingMatched": 1,
+          "baselineMissingExactActionObject": 0,
+          "baselineMissingRawActionObject": 3,
+          "baselineMissingExactCondition": 0
+        },
+        "agreement": {
+          "complete": 7,
+          "strict": 4,
+          "tasks": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 27,
+            "precision": 0.6666666666666666,
+            "recall": 0.06896551724137931,
+            "f1": 0.125
+          },
+          "actions": [
+            1,
+            29
+          ],
+          "conditions": [
+            0,
+            5
+          ],
+          "invalidEvidence": 0,
+          "highRisk": 1,
+          "baselineMissingMatched": 1,
+          "baselineMissingExactActionObject": 0,
+          "baselineMissingRawActionObject": 0,
+          "baselineMissingExactCondition": 0
+        }
+      }
+    },
+    "main": {
+      "messages": 330,
+      "baselineMissing": 27,
+      "results": {
+        "Baseline": {
+          "complete": 252,
+          "strict": 244,
+          "tasks": {
+            "tp": 263,
+            "fp": 39,
+            "fn": 27,
+            "precision": 0.8708609271523179,
+            "recall": 0.906896551724138,
+            "f1": 0.8885135135135135
+          },
+          "actions": [
+            94,
+            289
+          ],
+          "conditions": [
+            8,
+            34
+          ],
+          "invalidEvidence": 0,
+          "highRisk": 18,
+          "baselineMissingMatched": 0,
+          "baselineMissingExactActionObject": 0,
+          "baselineMissingRawActionObject": 2,
+          "baselineMissingExactCondition": 0
+        },
+        "joint": {
+          "complete": 132,
+          "strict": 131,
+          "tasks": {
+            "tp": 171,
+            "fp": 33,
+            "fn": 119,
+            "precision": 0.8382352941176471,
+            "recall": 0.5896551724137931,
+            "f1": 0.6923076923076923
+          },
+          "actions": [
+            135,
+            289
+          ],
+          "conditions": [
+            1,
+            34
+          ],
+          "invalidEvidence": 0,
+          "highRisk": 156,
+          "baselineMissingMatched": 5,
+          "baselineMissingExactActionObject": 3,
+          "baselineMissingRawActionObject": 3,
+          "baselineMissingExactCondition": 0
+        },
+        "factorized": {
+          "complete": 75,
+          "strict": 75,
+          "tasks": {
+            "tp": 17,
+            "fp": 11,
+            "fn": 273,
+            "precision": 0.6071428571428571,
+            "recall": 0.05862068965517241,
+            "f1": 0.1069182389937107
+          },
+          "actions": [
+            15,
+            289
+          ],
+          "conditions": [
+            0,
+            34
+          ],
+          "invalidEvidence": 0,
+          "highRisk": 249,
+          "baselineMissingMatched": 0,
+          "baselineMissingExactActionObject": 0,
+          "baselineMissingRawActionObject": 3,
+          "baselineMissingExactCondition": 0
+        },
+        "agreement": {
+          "complete": 69,
+          "strict": 47,
+          "tasks": {
+            "tp": 15,
+            "fp": 1,
+            "fn": 275,
+            "precision": 0.9375,
+            "recall": 0.05172413793103448,
+            "f1": 0.09803921568627451
+          },
+          "actions": [
+            13,
+            289
+          ],
+          "conditions": [
+            0,
+            34
+          ],
+          "invalidEvidence": 0,
+          "highRisk": 1,
+          "baselineMissingMatched": 0,
+          "baselineMissingExactActionObject": 0,
+          "baselineMissingRawActionObject": 0,
+          "baselineMissingExactCondition": 0
+        }
+      }
+    }
+  }
+}

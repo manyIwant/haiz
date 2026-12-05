@@ -1,0 +1,21 @@
+# id	thread	category	style	sender	review	subject	annotation
+sy01	sy01	动词连用与短分隔	none	teacher	no	-	T a:推回 o:内层掉漆的木拨片 | T a:捆紧 o:边角上被风吹乱的麻棉丝
+sy02	sy02	两个独立物体	standard	teacher	no	-	T a:撤下 o:柜角标了次品的测试面罩 | T a:记牢 o:黄纸沟里夹着的七位样号
+sy03	sy03	引号中的动词	none	teacher	no	-	T a:取来 o:印着「先做登记」的夹边牌 | T a:划去 o:签到册背后多余的数字
+sy04	sy04	附加方式	standard	teacher	no	-	T a:交回 o:蓝底标记统计卡 | R@0 r:把空白的那面朝上
+sy05	sy05	多层附属	standard	teacher	no	-	T a:压实 o:木扁箱盖内侧新贴的软棉 | R@0 r:从边角向中心一点点按 | R@0 r:别碰外沿反光的金线
+sy06	sy06	谓词否定后独立动作	standard	teacher	no	-	N n:别 a:挪走还挂在斜轮上的小方盘 | T a:校正 o:滑动台前缘压偏的黑卡套
+sy07	sy07	带时间和一条方式	standard	teacher	no	-	T t:明早第一次点名前 a:归档 o:扁片接合强度的纸稿 | R@0 r:没有夹页的先用胶角贴一圈
+sy08	sy08	已免执行后续任务	none	teacher	no	-	E e:上轮带了磨砂垫的组 f:免领第二盒 | T a:挂上 o:向内靠拢的四枚新棕旗
+sy09	sy09	在正式口吻中暂缓	standard	teacher	no	-	D n:补测出口逆向风力暂缓 | T a:撕去 o:侧门上起皱的登记胶条
+sy10	sy10	条件和邻近的独立待办	none	teacher	no	-	T c:等焦棕圈那头重新弹起来才 a:抽开 o:贴膜后侧的灰绒套 | T a:清理 o:站架旁已经堆起来的纸边
+sy11	sy11	孤立条件关系	standard	teacher	no	-	T c:如果俯角记录被退回了就 a:核对 o:带夹缝的那一行小数字
+sy12	sy12	两项使用同一对象类型	standard	teacher	no	-	T a:磨平 o:左手边刷蓝的薄板 | T a:磨平 o:后排没上封条的小薄板
+sy13	sy13	时序明确独立	standard	teacher	no	-	T t:今天例会之前 a:装回 o:库房的小号透明扣片 | T t:明晚点名之前 a:收好 o:桌下袋里标绿点的网帽
+sy14	sy14	闲聊没有动作委托	standard	peer	no	-	CHAT 今天中午我看见木弹片已经取下来了，问过才知道过一会会有人过来。
+sy15	sy15	未知转述	standard	unknown	no	-	U u:听说他们把白石灰位置图的领用改成今天了我没核实
+sy16	sy16	历史事项	standard	teacher:物理	no	物理	T t:第三节课后 a:提交 o:刻度轴偏心轮的那份测量页
+sy17	sy16	历史取消	standard	teacher:物理	sy16	物理	C x:刻度轴偏心轮测量页的提交 n:取消
+sy18	sy18	多事项两个时间	none	teacher	no	-	T t:周二晚点之前 a:补打印 o:蓝垫转印位置图 | T t:周四第四节开始前 a:写下 o:用过的大筛孔数
+sy19	sy19	受当前动作约束的后置条件	none	teacher	no	-	T a:移回 o:待检查的扁硅胶头 c:瞧见抽板中央的白星再移
+sy20	sy20	两条动作重叠边缘	standard	teacher	no	-	T a:涂满 o:硬卡带侧面已有的三个凹点 | T a:剪齐 o:试场小筛纸上歪出来的那整条边

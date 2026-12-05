@@ -107,13 +107,14 @@ type Voice = {
 export const HaizVoice = registerPlugin<Voice>("HaizVoice");
 
 /* 收件 · the opt-in notice queue (Native 002) */
-export type IntakeEntry = { id: string; source: string; label: string; group: string; text: string; at: number };
+export type IntakeEntry = { id: string; source: string; label: string; group: string; text: string; at: number; actor?: string };
 /** Native 003 · the wish (enabled), Android's access (granted), the listener service (connected) and
  * the overall state are separate; diag holds counts and times only, never message text. */
 export type IntakeState = "off" | "needs_access" | "needs_source" | "needs_groups" | "not_connected" | "receiving";
-export type IntakeDiag = { since?: number; seen?: Record<string, number>; lastAt?: Record<string, number>; reasons?: Record<string, number>; lastReason?: string; lastReasonAt?: number };
+export type IntakeDiag = { since?: number; seen?: Record<string, number>; lastAt?: Record<string, number>; reasons?: Record<string, number>; lastReason?: string; lastReasonAt?: number; messagingShape?: Record<string, {sampled:number; alignedBody?:number; displayNamePresent?:number; senderKeyPresent?:number; plausibleTimestamp?:number}> };
 export type IntakeNativeConfig = { enabled: boolean; groups: string[]; sources: Record<string, boolean>; granted: boolean; connected?: boolean; connectedAt?: number; state?: IntakeState; diag?: IntakeDiag; discoveringUntil: number; pending: number };
 type Intake = {
+  reminder(o:{id:string;at?:number;clear?:boolean}): Promise<void>;
   getConfig(): Promise<IntakeNativeConfig>;
   setConfig(o: { enabled: boolean; groups: string[]; sources: Record<string, boolean> }): Promise<IntakeNativeConfig>;
   openAccessSettings(): Promise<void>;

@@ -1,0 +1,32 @@
+{
+  "seed": 817,
+  "trainingSha256": "10ed29b1359f3b0e806aa82f6d5ff90f0298b8d486f88605043a8d325151dd7f",
+  "trainingMessages": 754,
+  "devMessages": 60,
+  "checkpointSha256": "da2e9cb66c7c73e9020ba96ec79b689e068a85d9e901ddb21a08d62f1a669bc6",
+  "vocabSha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+  "torch": "2.8.0+cpu",
+  "transformers": "4.46.3",
+  "inputSize": 768,
+  "parameterCount": 69751,
+  "linkLossWeight": 0.65,
+  "positiveBoundaries": [
+    121,
+    121,
+    122,
+    122,
+    122,
+    122
+  ],
+  "positiveLinks": 123,
+  "epochs": 14,
+  "patience": 5,
+  "headCheckpointSha256": "0e4b214e1169aecd82855dfc61868f119288390da32a387799c8cef28b52b189",
+  "sha256": "1503f80007f1317c7f26a98f1dc70cab697218d183da2de042a66da35d1ced89",
+  "bytes": 282134,
+  "maxLogitDelta": [
+    2.6226043701171875e-06,
+    2.384185791015625e-06
+  ],
+  "ort": "1.24.3"
+}

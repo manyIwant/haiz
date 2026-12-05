@@ -72,8 +72,29 @@ const engineNames = {Claude:'A · Claude Core + Exp.4','R9-full':'B · R9 全参
   gliner:'C · GLiNER 2.5','erlangshen':'D · 二郎神 NLI','E-external-span':'E · R9 + GLiNER',
   'F-external-nli':'F · R9 + 二郎神','G-external':'G · Claude + R9 + 外部辅助',
   'G-Core-only':'消融 · Claude + R9','F-scope-only':'消融 · R9 + 原文门禁',
-  Unified:'Unified · 完整配置','without-Core':'消融 · 关闭 Core 校验',
-  'without-Core-Time':'诊断 · 仅关闭 Core 时间覆盖','without-Sender':'消融 · 关闭 Sender Context',
+  Unified:'Unified · 冻结配置','with-Directive':'Unified + 统计任务门禁',
+  Continual:'Unified + 持续训练 R9','Continual-FP32':'Unified + 持续训练 R9 FP32',
+  'Replay-Control':'Unified + 仅回放续训','Field-Head':'Unified + 仅训练字段头',
+  'R10-Biaffine':'Unified + R10 Biaffine','R10-GPLinker':'Unified + R10 GPLinker',
+  'Donor-Biaffine':'Unified + Biaffine 补字段','Donor-GPLinker':'Unified + GPLinker 补字段',
+  'Expanded-Lattice':'Unified + 扩展结构候选','Lattice-Directive':'Unified + 扩展候选和待办判别',
+  'qwen-triage':'Qwen3-4B · 判断是否有新增待办',
+  'qwen-choices':'Qwen3-4B · 复核现有解析候选',
+  'qwen-condition':'Qwen3-8B · 抽取条件与行动',
+  'Condition-Spans':'Unified · R9 原文条件与行动恢复',
+  'Condition-Spans-Directive':'Unified · 条件恢复、扩展候选与待办判别',
+  'Condition-Expanded-Data':'Unified · 补充条件与反例训练',
+  'Condition-Linker':'Unified · 联合跨度与条件动作配对',
+  'Condition-Linker-Spans':'Unified · 移除配对分数',
+  'Condition-Linker-Control':'Unified · 只训练跨度模型',
+  'Condition-Linker-Near':'Unified · 加入原文距离分数',
+  'Condition-Linker-Agreement':'Unified · 两模型候选完全一致',
+  'Condition-Linker-Fields':'Unified · 仅给已识别待办补条件',
+  'Condition-Linker-Combined':'Unified · 新跨度、扩展候选与待办判别',
+  'Condition-Linker-Merge':'Unified · 条件事项片段合并',
+  'Condition-Linker-Merge-Combined':'Unified · 条件片段合并与待办判别',
+  'without-Core':'消融 · 关闭 Core 校验',
+  'without-Core-Time':'诊断 · 仅关闭 Core 时间覆盖','with-Core-Time':'消融 · 重新开启 Core 时间覆盖','without-Sender':'消融 · 关闭 Sender Context',
   'without-Fusion':'消融 · 关闭融合','without-Guard':'消融 · 关闭原文门禁'};
 const modelLabel = id => engineNames[id]??teacherNames[id]??id;
 const reasonZh = {'boundary':'切分边界','time scope':'时间范围','task cardinality or span':'事项数量或范围','shared object':'共享对象','requirement owner':'附加要求归属','inaction promoted to task':'无需执行的内容变成事项','exemption':'豁免','change or source':'变更或来源'};
@@ -182,10 +203,52 @@ function showTeacher(card, row, id, item) {
 function output(parent, row, id) {
   const card = node('article',undefined,parent,'box');
   node('h3',modelLabel(id),card);
+  if (id==='qwen-choices'||id==='qwen-condition') {
+    const choice=id==='qwen-choices';
+    const sample=(choice?data.teacherChoices:data.teacherConditions)?.messages.find(r=>r.id===row.id);
+    if (!sample) {
+      node('p','这条通知未参加该教师实验。',card);
+      return;
+    }
+    if (choice) {
+      node('p',sample.valid?'实际选择 '+sample.selection+' · '+(sample.teacher.complete?'完整正确':'完整判分未通过'):'输出未通过校验，保留候选 0。',card);
+      for (const [i,[,items]] of sample.options.entries()) {
+        const box=node('div',undefined,card,'fields');
+        node('p',(i===sample.selection?'采用 · ':'')+'候选 '+i,box);
+        const list=node('ul',undefined,box);
+        for (const [role,text,parent,time] of items) {
+          node('li',role+' · '+text+(parent==null?'':' · 归属序号 '+parent)+(time?' · '+time:''),list);
+        }
+      }
+    } else {
+      node('p',sample.reply.parsed?'正确归属 '+sample.teacherScore.linked+'/'+sample.teacherScore.truth+
+        ' · 错加 '+sample.teacherScore.extra:'原文证据或结构校验未通过。',card);
+      for (const v of sample.teacher) {
+        const line=node('p','条件 ',card);
+        evidence(line,row.row.text,v.condition.s,v.condition.e,v.condition.text);
+        line.append(' · 行动 ');
+        evidence(line,row.row.text,v.execution.s,v.execution.e,v.execution.text);
+      }
+    }
+    disclosure(card,'教师原始输出',sample.reply);
+    return;
+  }
+  if (id==='qwen-triage') {
+    const sample=data.teacherTriage?.rows.find(r=>r.id===row.id);
+    if (!sample) {
+      node('p','这条通知未参加教师待办判别。',card);
+      return;
+    }
+    const label=value=>value===null?'输出无效':value?'有新增待办':'无新增待办';
+    node('p','实际判断　'+label(sample.predicted.teacher)+' · 标注　'+label(sample.expected),card);
+    node('p','该实验只判断是否有待办 · '+(sample.ms/1000).toFixed(1)+' 秒',card,'muted');
+    disclosure(card,'教师原始输出',sample.teacherRaw);
+    return;
+  }
   const o = row.outputs[id];
   if (!o) {
-    if (id==='Qwen3-4B') {
-      const item=data.teachers['qwen-mlx']?.[row.id];
+    if (data.teacherComparisons?.[id] || id==='Qwen3-4B') {
+      const item=data.teachers[id]?.[row.id]??data.teachers['qwen-mlx']?.[row.id];
       node('p',item?'该条教师输出未通过 Schema 或原文证据校验。':'没有这条消息的真实教师输出。',card);
       if (item) disclosure(card,'原始输出和错误',item);
       return;
@@ -252,7 +315,7 @@ function output(parent, row, id) {
     }
   }
   if (id==='Claude' && data.nativeClaude?.predictions[row.id]) disclosure(card,'Core + Exp.4 原生完整输出与证据',data.nativeClaude.predictions[row.id]);
-  if (id==='Qwen3-4B') disclosure(card,'Qwen 原始生成',data.teachers['qwen-mlx'][row.id]);
+  if (data.teacherComparisons?.[id] || id==='Qwen3-4B') disclosure(card,'Qwen 原始生成',data.teachers[id]?.[row.id]??data.teachers['qwen-mlx']?.[row.id]);
   disclosure(card,'评分用实际输出、候选跨度与日志',o);
 }
 const activeData = () => data.mode==='unified'&&el('dataset').value==='regression'?data.regression:data;
@@ -303,7 +366,9 @@ function setNotices() {
 }
 setNotices();
 for (const id of ['left','right']) {
-  const all = data.mode==='unified' ? [...names,...(data.teacherComparison?['Qwen3-4B']:[])] :
+  const all = data.mode==='unified' ? [...names,...Object.keys(data.teacherComparisons??{}),...(data.teacherComparison?['Qwen3-4B']:[]),
+    ...(data.teacherTriage?['qwen-triage']:[]),...(data.teacherChoices?['qwen-choices']:[]),
+    ...(data.teacherConditions?['qwen-condition']:[])] :
     data.external ? [...new Set([...Object.keys(engineNames).slice(0,9),...names])] : [...names,...Object.keys(teacherNames)];
   all.forEach(n=>option(el(id),n,modelLabel(n)));
 }
@@ -313,8 +378,8 @@ for (const id of ['notice','left','right']) el(id).addEventListener('change',ren
 el('prev').addEventListener('click',()=>{el('notice').selectedIndex--;render();});
 el('next').addEventListener('click',()=>{el('notice').selectedIndex++;render();});
 const absent=Object.keys(teacherNames).filter(n=>!data.teachers[n]).map(n=>teacherNames[n]);
-el('status').textContent=data.mode==='unified'?'冻结评测回放。36 条新场景作为主评测。'+
-  (data.teacherComparison?'附有 Mac MLX 教师实际生成。':'Qwen 教师尚无真实输出。')
+el('status').textContent=data.mode==='unified'?'冻结评测回放。'+data.examples.length+' 条通知。'+
+  (data.teacherComparison||Object.keys(data.teacherComparisons??{}).length?'附有教师实际生成。':'查看云端教师回放可比较实际生成。')
   : data.external?'GLiNER 2.5 与二郎神已经用官方权重离线实测。本页回放固定诊断集的结果。'
   : absent.length ? '未运行 '+absent.join('、')+'。这几路结果没有参与汇总。' : '';
 table(el('metrics'),['引擎','完整','任务 F1','字段正确归属','高风险','按需调用'],names.map(n=>{
@@ -339,8 +404,11 @@ if (data.external) {
 }
 if (data.mode==='unified') {
   el('dataset-control').hidden=false;
+  const set=el('dataset');
+  set.options[0].textContent=data.examples.length+' 条新场景';
+  set.options[1].textContent=data.regression.examples.length+' 条旧回归';
   const host=el('teacher-metrics');
-  const link=node('a','打开浏览器实时推理（Fusion Lab 研究构建）',host);
+  const link=node('a','浏览器实时推理',host);
   link.href='./unified-lab.html';
   function showUnifiedMetrics() {
     host.querySelector('.unified-metrics')?.remove();
@@ -348,16 +416,41 @@ if (data.mode==='unified') {
     const active=activeData();
     node('h2',el('dataset').value==='regression'?'旧通知回归':'真实场景与消融',box);
     const text=x=>x.join('/');
-    table(box,['配置','完整','原正确保留','新增正确','时间证据','科目补全','额外/遗漏事项','审核错误','高风险'],
+    table(box,['配置','完整','严格语义','字段归属','要求归属','豁免','原正确保留','新增正确','时间证据','科目补全','额外/遗漏事项','审核错误','高风险','需审核消息'],
       names.map(n=>{
         const m=active.metrics[n],s=active.student[n];
-        return [modelLabel(n),m.complete+'/'+active.examples.length,text(s.retained),s.fixed.length,text(s.correctTime),
-          s.subject[1]?text(s.subject):'—',s.extra+'/'+s.missing,s.falseReview,m.highRisk];
+        return [modelLabel(n),m.complete+'/'+active.examples.length,m.labelComplete+'/'+active.examples.length,
+          m.fields.owned+'/'+m.fields.truth,text(m.attachments),text(m.exemptions),text(s.retained),s.fixed.length,text(s.correctTime),
+          s.subject[1]?text(s.subject):'—',s.extra+'/'+s.missing,s.falseReview,m.highRisk,s.confirmationMessages?text(s.confirmationMessages):'—'];
       }));
-    if (data.teacherComparison&&active===data) {
-      const t=data.teacherComparison;
-      node('p','Qwen 有效结构 '+t.valid+'/'+t.total+'，完整消息 '+t.complete+'/'+t.total+
-        (t.valid?'。同一有效子集上 R9 完整 '+t.onValidRows['R9-full'].complete+'/'+t.valid+'。':'。'),box);
+    if (active===data) for (const [name,t] of Object.entries(data.teacherComparisons??{})) {
+      const baseline=t.baselineSameInputs.Unified?.complete??t.baselineSameInputs['R9-full'].complete;
+      const mem=t.peakRssKiB?' · 峰值 RSS '+(t.peakRssKiB/1024).toFixed(0)+' MiB':'';
+      node('p',name+' · 实际运行 '+t.total+'/'+t.fullSet+' · JSON '+t.jsonParsed+'/'+t.total+' · 证据校验通过 '+t.valid+'/'+t.total+
+        ' · 完整 '+t.complete+'/'+t.total+' · 严格 '+t.strict+'/'+t.total+
+        ' · 同一批 Unified '+baseline+'/'+t.total+' · 原文证据 '+text(t.evidence)+mem,box);
+    }
+    if (active===data&&data.teacherTriage) {
+      const {messages,metrics}=data.teacherTriage;
+      node('h3','待办判别对照',box);
+      table(box,['配置','判断正确','错判为新增','漏掉新增','无效'],Object.entries(metrics).map(([n,m])=>
+        [modelLabel(n==='teacher'?'qwen-triage':n),m.correct+'/'+messages,m.falseNewTask,m.missedTask,m.invalid]));
+    }
+    if (active===data&&data.teacherChoices) {
+      node('h3','教师复核现有 R9 解析',box);
+      table(box,['配置','完整','严格','错加事项','遗漏事项','高风险消息'],
+        [['R9 排第一的候选','base'],['Qwen 选择','teacher'],['候选内理论上限','oracle']].map(([label,key])=>{
+          const m=data.teacherChoices.summary[key];
+          return [label,m.complete+'/'+m.n,m.strict+'/'+m.n,m.extra,m.missed,m.highRiskMessages];
+        }));
+    }
+    if (active===data&&data.teacherConditions) {
+      const {baseline,teacher,fused,valid,count}=data.teacherConditions;
+      node('h3','条件及触发行动抽取',box);
+      node('p','在 '+count+' 条通知上运行教师，'+valid+' 条输出通过原文证据校验。',box);
+      table(box,['配置','条件边界准确','正确归属','错加条件','漏掉条件'],
+        [['冻结 Unified',baseline],['Qwen 专项抽取',teacher],['只给已有事项补字段',fused]].map(([label,m])=>
+          [label,m.conditions+'/'+m.truth,m.linked+'/'+m.truth,m.extra,m.missed]));
     }
   }
   el('dataset').addEventListener('change',()=>{setNotices();showUnifiedMetrics();render();});

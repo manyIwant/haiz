@@ -1,0 +1,29 @@
+# id	thread	kind	style	actor	needs review	context科目	annotation
+p01	p01	普通作业	standard	teacher:音乐	no	-	T t:明天午饭前 a:送 o:音乐节拍记录 l:一楼琴房
+p02	p02	普通作业	standard	rep:语文	no	语文	T t:周四早读之前 a:补交 o:预习作业
+p03	p03	普通作业	standard	teacher:体育	no	-	T t:周五第二节下课后 a:提交 o:历史讲义第二张
+p04	p04	普通作业	none	unknown:noisy	no	-	T t:今天晚上七点 a:交 o:安全演习回执
+p05	p05	复杂通知	standard	teacher	no	-	T t:周一早上八点 a:搬 o:折叠展柜 l:阶梯大厅 | R@0 r:两个人抬一只 | T t:星期三下午四点 a:登记 o:彩色展签数量
+p06	p06	复杂通知	none	teacher	no	-	T t:开幕词讲完以后 a:撤下 o:黑色围挡 | T+@0 a:收走 o:借来的延长线 | R@1 r:接头要扎在一起
+p07	p07	条件待办	standard	rep:物理	no	-	T c:只有指示灯连续闪三下才 a:替换 o:电池托 | T t:周四午休前 a:写完 o:器材故障单
+p08	p08	条件待办	standard	teacher	no	-	T a:重印 o:版画说明卡 c:要等负责老师认过颜色后再印
+p09	p09	复杂通知	none	monitor	no	-	T t:明天第一节前 a:拿 o:备用画板 | O@0 o:粗头粉笔也拿 | T t:下午三点半 a:归还 o:借来的手推车
+p10	p10	复杂通知	standard	teacher	no	-	T t:排练解散之后 a:搬回 o:打击乐器 l:二楼音乐库
+p11	p11	闲聊	standard	peer	no	-	CHAT 昨晚那张地形图我绕了半天才看懂，差点把等高线数错。
+p12	p12	闲聊	standard	unknown	no	-	CHAT 我刚才把录音听了两遍，原来真是窗外风声。
+p13	p13	闲聊	standard	rep:化学	no	-	CHAT 笑死，上届的试验记录还摆在值日台上。
+p14	p14	闲聊	standard	peer	no	-	CHAT 有人也觉得图书角里那张椅子特别矮吗？
+p15	p15	豁免	standard	teacher	no	-	T t:周三第四节开始前 a:交 o:研学材料收据 | F e:昨天在线付过的同学 f:可免 n:不用再带纸条
+p16	p16	豁免	standard	teacher	no	-	T e:模型社新队员 a:领 o:白色护目镜 | E e:暂时只观摩的人 f:可免领 n:无需报号
+p17	p17	否定	standard	teacher	no	-	N n:明天先不要 a:发 o:中期项目照片
+p18	p18	暂缓	standard	teacher	no	-	D n:初版活动证书暂时先别打印 | T t:周四午饭后 a:交 o:证书信息表
+p19	pair1	连续消息	standard	teacher:生物	no	-	T t:周三下午五点 a:提交 o:生物观察瓶标签
+p20	pair1	历史变更	standard	teacher:生物	p19	-	M x:刚布置的观察瓶标签 a:改到 t:周四午休之前
+p21	pair2	连续消息	standard	teacher	no	-	T t:明天开班会前 a:归还 o:校园采访话筒
+p22	pair2	历史变更	standard	unknown:teacher	no	-	U u:同学传 x:校园采访话筒归还安排 a:取消 n:还没看见班群原通知
+p23	pair3	连续消息	standard	teacher	no	-	T t:周四午饭之后 a:参加 o:植物拓印交流
+p24	pair3	历史变更	standard	teacher	p23	-	C x:刚发的植物拓印交流 u:今天确定 a:取消
+p25	pair4	连续消息	standard	rep:物理	no	-	T t:星期五早读前 a:补交 o:电路草稿页
+p26	pair4	历史变更	standard	rep:物理	no	-	M x:上一条布置的电路草稿页 a:改到 t:星期六中午
+p27	p27	发信人	standard	teacher:物理	no	物理	T t:今晚八点前 a:补交 o:作业册内页
+p28	p28	发信人	standard	unknown:teacher	no	-	T t:下周一第一节前 a:签完 o:器材安全回执

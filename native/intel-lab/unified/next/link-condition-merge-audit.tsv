@@ -1,0 +1,13 @@
+# id	thread	kind	style	actor	needs review	context科目	annotation
+lm01	lm01	无标点条件	none	teacher	no	-	T c:如果模型展登记夹显示还有旧页 a:拔出 o:底下带红印的那张
+lm02	lm02	附加要求保护	standard	teacher	no	-	T c:如果档案页掉了一张才 a:补写 o:缺的借用凭条 | R@0 r:角标下写今天的组别
+lm03	lm03	多事项保护	standard	teacher	no	-	T c:显示器最底下的点一直亮 a:换 o:短柄手灯 | T t:后天进场前 a:送回 o:尺寸复核页
+lm04	lm04	条件及来源	none	rep:化学	no	化学	T c:瓶套外沿的标签看不见校名的话 a:贴 o:桌面上那张临时校样
+lm05	lm05	两个条件待办	none	teacher	no	-	T c:发现评分卡没有最底下那一格 a:添上 o:评委编号 | T c:如果计时贴尾端也少了两条线 a:换 o:旧蓝盒里那卷短纸条
+lm06	lm06	豁免	standard	teacher	no	-	T a:排好 o:领取同意书的等候线 | F e:已经在线确认过领用结果的同学 f:不用来窗口
+lm07	lm07	条件和传闻	standard	peer	no	-	U u:有同学想确认听说如果借阅页上荧光号消失就去重刷原话在哪
+lm08	lm08	否定	none	teacher	no	-	N n:室内出口的橙色拉条还松着别 a:提 o:底下的水箱
+lm09	lm09	后置条件	standard	teacher	no	-	T a:复制 o:本周活动签到统计到右边表格 c:要等场务同意这里用整数之后才复制
+lm10	lm10	附加要求保护	standard	teacher	no	-	T c:只有晚班的签收贴留空才 a:补印 o:回收箱领用票 | R@0 r:保留票背面那条浅红横线
+lm11	lm11	时间	none	teacher	no	-	T t:操场的第一批走完以后 a:卷好 o:前天借的胶片标示带
+lm12	lm12	闲聊	standard	peer	no	-	CHAT 当时我要是看见领物筐写的是广播组，就不会去把剩下的坐垫搬出来。

@@ -1,0 +1,29 @@
+# id	thread	kind	style	actor	needs review	context科目	annotation
+sr01	sr01	双事项无标点	none	teacher	no	-	T a:整理 o:下个月的分流示意牌 | T a:寄回 o:试用过的间隔夹具
+sr02	sr02	双事项无标点	none	teacher	no	-	T a:摊开 o:刚领的比例尺稿 | T a:画上 o:三块木板的接合点
+sr03	sr03	条件无标点	none	teacher	no	-	T c:验收签的背光显示不出班号才 a:重贴 o:灰纸盒的新数字贴
+sr04	sr04	后置条件无标点	none	teacher	no	-	T a:拆开 o:过道旁边的大纸封 c:等巡查员在登记板上划掉旧编号之后再拆
+sr05	sr05	条件加普通事项	standard	teacher	no	-	T c:如果分类盘外沿看得到凸点就 a:先放 o:右侧的量杯套 | T a:拿回 o:借用的胶片筒
+sr06	sr06	条件加独立要求	standard	teacher	no	-	T c:只有新表的第三栏在闪才 a:接入 o:备用的测光线 | R@0 r:连接点用黄纸标出来
+sr07	sr07	三事项	standard	teacher	no	-	T a:关掉 o:走廊展台的顶灯 | T a:收好 o:阵列零件的纸牌 | T a:清点 o:最下层的木托
+sr08	sr08	后一事项较短	none	teacher	no	-	T a:把 o:新收的布角拿去中间柜 | T a:登记 o:回收数
+sr09	sr09	附加要求	standard	teacher	no	-	T a:量一量 o:配色台旁那扇门的宽度 | R@0 r:主体高度只要粗略写一下
+sr10	sr10	无标点附加要求	none	teacher	no	-	T a:上交 o:水位计的标注纸 | R@0 r:每条引线标为黑色
+sr11	sr11	局部否定	standard	teacher	no	-	N n:外圈潮痕先不要 a:擦 o:原位的湿度贴 | T a:测量 o:隔潮架左边的间隙
+sr12	sr12	局部豁免	standard	teacher	no	-	T a:校对 o:投票计数条 | E e:上次在正面签过名的小组 f:免交复印件
+sr13	sr13	条件否定	none	teacher	no	-	N n:如果灯还冒烟就先别 a:拿走 o:工作台底下的延长线
+sr14	sr14	共享动作	standard	teacher	no	-	T a:送回 o:贴了长度的环形卡扣 | O@0 o:楼梯口那根试压柱也要
+sr15	sr15	共享时间	standard	teacher	no	-	T t:周三晚自习前 a:冲洗 o:手工台下漏了油的布垫 | T+@0 a:补记 o:工具室的试借日期
+sr16	sr16	复合宾语	standard	teacher	no	-	T a:借用 o:绿色面纸、带刻度的薄夹板和橙边夹
+sr17	sr17	叙述	standard	teacher	no	-	CHAT 之前强调别把珠子压坏，后来放进粗纸筒里两趟都没碰到。
+sr18	sr18	传闻	standard	peer	no	-	U u:有人说去门卫那儿取透明书套，我还没确定现在要不要去
+sr19	sr19	来源不明普通任务	none	unknown	no	-	T a:贴牢 o:中间窗口导览牌右边的小贴条
+sr20	sr20	课代表任务	standard	rep:物理	no	物理	T a:拼好 o:临时借来的棱镜支架 | T a:收起 o:搭在凳边的测试线
+sr21	sr21	连续消息	standard	teacher:地理	no	地理	T t:后天第二节课前 a:上交 o:坡向剖面学习单
+sr22	sr21	历史变更	standard	teacher:地理	sr21	地理	M x:坡向剖面学习单的提交 a:改到 t:下周班会后
+sr23	sr23	连续消息	standard	teacher:语文	no	语文	T t:明早大课间 a:提交 o:手写的访谈纲要
+sr24	sr23	历史变更	standard	teacher:语文	sr23	语文	C x:手写访谈纲要的收取安排 n:取消
+sr25	sr25	临近第二事项	standard	teacher	no	-	T t:关窗铃一响 a:盖好 o:胶带芯的透明箱 | T a:清点 o:留下的三张对照片
+sr26	sr26	发送范围和多任务	standard	teacher	no	-	T e:只参加第二轮的同学 a:标记 o:检查过的空位 | T a:配齐 o:背面用的卡子
+sr27	sr27	无标点已完成豁免	none	teacher	no	-	F e:昨天已经把课程卡交到入口的人 f:不必再填任何内容
+sr28	sr28	复杂字符	standard	teacher	no	-	T a:贴上 o:↗号旁两张标签 | T a:收回 o:有🟩编号的卡匣

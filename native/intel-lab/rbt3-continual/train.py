@@ -120,7 +120,7 @@ def main():
     p=argparse.ArgumentParser()
     for name in ("checkpoint","records","legacy","curated","clauses","vocab","teacher","output"):
         p.add_argument(name,type=Path)
-    p.add_argument("--strategy",choices=("partial","progressive","full"),required=True)
+    p.add_argument("--strategy",choices=("field-head","scope-heads","partial","progressive","full"),required=True)
     p.add_argument("--epochs",type=int,default=7)
     p.add_argument("--patience",type=int,default=2)
     p.add_argument("--threads",type=int,default=1)
@@ -241,6 +241,11 @@ def main():
         for idx, params in groups.items():
             for param in params:
                 param.requires_grad_(idx>=lower)
+        if args.strategy in ("field-head","scope-heads"):
+            model.requires_grad_(False)
+            model.field.requires_grad_(True)
+        if args.strategy=="scope-heads":
+            model.struct.requires_grad_(True)
         model.train()
         sampled=list(whole)+history_train+rng.sample(pairs,min(len(pairs),len(whole)//3))
         if args.focus_conditions:

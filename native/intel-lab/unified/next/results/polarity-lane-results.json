@@ -1,0 +1,204 @@
+{
+  "lineage": {
+    "lock": "2722dbe6b57f89f68659e15b6588aabb33ae7c295c7233361c84ca73ec347ea0",
+    "weights": "1dc7ecfe53e8f5e446b1bf48af78d1073e6789b60e18bd3888321acd5929ce16",
+    "prospective": "06a09c9aa670a9a9c63c61fa0b258e4046e201f7455209cf12ff64914191b13e",
+    "main": "ecf1af1d13d03de17e9895fd0d2479cacfbc956d207dc4484efbc54c31385583"
+  },
+  "selected": {
+    "name": "control",
+    "confidence": 2,
+    "coverage": 1
+  },
+  "result": {
+    "prospective": {
+      "baseline": {
+        "complete": 13,
+        "strict": 12,
+        "task": {
+          "tp": 13,
+          "fp": 16,
+          "fn": 9,
+          "precision": 0.4482758620689655,
+          "recall": 0.5909090909090909,
+          "f1": 0.5098039215686274
+        },
+        "invalidEvidence": 0,
+        "highRisk": 6,
+        "falseSuppressions": 6,
+        "retained": [
+          13,
+          13
+        ],
+        "matchedLost": 0,
+        "needsReview": 9
+      },
+      "candidate": {
+        "complete": 13,
+        "strict": 12,
+        "task": {
+          "tp": 13,
+          "fp": 16,
+          "fn": 9,
+          "precision": 0.4482758620689655,
+          "recall": 0.5909090909090909,
+          "f1": 0.5098039215686274
+        },
+        "invalidEvidence": 0,
+        "highRisk": 6,
+        "falseSuppressions": 6,
+        "retained": [
+          13,
+          13
+        ],
+        "matchedLost": 0,
+        "needsReview": 9
+      },
+      "changed": [],
+      "proposed": {
+        "original": {
+          "gold": 13,
+          "predicted": 1,
+          "matched": 1,
+          "roleMatched": 1,
+          "eligible": 0,
+          "activeHighRisk": 0
+        },
+        "contrasts": {
+          "gold": 13,
+          "predicted": 5,
+          "matched": 5,
+          "roleMatched": 4,
+          "eligible": 2,
+          "activeHighRisk": 1
+        }
+      }
+    },
+    "main": {
+      "baseline": {
+        "complete": 252,
+        "strict": 244,
+        "task": {
+          "tp": 263,
+          "fp": 39,
+          "fn": 27,
+          "precision": 0.8708609271523179,
+          "recall": 0.906896551724138,
+          "f1": 0.8885135135135135
+        },
+        "invalidEvidence": 0,
+        "highRisk": 18,
+        "falseSuppressions": 14,
+        "retained": [
+          252,
+          252
+        ],
+        "matchedLost": 0,
+        "needsReview": 121
+      },
+      "candidate": {
+        "complete": 252,
+        "strict": 244,
+        "task": {
+          "tp": 263,
+          "fp": 39,
+          "fn": 27,
+          "precision": 0.8708609271523179,
+          "recall": 0.906896551724138,
+          "f1": 0.8885135135135135
+        },
+        "invalidEvidence": 0,
+        "highRisk": 18,
+        "falseSuppressions": 14,
+        "retained": [
+          252,
+          252
+        ],
+        "matchedLost": 0,
+        "needsReview": 121
+      },
+      "changed": [],
+      "proposed": {
+        "original": {
+          "gold": 41,
+          "predicted": 13,
+          "matched": 12,
+          "roleMatched": 9,
+          "eligible": 1,
+          "activeHighRisk": 1
+        },
+        "contrasts": {
+          "gold": 41,
+          "predicted": 20,
+          "matched": 19,
+          "roleMatched": 12,
+          "eligible": 2,
+          "activeHighRisk": 2
+        }
+      }
+    },
+    "regression": {
+      "baseline": {
+        "complete": 45,
+        "strict": 41,
+        "task": {
+          "tp": 46,
+          "fp": 5,
+          "fn": 5,
+          "precision": 0.9019607843137255,
+          "recall": 0.9019607843137255,
+          "f1": 0.9019607843137255
+        },
+        "invalidEvidence": 0,
+        "highRisk": 1,
+        "falseSuppressions": 1,
+        "retained": [
+          45,
+          45
+        ],
+        "matchedLost": 0,
+        "needsReview": 18
+      },
+      "candidate": {
+        "complete": 45,
+        "strict": 41,
+        "task": {
+          "tp": 46,
+          "fp": 5,
+          "fn": 5,
+          "precision": 0.9019607843137255,
+          "recall": 0.9019607843137255,
+          "f1": 0.9019607843137255
+        },
+        "invalidEvidence": 0,
+        "highRisk": 1,
+        "falseSuppressions": 1,
+        "retained": [
+          45,
+          45
+        ],
+        "matchedLost": 0,
+        "needsReview": 18
+      },
+      "changed": [],
+      "proposed": {
+        "original": {
+          "gold": 10,
+          "predicted": 6,
+          "matched": 5,
+          "roleMatched": 5,
+          "eligible": 2,
+          "activeHighRisk": 1
+        },
+        "contrasts": {
+          "gold": 10,
+          "predicted": 6,
+          "matched": 5,
+          "roleMatched": 5,
+          "eligible": 3,
+          "activeHighRisk": 1
+        }
+      }
+    }
+  }
+}

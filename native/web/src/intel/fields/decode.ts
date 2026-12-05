@@ -140,8 +140,8 @@ function sharedProbability(frame:ViewFrame,pred:Prediction) {
 }
 
 export async function decodeFieldStudy(raw:string,ctx:Context, model:SpanModel, meta:FieldMeta|null,
-  {source="unknown",joint=true,link=true,guard=true,blend=false}:
-    {source?:SourceTrust;joint?:boolean;link?:boolean;guard?:boolean;blend?:boolean}={}) {
+  {source="unknown",joint=true,link=true,guard=true,blend=false,expandedLattice=false}:
+    {source?:SourceTrust;joint?:boolean;link?:boolean;guard?:boolean;blend?:boolean;expandedLattice?:boolean}={}) {
   const mapped=cleanWithOffsets(raw);
   const tokens=bertTokens(model.tok,mapped.text);
   // Link coordinates follow original UTF-16 offsets. The rendered message may have punctuation normalized by Core.
@@ -163,7 +163,7 @@ export async function decodeFieldStudy(raw:string,ctx:Context, model:SpanModel, 
     }
     return tensors;
   }}};
-  const inherited=await decodeContinuation(raw,ctx,proxy,{source});
+  const inherited=await decodeContinuation(raw,ctx,proxy,{source,expandedLattice});
   const rawFields=decodeFields(windows,tokens,meta??{mode:"bio",fieldTypes:model.meta.fields,threshold:0},mapped);
   const stronger=noOverlap(rawFields);
   const predicted={fields:stronger,windows,tokens:originalTokens};

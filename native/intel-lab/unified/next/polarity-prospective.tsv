@@ -1,0 +1,33 @@
+# id	thread	kind	style	actor	needs review	context科目	annotation
+pl01	pl01	否定带对象前置	none	teacher	no	-	N o:第一次试打的蓝边名条 n:今天别再 a:放到 u:架子上
+pl02	pl02	非绝对时间	standard	teacher	no	-	N t:午休前 n:先不要 a:撕下 o:测温条的旧纸底
+pl03	pl03	混合各自范围	standard	teacher	no	-	N n:门外那份先别 a:交 o:原草稿 | T a:拿好 o:今天更新的蓝色封面
+pl04	pl04	混合各自范围	standard	teacher	no	-	T a:粘住 o:新的图框示意条 | N n:下面那两张不用 a:扫 o:存档用二维码
+pl05	pl05	无标点混合	none	teacher	no	-	N n:今天先别 a:安装 o:外门的软卡扣 | T a:检查 o:试用架接角是否松动
+pl06	pl06	否定触发	standard	teacher	no	-	N n:只有箱扣试合以后才可以拆现在先别 a:扯断 o:下面的打包线
+pl07	pl07	条件为真任务	none	teacher	no	-	T c:要是纤维板没有明显翘角就 a:按下 o:左侧的确认方块
+pl08	pl08	事项为负词对象	standard	teacher	no	-	T a:画出 o:写着不要停留的图示原型
+pl09	pl09	引号内负词	standard	teacher	no	-	T a:提交 o:关于「勿留空格」的说明样稿
+pl10	pl10	否定状态	none	teacher	no	-	T c:玻璃下边没露出固定钉的话 a:找来 o:登记台上的黑头卡尺
+pl11	pl11	任务动作否定语义	standard	teacher	no	-	N n:禁止 a:使用 o:本周发放的透明胶盖
+pl12	pl12	豁免与有效待办	standard	teacher	no	-	E e:轮过早班的同学 f:不用来补签 | T a:写下 o:中午临时改过的频段号
+pl13	pl13	豁免否定含前项	standard	teacher	no	-	T a:搬出 o:套有织带的演示管 | F e:前面已验过的班 f:无须补签第二页
+pl14	pl14	暂缓	none	teacher	no	-	D o:贴海报用的宽夹采购 n:暂缓办理
+pl15	pl15	带新任务的暂缓	standard	teacher	no	-	D n:今天先暂停 o:机柜标签打印 | T a:理齐 o:已经裁出的登记卡
+pl16	pl16	强取消与任务	standard	teacher	no	-	D n:场地没开放前暂停 a:转运 o:黄色短栏板 | T a:挂好 o:给来访者的临时地图
+pl17	pl17	引用并肯定	standard	teacher	no	-	T t:明早会前 a:照常收齐 o:臂章审核单 | U u:旧通知上的不要交今天作废
+pl18	pl18	聊天反事实	standard	peer	no	-	CHAT 早知道就不拿那个脆纸盒了，我进门前只托了一下就开裂了。
+pl19	pl19	聊天引用	standard	teacher	no	-	CHAT 原来墙上那纸条写的不要搬动是对园艺组说的，我刚才也看错了位置。
+pl20	pl20	来源未知转述	standard	unknown:teacher	no	-	U u:听说班级已经不用补领冷藏盒了，我想问还有没有别的确认
+pl21	pl21	否定后条件执行	standard	teacher	no	-	N n:临时架没回来前先别 a:掀开 o:收纳袋 | T c:要是架子确认已归位再 a:压紧 o:收纳袋提环
+pl22	pl22	独立附件	standard	teacher	no	-	T a:送回 o:安全测试的刻度片 | R@0 r:底下两组读数不用都抄
+pl23	pl23	连续消息	standard	teacher:物理	no	物理	T t:后天午饭后 a:领取 o:流量模拟演示卡
+pl24	pl23	取消	standard	teacher:物理	pl23	物理	C x:流量模拟演示卡的发放安排 n:现在取消
+pl25	pl25	连续消息	standard	teacher:地理	no	地理	T t:周日下午 a:提交 o:降水区间对照纸
+pl26	pl25	变更	standard	teacher:地理	pl25	地理	M x:降水区间对照纸的提交 a:挪到 t:周一第二节课前
+pl27	pl27	非任务的拒绝	none	teacher	no	-	N n:不准 a:丢掉 o:方位台格子底下的旧名板
+pl28	pl28	非任务的拒绝	standard	rep:美术	no	美术	N n:暂且别 a:晒干 o:朝南的那排卡纸
+pl29	pl29	普通任务	standard	teacher	no	-	T a:钉好 o:东实验台的双孔挡片
+pl30	pl30	确认后的普通任务	standard	teacher	no	-	T a:换掉 o:印着「不用留档」的褪色纸牌 | T a:夹上 o:新编制版本的附件
+pl31	pl31	否定存在但动作另有	none	teacher	no	-	T c:只有资料袋还没有橘边才 a:加贴 o:归类标识
+pl32	pl32	短负向命令和另一件	standard	teacher	no	-	N n:这回勿 a:按 o:红框里的刷新钮 | T a:排好 o:显示记录夹

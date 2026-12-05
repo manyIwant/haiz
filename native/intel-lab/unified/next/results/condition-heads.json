@@ -1,0 +1,18 @@
+{
+  "baseCheckpoint": "da2e9cb66c7c73e9020ba96ec79b689e068a85d9e901ddb21a08d62f1a669bc6",
+  "headTraining": "1c380ca25dc44ba8a8565e32f4f72766b3e35e75e9f29348976b22f9dde03182",
+  "dataSha256": "8b9936e417a5d2e5c83772abd1d53a8f4dcf54e3e0604ed5d34bc0ad23e6edf8",
+  "inputWidth": 768,
+  "order": [
+    "task-s",
+    "task-e",
+    "condition-s",
+    "condition-e",
+    "action-s",
+    "action-e"
+  ],
+  "bytes": 18959,
+  "sha256": "737845eb96169619d3b89c7a24605a3b22d1750da00aebab8f0ef230f2a70efb",
+  "onnxRuntime": "1.24.3",
+  "maxAbsDelta": 8.58306884765625e-06
+}

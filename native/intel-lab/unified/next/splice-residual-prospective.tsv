@@ -1,0 +1,21 @@
+# id	thread	category	style	sender	review	subject	annotation
+rs01	rs01	多事项	none	teacher	no	-	T t:第三节课以前 a:交回 o:暗房里留的防潮底板 | T a:补记 o:小组试用备用插片的数量
+rs02	rs02	范围关联	standard	teacher	no	-	T c:要是滤纸压在左边显示条上就 a:挪开 o:带有橙边的遮光片 | T a:找齐 o:库里的新测量软尺
+rs03	rs03	语气变化	standard	teacher	no	-	N n:临时取景的那张图先别 a:上传 | T a:擦掉 o:窗边白板留下的灰笔记号
+rs04	rs04	现场材料	none	teacher	no	-	T a:折平 o:茶色测量袋的四个角 | T a:扣紧 o:之前发的新轮轴小夹
+rs05	rs05	附加条件	standard	teacher	no	-	T a:洗好 o:要换位的透明滴管 | R@0 r:用工具组发的方布擦水 | T a:挂回 o:实习桌下那枚压力标签
+rs06	rs06	前后时限	standard	teacher	no	-	T t:最后一节课结束前 a:装回 o:右手抽屉内的胶合小片 | T t:周五中午之前 a:补齐 o:领走的单色圆扣
+rs07	rs07	来源未知	standard	unknown	no	-	U u:听说宣传杆的号码页不交了我先找人问一下
+rs08	rs08	陈述已结束	standard	peer	no	-	CHAT 下午看见他们取走了留在实验柜上的支架夹，可能存到别的柜了。
+rs09	rs09	教师叙述	standard	teacher	no	-	CHAT 那张泼水之前要盖紧的牌昨天已经被我放回窗口查验了。
+rs10	rs10	材料豁免	standard	teacher	no	-	E e:带了自己的短胶框的小组 f:免领新框 | T a:检查 o:桌上的余量页
+rs11	rs11	先后条件	none	teacher	no	-	T a:旋上 o:右半侧掉下来的架子侧纽 c:印在底层的小号变成绿灯时再旋
+rs12	rs12	已有条件	standard	teacher	no	-	T t:下午开工以前 c:如果展区确定已经干净就 a:贴回 o:最后发的黑角条 | T a:抄下 o:讲解架旁的实到人数
+rs13	rs13	豁免与保留	none	rep:物理	no	物理	F e:小车测过悬挂重量的同学 f:不用来做第二遍 | T a:带回 o:原来借的半透明扣盘
+rs14	rs14	共享时间与材料	standard	teacher	no	-	T t:本周六第一次展示前 a:取出 o:白标扣件 | T+@0 a:交齐 o:同组测弯长度用的旧登记条
+rs15	rs15	引用仍有真实指令	standard	teacher	no	-	T a:装回 o:写着「请勿入内」的方边旧牌 | T a:抹去 o:桌角下边的两个临时记号
+rs16	rs16	暂缓	standard	teacher	no	-	D n:登记加固状态先放缓 | T a:找清 o:留下的红袋编号条
+rs17	rs17	连续消息	standard	teacher:美术	no	美术	T t:下午第一次自习后 a:提交 o:灰边字体比较稿
+rs18	rs17	历史变更	standard	teacher:美术	rs17	美术	M x:灰边字体比较稿的提交 a:改到 t:明天午饭后最后十分钟
+rs19	rs19	连续收取	standard	teacher:地理	no	地理	T t:明天放学以前 a:交回 o:路面分带调查图
+rs20	rs19	正式历史取消	standard	teacher:地理	rs19	地理	C x:路面分带调查图的交回 n:取消

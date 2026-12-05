@@ -1,0 +1,21 @@
+# id	thread	category	style	sender	review	subject	annotation
+sp01	sp01	无标点暂缓和动作	none	teacher	no	-	D n:擦掉纸盒侧壁的标记先等等 | T a:量下 o:还没拆封的浅口垫盘
+sp02	sp02	引用的要求	standard	teacher	no	-	T a:保存 o:印了「请勿抹掉」的那幅测试图 | T a:收好 o:用来压风袋的方坠
+sp03	sp03	豁免接双待办	none	teacher	no	-	E e:领到取样百叶片的同学 f:免做备用片 | T a:挂好 o:显示台侧面歪掉的尺寸卡 | T a:签收 o:细竹管回弹测定纸
+sp04	sp04	后置执行条件	none	teacher	no	-	T a:把稳 o:测试篮两头伸出去的木扣 c:等两颗色珠完全落下才扶
+sp05	sp05	要求夹在任务中间	standard	teacher	no	-	T a:装回 o:换下来的铜色斜板 | R@0 r:屏障那面朝门缝 | T a:拉紧 o:水池盖下松掉的棕绳
+sp06	sp06	无分隔两个独立动作	none	teacher	no	-	T a:按住 o:靠墙还没上墨的长标 | T a:借回 o:上排架常用的翻签卡轮
+sp07	sp07	已完成后才有真任务	standard	teacher	no	-	F e:看过侧壁瓶划痕的人 f:不用再查 | T a:描出 o:上星期试验的滤网大小
+sp08	sp08	同一条件有嵌入否定	standard	teacher	no	-	T c:如果过滤盘还没贴好就 a:补上 o:背架上剩的斜白签 | T a:送去 o:已经合盖的磁针罐
+sp09	sp09	转述并要求核验	standard	teacher	no	-	U u:有人说留在操场架上的宽孔模具不收了我会先去核对
+sp10	sp10	闲谈回忆	standard	teacher	no	-	CHAT 中午看见教具架上的灰纸片好像已被取走了，值日生说不用留那张旧边码。
+sp11	sp11	否定加余项	standard	teacher	no	-	N n:别 a:抬起放在远端的杏色测高座 | T a:系牢 o:下挡板边上的细丝带
+sp12	sp12	两个时限	standard	teacher	no	-	T t:后天中午前 a:交齐 o:熔芯带搬动情形的记录 | T t:明天第二节课后 a:取回 o:北面针盘后头的空白标签
+sp13	sp13	独立义务带引号	standard	teacher	no	-	T a:收拢 o:印有「不用再测」的磁性色标图 | R@0 r:用笔筒旁的直角壳套着
+sp14	sp14	源文本可能不明确	standard	teacher	no	-	U u:细线庚组是不是已经量过了我没看到戴蓝袖标的人
+sp15	sp15	否定附在要求中	none	teacher	no	-	T a:放回 o:工具包里换成白边的小钩 | R@0 r:别和上下层的钢片压在一块
+sp16	sp16	独立和相邻引用	standard	teacher	no	-	T a:削掉 o:轻木试件上削不平的凸沿 | T a:擦掉 o:牌角写着「暂缓」后边的两道痕迹
+sp17	sp17	明示暂停及操作	standard	teacher	no	-	D n:重画桌角冷却轮草图暂缓 | T a:拆下 o:放样台右边还挂着的小圆扣
+sp18	sp18	豁免动作条件缺省	none	teacher	no	-	E e:已经把圆点清单签过名的人 f:免交第二张表 | T a:留出 o:架子背面通往木桶阁的窄道
+sp19	sp19	动作和对象不可拆	standard	teacher	no	-	T a:暂存 o:等待拧紧但目前标记无需组装的弯钩图
+sp20	sp20	复核分组计数	standard	teacher	no	-	T a:计数 o:西边抽层没有护边的蓝片 | R@0 r:看不到编号的先单独放 | T a:登记 o:捡来的黄边纱隔高度

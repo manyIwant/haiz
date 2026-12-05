@@ -1,0 +1,19 @@
+# id	thread	category	style	sender	review	subject	annotation
+ah01	ah01	装配要求	standard	teacher	no	-	T a:归位 o:下层的折叠托臂 | R@0 r:把开合的那头朝下
+ah02	ah02	无关事项并列	standard	teacher	no	-	T a:归位 o:上层的折叠托臂 | T a:画出 o:北门磁卡座的轮廓
+ah03	ah03	包装要求	none	teacher	no	-	T a:寄出 o:细线打结的透明袋 | R@0 r:在袋口打一圈淡紫色的结
+ah04	ah04	两个对象独立	none	teacher	no	-	T a:领回 o:写有十七号的干燥筒 | T a:倒净 o:木箱里多余的细沙
+ah05	ah05	粘贴附带步骤	standard	teacher	no	-	T a:挂上 o:方向提醒小片 | R@0 r:先把弯曲的软背压平
+ah06	ah06	两项独立同一动词	standard	teacher	no	-	T a:压平 o:袋子背上的蜡封 | T a:压平 o:木工台高度最短的胶条
+ah07	ah07	层间说明及独立任务	standard	teacher	no	-	T a:备齐 o:手持拉尺的两节电池 | R@0 r:新旧的电池请分开放 | T a:记下 o:下一周入场人员的尺码
+ah08	ah08	后续事项与要求	standard	teacher	no	-	T a:搬走 o:后座前边挡着路的泡沫角板 | T a:替换 o:领用区墙上的翻页杆 | R@1 r:细的一头留在上面
+ah09	ah09	多个附加要求	standard	teacher	no	-	T a:填完 o:绿色沥水槽的维修说明 | R@0 r:各编号用阿拉伯数字 | R@0 r:每条最后标一下日期
+ah10	ah10	分类独立	standard	teacher	no	-	T a:叠好 o:空出来的紫色剪样袋 | T a:换下 o:台脚旁边的粉笔定位线
+ah11	ah11	条件与附件	standard	teacher	no	-	T c:要是保温壶已空就 a:交回 o:连着黑色底座的那一只 | R@0 r:瓶盖请拧到不能转为止
+ah12	ah12	有信号再执行	none	teacher	no	-	T a:打开 o:标示灯右边那片小格门 c:看到白色短灯连续亮两次才开 | T a:摆正 o:印章桌旁歪斜的立牌
+ah13	ah13	豁免后独立待办	standard	teacher	no	-	E e:完成颜色校验的各组 f:免填第二张色卡 | T a:整理 o:塑封件旁边的小夹子
+ah14	ah14	否定保护	standard	teacher	no	-	T a:收回 o:测试台上沾了气泡胶的手柄 | N n:深蓝色的磨头不要 a:装来备用
+ah15	ah15	无任务闲谈	standard	peer	no	-	CHAT 昨天小杨好像已经把棕色盖放进板槽了，看到边上还有一条细细的纸带。
+ah16	ah16	引用与方式	standard	teacher	no	-	T a:装好 o:写着「请勿自行撕下」的黄色定位牌 | R@0 r:长的那边贴住磨砂线
+ah17	ah17	确定时限	standard	teacher	no	-	T t:今天班务结束以前 a:归档 o:戴扣带的复测单 | T a:取回 o:旧计量板配套的窄杆
+ah18	ah18	暂缓不是附件	standard	teacher	no	-	T a:拿齐 o:方形角扣清点单 | D n:更换木盆下边垫材暂缓

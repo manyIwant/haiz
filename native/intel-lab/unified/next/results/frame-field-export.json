@@ -1,0 +1,24 @@
+{
+  "checkpoint": "6d342507f3d564ab2f67f15f5afc4deab39ebfdf08d2597708d83ebc1c81bc55",
+  "weights": "94b6f907731e04fd874b31ac7ae6fc6e1f710ebbdf04f508d5c4f1996c3acb78",
+  "bytes": 331777,
+  "parity": [
+    {
+      "characters": 1,
+      "maxDelta": 9.5367431640625e-07
+    },
+    {
+      "characters": 8,
+      "maxDelta": 1.430511474609375e-06
+    },
+    {
+      "characters": 32,
+      "maxDelta": 2.1457672119140625e-06
+    },
+    {
+      "characters": 96,
+      "maxDelta": 1.6689300537109375e-06
+    }
+  ],
+  "ort": "1.24.3"
+}

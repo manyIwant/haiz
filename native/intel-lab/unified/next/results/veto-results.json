@@ -1,0 +1,242 @@
+{
+  "checkpoint": "85035072eae6130967e6035fca4f218843694db6b298e3d43af40c298ab06de3",
+  "prospective": "b83464d8c6cdd1ce343e0920d6df4c0f80c7b8faff66c16207aae044b193408c",
+  "summary": {
+    "prospective": {
+      "metrics": {
+        "Expanded": {
+          "complete": 21,
+          "strict": 18,
+          "task": {
+            "tp": 18,
+            "fp": 3,
+            "fn": 5,
+            "precision": 0.8571428571428571,
+            "recall": 0.782608695652174,
+            "f1": 0.8181818181818182
+          },
+          "highRisk": 1,
+          "invalidEvidence": 0,
+          "condition": [
+            0,
+            4
+          ],
+          "actions": [
+            3,
+            23
+          ],
+          "needsReview": 10,
+          "retained": [
+            21,
+            21
+          ]
+        },
+        "Candidate-Veto": {
+          "complete": 21,
+          "strict": 18,
+          "task": {
+            "tp": 18,
+            "fp": 3,
+            "fn": 5,
+            "precision": 0.8571428571428571,
+            "recall": 0.782608695652174,
+            "f1": 0.8181818181818182
+          },
+          "highRisk": 1,
+          "invalidEvidence": 0,
+          "condition": [
+            0,
+            4
+          ],
+          "actions": [
+            3,
+            23
+          ],
+          "needsReview": 10,
+          "retained": [
+            21,
+            21
+          ]
+        }
+      },
+      "changes": []
+    },
+    "main": {
+      "metrics": {
+        "Condition-Linker-Merge-Combined": {
+          "complete": 252,
+          "strict": 244,
+          "task": {
+            "tp": 263,
+            "fp": 39,
+            "fn": 27,
+            "precision": 0.8708609271523179,
+            "recall": 0.906896551724138,
+            "f1": 0.8885135135135135
+          },
+          "highRisk": 18,
+          "invalidEvidence": 0,
+          "condition": [
+            8,
+            34
+          ],
+          "actions": [
+            94,
+            289
+          ],
+          "needsReview": 121,
+          "retained": [
+            252,
+            252
+          ]
+        },
+        "Candidate-Veto": {
+          "complete": 252,
+          "strict": 244,
+          "task": {
+            "tp": 263,
+            "fp": 39,
+            "fn": 27,
+            "precision": 0.8708609271523179,
+            "recall": 0.906896551724138,
+            "f1": 0.8885135135135135
+          },
+          "highRisk": 18,
+          "invalidEvidence": 0,
+          "condition": [
+            8,
+            34
+          ],
+          "actions": [
+            94,
+            289
+          ],
+          "needsReview": 121,
+          "retained": [
+            252,
+            252
+          ]
+        }
+      },
+      "changes": []
+    },
+    "regression": {
+      "metrics": {
+        "Condition-Linker-Merge-Combined": {
+          "complete": 45,
+          "strict": 41,
+          "task": {
+            "tp": 46,
+            "fp": 5,
+            "fn": 5,
+            "precision": 0.9019607843137255,
+            "recall": 0.9019607843137255,
+            "f1": 0.9019607843137255
+          },
+          "highRisk": 1,
+          "invalidEvidence": 0,
+          "condition": [
+            0,
+            5
+          ],
+          "actions": [
+            23,
+            51
+          ],
+          "needsReview": 18,
+          "retained": [
+            45,
+            45
+          ]
+        },
+        "Candidate-Veto": {
+          "complete": 45,
+          "strict": 41,
+          "task": {
+            "tp": 46,
+            "fp": 5,
+            "fn": 5,
+            "precision": 0.9019607843137255,
+            "recall": 0.9019607843137255,
+            "f1": 0.9019607843137255
+          },
+          "highRisk": 1,
+          "invalidEvidence": 0,
+          "condition": [
+            0,
+            5
+          ],
+          "actions": [
+            23,
+            51
+          ],
+          "needsReview": 18,
+          "retained": [
+            45,
+            45
+          ]
+        }
+      },
+      "changes": []
+    },
+    "window": {
+      "metrics": {
+        "Unified": {
+          "complete": 11,
+          "strict": 11,
+          "task": {
+            "tp": 19,
+            "fp": 10,
+            "fn": 14,
+            "precision": 0.6551724137931034,
+            "recall": 0.5757575757575758,
+            "f1": 0.6129032258064516
+          },
+          "highRisk": 2,
+          "invalidEvidence": 0,
+          "condition": [
+            0,
+            5
+          ],
+          "actions": [
+            7,
+            33
+          ],
+          "needsReview": 8,
+          "retained": [
+            11,
+            11
+          ]
+        },
+        "Candidate-Veto": {
+          "complete": 11,
+          "strict": 11,
+          "task": {
+            "tp": 19,
+            "fp": 10,
+            "fn": 14,
+            "precision": 0.6551724137931034,
+            "recall": 0.5757575757575758,
+            "f1": 0.6129032258064516
+          },
+          "highRisk": 2,
+          "invalidEvidence": 0,
+          "condition": [
+            0,
+            5
+          ],
+          "actions": [
+            7,
+            33
+          ],
+          "needsReview": 8,
+          "retained": [
+            11,
+            11
+          ]
+        }
+      },
+      "changes": []
+    }
+  }
+}

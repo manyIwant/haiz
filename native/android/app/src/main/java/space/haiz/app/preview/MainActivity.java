@@ -173,7 +173,7 @@ public class MainActivity extends BridgeActivity {
         String text = t == null ? "" : t.toString().trim();
         if (text.isEmpty()) return;
         String subject = intent.getStringExtra(android.content.Intent.EXTRA_SUBJECT);
-        org.json.JSONObject e = HaizIntakeStore.append(this, "share", subject == null || subject.trim().isEmpty() ? "系统分享" : subject.trim(), text, System.currentTimeMillis());
+        org.json.JSONObject e = HaizIntakeStore.append(this, "share", subject == null || subject.trim().isEmpty() ? "系统分享" : subject.trim(), text, System.currentTimeMillis(), null);
         if (e != null) HaizIntakePlugin.emit(e);
         // a recreated activity must not take the same share twice
         intent.setAction(android.content.Intent.ACTION_MAIN);

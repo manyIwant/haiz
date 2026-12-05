@@ -1,3 +1,4 @@
+import { unifiedProduct } from "../intel/unified/experiment-flag";
 /**
  * 一键更新 · the in-place updater (HAIZ Native 001), restored from the HAIZ 1.5 updater.
  *
@@ -42,6 +43,7 @@ function listen() {
 }
 
 export async function check(manual = false): Promise<UpdState> {
+  if (unifiedProduct) { set({ phase: "unsupported", error: "Unified 独立实验包由研究构建提供更新。" }); return st; }
   if (!isNative()) { set({ phase: "unsupported", error: "浏览器版本随网页更新；一键更新只在 Android 安装包里可用。" }); return st; }
   if (["downloading", "verifying", "installing"].includes(st.phase)) return st;
   listen();

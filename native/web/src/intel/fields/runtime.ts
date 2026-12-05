@@ -1,3 +1,4 @@
+import { isNative } from "../../platform/native";
 import { openSession } from "../../services/ort";
 import { makeContext } from "../context";
 import type { SpanModel, StructureMeta } from "../continuation/encode";
@@ -25,6 +26,13 @@ export async function openFieldModel(folder:string, key:string) {
   if (!Number.isInteger(count)||count<1||count>12||meta.bytes>100_000_000) throw Error("模型资源超出实验室限额");
   const vocab=await (await read(folder+"vocab.txt")).arrayBuffer();
   if (await digest(vocab)!==meta.tokenizerSha256) throw Error("词表校验失败");
+  if (isNative() && key==="r9-unified-product") {
+    if (count!==1 || meta.sha256!=="c9929fe9f6383cb691fe1d7825d97ffa8a91b3c698014ee135c9585961815483") {
+      throw Error("Unified 需要冻结的本机 R9 权重");
+    }
+    const sess=await openSession("r9-unified-product",{path:"asset:"+folder+"model.onnx"});
+    return {meta,sess,tok:new WordPiece(new TextDecoder().decode(vocab))} satisfies SpanModel;
+  }
   const modelBytes=new Uint8Array(meta.bytes);
   let at=0;
   for (let i=0;i<count;i++) {

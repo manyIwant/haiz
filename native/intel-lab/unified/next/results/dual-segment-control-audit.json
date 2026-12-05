@@ -1,0 +1,41 @@
+{
+  "lineage": "5b02b63516e81d854d3576bd0cca069bb304f258628c0fa39167ab2df9238751",
+  "reports": {
+    "prospective": {
+      "messages": 24,
+      "originalComplete": 12,
+      "originalIncomplete": 12,
+      "completePlanExists": 8,
+      "completeAllowedPlanExists": 3,
+      "completeAllowedPlanSelected": 0,
+      "originalRisk": 1,
+      "safePlanExists": 1,
+      "safeAllowedPlanWithRecallExists": 1,
+      "safePlanSelected": 0
+    },
+    "main": {
+      "messages": 330,
+      "originalComplete": 252,
+      "originalIncomplete": 78,
+      "completePlanExists": 57,
+      "completeAllowedPlanExists": 7,
+      "completeAllowedPlanSelected": 3,
+      "originalRisk": 18,
+      "safePlanExists": 18,
+      "safeAllowedPlanWithRecallExists": 3,
+      "safePlanSelected": 3
+    },
+    "regression": {
+      "messages": 56,
+      "originalComplete": 45,
+      "originalIncomplete": 11,
+      "completePlanExists": 6,
+      "completeAllowedPlanExists": 0,
+      "completeAllowedPlanSelected": 0,
+      "originalRisk": 1,
+      "safePlanExists": 1,
+      "safeAllowedPlanWithRecallExists": 0,
+      "safePlanSelected": 0
+    }
+  }
+}

@@ -1,0 +1,29 @@
+# id	thread	kind	style	actor	needs review	context科目	annotation
+cp01	cp01	否定对象前置	none	teacher	no	-	N o:门边的小圆镜 n:校验结束之前别 a:动
+cp02	cp02	否定时间前置	standard	teacher	no	-	N t:第三节上课前 n:先不要 a:掀开 o:讲桌左边的罩布
+cp03	cp03	部件负向状态	none	teacher	no	-	T c:拉槽底部没有软垫的话 a:塞好 o:盒里带网点的短条
+cp04	cp04	条件含否定指令	none	teacher	no	-	N n:滑台还没锁好先不要 a:抬起 o:吸盘旁边的副轴
+cp05	cp05	已完成豁免	standard	teacher	no	-	F e:考勤夹有银笔签名的组 f:不用抄第二列 | T a:核一下 o:最末尾的出入时间
+cp06	cp06	条件豁免	standard	teacher	no	-	E e:自带防刮膜的同学 f:无须到前台领新膜
+cp07	cp07	附加条件	standard	teacher	no	-	T a:画好 o:闭合插口的俯视图 | R@0 r:看不清的刻度不必再抄一次
+cp08	cp08	暂缓对象前置	none	teacher	no	-	D o:工具柜栗色伸缩杆的抽查 n:今天先缓一缓
+cp09	cp09	暂缓与有效作业	standard	teacher	no	-	D n:黄边展签的印发暂缓 | T a:贴起 o:倒数第二行的价格示意条
+cp10	cp10	同伴聊天	standard	peer	no	-	CHAT 之前还说把白瓷碟盖起来，刚去看发现外面早已用毛巾铺好了。
+cp11	cp11	同伴传闻	standard	peer	no	-	U u:听说不用交画格会场的巡视表，我没收到正式说明
+cp12	cp12	教师叙述	standard	teacher	no	-	CHAT 我刚发现储物间漏水了，木凳的影子晚上看起来像条深色划痕。
+cp13	cp13	引号内否定	standard	teacher	no	-	T a:印清 o:「不要动黑色短杆」这一行字的样版
+cp14	cp14	对象带否定	standard	teacher	no	-	T a:交上 o:主题是请勿踩踏的演示照片
+cp15	cp15	真实任务和非执行范围	standard	teacher	no	-	T a:归档 o:新版拼图标记 | N n:蓝封里的旧版无须 a:存档
+cp16	cp16	多事项无标点	none	teacher	no	-	T a:加固 o:展示格上的夹子 | T a:找回 o:跟彩笔一起借的湿布
+cp17	cp17	多事项独立时间	standard	teacher	no	-	T t:周六中午前 a:寄出 o:观测点登记明细 | T t:晚饭以后 a:整理 o:新配的弹簧夹
+cp18	cp18	前置条件另一项	standard	teacher	no	-	T c:要是内侧凹痕还在就 a:换上 o:带斜纹的修平码 | T a:交回 o:本次领用的泡棉杆
+cp19	cp19	后置条件	none	teacher	no	-	T a:收起 o:黑色水位模型 c:等计时牌指针不再动了才收
+cp20	cp20	共用时间	standard	teacher	no	-	T t:课代表给信号前 a:领回 o:签过名的硬卡套 | T+@0 a:归还 o:左边箱子里的绑带
+cp21	cp21	短边界豁免	standard	teacher	no	-	E e:首批确认完卡位的组 f:可以不留人 | T a:套好 o:廊下的透明筒盖
+cp22	cp22	复合提示	none	rep:美术	no	美术	N n:白粉画用的贴条还别 a:剪 o:顶头那一圈
+cp23	cp23	连续消息	standard	teacher:化学	no	化学	T t:明天晨练后 a:上交 o:浅盘试剂配对号
+cp24	cp23	已核实改期	standard	teacher:化学	cp23	化学	M x:浅盘试剂配对号的交件时间 a:改到 t:后天第一次实验后
+cp25	cp25	连续消息	standard	teacher:地理	no	地理	T t:周五中午前 a:交 o:岩层折线对比签
+cp26	cp25	已核实取消	standard	teacher:地理	cp25	地理	C x:岩层折线对比签的收表安排 n:取消
+cp27	cp27	成对引用	none	teacher	no	-	T a:把 o:写了『今天不用填』的⚪标拿到展示角
+cp28	cp28	资料用途	standard	teacher	no	-	T a:检查 o:值班牌上用来禁止出入的斜杠符号
