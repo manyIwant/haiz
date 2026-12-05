@@ -7,7 +7,7 @@ name: HAIZ 下文 · experimental app (separate package)
 # the experimental channel manifest, haiz.space/updates or main.
 on:
   push:
-    branches: ['claude/project-thread-t9vhsr']
+    branches: ['claude/project-thread-t9vhsr', 'claude/project-thread-d4hsoh']
     paths: ['native/release-afterword.json', '.github/workflows/haiz-afterword.yml']
   workflow_dispatch:
 

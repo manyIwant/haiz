@@ -2,9 +2,9 @@
   "channel": "afterword",
   "applicationId": "space.haiz.app.afterword",
   "appName": "HAIZ 下文",
-  "versionName": "1.9.0-afterword.1",
-  "versionCode": 1,
+  "versionName": "1.9.0-afterword.2",
+  "versionCode": 2,
   "basedOn": "1.9.0-native.004-exp.4 (2115)",
   "publish": true,
-  "notes": "HAIZ「下文」实验版 1：独立安装（包名 space.haiz.app.afterword），不覆盖、不读取正式版 HAIZ 的数据。新内容：今日页围绕下一件事重建；滚动数字、显影、三拍确认；确定性标记（来源印、推测虚线与问号、模糊时间）；未来信箱（写信、自动邮票与工坊手印、四种媒介、撕取分离、抵达、回信、重逢、相册）。不会自动更新。"
+  "notes": "HAIZ「下文」实验版 2（设计重构 II）：同一个包名，覆盖安装 afterword.1，身份与信件保留。今日页改为一条时间：现在这节课、需要你看的例外、一封到达的信，课和待办在同一条轴上；大数字只在临近时出现，只精确到日期的事不再倒计时；滚动数字按数值方向转动、不再反向绕圈；信封从原位展开成书桌、关闭时折回；收件里每条事项落在当天课表上；信箱、学习、校园、成长、我去掉卡片与说明文字；演示数据统一成一条时间线；邮票按信的标题和正文在本机选主题。不会自动更新。"
 }

@@ -13,7 +13,7 @@ const at = (t: number, h = 21, m = 40) => { const d = new Date(t); d.setHours(h,
 export function sampleLetters(now = Date.now()): Letter[] {
   const mk = (i: number, title: string, body: string, sentAgo: number, trigger: Trigger, state: Letter["state"], extra: Partial<Letter> = {}, pick = 0): Letter => {
     const sentAt = at(now - sentAgo * D, 20 + (i % 3), 10 + i * 7);
-    const stamp = smart({ title, send: sentAt, arrive: trigger.kind === "date" ? trigger.at : null })[pick] as StampSpec;
+    const stamp = smart({ title, body, send: sentAt, arrive: trigger.kind === "date" ? trigger.at : null })[pick] as StampSpec;
     return { id: `Lsample${i}`, title, body, sentAt, trigger, state, stamp, print: AUTO, history: [{ at: new Date(sentAt).getTime(), op: "posted", note: "寄出（示例）" }], ...extra };
   };
   return [

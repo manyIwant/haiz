@@ -1,0 +1,14 @@
+{
+ "scene1": {
+  "A": "Afterword II（新）",
+  "B": "afterword.1（上一版）"
+ },
+ "scene2": {
+  "A": "afterword.1（上一版）",
+  "B": "Afterword II（新）"
+ },
+ "scene3": {
+  "A": "Afterword II（新）",
+  "B": "afterword.1（上一版）"
+ }
+}

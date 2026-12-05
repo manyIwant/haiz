@@ -37,7 +37,9 @@ h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 
 /* ---------- page head: says where you are, then gets out of the way ---------- */
-:root .phead { padding: 22px 0 2px; align-items: center; }
+:root .phead { padding: 22px 0 2px; }
+:root .app--desk .phead { align-items: center; }
+:root .app--phone .phead { align-items: stretch; padding-top: 14px; }
 :root .phead .t-kicker { margin-bottom: 6px; }
 :root .phead-sub { margin-top: 6px; font-size: 14px; }
 :root .sec-h { align-items: center; }
