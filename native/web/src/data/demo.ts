@@ -68,7 +68,7 @@ export const NOTICES: Notice[] = [
 
 export type Club = { id: string; name: string; meta: string; next: string; img?: string; credit?: string; members: number };
 export const CLUBS: Club[] = [
-  { id: "c1", name: "古筝社", meta: "艺术教育活动中心 · 每周三", next: "周三 16:10 合奏排练", img: "img/news/news-guzheng.jpg", credit: "图：海南中学官网", members: 32 },
+  { id: "c1", name: "古筝社", meta: "艺术教育活动中心 · 每周二", next: "周二 16:10 合奏排练", img: "img/news/news-guzheng.jpg", credit: "图：海南中学官网", members: 32 },
   { id: "c2", name: "足球队", meta: "田径场 · 每周二、四", next: "周四 17:00 对抗训练", img: "img/campus/scenery_01.jpg", credit: "图：海南中学官网", members: 26 },
   { id: "c3", name: "天文社", meta: "科技楼天台 · 不定期", next: "12月13日 双子座流星雨观测", members: 41 },
   { id: "c4", name: "模拟联合国", meta: "图书馆报告厅 · 每周五", next: "周五 16:10 议题研讨", members: 37 },
@@ -88,13 +88,29 @@ export let EVENTS: Event[] = [
   { id: "e1", day: 0, time: "19:30", title: "晚自习 · 物理答疑", place: "一号教学楼 302", kind: "school" },
   { id: "e2", day: 1, time: "16:10", title: "古筝社合奏排练", place: "艺术教育活动中心", kind: "club" },
   { id: "e3", day: 2, time: "全天", title: "图书馆延长开放至 21:30", place: "图书馆", kind: "school" },
-  { id: "e4", day: 4, time: "08:00", title: "期中考试 · 语文", place: "按考场安排", kind: "exam" },
-  { id: "e5", day: 5, time: "08:00", title: "期中考试 · 数学", place: "按考场安排", kind: "exam" },
-  { id: "e6", day: 15, time: "20:00", title: "双子座流星雨观测", place: "科技楼天台", kind: "club" },
+  { id: "e4", day: 9, time: "08:00", title: "期中考试 · 语文", place: "按考场安排", kind: "exam" },
+  { id: "e5", day: 10, time: "08:00", title: "期中考试 · 数学", place: "按考场安排", kind: "exam" },
+  { id: "e6", day: 6, time: "20:00", title: "双子座流星雨观测", place: "科技楼天台", kind: "club" },
 ];
 
 export let STUDENT = { name: "林知夏", cls: "高二（3）班", no: "2024-0317" };
 export let TEACHER = { name: "王老师", subject: "数学", classes: ["高二（3）班", "高二（5）班"] };
+
+/**
+ * Today's focus sessions (demo). The one source for every "focused today" number: the Focus log,
+ * today's bar in Growth and the count on Me read from here, so they cannot disagree.
+ */
+export const FOCUS_TODAY: [string, string, number][] = [["07:10", "晨读 · 英语", 25], ["12:40", "午间 · 数学错题", 15], ["19:35", "晚自习 · 物理", 45]];
+/** sessions that have already finished at `n` */
+export function focusDone(n: Date) {
+  const m = n.getHours() * 60 + n.getMinutes();
+  return FOCUS_TODAY.filter(([t, , mm]) => { const [h, mi] = t.split(":").map(Number); return h * 60 + mi + mm <= m; });
+}
+/** this week Monday → today: earlier days from the growth record, today counted from what really happened */
+export function weekSoFar(k: "focus" | "tasks" | "reading", n: Date, doneToday: number): (number | null)[] {
+  const ti = (n.getDay() + 6) % 7;
+  return GROWTH[k].map((v, i) => (i < ti ? v : i > ti ? null : k === "focus" ? focusDone(n).reduce((a, x) => a + x[2], 0) : k === "tasks" ? doneToday : v));
+}
 
 /** a week of focus minutes and finished tasks (demo) */
 export let GROWTH = {

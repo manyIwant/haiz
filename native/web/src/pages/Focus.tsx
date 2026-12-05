@@ -10,6 +10,7 @@ import { useConst, useTick } from "../kernel/react";
 import { Button, Chip, Demo } from "../ui/controls";
 import { Roll } from "../afterword/Roll";
 import { now as clockNow } from "../app/time";
+import { focusDone } from "../data/demo";
 import { three } from "../afterword/beat";
 import "./pages.css";
 
@@ -61,7 +62,7 @@ export function Focus({ phone }: { phone: boolean }) {
         <div className="focus-read">
           <span className="focus-k">{f.state === "done" ? "完成" : live ? (f.state === "paused" ? "已暂停" : f.label) : "专注"}</span>
           <Roll className="focus-time t-num" quiet={f.state === "running"} value={fmtClock(live || f.state === "done" ? f.left : m * 60)} label={`剩余 ${fmtClock(live || f.state === "done" ? f.left : m * 60)}`} />
-          <span className="focus-m">{live ? `已经长出 ${rings} 圈 · 每 5 分钟一圈` : "每专注 5 分钟，长出一圈年轮"}</span>
+          <span className="focus-m">{live ? `长出了 ${rings} 圈` : ""}</span>
         </div>
       </div>
       <div className="focus-ctl" data-rv>
@@ -79,14 +80,13 @@ export function Focus({ phone }: { phone: boolean }) {
         {live && <p className="focus-hint">{phone ? "底部栏现在是计时器的控制" : "计时期间侧栏和顶栏变暗，底部栏是计时器的控制"}</p>}
       </div>
       <section className="focus-log" data-rv>
-        <h2 className="td-h">今天</h2>
+        <h2 className="td-h">今天 <Demo /></h2>
         <ul>
           {/* only what has already happened today (the demo log used to show the evening at 9 a.m.) */}
-          {([["07:10", "晨读 · 英语", 25], ["12:40", "午间 · 数学错题", 15], ["19:35", "晚自习 · 物理", 45]] as [string, string, number][]).filter(([t, , mm]) => { const [h, mi] = t.split(":").map(Number); const n = clockNow(); return h * 60 + mi + mm <= n.getHours() * 60 + n.getMinutes(); }).map(([t, l, mm], i) => (
+          {focusDone(clockNow()).map(([t, l, mm], i) => (
             <li key={i}><span className="t-num">{t}</span><span>{l}</span><span className="t-num">{mm} 分钟</span><i style={{ width: `${clamp((mm as number) / 90, 0, 1) * 100}%` }} /></li>
           ))}
         </ul>
-        <p className="foot-note"><Demo /> 记录为演示数据</p>
       </section>
     </div>
   );

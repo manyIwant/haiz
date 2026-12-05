@@ -142,10 +142,9 @@ function Trip({ l, items, now, lead }: { l: Letter; items: any[]; now: number; l
 function Ask({ l, items, lead }: { l: Letter; items: any[]; lead?: boolean }) {
   return (
     <section className={"post-ask" + (lead ? " is-lead" : "")} data-rv>
-      <div className="post-ask-k">等你确认 · 寄往{triggerText(l.trigger, items)}</div>
       <h2 className="post-ask-t t-voice">{l.title}</h2>
-      <p className="post-ask-q"><span className="guess">{l.candidate?.reason}<i aria-hidden="true">?</i></span></p>
-      <p className="unsure-note">HAIZ 是从日程推测的。你确认了，信才会抵达；选「还没有」，它继续等，这件事以后不再拿来问你</p>
+      <p className="post-ask-q">{triggerText(l.trigger, items).replace(/发生时$/, "")}已经发生了吗</p>
+      {l.candidate?.reason && <p className="unsure-note">HAIZ 是这样猜的：{l.candidate.reason}。你确认了，信才抵达；选「还没有」，这次就不再问</p>}
       <div className="post-acts">
         <button type="button" className="btn btn--pri" onClick={() => answerCandidate(l.id, true)}>已经发生了</button>
         <button type="button" className="btn btn--line" onClick={() => answerCandidate(l.id, false)}>还没有</button>
@@ -214,7 +213,6 @@ function Rosette({ list }: { list: Letter[] }) {
         <g className="rosette-p">{petals}</g>
         <circle r="2.2" className="rosette-c" />
       </svg>
-      <figcaption>按寄出日排成一年，越长走得越久</figcaption>
     </figure>
   );
 }

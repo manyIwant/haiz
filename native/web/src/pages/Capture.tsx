@@ -34,7 +34,7 @@ export function Capture(_p: { phone: boolean }) {
   const open = raws.filter((r) => !r.settled).length;
   return (
     <div className="inbox cap">
-      <PageHead title="收件" sub="在本机识别，确认后才加入待办和日程" />
+      <PageHead title="收件" sub="只在本机识别" />
       <Composer />
       <Section title="待处理" action={<Segmented value={tab} onChange={setTab} size="sm" label="收件分类" options={[{ id: "open", label: `待处理 ${open || ""}`.trim() }, { id: "done", label: "已处理" }]} />}>
         {list.length ? <ul className="ib-list">{list.map((r, n) => <RawCard key={r.id} raw={r} n={n} />)}</ul>
@@ -56,7 +56,7 @@ function Composer() {
   const send = async (text: string, source: "paste" | "ocr", image?: RawMessage["image"]) => {
     const r = await ingest({ source, group: source === "paste" ? "" : "图片", text, image });
     setImg(undefined);
-    setMsg(!r ? "这条和已经收到的消息重复了" : r.result?.irrelevant ? `没有找到需要做的事（${r.result.irrelevantWhy}）。` : `读出 ${r.result!.items.length} 个事项${r.result!.changes.length ? `、${r.result!.changes.length} 处变更` : ""}，见下方。`);
+    setMsg(!r ? "这条和已经收到的消息重复了" : r.result?.irrelevant ? `没有找到需要做的事（${r.result.irrelevantWhy}）` : `读出 ${r.result!.items.length} 个事项${r.result!.changes.length ? `、${r.result!.changes.length} 处变更` : ""}`);
   };
   const pick = async (f: File) => {
     setBusy(true); setMsg("正在本机识别图片…");

@@ -130,7 +130,8 @@ export function Today({ phone }: { phone: boolean }) {
   const t = useNow(false);
   const nw = useMemo(() => pickNow(items, profile, t), [items, profile, t]);
   const d = useMemo(() => digest(items, raws, prevSeenAt, clockNow()), [items, raws, t]);
-  const clash = useMemo(() => conflicts(items, contextNow().schedule).slice(0, 2), [items]);
+  // only clashes still ahead, within the week; each says its own day so it is not read as today
+  const clash = useMemo(() => { const n = clockNow().getTime(); return conflicts(items, contextNow().schedule).filter((c) => { const a = new Date(c.a.when!.start!).getTime(); return a > n && a - n < 7 * DAY; }).slice(0, 2); }, [items, t]);
   const dl = dateLine(t);
   const sd = schoolDay();
   const mine = useMemo(() => items.filter((i) => (i.status === "active" || i.status === "done") && i.appliesToMe !== false && i.when?.start && i.when.precision !== "vague"), [items]);
@@ -142,12 +143,11 @@ export function Today({ phone }: { phone: boolean }) {
     <div className="td">
       <div className="td-date" data-rv>{dl.md} {dl.wd}<span>第 {teachingWeek(t)} 周</span></div>
 
-      <Letter />
-      <NowBlock nw={nw} t={t} />
-
-      <Exceptions review={d.review} changes={d.changes} clash={clash} unread={unread} />
-
       <div className="td-grid">
+        <div className="td-main">
+        <NowBlock nw={nw} t={t} />
+        <Exceptions review={d.review} changes={d.changes} clash={clash} unread={unread} t={t} />
+        <Letter />
         <section className="td-sec" data-rv aria-label={sd.preview ? "周一" : "今天"}>
           <h2 className="td-h">{sd.preview ? "周一的课" : "今天"}{!sd.preview && <button type="button" className="link td-h-a" onClick={(e) => go("schedule", e.currentTarget)}>本周课表</button>}</h2>
           {sd.preview ? <Folded /> : <Line items={todays} t={t} />}
@@ -157,6 +157,7 @@ export function Today({ phone }: { phone: boolean }) {
           )}
           <Strata passed={d.passed} undated={d.undated} />
         </section>
+        </div>
         <section className="td-sec td-later" data-rv aria-label="之后">
           <Later list={later} t={t} />
         </section>
@@ -206,15 +207,15 @@ function NowBlock({ nw, t }: { nw: Now; t: Date }) {
   const near = dlv && nw.exact && nw.at - t.getTime() <= 3 * 36e5;
   return (
     <Develop as="header" className={"now" + (near ? " is-due" : "")} play={key}>
-      <div className="now-k" data-dev="0">{near ? "快到截止" : "接下来"}</div>
       <button type="button" className="now-t now-t--item" data-dev="0" onClick={(e) => open(it.id, e.currentTarget)}>{it.title}</button>
       <p className="now-m" data-dev="1">
         <When w={it.when} text={fmtTime(it.when, t)} />
+        {/* a deadline that is close says so in the line, at reading size: it is a fact, not an alarm */}
+        {cd && <span className={"now-left is-" + cd.tone}>还有 <Roll value={String(Math.max(0, cd.v))} className="now-left-n" label={`${cd.v} ${cd.unit}`} /> {cd.unit.replace(/后.*$/, "")}</span>}
         {[ITEM_KIND_LABEL[it.kind], it.place, it.recipient && `交给${it.recipient}`].filter(Boolean).map((x) => <span key={x as string}>{x}</span>)}
         {sealOf(it) !== "我" && <SealMark seal={sealOf(it)} />}
       </p>
       {note && <p className="unsure-note" data-dev="2">{note}</p>}
-      {cd && <Count cd={cd} />}
     </Develop>
   );
 }
@@ -229,7 +230,7 @@ function Count({ cd }: { cd: NonNullable<ReturnType<typeof countdown>> }) {
 }
 
 /* ---------------- exceptions: only when there are any ---------------- */
-function Exceptions({ review, changes, clash, unread }: { review: ReturnType<typeof digest>["review"]; changes: ReturnType<typeof digest>["changes"]; clash: ReturnType<typeof conflicts>; unread: number }) {
+function Exceptions({ review, changes, clash, unread, t }: { review: ReturnType<typeof digest>["review"]; changes: ReturnType<typeof digest>["changes"]; clash: ReturnType<typeof conflicts>; unread: number; t: Date }) {
   if (!review.length && !changes.length && !clash.length && !unread) return null;
   return (
     <ul className="exc" data-rv aria-label="需要你看一下">
@@ -246,7 +247,7 @@ function Exceptions({ review, changes, clash, unread }: { review: ReturnType<typ
       ))}
       {clash.map((c, i) => (
         <li key={"c" + i}><button type="button" onClick={(e) => open(c.a.id, e.currentTarget)}>
-          <b>{c.a.title}</b><small>{c.b ? `和「${c.b.title}」` : ""}{c.why}</small><Chev size={14} />
+          <b>{c.a.title}</b><small>{dayWord(new Date(c.a.when!.start!), t)} {c.a.when!.start!.slice(11, 16)}，{c.lesson ? `和第 ${c.lesson.n} 节${c.lesson.subject}课冲突` : c.b ? `和「${c.b.title}」相隔不到半小时` : c.why}</small><Chev size={14} />
         </button></li>
       ))}
       {unread > 0 && (

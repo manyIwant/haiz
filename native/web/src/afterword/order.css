@@ -90,3 +90,57 @@ p { text-wrap: pretty; }
 :root .event--exam .event-k { color: var(--due); }
 :root .app--phone .study-relay { padding: 0 0 18px; }
 :root .set-btn { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); font-weight: 500; }
+
+/* ---------- touch: every control a finger can hit is at least 44px, drawn smaller where it should look smaller ---------- */
+:root .chk { position: relative; }
+:root .chk::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
+:root .line-item .chk, :root .chk-sp { margin-left: 12px; margin-right: 2px; }
+:root .td-h-a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 2px 0 12px; }
+:root .ptop-btn { min-width: 44px; min-height: 44px; }
+:root .insp .btn--icon.btn--sm, :root .psheet-h .btn--icon.btn--sm { width: 44px; height: 44px; }
+:root .sch-row, :root .line-row { min-height: 44px; }
+
+/* ---------- item detail: one primary action, the rest behind 更多 ---------- */
+:root .dt-acts { align-items: center; }
+:root .dt-more { position: relative; }
+:root .dt-more > summary { list-style: none; cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; color: var(--ink-2); font-size: 14px; }
+:root .dt-more > summary::-webkit-details-marker { display: none; }
+:root .dt-more[open] > summary { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+:root .dt-more > div { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+:root .dt-more[open] { flex-basis: 100%; }
+:root .dt-clash { margin: 12px 0 0; font-size: 14px; line-height: 1.55; color: var(--due); }
+
+/* disclosures: a drawn chevron instead of the browser's ▸ */
+:root details:not(.dt-more) > summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+:root details > summary::-webkit-details-marker { display: none; }
+:root details:not(.dt-more) > summary::after { content: ""; width: 6px; height: 6px; margin-left: auto; border-right: 1.5px solid var(--ink-3); border-bottom: 1.5px solid var(--ink-3); transform: translateY(-2px) rotate(45deg); transition: transform 0.2s cubic-bezier(.32,.72,0,1); }
+:root details[open]:not(.dt-more) > summary::after { transform: translateY(1px) rotate(-135deg); }
+
+/* growth: only real data is drawn; a day that has not happened has no bar */
+:root .band { height: 180px; gap: 6px; border-bottom: 1px solid var(--rule, var(--line-2)); padding-bottom: 0; }
+:root .band-bar { background: none; border-radius: 0; max-width: 22px; }
+:root .band-bar i { border-radius: 3px 3px 0 0; background: var(--ink-4); }
+:root .band-c.is-today .band-bar i { background: var(--lamp); }
+:root .band-c.is-today .band-d { color: var(--lamp); }
+:root .band-c.is-future .band-d { color: var(--ink-4); }
+:root .band-d { padding: 6px 0 2px; }
+:root .arch { grid-template-columns: minmax(0, 220px) 1fr; }
+
+/* 我: what a student changes is in view, the rest is one tap away */
+:root .me-adv { margin-top: 24px; border-top: 1px solid var(--rule, var(--line-2)); }
+:root .me-adv > summary { font-size: 15px; font-weight: 600; color: var(--ink-2); padding: 4px 0; }
+:root .band-c.is-future .band-bar { background: none; }
+
+/* 公告: rows on paper, the official voice in the title, a photo as a small print */
+:root .nlist--all .nrow { grid-template-columns: 12px minmax(0, 1fr) auto; align-items: start; padding: 14px 0; column-gap: 10px; }
+:root .nlist--all .nrow:hover { background: none; }
+:root .nlist--all .nrow-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+:root .nlist--all .nrow-t { font-family: var(--font-serif); font-size: 16px; line-height: 1.45; color: var(--ink); }
+:root .nlist--all .nrow-x { font-size: 13px; line-height: 1.55; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+:root .nlist--all .nrow-m { grid-column: auto; }
+:root .nrow-img { width: 76px; height: 76px; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent), 0 1px 2px rgba(0,0,0,.08), 0 6px 14px -8px rgba(0,0,0,.25); transform: rotate(.6deg); }
+:root .nlist--all .nrow-dot { grid-row: auto; margin-top: 9px; }
+:root .nrow.is-unread .nrow-dot { background: var(--due); }
+:root .idp-ea .idp-del { margin-right: auto; color: var(--due); }
+:root .idp-ea .idp-del.is-armed { background: color-mix(in srgb, var(--due) 12%, transparent); }
+:root .idp-a button, :root .idp-ea button { min-height: 40px; }

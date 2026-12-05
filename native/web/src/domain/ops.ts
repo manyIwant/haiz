@@ -79,3 +79,9 @@ export const dropStep = (it: CampusItem, stepId: string): CampusItem => ({ ...it
 export function sweepArchive(items: CampusItem[], now = Date.now(), days = 3): CampusItem[] {
   return items.map((i) => (i.status === "done" && i.doneAt && now - i.doneAt > days * 864e5 ? archive(i) : i));
 }
+
+/** items finished on the calendar day of `n` */
+export function doneToday(items: CampusItem[], n: Date) {
+  const d0 = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime();
+  return items.filter((i) => (i.status === "done" || i.status === "archived") && i.doneAt && i.doneAt >= d0 && i.doneAt < d0 + 864e5).length;
+}

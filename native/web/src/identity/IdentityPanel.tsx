@@ -70,7 +70,6 @@ export function IdentityPanel() {
             <div className="idp-a">
               {i.id === cur?.id ? <span className="idp-now">当前</span> : <button type="button" onClick={() => void activate(i.id)}>切换</button>}
               <button type="button" onClick={() => setEdit({ ...i })}>编辑</button>
-              <button type="button" className={"idp-del" + (armed === i.id ? " is-armed" : "")} onClick={() => void remove(i)}>{armed === i.id ? "再点一次删除" : "删除"}</button>
             </div>
           </li>
         ))}
@@ -86,7 +85,7 @@ export function IdentityPanel() {
           <div className="idp-tones" role="radiogroup" aria-label="灯色">
             {(Object.keys(TONE) as LampTone[]).map((t) => <button key={t} type="button" role="radio" aria-checked={edit.lamp === t} className={edit.lamp === t ? "is-on" : ""} style={{ ["--c" as any]: TONE[t] }} onClick={() => setEdit({ ...edit, lamp: t })}><i />{NAMES[t]}</button>)}
           </div>
-          <div className="idp-ea"><button type="button" onClick={() => setEdit(null)}>取消</button><button type="button" className="is-pri" onClick={() => void save()}>保存</button></div>
+          <div className="idp-ea">{(() => { const i = list.find((x) => x.id === edit.id); return i ? <button type="button" className={"idp-del" + (armed === i.id ? " is-armed" : "")} onClick={() => void remove(i)}>{armed === i.id ? "再点一次，删除这个身份和它的全部数据" : "删除这个身份"}</button> : null; })()}<button type="button" onClick={() => setEdit(null)}>取消</button><button type="button" className="is-pri" onClick={() => void save()}>保存</button></div>
         </div>
       )}
       <div className="idp-foot">
@@ -94,7 +93,7 @@ export function IdentityPanel() {
         <button type="button" className="set-btn" onClick={() => void backup()}>导出备份</button>
         <button type="button" className="set-btn" onClick={() => void restore()}>导入备份</button>
       </div>
-      <p className="idp-note">每个身份的学校、姓名、课表、待办、笔记、收藏、成长记录与偏好分开保存在这台设备的 SQLite 数据库里，不上传任何服务器；应用更新会保留它们。卸载应用会清除它们，请先导出备份。</p>
+      <p className="idp-note">身份和它的数据只存在这台设备上，不上传；卸载前请先导出备份</p>
     </div>
   );
 }

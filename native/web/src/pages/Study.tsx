@@ -20,7 +20,7 @@ export function Study({ phone }: { phone: boolean }) {
   return (
     <div className="study">
       <PageHead title="学习"
-        sub={<>下一节 <b>{n.course.subject}</b>　{n.course.topic}</>}
+        sub={<>{n.now ? "这节" : n.label.startsWith("明天") ? "明天第一节" : "下一节"} <b>{n.course.subject}</b>　{n.course.topic}</>}
         aside={!phone && <Button kind="pri" icon="focus" onClick={() => { startFocus(25, "预习"); go("focus"); }}>预习 25 分钟</Button>} />
 
       <div className="study-relay" data-rv>
@@ -49,7 +49,6 @@ export function Study({ phone }: { phone: boolean }) {
           ))}
           {!notes.length && <li className="empty">这个学科还没有笔记</li>}
         </ul>
-        <p className="foot-note"><Demo /> 笔记为演示内容</p>
       </Section>
 
       <Section title="交互实验册" action={<a className="link" href="https://haiz.space/lab/" target="_blank" rel="noopener">主站完整实验册 ↗</a>}>
