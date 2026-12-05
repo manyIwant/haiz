@@ -3,7 +3,7 @@ import { useEffect, useState, startTransition } from "react";
 
 export type Route = { page: string; sub: string; raw: string };
 export const PRIMARY = ["today", "study", "campus", "me"] as const;
-export const PAGES = ["today", "study", "focus", "schedule", "growth", "campus", "rings", "tree", "wander", "me", "teacher", "inbox", "intel", "class"] as const;
+export const PAGES = ["today", "study", "focus", "schedule", "growth", "campus", "rings", "tree", "wander", "me", "teacher", "inbox", "intel", "class", "post"] as const;
 
 const parse = (h: string): Route => {
   const parts = h.replace(/^#\/?/, "").split("/").filter(Boolean);
@@ -52,6 +52,6 @@ export const lastDir = () => dir;
 
 export const TITLES: Record<string, string> = {
   today: "今日", study: "学习", focus: "专注", schedule: "日程", growth: "成长记录", campus: "校园",
-  rings: "年轮", tree: "榄仁", wander: "入画", me: "我", teacher: "教师工作台", inbox: "收件", intel: "智能与资源", class: "班级",
+  rings: "年轮", tree: "榄仁", wander: "入画", me: "我", teacher: "教师工作台", inbox: "收件", intel: "智能与资源", class: "班级", post: "信箱",
 };
 export const CAMPUS_SUBS: Record<string, string> = { "": "公告", notice: "公告", club: "社团", map: "地图", culture: "文化" };

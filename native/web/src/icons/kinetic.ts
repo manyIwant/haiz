@@ -33,7 +33,7 @@ const tf = (el: Element, s: string) => el.setAttribute("transform", s);
 export type IconKind =
   | "today" | "study" | "campus" | "me" | "lens" | "schedule" | "focus" | "lab" | "rings" | "tree"
   | "wander" | "bell" | "notes" | "notice" | "club" | "map" | "teacher" | "plus" | "settings"
-  | "theme" | "growth" | "relay" | "playpause" | "stop" | "close" | "culture";
+  | "theme" | "growth" | "relay" | "playpause" | "stop" | "close" | "culture" | "post";
 
 type St = { m: number; k: number; l: number; f: number; a: number; tw: (i: number) => number; v: number; now: number };
 type Def = {
@@ -485,6 +485,22 @@ const DEFS: Record<IconKind, Def> = {
       tf(p.a, `translate(0 ${f2(top + 3)}) rotate(${f2(-s.k * 6)} 14 0) scale(${f2(o)}) translate(${f2(14 / o - 14)} 0)`);
       tf(p.b, `translate(0 ${f2(top + 6)}) rotate(${f2(s.k * 6)} 14 0) scale(${f2(o)}) translate(${f2(14 / o - 14)} 0)`);
       set(p.dot, { cx: 14, cy: f2(top), r: f2(0.8 + s.m * 0.4) });
+    },
+  },
+
+  /* 未来信箱: an envelope whose flap lifts as the icon wakes; the stamp corner carries the dot */
+  post: {
+    build(g) {
+      mk("path", { d: "M5.4 9.4 H22.6 V21 H5.4 Z", class: "ki-pri ki-plate" }, g);
+      const flap = mk("path", { class: "ki-sec" }, g);
+      mk("path", { d: "M17.2 13.2 H20.6 V17 H17.2 Z", class: "ki-fine" }, g);
+      const dot = mk("circle", { cx: 18.9, cy: 15.1, r: 1.05, class: "ki-dot" }, g);
+      return { flap, dot };
+    },
+    draw(p, s) {
+      const k = lerp(6.2, -3.6, clamp(s.m + s.k * 0.05, 0, 1.1));
+      set(p.flap, { d: `M5.4 9.4 L14 ${f2(9.4 + k)} L22.6 9.4` });
+      set(p.dot, { r: f2(0.8 + s.m * 0.45) });
     },
   },
 

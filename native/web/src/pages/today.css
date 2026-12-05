@@ -75,3 +75,5 @@
 .td-fold span:nth-child(2) { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .td-notice { display: flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 13px; color: var(--ink-2); }
 .td-notice i { width: 6px; height: 6px; border-radius: 50%; background: var(--lanren); }
+.td-post { border-top: 0; }
+.td-post-i { color: var(--ink-2); flex: none; }

@@ -13,6 +13,7 @@ import type { LexiconEntry } from "../intel/types";
 import { projectEvents, projectTasks } from "../domain/views";
 import { complete, manual } from "../domain/ops";
 import { applyDaylight } from "../afterword/daylight";
+import type { Letter } from "../post/model";
 
 export type Theme = "system" | "light" | "dark";
 export type Role = "student" | "teacher";
@@ -60,6 +61,8 @@ export type State = {
   /** device-level: may Lite / Deep run when installed */
   /** clause: the bundled clause model advises Core (round 4; undefined = on) */
   intelPrefs: { lite: boolean; deep: boolean; clause?: boolean };
+  /** 未来信箱 · this identity's letters */
+  letters: Letter[];
   /** 下文 · the paper follows the sun over Haikou (light theme only) */
   daylight: boolean;
   /** 下文 · sounds of confirmation, paper and stamps */
@@ -102,6 +105,7 @@ let state: State = {
   weekRev: 0,
   profile: DEFAULT_PROFILE,
   intelPrefs: pref("intelPrefs", { lite: true, deep: false }),
+  letters: [],
   daylight: pref("daylight", true),
   sound: pref("sound", true),
 };

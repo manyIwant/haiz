@@ -10,9 +10,11 @@ import "./app/shell.css";
 import "./afterword/afterword.css";
 import { Root } from "./app/Root";
 import { installLight } from "./ui/light";
+import { installPostClock } from "./post/store";
 
 installLight();
 installAndroid();
 installNative();
+installPostClock();
 
 createRoot(document.getElementById("root")!).render(<Root />);
