@@ -1,10 +1,10 @@
 /**
  * 未来信箱 · actions over the identity's letters (saved with the identity, like every other record).
  */
-import { getState, setState, subscribe, toast } from "../app/store";
+import { getState, setState, toast } from "../app/store";
 import { now as clockNow } from "../app/time";
 import { smart } from "./engine/compose";
-import { advance, confirmCandidate, uid, type Letter, type PrintRecord, type StampSpec, type Trigger } from "./model";
+import { confirmCandidate, uid, type Letter, type PrintRecord, type StampSpec, type Trigger } from "./model";
 
 export const AUTO_PRINT: PrintRecord = { mis: [[0, 0], [1.1, -0.7], [0, 0]], relief: 12, exposure: 1.1, wash: 1, light: [-0.5, -0.6, 0.65], auto: true };
 
@@ -40,16 +40,3 @@ export function saveReply(id: string, text: string, weight: number) { updateLett
 export function reunite(id: string) { updateLetter(id, (l) => ({ ...l, state: "reunited", reunitedAt: Date.now(), history: [...l.history, { at: Date.now(), op: "reunited", note: "两半缝回一枚，收进相册" }] })); }
 export function deleteLetter(id: string) { setState((s) => ({ letters: s.letters.filter((l) => l.id !== id) })); }
 
-/* the clock: letters move when the app opens, when items change, and every ten minutes */
-let lastItems: unknown = null, lastLetters: unknown = null;
-function run() {
-  const s = getState();
-  if (!s.identity || !s.letters.length) return;
-  const n = advance(s.letters, s.items, clockNow().getTime());
-  if (n !== s.letters) setState({ letters: n });
-}
-export function installPostClock() {
-  subscribe(() => { const s = getState(); if (s.items !== lastItems || s.letters !== lastLetters) { lastItems = s.items; lastLetters = s.letters; queueMicrotask(run); } });
-  setInterval(run, 10 * 60e3);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) run(); });
-}

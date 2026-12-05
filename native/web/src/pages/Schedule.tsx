@@ -6,7 +6,7 @@ import { now as clockNow } from "../app/time";
 import { useRef, useState } from "react";
 import { setState } from "../app/store";
 import { WEEK, PERIODS, WEEKDAYS } from "../data/demo";
-import { schoolDay, teachingWeek, dayLabel } from "../app/time";
+import { schoolDay, teachingWeek, dayLabel, nowMins, mins } from "../app/time";
 import { clock, spring, stepS, clamp, SP, type Spring } from "../kernel/motion";
 import { useConst, useTick } from "../kernel/react";
 import { PageHead } from "../ui/PageHead";
@@ -17,6 +17,16 @@ import { ScheduleImport } from "./ScheduleImport";
 import "./pages.css";
 import "./class.css";
 import "./capture.css";
+
+/** today's periods: passed ones compress, the current or next one carries the lamp */
+function periodState(r: number, isToday: boolean): { k: "past" | "now" | "next" | ""; left?: number } {
+  if (!isToday) return { k: "" };
+  const n = nowMins(), s = mins(PERIODS[r].start), e = mins(PERIODS[r].end);
+  if (n >= e) return { k: "past" };
+  if (n >= s) return { k: "now", left: e - n };
+  const firstAhead = PERIODS.findIndex((p) => mins(p.start) > n);
+  return r === firstAhead && !PERIODS.some((p) => n >= mins(p.start) && n < mins(p.end)) ? { k: "next", left: s - n } : { k: "" };
+}
 
 const KIND: Record<string, string> = { exam: "考试", club: "社团", school: "学校", me: "我的" };
 
@@ -38,15 +48,15 @@ export function Schedule({ phone }: { phone: boolean }) {
         <>
           <div className="sched-pick" data-rv><WeekPicker value={day} onChange={setDay} labels={labels} /></div>
           <ol className="agenda" data-rv>
-            {WEEK[day].map((c, i) => (
-              <li key={i}>
+            {WEEK[day].map((c, i) => { const ps = periodState(i, !sd.preview && day === sd.idx); return (
+              <li key={i} className={ps.k ? "is-" + ps.k : ""}>
                 <button type="button" className="agenda-row" onClick={(e) => setState({ inspector: { kind: "course", id: `${day}:${i + 1}`, from: e.currentTarget.getBoundingClientRect() } })}>
                   <span className="t-num agenda-t">{PERIODS[i].start}</span>
                   <span className="agenda-s">{c.subject}</span>
-                  <span className="agenda-m">{c.building} {c.room}</span>
+                  <span className="agenda-m">{ps.k === "now" ? <b className="agenda-live">还有 {ps.left} 分钟下课</b> : ps.k === "next" && ps.left! <= 90 ? <b className="agenda-live">{ps.left} 分钟后</b> : `${c.building} ${c.room}`}</span>
                 </button>
               </li>
-            ))}
+            ); })}
           </ol>
         </>
       ) : <WeekGrid today={sd.preview ? -1 : sd.idx} />}
@@ -94,7 +104,7 @@ function WeekGrid({ today }: { today: number }) {
           {WEEK.map((d, i) => {
             const c = d[r];
             return (
-              <button key={i} type="button" className={"wg-c" + (i === focus ? " is-focus" : "") + (i === today ? " is-today" : "") + (r === 5 ? " wg-gap" : "")}
+              <button key={i} type="button" className={"wg-c" + (i === focus ? " is-focus" : "") + (i === today ? " is-today" : "") + (periodState(r, i === today).k ? " is-" + periodState(r, i === today).k : "") + (r === 5 ? " wg-gap" : "")}
                 style={{ ["--o" as any]: `var(--o${i})` }}
                 onPointerEnter={() => { setFocus(i); clock.wake(); }}
                 onClick={(e) => setState({ inspector: { kind: "course", id: `${i}:${r + 1}`, from: e.currentTarget.getBoundingClientRect() } })}>

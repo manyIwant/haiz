@@ -10,7 +10,7 @@ import "./app/shell.css";
 import "./afterword/afterword.css";
 import { Root } from "./app/Root";
 import { installLight } from "./ui/light";
-import { installPostClock } from "./post/store";
+import { installPostClock } from "./post/clock";
 
 installLight();
 installAndroid();

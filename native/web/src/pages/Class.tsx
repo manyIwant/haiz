@@ -80,7 +80,7 @@ function StudentClass({ k }: { k: Klass }) {
             <small>{p.withdrawn ? "已撤回" : [p.when && fmtTime(p.when), p.place].filter(Boolean).join(" · ")}{p.version > 1 && !p.withdrawn ? ` · 已修改 ${p.version - 1} 次` : ""}</small>
           </li>
         ))}
-        {!posts.length && <li className="ib-empty">老师还没有发布内容。</li>}
+        {!posts.length && <li className="ib-empty">老师还没有发布内容</li>}
       </ul>
       <Duty k={k} />
       <div className="ib-acts"><button type="button" className="ib-act" onClick={() => go("inbox")}>去收件确认</button><button type="button" className="ib-act ib-act--ghost" onClick={() => void classService.leave(k.id)}>退出班级</button></div>
@@ -216,7 +216,7 @@ function Display() {
   useEffect(() => { if (k) void classService.posts(k.id).then((p) => setPosts(p.filter((x) => !x.withdrawn))); }, [k?.id, tick]);
   const [t, setT] = useState(new Date());
   useEffect(() => { const i = setInterval(() => setT(new Date()), 15000); return () => clearInterval(i); }, []);
-  if (!k) return <div className="klass-board"><p>还没有班级。先在「班级」里加入或创建一个。</p><button type="button" className="link" onClick={() => go("class")}>返回</button></div>;
+  if (!k) return <div className="klass-board"><p>还没有班级。先在「班级」里加入或创建一个</p><button type="button" className="link" onClick={() => go("class")}>返回</button></div>;
   const today = (t.getDay() + 6) % 7;
   return (
     <div className="klass-board" onDoubleClick={() => go("class")}>

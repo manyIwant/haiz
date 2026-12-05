@@ -139,7 +139,7 @@ export default function Tree({ phone }: { phone: boolean }) {
         <div className="tree-fig">
           <div className={"tree-stage" + (ready ? " is-ready" : "")} onPointerMove={onMove}>
             <div ref={host} className="tree-canvas" aria-label={`三维榄仁树 · ${MONTHS[i0]} · ${season.label}。拖动可环绕。`} role="img" />
-            {!ready && <div className="tree-wait">{noGL ? "这台设备没有可用的 WebGL，三维榄仁无法显示；左侧照片与下方月份仍可使用。" : "正在载入真实的榄仁树…"}</div>}
+            {!ready && <div className="tree-wait">{noGL ? "这台设备没有可用的 WebGL，三维榄仁无法显示；左侧照片与下方月份仍可使用" : "正在载入真实的榄仁树…"}</div>}
             <div className="tree-modes">
               <Segmented size="sm" value={mode} onChange={pickMode} label="表达"
                 options={[{ id: "ink", label: "线稿" }, { id: "clay", label: "白模" }, { id: "real", label: "实景" }, { id: "lens", label: "透镜" }]} />

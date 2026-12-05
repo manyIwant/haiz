@@ -91,7 +91,7 @@ function usePeeks() {
       case "today": return <><b>{nc.now ? "正在上" : "下一节"}</b>{nc.course.subject} · {nc.course.start}</>;
       case "schedule": return <><b>本周</b>{WEEK.reduce((a, d) => a + d.length, 0)} 节课</>;
       case "focus": return focus.state === "running" || focus.state === "paused" ? <><b>进行中</b><span className="t-num">{fmtClock(focus.left)}</span></> : <><b>一轮</b>25 分钟</>;
-      case "post": { const ls = getState().letters; const arrived = ls.filter((l) => l.state === "arrived" || l.state === "candidate").length; const road = ls.filter((l) => l.state === "sealed").length; return arrived ? <><b>到了</b>{arrived} 封信</> : road ? <><b>在路上</b>{road} 封</> : <><b>信箱</b>写给以后的自己</>; }
+      case "post": { const ls = getState().letters; const arrived = ls.filter((l) => l.state === "arrived" || l.state === "candidate").length; const road = ls.filter((l) => l.state === "sealed").length; return arrived ? <><b>到了</b>{arrived} 封信</> : road ? <><b>在路上</b>{road} 封</> : <><b>信箱</b>没有在路上的信</>; }
       case "study": return <><b>笔记</b>{NOTES.length} 篇 · 实验册</>;
       case "growth": return <><b>本学期</b>成长档案</>;
       case "campus": return unread ? <><b className="lanren">{unread}</b>条未读公告</> : <><b>公告</b>都读过了</>;
@@ -384,12 +384,12 @@ export function Rail({ compact, drawer }: { compact: boolean; drawer?: RailDrawe
       {drawer ? (
         <button type="button" className="rail-brand rail-who" onClick={() => { drawer.onClose(); setState({ wallOpen: true }); }}>
           <span className="rail-seal">海</span>
-          <span className="rail-bt"><b>{who?.name ?? "HAIZ"}</b><small>{[who?.school, who?.cls].filter(Boolean).join(" · ") || "非官方 · 演示原型"} · 切换身份</small></span>
+          <span className="rail-bt"><b>{who?.name ?? "HAIZ"}</b><small>{[who?.school, who?.cls].filter(Boolean).join(" · ") || (__FLAVOR__ === "afterword" ? "下文实验版" : "非官方 · 演示原型")} · 切换身份</small></span>
         </button>
       ) : (
         <a className="rail-brand" href="#/today" onClick={(e) => { e.preventDefault(); go("today"); }}>
           <span className="rail-seal">海</span>
-          <span className="rail-bt"><b>HAIZ</b><small>非官方 · 演示原型</small></span>
+          <span className="rail-bt"><b>HAIZ</b><small>{__FLAVOR__ === "afterword" ? "下文实验版" : "非官方 · 演示原型"}</small></span>
         </a>
       )}
       <div className="rail-scroll">

@@ -64,9 +64,9 @@ export default function Rings({ phone }: { phone: boolean }) {
                   <dt>天气</dt><dd>{wmo(hit.row.code)}</dd>
                 </dl>
               </>
-            ) : hit?.blank ? <><span className="t-kicker">{hit.y}</span><b className="t-sub">这一年没有再分析数据</b><p className="t-meta">ERA5 从 1940 年开始。</p></>
+            ) : hit?.blank ? <><span className="t-kicker">{hit.y}</span><b className="t-sub">这一年没有再分析数据</b><p className="t-meta">ERA5 从 1940 年开始</p></>
               : hit?.future ? <><span className="t-kicker">{hit.y}</span><b className="t-sub">这些日子还没有到来</b></>
-              : <p className="t-meta">把指针放在年轮上，读出那一天。</p>}
+              : <p className="t-meta">把指针放在年轮上，读出那一天</p>}
           </div>
           <p className="rings-src">数据：ERA5 再分析（Copernicus C3S / ECMWF），经 Open-Meteo（CC BY 4.0）。网格约 25 km，不是校内气象站观测；台风等极端值通常被低估。{c ? `档案至 ${c.meta.last}。` : ""}</p>
         </aside>

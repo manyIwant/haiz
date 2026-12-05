@@ -5,6 +5,8 @@
  * changes to existing 事项 are shown as a before → after the student confirms. Nothing is added
  * from a message without that tap, and HAIZ never claims it received everything.
  */
+import { SealMark, Guess, When } from "../afterword/certainty";
+import { three, beatOn } from "../afterword/beat";
 import { useMemo, useRef, useState } from "react";
 import { useStore, setState, toast } from "../app/store";
 import { go } from "../app/router";
@@ -34,7 +36,7 @@ export function Capture(_p: { phone: boolean }) {
       <Composer />
       <Section title="待处理" action={<Segmented value={tab} onChange={setTab} size="sm" label="收件分类" options={[{ id: "open", label: `待处理 ${open || ""}`.trim() }, { id: "done", label: "已处理" }]} />}>
         {list.length ? <ul className="ib-list">{list.map((r, n) => <RawCard key={r.id} raw={r} n={n} />)}</ul>
-          : <p className="ib-empty">{tab === "open" ? "没有待处理的消息。粘贴一条通知、分享文字或选一张通知截图，HAIZ 会拆成可以执行的事项。" : "处理过的消息会留在这里，可以回看原文。"}</p>}
+          : <p className="ib-empty">{tab === "open" ? "没有待处理的消息。粘贴一条通知、分享文字或选一张通知截图，HAIZ 会拆成可以执行的事项。" : "处理过的消息会留在这里，可以回看原文"}</p>}
       </Section>
       <Boundary />
       <details className="cap-fold"><summary>班群通知接入（Android）</summary><IntakeSettings /></details>
@@ -52,7 +54,7 @@ function Composer() {
   const send = async (text: string, source: "paste" | "ocr", image?: RawMessage["image"]) => {
     const r = await ingest({ source, group: source === "paste" ? "" : "图片", text, image });
     setImg(undefined);
-    setMsg(!r ? "这条和已经收到的消息重复了。" : r.result?.irrelevant ? `没有找到需要做的事（${r.result.irrelevantWhy}）。` : `读出 ${r.result!.items.length} 个事项${r.result!.changes.length ? `、${r.result!.changes.length} 处变更` : ""}，见下方。`);
+    setMsg(!r ? "这条和已经收到的消息重复了" : r.result?.irrelevant ? `没有找到需要做的事（${r.result.irrelevantWhy}）。` : `读出 ${r.result!.items.length} 个事项${r.result!.changes.length ? `、${r.result!.changes.length} 处变更` : ""}，见下方。`);
   };
   const pick = async (f: File) => {
     setBusy(true); setMsg("正在本机识别图片…");
@@ -69,7 +71,7 @@ function Composer() {
     <div className="ib-paste cap-comp" data-rv>
       <textarea value={t} rows={3} placeholder="粘贴班群通知、老师的消息或作业要求。例如：周日晚自习之前把物理实验报告交给课代表，数学练习册做到第38页" onChange={(e) => { setT(e.target.value); setMsg(""); }} />
       <div className="ib-paste-r">
-        <small>{msg || "也可以在微信里长按文字 → 分享给 HAIZ；或者选一张通知截图。"}</small>
+        <small>{msg || "也可以在微信里长按文字 → 分享给 HAIZ；或者选一张通知截图"}</small>
         <span className="cap-btns">
           <input ref={file} type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) void pick(f); e.target.value = ""; }} />
           <button type="button" className="ib-pill" disabled={busy} onClick={() => file.current?.click()} title={ocrStatus().note}>图片</button>
@@ -141,10 +143,10 @@ function CandidateRow({ raw, c }: { raw: RawMessage; c: Candidate }) {
       <div className="ib-read">
         <span className={`ib-kind ib-kind--${c.kind}`}>{ITEM_KIND_LABEL[c.kind]}</span>
         <div className="ib-what">
-          <b className="ib-title">{c.title}</b>
+          <b className={"ib-title" + (d ? "" : " w-cand")}>{c.title}<SealMark seal={raw.source === "manual" || raw.source === "voice" ? "我" : ["share", "paste", "ocr", "file"].includes(raw.source as string) ? "转" : "群"} /></b>
           <span className="ib-meta">
             {c.subject && <span>{c.subject.value}<OriginTag o={c.subject.origin} /></span>}
-            <span className={c.when ? "ib-due" : "cap-missing"}>{c.when ? fmtTime(c.when.value) : "时间待确认（原文没有写）"}{c.when && <OriginTag o={c.when.origin} />}</span>
+            <span className={c.when ? "ib-due" : "cap-missing"}>{c.when ? <Guess guessed={c.when.origin === "inferred"}><When w={c.when.value} text={fmtTime(c.when.value)} /></Guess> : "时间待确认（原文没有写）"}{c.when && <OriginTag o={c.when.origin} />}</span>
             {c.place && <span>{c.place.value}<OriginTag o={c.place.origin} /></span>}
             {c.recipient && <span>交给 {c.recipient.value}</span>}
             {c.scope && <span>{c.scope.value}</span>}
@@ -159,12 +161,13 @@ function CandidateRow({ raw, c }: { raw: RawMessage; c: Candidate }) {
           {c.requirements.map((q, i) => <span key={i} className="cap-sub">要求：{q.value}</span>)}
           {c.exceptions.map((q, i) => <span key={i} className="cap-sub">例外：{q.value}</span>)}
           {c.steps.length > 0 && <ol className="cap-steps">{c.steps.map((s) => <li key={s.id} className={"cap-step--" + s.origin}>{s.text}<em>{s.origin === "notice" ? "通知要求" : s.origin === "haiz" ? "HAIZ 建议" : "我加的"}</em></li>)}</ol>}
+          {!d && c.when?.origin === "inferred" && <span className="unsure-note">原文没有写明时间，{fmtTime(c.when.value)}是 HAIZ 推测的，加入前请核对</span>}
           {dup && <span className="cap-dup">可能已经有了：「{dup.title}」</span>}
         </div>
       </div>
       {!d && (
         <div className="ib-acts">
-          <button type="button" className="ib-act ib-act--pri" onClick={() => { const it = acceptCandidate(raw.id, c.id, mine === false ? { appliesToMe: false } : mine === true ? { appliesToMe: true } : {}); if (it) toast(`已加入：${it.title.slice(0, 16)}`, { tone: "lit" }); }}>{dup ? "仍然加入" : "加入"}</button>
+          <button type="button" className="ib-act ib-act--pri" onClick={(e) => { beatOn(e.currentTarget.closest(".cap-item")); three(); const it = acceptCandidate(raw.id, c.id, mine === false ? { appliesToMe: false } : mine === true ? { appliesToMe: true } : {}); if (it) toast(`已加入：${it.title.slice(0, 16)}`, { tone: "lit" }); }}>{dup ? "仍然加入" : "加入"}</button>
           <button type="button" className="ib-act ib-act--ghost" onClick={() => dismiss(raw.id, c.id)}>{dup ? "已有，忽略" : "不需要"}</button>
         </div>
       )}
@@ -192,7 +195,7 @@ function ChangeRow({ raw, ch }: { raw: RawMessage; ch: ChangeProposal }) {
           </span>
           {ch.match && pick === ch.match.eventId && <small className="cap-sub">为什么是它：{ch.match.why.join("、")}</small>}
           {!d && alts.length > 1 && <span className="cap-alts">{alts.map((a) => <button key={a.id} type="button" className={"ib-pill" + (a.id === pick ? " is-on" : "")} onClick={() => setPick(a.id)}>{a.title.slice(0, 12)}</button>)}</span>}
-          {!d && !alts.length && <small className="cap-sub">没有找到对应的已有事项。可能是在 HAIZ 之外布置的：可以把原通知也粘贴进来。</small>}
+          {!d && !alts.length && <small className="cap-sub">没有找到对应的已有事项。可能是在 HAIZ 之外布置的：可以把原通知也粘贴进来</small>}
         </div>
       </div>
       {!d && <div className="ib-acts">
@@ -232,8 +235,8 @@ function Boundary() {
       <ul>
         <li><b>能：</b>你选定的班群里、Android 推送到通知栏的新文字通知；你分享给 HAIZ 的文字；你粘贴的文字；你选的图片（本机识别）。</li>
         <li><b>收不到：</b>聊天里的图片、文件和语音内容（通知栏只显示“[图片]”）；设了免打扰或被系统折叠、没有推送的消息；开启接入之前的历史消息；被系统截断的长消息只能收到前半段。</li>
-        <li>所以 HAIZ <b>不保证收全</b>。重要通知可以长按 → 分享给 HAIZ，或截图后在上面选图片补充。</li>
-        <li>不读取任何应用的聊天数据库，不需要账号密码，不上传图片、成绩或聊天内容。</li>
+        <li>所以 HAIZ <b>不保证收全</b>。重要通知可以长按 → 分享给 HAIZ，或截图后在上面选图片补充</li>
+        <li>不读取任何应用的聊天数据库，不需要账号密码，不上传图片、成绩或聊天内容</li>
       </ul>
     </details>
   );

@@ -11,6 +11,8 @@ import { fmtTime } from "../intel/time";
 import { ITEM_KIND_LABEL, type TimeValue } from "../intel/types";
 import { complete, cancel, edit, toggleStep, addStep, dropStep } from "../domain/ops";
 import { SOURCE_NAME } from "../domain/model";
+import { SealMark, sealOf, Guess, When, uncertaintyNote } from "../afterword/certainty";
+import { writeTo } from "../post/clock";
 
 const ORIGIN: Record<string, string> = { lexicon: "词典", schedule: "课表", inferred: "HAIZ 推断", user: "我改的" };
 const BY: Record<string, string> = { notice: "通知", me: "我", class: "班级", haiz: "HAIZ" };
@@ -22,7 +24,7 @@ export function ItemBody({ id, close }: { id: string; close: () => void }) {
   const [step, setStep] = useState("");
   const [moving, setMoving] = useState(false);
   const [when, setWhen] = useState("");
-  if (!it) return <p className="dt-p">这项事已经不在了。</p>;
+  if (!it) return <p className="dt-p">这项事已经不在了</p>;
   const done = it.status === "done", gone = it.status === "cancelled";
   const o = (k: keyof typeof it.origin) => (it.origin[k] && it.origin[k] !== "explicit" ? <em className="cap-o">{ORIGIN[it.origin[k]!]}</em> : null);
   const move = (iso: string) => {
@@ -33,16 +35,17 @@ export function ItemBody({ id, close }: { id: string; close: () => void }) {
   };
   return (
     <>
-      <div className="dt-k">{ITEM_KIND_LABEL[it.kind]}{it.subject && <> · {it.subject}{o("subject")}</>}{gone && " · 已取消"}</div>
+      <div className="dt-k">{ITEM_KIND_LABEL[it.kind]}{it.subject && <> · {it.subject}{o("subject")}</>}{gone && " · 已取消"}<SealMark seal={sealOf(it)} /></div>
       <h3 className={"dt-t" + (done || gone ? " is-done" : "")}>{it.title}</h3>
       <div className="dt-rows">
-        <div className="dt-row"><span>时间</span><span className="t-num">{it.when ? fmtTime(it.when) : "待确认"}{o("when")}</span></div>
+        <div className="dt-row"><span>时间</span><span className="t-num"><Guess guessed={it.origin.when === "inferred"}><When w={it.when} text={it.when ? fmtTime(it.when) : "待确认"} /></Guess>{o("when")}</span></div>
         {it.place && <div className="dt-row"><span>地点</span><span>{it.place}{o("place")}</span></div>}
         {it.recipient && <div className="dt-row"><span>交给</span><span>{it.recipient}{o("recipient")}</span></div>}
         {it.scope && <div className="dt-row"><span>范围</span><span>{it.scope}</span></div>}
         {it.audience && <div className="dt-row"><span>适用</span><span>{it.audience}{it.appliesToMe === false ? " · 与我无关" : it.appliesToMe ? " · 我在其中" : ""}</span></div>}
         {it.materials.length > 0 && <div className="dt-row"><span>携带</span><span>{it.materials.join("、")}</span></div>}
       </div>
+      {uncertaintyNote(it) && <p className="unsure-note">{uncertaintyNote(it)}</p>}
       {it.requirements.length > 0 && <div className="dt-sub"><span className="t-label">要求与补充</span>{it.requirements.map((r, i) => <p key={i} className="dt-p">{r}</p>)}</div>}
       {(it.steps.length > 0 || !done) && (
         <div className="dt-sub">
@@ -65,6 +68,7 @@ export function ItemBody({ id, close }: { id: string; close: () => void }) {
           <Button kind={done ? "sec" : "pri"} onClick={() => { updateItem(it.id, (x) => complete(x, !done)); toast(done ? "已恢复为未完成" : "完成了一项", { tone: done ? "plain" : "lit" }); }}>{done ? "恢复未完成" : "完成"}</Button>
           {!done && <Button kind="sec" onClick={() => { setMoving(!moving); setWhen(toLocal(it.when)); }}>改时间</Button>}
           {!done && <Button kind="ghost" icon="focus" onClick={() => { startFocus(25, it.title.slice(0, 12)); close(); go("focus"); }}>专注</Button>}
+          {!done && it.when?.start && new Date(it.when.start).getTime() > Date.now() && <Button kind="ghost" onClick={() => { close(); writeTo(it.id); go("post"); }}>寄一封信</Button>}
           {!done && <Button kind="ghost" onClick={() => { updateItem(it.id, cancel); toast("已取消，历史里可以找回"); }}>取消</Button>}
         </div>
       )}

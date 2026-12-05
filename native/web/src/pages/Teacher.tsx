@@ -106,7 +106,7 @@ export function Teacher({ phone }: { phone: boolean }) {
                 <li key={p.n}><span className="t-num">{p.start}</span><b>{c.subject}</b><span>{c.topic}</span><small>{c.building} {c.room}</small></li>
               ))}
             </ul>
-          ) : <p className="empty">今天没有您的课。</p>}
+          ) : <p className="empty">今天没有您的课</p>}
           <p className="foot-note"><Demo /> 课表为演示数据{sd.preview ? "；周末预览周一" : ""}。</p>
         </Section>
         <Section title="作业回收" action={<Demo />}>

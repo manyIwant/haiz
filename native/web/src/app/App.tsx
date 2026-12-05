@@ -196,7 +196,7 @@ function PhoneDock({ active, focusLive, focusText, paused }: { active: string; f
                 </button>
               </li>
             ))}
-            {!res.length && <li className="sres-empty">没有找到。试试“专注”“图书馆”“期中”。</li>}
+            {!res.length && <li className="sres-empty">没有找到。试试“专注”“图书馆”“期中”</li>}
           </ul>
         </div>
       )}

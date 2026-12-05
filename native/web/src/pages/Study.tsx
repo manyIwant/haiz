@@ -47,9 +47,9 @@ export function Study({ phone }: { phone: boolean }) {
               </button>
             </li>
           ))}
-          {!notes.length && <li className="empty">这个学科还没有笔记。</li>}
+          {!notes.length && <li className="empty">这个学科还没有笔记</li>}
         </ul>
-        <p className="foot-note"><Demo /> 笔记为演示内容。</p>
+        <p className="foot-note"><Demo /> 笔记为演示内容</p>
       </Section>
 
       <Section title="交互实验册" action={<a className="link" href="https://haiz.space/lab/" target="_blank" rel="noopener">主站完整实验册 ↗</a>}>

@@ -105,7 +105,7 @@ export function Stage({ id, close, phone }: { id: string; close: () => void; pho
       <div className="stg">
         <div className="stg-k" style={I(0)}><b>学习接力</b>从上次停下的地方继续</div>
         <div className="stg-t" style={I(1)}>楞次定律 · 第 2 页</div>
-        <div className="stg-m" style={I(2)}>昨晚 21:40 停在“增反减同”的例题 3。<span className="demo-tag" style={{ marginLeft: 6 }}>演示</span></div>
+        <div className="stg-m" style={I(2)}>昨晚 21:40 停在“增反减同”的例题 3<span className="demo-tag" style={{ marginLeft: 6 }}>演示</span></div>
         <div className="stg-acts" style={I(3)}><button className="stg-act stg-act--pri" data-stage-action onClick={(e) => { close(); setState({ inspector: { kind: "note", id: "m1", from: e.currentTarget.getBoundingClientRect() } }); }}>继续</button></div>
       </div>
     );

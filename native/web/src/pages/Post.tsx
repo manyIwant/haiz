@@ -16,6 +16,7 @@ import { LetterStamp } from "../post/StampView";
 import { Compose } from "../post/Compose";
 import { Workshop, Arrival } from "../post/Ritual";
 import { answerCandidate, deleteLetter, type Draft } from "../post/store";
+import { takePending } from "../post/clock";
 import { developed, dueAt, daysOnRoad, triggerText, DAY, type Letter, type StampSpec } from "../post/model";
 import { seriesName } from "../post/engine/compose";
 import "./pages.css";
@@ -26,7 +27,8 @@ const md = (iso: string | number) => { const d = new Date(iso); return `${d.getM
 export function Post({ phone, sub }: { phone: boolean; sub: string }) {
   const letters = useStore((s) => s.letters);
   const items = useStore((s) => s.items);
-  const [writing, setWriting] = useState(false);
+  const [preset] = useState(() => takePending());
+  const [writing, setWriting] = useState(!!preset);
   const [shop, setShop] = useState<{ d: Draft; spec: StampSpec } | null>(null);
   const [reading, setReading] = useState<string | null>(null);
   const now = clockNow().getTime();
@@ -103,7 +105,7 @@ export function Post({ phone, sub }: { phone: boolean; sub: string }) {
         </section>
       )}
 
-      {writing && <Compose onClose={() => setWriting(false)} onWorkshop={(d, spec) => { setWriting(false); setShop({ d, spec }); }} />}
+      {writing && <Compose presetItem={preset ?? undefined} onClose={() => setWriting(false)} onWorkshop={(d, spec) => { setWriting(false); setShop({ d, spec }); }} />}
       {shop && <Workshop draft={shop.d} start={shop.spec} onClose={() => setShop(null)} onPosted={() => setShop(null)} />}
       {reading && <Arrival id={reading} onClose={() => setReading(null)} />}
     </div>

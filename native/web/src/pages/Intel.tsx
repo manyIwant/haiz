@@ -67,7 +67,7 @@ function Packs() {
         </div>
         {manifest().map((p) => <PackCard key={p.id} id={p.id} />)}
         <div className="set">
-          <div className="set-row"><div><b>允许轻量理解</b><small>装好后，复杂通知会在你停手时由 UIE 补全一遍，结果仍要过校验。</small></div><Switch checked={prefs.lite} onChange={(v) => setState({ intelPrefs: { ...prefs, lite: v } })} label="轻量理解" /></div>
+          <div className="set-row"><div><b>允许轻量理解</b><small>装好后，复杂通知会在你停手时由 UIE 补全一遍，结果仍要过校验</small></div><Switch checked={prefs.lite} onChange={(v) => setState({ intelPrefs: { ...prefs, lite: v } })} label="轻量理解" /></div>
         </div>
         {u && <p className="pk-meta">资源包共占用 {fmtMB(u.packsBytes)}{u.freeBytes !== undefined ? ` · 剩余空间 ${fmtMB(u.freeBytes)}` : ""}。删除资源包只会让对应功能回到不用模型的方式。</p>}
       </div>
@@ -137,7 +137,7 @@ function Try() {
       <div className="ib-paste cap-comp">
         <textarea rows={4} value={t} onChange={(e) => setT(e.target.value)} />
         <div className="ib-paste-r">
-          <small>{ocr || "这里的测试不会加入你的事项。"}</small>
+          <small>{ocr || "这里的测试不会加入你的事项"}</small>
           <span className="cap-btns">
             <input ref={file} type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ""; if (!f) return; try { setOcr("识别中…"); const r = await recognizeImage(f); setT(r.text); setOcr(`${r.engine} · ${Math.round(r.ms)} ms · ${r.lines?.length ?? 0} 行`); } catch (er) { setOcr((er as Error).message); } }} />
             <button type="button" className="ib-pill" title={ocrStatus().note} onClick={() => file.current?.click()}>图片</button>
@@ -294,13 +294,13 @@ function ClauseLab() {
   const L = rep?.latency;
   return (
     <Section title="专用模型">
-      {meta === undefined ? <p className="ib-hint">读取中…</p> : meta === null ? <p className="ib-hint">这个版本没有内置专用模型，只用规则引擎。</p> : <>
+      {meta === undefined ? <p className="ib-hint">读取中…</p> : meta === null ? <p className="ib-hint">这个版本没有内置专用模型，只用规则引擎</p> : <>
         <p className="ib-hint">HAIZ 自己训练的子句模型，随应用内置（{(meta.bytes / 1048576).toFixed(1)} MB），不需要下载。{meta.outputs?.includes("boundary_logits") ? "它先通读整条消息，找出每件事从哪里开始（不只看标点、空格和换行），再读每个子句和它前一句，" : "它读每个子句和它前一句，"}判断是新事项、补充说明、变更还是闲聊，并给出事项类型；规则引擎仍然做主，模型只在把握足够大时纠正规则。全部在本机运行，不联网。</p>
         <dl className="ib-diag-dl">
           <dt>模型</dt><dd>{meta.name}（{meta.base ?? "hfl/minirbt-h256 派生"}，{meta.license ?? "Apache-2.0"}）</dd>
           <dt>校验</dt><dd>sha256 {meta.sha256.slice(0, 12)}…</dd>
         </dl>
-        <div className="set-row"><div><b>让专用模型参与判断</b><small>关闭后只用规则。内存紧张或手机过热时会自动停用。</small></div><Switch checked={prefs.clause !== false} onChange={(v) => setState({ intelPrefs: { ...prefs, clause: v } })} label="专用模型" /></div>
+        <div className="set-row"><div><b>让专用模型参与判断</b><small>关闭后只用规则。内存紧张或手机过热时会自动停用</small></div><Switch checked={prefs.clause !== false} onChange={(v) => setState({ intelPrefs: { ...prefs, clause: v } })} label="专用模型" /></div>
         <p className="ib-hint">一键真机测试：冷启动加载模型，再把 {CLAUSE_BENCH_MSGS.length} 条内置示例通知各跑三轮，记录加载时间、每条耗时、内存变化，以及模型改变了几条规则判断。示例是训练用句子，只测速度和内存，不代表准确率。测试约需半分钟，期间可以看到进度。</p>
         <button type="button" className="ib-pill" onClick={run} disabled={!!busy}>{busy || "一键真机测试"}</button>
         {rep && <>
@@ -341,7 +341,7 @@ function Diag() {
   };
   return (
     <Section title="诊断">
-      <p className="ib-hint">只包含设备与资源状态，不含任何消息文字。</p>
+      <p className="ib-hint">只包含设备与资源状态，不含任何消息文字</p>
       <dl className="ib-diag-dl">
         <dt>推理引擎</dt><dd>{isNative() ? (info?.error ? `原生 ONNX Runtime 不可用：${info.error}` : `原生 ONNX Runtime ${info?.ortVersion ?? "…"}，线程 ≤ ${info?.threads ?? 2}`) : "ONNX Runtime Web（WebAssembly）"}</dd>
         <dt>已加载模型</dt><dd>{info?.sessions?.length ? info.sessions.join("、") : "无（用到时加载，闲置一分钟释放）"}</dd>
