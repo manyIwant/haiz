@@ -1,0 +1,21 @@
+# id	thread	category	style	sender	review	subject	annotation
+ar01	ar01	分装规范	none	teacher	no	-	T a:送到 o:后棚检修用的三只白瓷瓶 | R@0 r:各用一段软网护住瓶肩
+ar02	ar02	并列两个物品	none	teacher	no	-	T a:送到 o:两只灰底量杯 | T a:压住 o:风口那边卷起来的蓝色图纸
+ar03	ar03	紧贴的条件	none	teacher	no	-	T c:南边的插槽空出以后才 a:插回 o:编号最短的方芯 | R@0 r:开口的面向右
+ar04	ar04	独立但无另项词	standard	teacher	no	-	T a:梳理 o:加固网破口的连接线 | T a:比对 o:安全门边画着的刻度颜色
+ar05	ar05	需要不同保护方式	standard	teacher	no	-	T a:摆回 o:活动剩下的带孔卡片 | R@0 r:每十张用细线束起来 | T a:钉牢 o:靠背最上面的竹板
+ar06	ar06	地理材料要求	standard	rep:地理	no	地理	T a:补齐 o:消坡模型剩余的石纹块 | R@0 r:只用右下角还没擦过色的
+ar07	ar07	两个方向不同的操作	standard	teacher	no	-	T a:扶正 o:白纹简易风标 | T a:移开 o:夹在蓝座后面的小三角件
+ar08	ar08	共同物体的附带操作	standard	teacher	no	-	T a:取回 o:贴过桂花标签的棕框 | R@0 r:先把框原有的两层松绳一起拆净
+ar09	ar09	共用时间独立执行	standard	teacher	no	-	T t:下周二第三节课之前 a:补测 o:旧桌腿的三处高度 | T+@0 a:打印 o:新罗盘转角检查页
+ar10	ar10	他人叙述	standard	peer	no	-	CHAT 她说调直后要顺手挪两厘米，我记得这条已经按规程做过了。
+ar11	ar11	流传未核验	standard	unknown	no	-	U u:听别人说拴细网的那组暂时不用去核对了
+ar12	ar12	暂缓但有独立操作	standard	teacher	no	-	D n:检测第三节细管先延后 | T a:取出 o:下层的两块方石墨
+ar13	ar13	条件和另一独立指令	standard	teacher	no	-	T c:电柜外的小橙灯闪三下才 a:拔下 o:没有红钩的窄片 | T a:清点 o:借阅角的软绒垫
+ar14	ar14	格式说明	standard	teacher	no	-	T a:补录 o:造孔器两次试转的数据 | R@0 r:所有小数保留到后一位
+ar15	ar15	另一个事项附挂约束	standard	teacher	no	-	T a:检查 o:垫在抽架下的薄铜币 | T a:画完 o:屏蔽盒右边一侧的拉杆 | R@1 r:夹角统一用粗笔描线
+ar16	ar16	附带限制和指定工序	standard	teacher	no	-	T a:收好 o:位置牌换下来的一字小夹 | R@0 r:夹面有黑印的放在同一个袋
+ar17	ar17	可能是引用名称	standard	teacher	no	-	T a:归档 o:刻了「不准挪动」的薄板照片 | R@0 r:横的那张排在第一页
+ar18	ar18	已检免做	standard	teacher	no	-	F e:滑门底槽已经量过深度的人 f:不用再量一遍 | T a:交齐 o:白色试条的号码页
+ar19	ar19	历史先收取	standard	teacher:物理	no	物理	T t:明天第一节自习前 a:递交 o:细滤管回弹的说明单
+ar20	ar19	历史后变更	standard	teacher:物理	ar19	物理	M x:细滤管回弹的说明单递交 a:推迟到 t:周三午操之前
