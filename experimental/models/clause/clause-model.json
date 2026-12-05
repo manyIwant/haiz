@@ -1,0 +1,53 @@
+{
+ "name": "student-L2-kd",
+ "roles": [
+  "item",
+  "attach",
+  "none",
+  "reschedule",
+  "cancel",
+  "retract",
+  "amend",
+  "exempt"
+ ],
+ "kinds": [
+  "homework",
+  "exam",
+  "deadline",
+  "bring",
+  "event",
+  "notice"
+ ],
+ "maxLen": 64,
+ "boundaryMaxLen": 128,
+ "inputs": [
+  "input_ids",
+  "attention_mask",
+  "token_type_ids"
+ ],
+ "outputs": [
+  "role_logits",
+  "kind_logits",
+  "boundary_logits"
+ ],
+ "pair": "previous clause (or 无) [SEP] clause",
+ "boundary": "whole message as one sequence; boundary_logits[..., 1] = a unit starts at this token",
+ "lowercase": true,
+ "bytes": 3801106,
+ "sha256": "02a1798836203b0159322fd220b1684b1e21599d4e247c4d5a9ae07227bddc3f",
+ "tBoundary": 0.8,
+ "t": {
+  "none": 0.6,
+  "item": 0.6,
+  "op": 0.6,
+  "attach": 0.7,
+  "kind": 0.5
+ },
+ "base": "hfl/minirbt-h256（2 层，词表裁剪）",
+ "teacher": "hfl/rbt3",
+ "license": "Apache-2.0",
+ "source": "https://github.com/manyIwant/haiz/releases/tag/haiz-intel-clause-r5b",
+ "trainedBy": ".github/workflows/haiz-ml-r5.yml (run 46545999170, commit 48e027a)",
+ "thresholdsFrom": "role thresholds: ml/tune-light.mjs on the spent sets; boundary threshold: best F1 on the round-5 validation messages",
+ "split": "joint: Core's clauses, re-split where P(boundary) ≥ tBoundary, merged at line breaks where P < 0.15"
+}
