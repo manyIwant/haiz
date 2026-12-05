@@ -523,3 +523,15 @@ node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARC
 另冻结 20 条新文案，用同样正文、金标和时间分别模拟确认教师、确认同学、未知以及未知但带教师提示的来源。只把 20 条不同文案计作独立样本。教师配置完整 7/20、严格 6/20、真实匹配 12、额外 12、高风险 2、待核对 7，其余三种均为完整 6/20、严格 5/20、真实匹配 11、额外 11、高风险 2、待核对 5。与教师情形相比均有 3 条结构和 2 条核验状态变化。未知来源加教师角色提示不会改变逐条结果。产生对照的命令是 `source-counterfactuals.py FROZEN.jsonl OUT_DIR`，按既有本地回放流程评分，以 `summarize-counterfactuals.py source|history OUT_DIR REPORT.json` 核对配对。
 
 [历史修正逐条重放](https://github.com/manyIwant/haiz-intelligence-weights/tree/df0018e/unified-semi-markov/prospective-history-repair) · [20 条来源对照](source-pairs-prospective.tsv) · [四种来源实际输出](https://github.com/manyIwant/haiz-intelligence-weights/tree/6cd85d8/unified-semi-markov/source-counterfactuals)
+
+## 开源自然语言推断作为候选复核
+
+在 Cloud 用 ONNX CPU 真实运行 Apache-2.0 发布的 Horizon 多语言小型推断头。固定提交 `414e20d3dcea7913b217342cb7913bfde65a6537`，发布者 INT8 权重 SHA-256 `0ac394942a086fb1c02beb0fde0357bf7f3bd739ca07af7fa6c9fa11c9c05512`。权重文件约 256 MiB，作为云端对照。
+
+独立冻结 18 组同文断言，文件 SHA-256 `662ed51e70e8ec9c45799abad7c9acc6c42caeabc553b13f9b6ffa67cb2e46db`。用原中文真假设，支持与不支持分类 23/36，漏支持 2/18、矛盾误支持 6/12、中性误支持 5/6。正断言评分高于对照断言 14/18。
+
+接着从真实待办原文分别构造肯定及否定假设，比较肯定分数与相对差值。保留动作依赖、条件、时间、来源门禁。此前 242/116 阶段只有 9/10 个正式来源候选达到入口条件，没有可保召回且在两批历史数据都减少额外或风险的阈值。20 条独立来源对照教师列和原主集、旧回归保持。结论仅限固定模型和此配方。
+
+用 `entailment_probe.py MODEL_DIR TSV PROBE.json` 运行独立对照。真实候选通过 `entailment-proposals.mjs history|replay INPUT.gz HISTORICAL_FRAMES.gz OUT.gz` 导出，再用 `entailment_routes.py MODEL_DIR HISTORY.gz FROZEN.gz OUT.gz REPORT.json` 复现。模型目录保存原发布的校验文件、配置、分词表与量化模型。资源归档记录下载版本和完整评分。
+
+[冻结断言](task-entailment-prospective.tsv) · [发布模型](https://huggingface.co/Horizon-Labs/multilingual-zeroshot-small/tree/414e20d3dcea7913b217342cb7913bfde65a6537) · [真实概率和完整路由对照](https://github.com/manyIwant/haiz-intelligence-weights/tree/a65bee7/unified-semi-markov/open-entailment-probe)
