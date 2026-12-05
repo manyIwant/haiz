@@ -503,3 +503,15 @@ node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARC
 用 `conflict-data.mjs history DEV_CAPTURE.gz PLANS.gz LOCKED_SELECTOR.json OUT.gz` 和 `conflict-data.mjs evaluation STABLE_RESULTS.gz PLANS.gz LOCKED_SELECTOR.json OUT.gz` 导出，再运行 `conflict-audit.mjs HISTORY.gz EVALUATION.gz REPORT.json`。
 
 [新冻结的混合通知](conflict-prospective.tsv) · [逐条候选和未启用的校准](https://github.com/manyIwant/haiz-intelligence-weights/tree/627a050/unified-semi-markov/conflict-boundaries)
+
+## 粗待办内部的执行范围
+
+冻结共享编码，用双向 GRU 在现有待办范围内预测逐字符动作可执行性和非执行类型。对照只见单一片段。另一组增加相邻任务和否定、暂缓、豁免等混合窗口。3,734 对 4,742 个可抽样窗口，两组固定相同的 7 轮与每轮 48 步。模型选择依据旧开发集。
+
+新冻 18 条 JSONL SHA-256 `0bf51791c085cb6a9d0a5c3fc9ac06f6b8dff566777410ee572ecf146d4fa8e3`。同一批真实待办候选内，186 个真实待办字符中漏检 8→2，19 个非执行字符两组都检出 9 个。主集非执行范围检出 79→90/134，真实待办字符漏检 42→33/3,537；3 个混合候选中两种角色均有检出的都是 2 个。字符级指标仅用于定位边界问题。
+
+实际调度需要已有来源、无依附引用冲突、原文非执行提示以及连续的可替代范围。保留式缩短还要在余下片段留住动作和对象。24 个阈值组合在历史拟合和开发中均未产生有效改写。最宽的开发门禁先排除来源不满足的 86 个窗口、含时间或依附引用的 36 个。实际前瞻 6/18 完整、严格 6/18、真匹配 12、错加 7、高风险 1、待核对 8，主集和旧回归继续保持。
+
+运行 `train_executable_scope.py ENCODER RECIPE CORPUS TOKENS STABLE_RESULTS.gz OUT --suite NAME RAW TOKENS`，使用 `replay_executable_scope.py ENCODER OUT HISTORY.jsonl HISTORY.tokens.json HISTORY_FRAMES.gz HISTORY_SCOPE.gz` 锁定历史预测，再以 `score-executable-scope.mjs DEV_CAPTURE.gz HISTORY_FRAMES.gz HISTORY_SCOPE.gz STABLE_RESULTS.gz OUT REPORT.json ROUTES.gz` 对照。
+
+[18 条前瞻](executable-scope-prospective.tsv) · [checkpoint、概率和实际输出](https://github.com/manyIwant/haiz-intelligence-weights/tree/ef9bdc3/unified-semi-markov/executable-scope)

@@ -8,6 +8,8 @@ const supportRoles = new Set(["negation", "defer", "conditional_exemption", "com
 const negativeField = f => f.type === "negative" || f.type === "exemption";
 const split = /^[^，,。；;！？!?\n]*[，,。；;！？!?\s]*$/u;
 
+export const hasPolarityCue = text => text.search(negation) >= 0;
+
 export function evidenceForPolarity(raw, index, out, fast) {
   const frame = out.frames[index];
   const {span, fields} = frame;
