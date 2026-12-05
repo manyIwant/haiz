@@ -1,5 +1,6 @@
 import { changeCue, uncertainty } from "../fusion/adapters.ts";
 import { overlap, similarity, valid } from "../fusion/types.ts";
+import { splicePlan } from "./segment-splice.mjs";
 
 const task = f => f.role === "task";
 const unsafe = /先别|不要|不得|不准|不许|不用|不必|无需|无须|暂缓|先缓|暂不|禁止|免交|免领|免写|请勿/u;
@@ -31,6 +32,7 @@ function acceptedFields(raw, frame) {
 
 export function changed(base, edit) {
   const {frames} = base;
+  if (edit.type === "splice") return {...base, frames: edit.frames, starts: positions(edit.frames)};
   if (edit.type === "plan") {
     const output = edit.frames.map(frame => task(frame) ? {...frame, reviewReason: "研究解码候选，事项需人工确认"} : frame);
     return {...base, frames: output, starts: positions(output)};
@@ -60,7 +62,7 @@ export function changed(base, edit) {
   return {...base, frames: output, starts: positions(output)};
 }
 
-export function editCandidates(row, base, fast, plans) {
+export function editCandidates(row, base, fast, plans, splice = false) {
   const raw = row.text;
   const {frames} = base;
   const positive = row.sender !== "peer" && !changeCue.test(raw) && !uncertainty.test(raw);
@@ -75,6 +77,10 @@ export function editCandidates(row, base, fast, plans) {
     edits.set(key, {type, index, frames: proposed, ranks: [rank], scoreGap: plans[0].score - score, allowed});
   }
   for (const [rank, plan] of plans.entries()) {
+    if (splice) {
+      const spliced = splicePlan(row, base, fast, plan, plans);
+      if (spliced) offer("splice", null, spliced, rank, plan.score, true);
+    }
     const history = f => f.role === "cancel" || f.role === "reschedule";
     const fingerprint = nodes => JSON.stringify(nodes.map(f => [f.role, f.span.s, f.span.e, f.parent]));
     if (fingerprint(plan.frames) !== fingerprint(frames) &&

@@ -445,3 +445,13 @@ node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARC
 `dual-segment-candidates.mjs` 合成候选文件，`segment-edits.mjs features` 与 `train_segment_edits.py` 重新拟合，`segment-edits.mjs score` 用新冻结指纹复测。审计脚本 `audit-segment-edits.mjs ROUTES.gz OUT.json` 统计有候选、允许及采纳三个阶段。
 
 [前瞻集](dual-segment-prospective.tsv) · [主集和前瞻指标](results/dual-segment-dual-results.json) · [门禁覆盖](results/dual-segment-dual-audit.json) · [完整拟合器和输出归档](https://github.com/manyIwant/haiz-intelligence-weights/tree/00622e0/unified-semi-markov/dual-routing)
+
+## 保留锚点的局部图改写
+
+给两个模型的候选增加局部图拼接。原文范围和角色完全相同的片段沿用原结构，逐一重映射时间、动作和父项索引。受保护片段、来源与历史不被局部替换。已有事项的确认要求保留，新增项等待核对。4 项测试验证插入事项后时间索引正确、禁止悬空引用、禁止修改受保护时间范围及来源门禁。
+
+历史拟合 242 条、单独校准 116 条。另冻 24 条 JSONL `b24c8a8a0e0f92ba7c8881250951dc2042b3f8dc7ad1b1997278606faa7424b0`。局部拼接与原全部候选共同重新拟合，增加 31 个训练候选和 41 个校准候选。校准阈值 -0.4051850149。新集完整 15/24、严格 13/24、真实匹配 23、错加 5、高风险零、需核对 12。原单路为 14/24 完整、12/24 严格、23 匹配、错加 5、高风险零、需核对 10。旧回归保持 45/56 完整，主集完整 251、严格 240、召回 259/290、错加 39、高风险 15、待核对 135，低于现有最佳。
+
+这项机制使主集有正确且通过保护的候选从 7 条增至 12 条，实际修复从双路的 2 条到 4 条，但同时发生 5 个原完整回退。继续保留旧选择器，下一步只校准对旧选择器的补充修订，使它保持已经证实的选择。
+
+归档中的 `segment-splice-candidates.gz` 在候选 JSON 顶层启用 `"splice": true`，沿用 `segment-edits.mjs features`、`train_segment_edits.py`、`segment-edits.mjs score` 的入口。原两组对照使用归档预测及各自已锁定的选择器。可复用 [逐条输出、候选、拟合器和校验](https://github.com/manyIwant/haiz-intelligence-weights/tree/affe936/unified-semi-markov/graph-splice) · [24 条新原文](segment-splice-prospective.tsv) · [完整指标](results/segment-splice-candidates-results.json)

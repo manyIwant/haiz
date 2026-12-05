@@ -7,7 +7,7 @@ import {changed, editCandidates, selectEdit} from "../../../web/src/intel/unifie
 const best = "Condition-Linker-Merge-Combined";
 const sha = contents => createHash("sha256").update(contents).digest("hex");
 const read = path => JSON.parse(gunzipSync(readFileSync(path)));
-function aligned(examples, predicted, base) {
+function aligned(examples, predicted, base, splice = false) {
   if (examples.length !== predicted.length) throw Error("Edit prediction count differs");
   return examples.map((entry, i) => {
     const p = predicted[i];
@@ -15,7 +15,7 @@ function aligned(examples, predicted, base) {
     if (p.id !== row.id || p.text !== row.text) throw Error("Edit input differs: " + row.id);
     const source = outputs[base];
     const start = measure(row, source);
-    const available = editCandidates(row, source, outputs.Claude, p.plans);
+    const available = editCandidates(row, source, outputs.Claude, p.plans, splice);
     const edits = available.map(edit => {
       const result = changed(source, edit);
       const stop = measure(row, result);
@@ -57,12 +57,12 @@ if (mode === "features" && args.length === 3) {
   const [candidateFile, baselineFile, output] = args;
   const candidate = read(candidateFile), baseline = read(baselineFile);
   if (candidate.eval.dev.hash !== baseline.hash || candidate.r9 !== baseline.meta.r9) throw Error("Development lineage differs");
-  const rows = aligned(baseline.examples, candidate.eval.dev.rows, "Expanded").map(entry => ({
+  const rows = aligned(baseline.examples, candidate.eval.dev.rows, "Expanded", candidate.splice).map(entry => ({
     id: entry.id, group: entry.group, split: entry.row.split, evidence: compact(entry.start),
     edits: entry.edits.map(edit => ({features: edit.features, allowed: edit.allowed, result: compact(edit.stop)})),
   }));
   const state = {featuresSource: sha(readFileSync(baselineFile)), data: baseline.hash, meta: baseline.meta,
-    head: candidate.head, encoder: candidate.encoder, rows};
+    head: candidate.head, encoder: candidate.encoder, rows, ...(candidate.splice ? {splice: true} : {})};
   writeFileSync(output, JSON.stringify(state) + "\n");
 } else if (mode === "score" && (args.length === 6 || args.length === 7)) {
   const [candidateFile, modelFile, initialFile, archiveFile, output, metrics,
@@ -71,6 +71,7 @@ if (mode === "features" && args.length === 3) {
   const initial = read(initialFile), fixed = read(archiveFile);
   if (candidate.eval.prospective.hash !== initial.hash || candidate.eval.main.hash !== fixed.hash ||
       candidate.eval.dev.hash !== model.data || candidate.head !== model.head || candidate.encoder !== model.encoder ||
+      Boolean(candidate.splice) !== Boolean(model.splice) ||
       candidate.r9 !== model.meta.r9 || fixed.meta.r9 !== model.meta.r9 || fixed.meta.clause !== model.meta.clause ||
       Object.entries(model.meta).some(([k, v]) => v !== initial.meta[k]) ||
       initial.hash !== expected) {
@@ -81,13 +82,13 @@ if (mode === "features" && args.length === 3) {
   const sets = {};
   const summary = {};
   for (const [name, [examples, baseline]] of Object.entries(references)) {
-    const comparison = evaluate(aligned(examples, candidate.eval[name].rows, baseline), model, model.threshold);
+    const comparison = evaluate(aligned(examples, candidate.eval[name].rows, baseline, candidate.splice), model, model.threshold);
     sets[name] = comparison.data;
     summary[name] = {metrics: comparison.summary, changed: comparison.changed,
       candidates: comparison.data.reduce((n, e) => n + e.edits.length, 0)};
   }
   const lineage = {head: candidate.head, encoder: candidate.encoder, model: sha(readFileSync(modelFile)),
-    prospective: initial.hash, main: fixed.hash, ...(candidate.field ? {actionObjectHead: candidate.field} : {})};
+    prospective: initial.hash, main: fixed.hash, ...(candidate.field ? {actionObjectHead: candidate.field} : {}), ...(candidate.splice ? {splice: true} : {})};
   writeFileSync(output, gzipSync(JSON.stringify({lineage, summary, sets}) + "\n"));
   writeFileSync(metrics, JSON.stringify({lineage, summary}, null, 2) + "\n");
   console.log(JSON.stringify(summary));

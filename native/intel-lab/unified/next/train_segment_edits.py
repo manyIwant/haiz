@@ -81,6 +81,8 @@ def main():
     estimator = estimators[selected]
     weights = {key: float(weight) for key, weight in zip(vectorizer.get_feature_names_out(), estimator.coef_[0], strict=True)}
     result = {key: source[key] for key in ("data", "meta", "head", "encoder")}
+    if source.get("splice"):
+        result["splice"] = True
     result.update(C=selected, threshold=threshold, weights=weights, intercept=float(estimator.intercept_[0]),
                   featureHash=sha256(args.input.read_bytes()).hexdigest(), sklearn=sklearn.__version__,
                   dataCounts={"fitMessages": len(fit), "devMessages": len(dev), "fitEdits": len(y),
