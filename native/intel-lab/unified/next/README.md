@@ -483,3 +483,13 @@ node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARC
 使用 `train_attachment.py ENCODER RECIPE CORPUS TOKENS OUT --candidates PLANS.gz --suite NAME INPUT TOKENS`。用 `replay_attachment.py ENCODER OUT STABLE.gz RELATIONS.gz --suite NAME INPUT TOKENS` 重放真输出，再用 `score-attachment.mjs STABLE.gz RELATIONS.gz PLANS.gz RESULTS.gz REPORT.json` 统计安全配置和召回变化。
 
 [18 条冻结通知](attachment-head-prospective.tsv) · [两个完整训练状态、输入、校准与逐条实际结果](https://github.com/manyIwant/haiz-intelligence-weights/tree/24c29c8/unified-semi-markov/attachment-head)
+
+## 实际解码片段补训
+
+从此前 242/116 条历史拟合和开发通知重放锁定选项。以双向原文范围重合匹配片段和金标，忽略无唯一对应的片段和原候选中没有正确父项的关系。补训 550 个实际片段，其中 160 个是附属片段，合计训练 1,172 个。校准只用历史开发中当前选择器的实际预测，50 个有效片段中有 10 个附属。上下文和几何对照均在零错误链接阈值下命中 3/10。上下文阈值 2.366285205。
+
+另冻 20 条，SHA-256 `fbb21532b56f5c5baafae62ca5d683c96bb95eb0b862e1022dc426909a292c92`。新模型在前瞻、主集和回归均未触发结构改写。前瞻稳定指标完整与严格 12/20、真匹配 18、额外 4、高风险 1、待核对 11；独立跑旧关系头少报一个额外事项，也少找回一个真实事项。主集维持 255/330 完整、高风险 15，旧回归维持 45/56。保留已签 Lab 2112。
+
+运行 `attachment-history.mjs DEV_CAPTURE.gz PLANS.gz LOCKED_SELECTOR.json HISTORY.gz`，将 `--history HISTORICAL.jsonl HISTORICAL.tokens.json HISTORY.gz` 加入原训练命令。两种头的阈值来自开发集。之后沿用同样的实际候选重放及评分命令。
+
+[20 条冻结通知](attachment-history-prospective.tsv) · [实际跨度数据、拟合器与评分归档](https://github.com/manyIwant/haiz-intelligence-weights/tree/7fb00a7/unified-semi-markov/attachment-on-decoded-spans)
