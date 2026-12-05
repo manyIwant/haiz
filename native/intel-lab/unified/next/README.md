@@ -515,3 +515,11 @@ node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARC
 运行 `train_executable_scope.py ENCODER RECIPE CORPUS TOKENS STABLE_RESULTS.gz OUT --suite NAME RAW TOKENS`，使用 `replay_executable_scope.py ENCODER OUT HISTORY.jsonl HISTORY.tokens.json HISTORY_FRAMES.gz HISTORY_SCOPE.gz` 锁定历史预测，再以 `score-executable-scope.mjs DEV_CAPTURE.gz HISTORY_FRAMES.gz HISTORY_SCOPE.gz STABLE_RESULTS.gz OUT REPORT.json ROUTES.gz` 对照。
 
 [18 条前瞻](executable-scope-prospective.tsv) · [checkpoint、概率和实际输出](https://github.com/manyIwant/haiz-intelligence-weights/tree/ef9bdc3/unified-semi-markov/executable-scope)
+
+## 前瞻历史编译修复与同文来源核验
+
+原前瞻编译器只在类别恰为「连续消息」时登记历史，造成若干明确引用的目标没有上下文。现按显式引用登记同线程的先前任务，并拒绝无对应的引用。针对 7 批 156 条既有通知，保留原文本、语义金标和旧归档，另生成修正版。11 条恢复事件和实际时点，锁定稳定路由后有 10 条新增正确历史匹配，无正确匹配丢失。父项确认集完整和严格基线从 10/22 到 11/22，其他 6 批完整和严格及全部批次的事项召回、误报和高风险计数保持。主集重生的 SHA-256 仍为 `ecf1af1d13d03de17e9895fd0d2479cacfbc956d207dc4484efbc54c31385583`。旧结果可用 `prepare.py --legacy-category-history` 复现。本次仅重放当前稳定路由。
+
+另冻结 20 条新文案，用同样正文、金标和时间分别模拟确认教师、确认同学、未知以及未知但带教师提示的来源。只把 20 条不同文案计作独立样本。教师配置完整 7/20、严格 6/20、真实匹配 12、额外 12、高风险 2、待核对 7，其余三种均为完整 6/20、严格 5/20、真实匹配 11、额外 11、高风险 2、待核对 5。与教师情形相比均有 3 条结构和 2 条核验状态变化。未知来源加教师角色提示不会改变逐条结果。产生对照的命令是 `source-counterfactuals.py FROZEN.jsonl OUT_DIR`，按既有本地回放流程评分，以 `summarize-counterfactuals.py source|history OUT_DIR REPORT.json` 核对配对。
+
+[历史修正逐条重放](https://github.com/manyIwant/haiz-intelligence-weights/tree/df0018e/unified-semi-markov/prospective-history-repair) · [20 条来源对照](source-pairs-prospective.tsv) · [四种来源实际输出](https://github.com/manyIwant/haiz-intelligence-weights/tree/6cd85d8/unified-semi-markov/source-counterfactuals)
