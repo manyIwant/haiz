@@ -361,6 +361,7 @@ function setupClimate(cmeta) {
     [`${c.gust[gu].toFixed(0)} km/h`, `最强阵风 · ${iso(gu)}`],
     [`${dW >= 0 ? "+" : ""}${dW.toFixed(2)}°C`, `日最高气温均值：${lastYear - 9}–${lastYear} 对比 1940 年代`],
   ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+  $("days").textContent = fmt(n);
   $("hudR").innerHTML = `ERA5 · 最近一日 ${cmeta.last}<br>最高 ${c.tmax[n - 1].toFixed(1)}°C · 最低 ${c.tmin[n - 1].toFixed(1)}°C`;
   drawRing();
   new ResizeObserver(drawRing).observe($("disc"));
