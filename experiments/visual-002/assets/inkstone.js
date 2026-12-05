@@ -85,7 +85,7 @@ export default {
     const zf = new Float32Array(bodyGeo.attributes.position.count); bodyGeo.setAttribute("aZone", new THREE.BufferAttribute(zf, 1)); bodyGeo.setAttribute("aDepth", new THREE.BufferAttribute(zf.slice(), 1));
     const body = new THREE.Mesh(bodyGeo, [new THREE.MeshBasicMaterial({ visible: false }), mat]);
     const top = new THREE.Mesh(inkstoneGeometry(), mat); top.position.y = H + 0.0004; top.scale.set(1.017, 1, 1.012);
-    const pool = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshPhysicalMaterial({ color: "#050507", roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.03, transparent: true, opacity: 0.97 }));
+    const pool = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshStandardMaterial({ color: "#020203", roughness: 0.28, envMapIntensity: 0.08 }));
     pool.rotation.x = -Math.PI / 2; pool.scale.set(0.148, 0.074, 1);
     const pz = -D / 2 + RIM + 0.1; pool.position.set(0, H - 0.042, pz);
     // ink stick: a black bar with a gilt line

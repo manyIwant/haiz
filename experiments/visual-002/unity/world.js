@@ -59,14 +59,14 @@ function engraved(text, sub, { w = 512, h = 256, dark = false } = {}) {
   return c;
 }
 function slipCanvas(text, state) {
-  const w = 1024, h = 220, c = canvas(w, h), g = c.getContext("2d"), r = rng(text.length);
+  const w = 1400, h = 260, c = canvas(w, h), g = c.getContext("2d"), r = rng(text.length);
   // xuan-like slip: warm, fibrous, deckled ends
   const img = g.createImageData(w, h);
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const n = fbm3(x / 40, y / 40, 1, 3) * 0.5 + fbm3(x / 3, y / 9, 2, 2) * 0.3, i = (y * w + x) * 4, v = 240 + n * 18; img.data[i] = v; img.data[i + 1] = v - 6; img.data[i + 2] = v - 16; img.data[i + 3] = 255; }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const n = fbm3(x / 40, y / 40, 1, 3) * 0.5 + fbm3(x / 3, y / 9, 2, 2) * 0.3, i = (y * w + x) * 4, v = 226 + n * 18; img.data[i] = v; img.data[i + 1] = v - 9; img.data[i + 2] = v - 24; img.data[i + 3] = 255; }
   g.putImageData(img, 0, 0);
-  g.fillStyle = INK; g.textBaseline = "middle"; g.font = `500 64px ${SERIF}`; g.globalAlpha = state === "declined" ? 0.35 : 0.9;
+  g.fillStyle = INK; g.textBaseline = "middle"; g.font = `500 52px ${SERIF}`; g.globalAlpha = state === "declined" ? 0.35 : 0.9;
   g.fillText(text, 48, h / 2 + 2); g.globalAlpha = 1;
-  if (state === "revoked") { g.strokeStyle = INK; g.lineWidth = 9; g.lineCap = "round"; g.beginPath(); g.moveTo(36, h * 0.58); g.bezierCurveTo(w * 0.3, h * 0.48, w * 0.6, h * 0.62, w - 220, h * 0.5); g.stroke(); }
+  if (state === "revoked") { g.strokeStyle = INK; g.lineWidth = 9; g.lineCap = "round"; g.beginPath(); g.moveTo(36, h * 0.58); g.bezierCurveTo(w * 0.3, h * 0.48, w * 0.6, h * 0.62, w * 0.8, h * 0.5); g.stroke(); }
   return c;
 }
 
@@ -76,14 +76,16 @@ export function createWorld(stage, { density = "web", labels = null } = {}) {
   const emit = (ev) => listeners.forEach((f) => f(ev, S));
 
   // the pond behind: dark water, slow ripple normals, basalt edging (砚池)
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(8, 2.6, 1, 1), new THREE.MeshPhysicalMaterial({ color: "#0d1012", roughness: 0.08, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05 }));
-  water.rotation.x = -Math.PI / 2; water.position.set(0, -0.04, -2.35); water.receiveShadow = true;
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(7.5, 1.5, 1, 1), new THREE.MeshStandardMaterial({ color: "#0a0c0d", roughness: 0.22, metalness: 0, envMapIntensity: 0.18 }));
+  water.rotation.x = -Math.PI / 2; water.position.set(0, 0.02, -1.85); water.receiveShadow = true;
   const wu = { uT: { value: 0 } };
   water.material.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, wu); sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWp;").replace("#include <worldpos_vertex>", "#include <worldpos_vertex>\nvWp = (modelMatrix*vec4(transformed,1.)).xyz;");
     sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uT; varying vec3 vWp;").replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\n vec2 q = vWp.xz*6.; normal = normalize(normal + vec3(sin(q.x+uT*.7)*cos(q.y*1.3-uT*.5), 0., cos(q.x*.8-uT*.6)*sin(q.y+uT*.4))*.04);"); };
   root.add(water);
   const edgeMat = stoneMaterial("basalt", 1.5);
-  for (let i = 0; i < 13; i++) { const b = new THREE.Mesh(new RoundedBoxGeometry(0.6, 0.12, 0.3, 2, 0.02), edgeMat); b.position.set(-3.6 + i * 0.6, 0.0, -1.0); b.receiveShadow = true; root.add(b); }
+  const eg = new RoundedBoxGeometry(0.6, 0.12, 0.3, 2, 0.02);
+  for (let i = 0; i < 13; i++) for (const z of [-1.0, -2.7]) { const b = new THREE.Mesh(eg, edgeMat); b.position.set(-3.6 + i * 0.6, 0.0, z); b.rotation.y = (rng(i * 7 + (z < -2 ? 3 : 0))() - 0.5) * 0.03; b.receiveShadow = true; root.add(b); }
+  for (let i = 0; i < 5; i++) for (const x of [-3.9, 3.9]) { const b = new THREE.Mesh(eg, edgeMat); b.rotation.y = Math.PI / 2; b.position.set(x, 0.0, -1.25 - i * 0.3); b.receiveShadow = true; root.add(b); }
 
   // 日程: the path of slabs, one per period
   const path = new THREE.Group(); root.add(path);
@@ -132,15 +134,15 @@ export function createWorld(stage, { density = "web", labels = null } = {}) {
   const slipPos = (i) => new THREE.Vector3(-0.08, 0.006 + i * 0.0006, -0.3 + i * 0.15);
   function addSlip(s) {
     const i = S.slips.length - 1, mat = new THREE.MeshStandardMaterial({ map: tex(slipCanvas(s.text, "open")), roughness: 0.9 });
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.133), mat); m.rotation.x = -Math.PI / 2; m.receiveShadow = true;
-    const mark = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.1), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, opacity: 0 })); mark.position.set(0.25, 0, 0.0008); m.add(mark);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.134), mat); m.rotation.x = -Math.PI / 2; m.receiveShadow = true;
+    const mark = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.1), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, opacity: 0 })); mark.position.set(0.305, 0, 0.0008); m.add(mark);
     const to = slipPos(i), from = to.clone().add(new THREE.Vector3(-0.5, 0.25, 0)); m.position.copy(from); m.rotation.z = 0.3;
     tween(anims, 700, (k) => { const e = ease(k); m.position.lerpVectors(from, to, e); m.rotation.z = 0.3 * (1 - e) + (rng(i + 3)() - 0.5) * 0.04 * e; });
     desk.add(m); slipObjs.set(s.id, { m, mat, mark });
   }
   function pressSeal(id, then) {
     const o = slipObjs.get(id); if (!o) return;
-    const at = o.m.position.clone().add(new THREE.Vector3(0.25, 0, 0)), hover = at.clone().add(new THREE.Vector3(0, 0.12, 0)), p0 = seal.grp.position.clone();
+    const at = o.m.position.clone().add(new THREE.Vector3(0.305, 0, 0)), hover = at.clone().add(new THREE.Vector3(0, 0.12, 0)), p0 = seal.grp.position.clone();
     // the mark printed by the seal on the slip, 1:1 with the stone's face
     o.mark.material.map = tex(impressionCanvas({ size: 256, ink: 0.85, seed: id.length + 3 })); o.mark.material.needsUpdate = true;
     tween(anims, 600, (k) => seal.grp.position.lerpVectors(p0, hover, ease(k)), () =>
@@ -160,12 +162,12 @@ export function createWorld(stage, { density = "web", labels = null } = {}) {
 
   // ---------- stations: where the camera stands for each function, per density ----------
   const ST = {
-    overview: { web: [[0, 0.1, -0.1], 6.2, 0.0, 0.62], app: [[0, 0.1, 0], 8.5, 0.0, 0.8] },
-    schedule: { web: [[-0.2, 0.05, 0.75], 3.2, 0.0, 0.85], app: [[-0.6, 0.05, 0.7], 3.6, 0.0, 1.05] },
+    overview: { web: [[0.1, 0.1, -0.5], 9.0, 0.0, 0.78], app: [[0, 0.1, -0.1], 13, 0.0, 0.95] },
+    schedule: { web: [[0.1, 0.05, 0.8], 5.4, 0.0, 0.8], app: [[-0.9, 0.05, 0.78], 3.4, -0.5, 0.75] },
     focus: { web: [[-1.25, 0.08, -0.2], 1.75, 0.35, 0.72], app: [[-1.25, 0.08, -0.18], 2.0, 0.0, 1.0] },
-    notify: { web: [[-1.25, 0.05, -0.38], 1.05, 0.2, 0.95], app: [[-1.25, 0.05, -0.36], 1.25, 0.0, 1.15] },
-    confirm: { web: [[0.3, 0.02, -0.12], 1.9, -0.15, 0.95], app: [[0.22, 0.02, -0.1], 2.1, 0.0, 1.2] },
-    history: { web: [[1.75, 0.35, -0.35], 2.2, -0.35, 0.3], app: [[1.75, 0.35, -0.35], 2.6, 0.0, 0.36] },
+    notify: { web: [[-1.25, 0.05, -0.3], 1.7, 0.2, 0.9], app: [[-1.25, 0.05, -0.36], 1.25, 0.0, 1.15] },
+    confirm: { web: [[0.32, 0.02, -0.14], 2.4, -0.15, 0.95], app: [[0.22, 0.02, -0.1], 2.1, 0.0, 1.2] },
+    history: { web: [[1.75, 0.35, -0.35], 2.2, -0.35, 0.3], app: [[1.75, 0.33, -0.35], 2.0, 0.0, 0.32] },
   };
   let station = "overview";
   function go(name, ms = 1400) { station = name; const f = ST[name][density]; emit({ type: "station", name }); return stage.frame(f[0], f[1], f[2], f[3], ms); }
@@ -210,7 +212,7 @@ export function createWorld(stage, { density = "web", labels = null } = {}) {
     // the one confirmation that touches three functions: the slab leaves today's path, the rock wears a hole, history gains a line
     _moveLab(s) {
       const k = slabs.findIndex((x) => x.p.id === "lab"); if (k < 0) return;
-      const sl = slabs[k], p0 = sl.m.position.clone(), up = p0.clone().add(new THREE.Vector3(0, 0.25, 0)), away = new THREE.Vector3(2.75, 0.03, 1.25);
+      const sl = slabs[k], p0 = sl.m.position.clone(), up = p0.clone().add(new THREE.Vector3(0, 0.25, 0)), away = new THREE.Vector3(2.15, 0.03, 1.32);
       tween(anims, 600, (t) => sl.m.position.lerpVectors(p0, up, ease(t)), () => tween(anims, 1000, (t) => { sl.m.position.lerpVectors(up, away, ease(t)); sl.m.rotation.y = -0.5 * ease(t); }, () => {
         sl.dec.material.map = tex(engraved("物理实验", "→ 周四 6", { dark: true })); sl.dec.material.needsUpdate = true;
       }));
@@ -245,7 +247,7 @@ export function createWorld(stage, { density = "web", labels = null } = {}) {
     S, A, go, ST, anchor, on: (f) => listeners.add(f), get station() { return station; },
     points: {
       slab: (i) => slabs[i] && slabs[i].m.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 0.08, 0)),
-      pool: () => poolAt(), inkstone: () => ink.object.position.clone().add(new THREE.Vector3(0.0, 0.1, 0.25)),
+      pool: () => poolAt().add(new THREE.Vector3(0, 0, -0.12)), inkstone: () => ink.object.position.clone().add(new THREE.Vector3(0.0, 0.1, 0.25)),
       slip: (id) => { const o = slipObjs.get(id); return o && o.m.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0.36, 0.0, 0)); },
       rock: () => rock.object.position.clone().add(new THREE.Vector3(0.25, 0.55, 0)),
     },

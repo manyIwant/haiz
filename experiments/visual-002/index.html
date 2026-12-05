@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAIZ · 原创视觉语言实验 002</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a research notebook laid open: findings first, then the three roads, then the one we recommend.
+   COLOUR paper #efe9dc, ink #1b1a18; each direction keeps its own single colour (A leaf green, B cinnabar, C answer-sheet red).
+   TYPE   Noto Serif SC headings, Noto Sans SC body. */
+:root{--bg:#efe9dc;--ink:#1b1a18;--mute:#6d665a;--line:#d3cbbb;--card:#f6f2e8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Noto Sans SC",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+header{padding:48px 0 28px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+header h1{font:700 40px/1.15 "Noto Serif SC",serif;margin:0}
+header p{margin:8px 0 0;color:var(--mute);max-width:720px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+h2{font:600 22px/1.3 "Noto Serif SC",serif;margin:0 0 14px}
+h3{font:600 17px/1.3 "Noto Serif SC",serif;margin:0 0 8px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+.card div{padding:16px 18px 18px}
+.card .k{font-size:12px;letter-spacing:.2em;font-weight:700}
+.card p{margin:6px 0 10px;font-size:14px}
+.card a.go{font-size:14px}
+.rec{outline:2px solid #b8322a;outline-offset:-1px}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+ul.plain{margin:0;padding-left:18px}
+ul.plain li{margin:4px 0}
+.mute{color:var(--mute);font-size:13px}
+.unity{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.unity img{width:100%;display:block;border:1px solid var(--line)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.btns a{text-decoration:none;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:2px;font-size:14px}
+.btns a.o{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute);width:160px}
+@media (max-width:900px){.cols,.two,.unity{grid-template-columns:1fr}header{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span id="mark" aria-label="HAIZ 印"></span>
+  <div><h1>HAIZ 原创视觉语言实验 002</h1>
+  <p>从「学别人的手法」转向「长出自己的东西」：先做资产，再找语法，然后用三个根本不同的方向去试，最后把推荐的方向放进真实功能，网页和 App 同一个世界。</p></div>
+</header>
+
+<section class="two">
+  <div>
+    <h2>从 VIGA 学到的是方法，不是样子</h2>
+    <ul class="plain">
+      <li><b>标志来自自己的材料。</b>VIGA 的工字形标志就是一根工字钢的截面，它卖的就是钢。HAIZ 的印也要从这所学校自己的东西里长出来。</li>
+      <li><b>资产都穿着品牌的衣服。</b>卡车、装载机、吊钩、反光背心全部按品牌重新涂装、建模，不用图库素材。所以这里的每件资产都由代码生成，没有一件是下载来的。</li>
+      <li><b>一个光照世界。</b>所有物体在同一种光里，放在一起不像拼贴。这里所有样张共用一个灯光设置（<code>directions/stage.js</code>）。</li>
+      <li><b>产品在整个生命周期里被展示。</b>VIGA 的钢从出厂到落位都在画面里。对应到 HAIZ：叶会老、石会被磨亮、印会被撤销，每件资产都有状态，而不是一张静图。</li>
+    </ul>
+    <p class="mute">本阶段暂时禁用了 VIGA / TUMI 最容易被认出的表达：起重机吊标志、施工浇筑隐喻、科幻开机终端，以及换内容不换构图的做法。继续使用的只有滚动控制、空间连续、信息层级和叙事节奏这类通用手法。</p>
+  </div>
+  <div>
+    <h2>交付在哪里</h2>
+    <ul class="plain">
+      <li><a href="lab/index.html">资产实验场</a>：11 件资产，六视角、转台、傍晚光、小尺寸可读性、生成耗时与三角面数</li>
+      <li>三个方向：<a href="directions/a-leaf.html">A 叶脉</a> · <a href="directions/b-stone.html">B 石与墨</a> · <a href="directions/c-paper.html">C 答题卡</a></li>
+      <li>推荐方向的跨功能样张：<a href="unity/web.html">网页</a> · <a href="unity/app.html">App</a></li>
+      <li>源码、生成脚本、材质定义与版本记录：<code>experiments/visual-002/README.md</code></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>三个根本不同的方向</h2>
+  <div class="cols">
+    <article class="card"><img src="shots/dir-a.jpg" alt="方向 A 叶脉样张" loading="lazy"><div><span class="k" style="color:#2f5a26">方向 A</span><h3>叶脉</h3><p>一切从生长里来。一层榄仁枝是一天，叶是课；决定是一颗要按住才会熟的果；历史是越来越老的叶。</p><a class="go" href="directions/a-leaf.html">看样张 →</a></div></article>
+    <article class="card rec"><img src="shots/dir-b.jpg" alt="方向 B 石与墨样张" loading="lazy"><div><span class="k" style="color:#b8322a">方向 B · 推荐</span><h3>石与墨</h3><p>校园自己的材料：海南黑与芝麻白铺成的路，砚池，红字立石。石承载，墨积累，朱砂只给决定，园石记时间。</p><a class="go" href="directions/b-stone.html">看样张 →</a></div></article>
+    <article class="card"><img src="shots/dir-c.jpg" alt="方向 C 答题卡样张" loading="lazy"><div><span class="k" style="color:#c8363d">方向 C</span><h3>答题卡</h3><p>学校本来是纸做的。印好的红格子是系统，铅笔是用户；日程是一条折页，历史是一本复写本。</p><a class="go" href="directions/c-paper.html">看样张 →</a></div></article>
+  </div>
+</section>
+
+<section>
+  <h2>推荐方向放进真实功能：一张桌子，五个功能</h2>
+  <div class="unity">
+    <img src="shots/unity-web-overview-after.jpg" alt="网页版：整张桌子与右侧文字" loading="lazy">
+    <img src="shots/unity-app-confirm.jpg" alt="App 版：确认功能" loading="lazy">
+  </div>
+  <div class="btns"><a href="unity/web.html">打开网页版</a><a class="o" href="unity/app.html">打开 App 版</a></div>
+  <table>
+    <tr><th>日程</th><td>一节课一块铺地石：海南黑是课，芝麻白是课间；走过的石面磨亮，正在的那块是湿的。</td></tr>
+    <tr><th>专注</th><td>研墨：磨多久，墨池就有多少墨。墨留着，下次还在。</td></tr>
+    <tr><th>智能通知</th><td>墨滴落进砚的墨池，涟漪散开；专注时停在砚边，停笔后再落下。</td></tr>
+    <tr><th>事项确认</th><td>需要决定的通知变成纸条，盖 HAIZ 印即确认；撤销是在印上划一道墨线。</td></tr>
+    <tr><th>历史变更</th><td>园石：每次确认过的改动穿一个孔，孔不会长回去。</td></tr>
+    <tr><th>跨功能</th><td>确认「物理实验改到周四」这一下，日程里那块石头被搬走、换成「自习」，园石同时多一个孔，历史多一行。</td></tr>
+    <tr><th>网页 / App</th><td>同一个场景、同一份数据。网页整张桌子在视野里、列表完整；App 一次只看一处、俯视、一张短卡，切换功能时镜头沿着桌面移动而不是跳页。</td></tr>
+  </table>
+  <p class="mute">没做到的：校园地图与年轮两个功能还没放进这个世界（设计上是从砚拉远到砚池、再到整个校园的尺度切换，见 README）。</p>
+</section>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import { sealSVG } from "./assets/seal.js";
+document.getElementById("mark").innerHTML = sealSVG({ size: 96 });
+</script>
+</body>
+</html>

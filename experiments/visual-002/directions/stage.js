@@ -7,7 +7,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 export function makeStage(cv, { bg = "#e6e3dc", fov = 32, shadow = 0.22, orbit = true, exposure = 1.05, env = 0.55, pixelRatio = 2 } = {}) {
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true }); }
+  try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true, alpha: !bg }); }
   catch (e) { cv.replaceWith(Object.assign(document.createElement("p"), { className: "nogl", textContent: "此处需要 WebGL 才能显示 3D 样张。" })); return null; }
   renderer.setPixelRatio(Math.min(devicePixelRatio, pixelRatio));
   renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = exposure;
