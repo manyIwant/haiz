@@ -42,8 +42,7 @@ export function ClassPage({ phone, sub }: { phone: boolean; sub: string }) {
   if (sub === "display") return <Display />;
   return (
     <div className="inbox klass">
-      <PageHead kicker="Class · 班级空间" title="班级"
-        sub={<>老师在班级里发布的通知、作业、考试和调课，会出现在你的收件里，确认后进入待办和日程；老师修改或撤回，你这边会跟着变，并留下记录。你自己的事项、笔记和打卡不会发给班级。</>} />
+      <PageHead title="班级" sub="老师发布的通知和作业进入收件，确认后加入待办；你自己的事项不会发给班级" />
       <p className="klass-mock"><Demo>模拟</Demo> 班级服务器目前只在这台设备上运行（用于演示完整流程）；本地身份不是经过学校认证的账号，教师权限仅为模拟。正式上线需要学校认证的服务器。</p>
       {role === "teacher" ? <TeacherSide phone={phone} /> : <StudentSide />}
     </div>
@@ -56,7 +55,7 @@ function StudentSide() {
   const [code, setCode] = useState("");
   return (
     <>
-      <Section kicker="Join" title="加入班级">
+      <Section title="加入班级">
         <div className="ib-add">
           <input value={code} placeholder="老师给的 6 位班级码" maxLength={6} onChange={(e) => setCode(e.target.value.toUpperCase())} />
           <button type="button" className="ib-pill ib-pill--pri" disabled={code.length !== 6} onClick={async () => { try { const k = await classService.join(code); setCode(""); toast(`已加入 ${k.name}`, { tone: "lit" }); } catch (e) { toast((e as Error).message); } }}>加入</button>
@@ -101,7 +100,7 @@ function TeacherSide({ phone }: { phone: boolean }) {
   const [tab, setTab] = useState<"post" | "att" | "roster">("post");
   return (
     <>
-      <Section kicker="Classes" title="我的班级">
+      <Section title="我的班级">
         <div className="ib-add">
           <input value={name} placeholder="班级名称" onChange={(e) => setName(e.target.value)} />
           <button type="button" className="ib-pill ib-pill--pri" disabled={!name.trim()} onClick={async () => { const k = await classService.create(name.trim(), "演示中学", TEACHER.name); setPick(k.id); toast(`已创建，班级码 ${k.code}`, { tone: "lit" }); }}>创建班级</button>
@@ -139,7 +138,7 @@ function Publish({ k }: { k: Klass; phone: boolean }) {
     } catch (e) { toast((e as Error).message); }
   };
   return (
-    <Section kicker="Publish" title={editing ? "修改发布" : "发布"}>
+    <Section title={editing ? "修改发布" : "发布"}>
       <div className="klass-form">
         <Segmented value={kind} onChange={setKind} size="sm" label="类型" options={(["homework", "exam", "activity", "notice", "timetable"] as const).map((x) => ({ id: x, label: KIND_NAME[x] }))} />
         <input value={title} placeholder={kind === "homework" ? "例如：导数练习 P58 第 1–8 题" : kind === "timetable" ? "例如：周三第 3 节 数学 与 物理 对调" : "标题"} onChange={(e) => setTitle(e.target.value)} />
@@ -179,7 +178,7 @@ function Attendance({ k }: { k: Klass }) {
   const ex = Object.entries(marks);
   const count = (t: AttendanceMark) => ex.filter(([, v]) => v === t).length;
   return (
-    <Section kicker="Attendance" title="考勤（反向点名）">
+    <Section title="考勤（反向点名）">
       <p className="ib-hint">默认全部到场，只点有变化的同学：点一下改为缺勤，再点改为迟到、请假。名单为虚构。不使用人脸或任何生物识别，不记录位置。</p>
       <div className="seat-map" style={{ ["--cols" as any]: 8 }}>
         {k.roster.map((r) => <button key={r.id} type="button" className={"seat seat--" + (marks[r.id] ?? "present")} onClick={() => cycle(r.id)} title={r.seat}><small>{r.seat}</small>{r.name}<em>{MARK.find((m) => m.id === (marks[r.id] ?? "present"))!.label}</em></button>)}
@@ -197,7 +196,7 @@ function Roster({ k }: { k: Klass }) {
   const [txt, setTxt] = useState("");
   const prev = txt.trim() ? parseRoster(txt) : null;
   return (
-    <Section kicker="Roster" title="名单与值日">
+    <Section title="名单与值日">
       <p className="ib-hint">粘贴名单（每行「姓名,座位」，座位可省略）或从表格复制两列。先预览，确认后才替换。请只导入学校允许你使用的名单。</p>
       <textarea className="klass-ta" rows={4} value={txt} placeholder={"姓名,座位\n林知夏,A1\n陈子墨,A2"} onChange={(e) => setTxt(e.target.value)} />
       {prev && <p className="pk-meta">将导入 {prev.rows.length} 人{prev.skipped.length ? `，跳过 ${prev.skipped.length} 行（看起来不是姓名）` : ""}：{prev.rows.slice(0, 8).map((r) => r.name).join("、")}{prev.rows.length > 8 ? "…" : ""}</p>}

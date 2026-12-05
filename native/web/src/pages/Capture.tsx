@@ -30,10 +30,9 @@ export function Capture(_p: { phone: boolean }) {
   const open = raws.filter((r) => !r.settled).length;
   return (
     <div className="inbox cap">
-      <PageHead kicker="Capture · 收件" title="收件"
-        sub={<>微信负责交流，HAIZ 负责把通知变成行动。识别在本机完成；每一项都标明它来自原文哪几个字，加入前由你确认。</>} />
+      <PageHead title="收件" sub="在本机识别，确认后才加入待办和日程" />
       <Composer />
-      <Section kicker="To review" title="待处理" action={<Segmented value={tab} onChange={setTab} size="sm" label="收件分类" options={[{ id: "open", label: `待处理 ${open || ""}`.trim() }, { id: "done", label: "已处理" }]} />}>
+      <Section title="待处理" action={<Segmented value={tab} onChange={setTab} size="sm" label="收件分类" options={[{ id: "open", label: `待处理 ${open || ""}`.trim() }, { id: "done", label: "已处理" }]} />}>
         {list.length ? <ul className="ib-list">{list.map((r, n) => <RawCard key={r.id} raw={r} n={n} />)}</ul>
           : <p className="ib-empty">{tab === "open" ? "没有待处理的消息。粘贴一条通知、分享文字或选一张通知截图，HAIZ 会拆成可以执行的事项。" : "处理过的消息会留在这里，可以回看原文。"}</p>}
       </Section>

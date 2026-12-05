@@ -43,7 +43,7 @@ export default function Rings({ phone }: { phone: boolean }) {
   const note = LENSES.find((l: any) => l.id === lens)?.note;
   return (
     <div className="rings">
-      <PageHead kicker="年轮 · Since 1923" title="年轮" sub="从 1923 年建校到今天，每年一圈；1940 年以前没有再分析数据，留白。环宽随当年雨量变化，每一格是一天。" />
+      <PageHead title="年轮" sub="1923 年至今每年一圈，每格一天；环宽表示当年雨量，1940 年前没有数据" />
       <div className="rings-body" data-rv>
         <div className="rings-disc" style={{ width: size, height: size }}>
           <canvas ref={cv} style={{ width: size, height: size }} onPointerMove={onMove} onPointerLeave={() => setHit(null)} aria-label="年轮：以年为圈、以日为格的天气横截面" role="img" />

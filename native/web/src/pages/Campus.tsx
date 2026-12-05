@@ -15,7 +15,7 @@ export function Campus({ phone, sub }: { phone: boolean; sub: string }) {
   const tab: Sub = (["notice", "club", "map", "culture"] as Sub[]).includes(sub as Sub) ? (sub as Sub) : "notice";
   return (
     <div className="campus">
-      <PageHead kicker="Campus · 海南中学府城校区" title="校园" sub="公告、社团、地图与文化。建筑与照片来自 HAIZ 校园模型与学校官网。"
+      <PageHead title="校园"
         aside={!phone && <Segmented<Sub> value={tab} onChange={(v) => go("campus/" + v)} label="校园分区" options={[{ id: "notice", label: "公告" }, { id: "club", label: "社团" }, { id: "map", label: "地图" }, { id: "culture", label: "文化" }]} />} />
       {phone && (
         <div className="campus-seg" data-rv>
@@ -36,7 +36,7 @@ function Notices({ phone }: { phone: boolean }) {
   const featured = notices.find((n) => n.img) ?? lead;
   return (
     <>
-      <Section kicker="Notices" title="公告" action={<Demo>公告内容为演示</Demo>}>
+      <Section title="公告" action={<Demo>公告内容为演示</Demo>}>
         <div className={"notice-grid" + (phone ? " is-phone" : "")}>
           <button type="button" className="notice-feature" onClick={(e) => { readNotice(featured.id); setState({ inspector: { kind: "notice", id: featured.id, from: e.currentTarget.getBoundingClientRect() } }); }}>
             {featured.img && <img src={featured.img} alt="" loading="lazy" />}
@@ -64,7 +64,7 @@ function Notices({ phone }: { phone: boolean }) {
 
 function Clubs() {
   return (
-    <Section kicker="Clubs" title="社团" action={<Demo>活动安排为演示</Demo>}>
+    <Section title="社团" action={<Demo>活动安排为演示</Demo>}>
       <ul className="clubs">
         {CLUBS.map((c) => (
           <li key={c.id}>
@@ -89,7 +89,7 @@ function MapView({ phone }: { phone: boolean }) {
   const [hl, setHl] = useState<string | null>(null);
   const [hov, setHov] = useState<string | null>(null);
   return (
-    <Section kicker="Map · 校园本地坐标" title="地图" action={<span className="t-meta">{list.length} 处地点</span>}>
+    <Section title="地图" action={<span className="t-meta">{list.length} 处地点</span>}>
       <div className={"mapview" + (phone ? " is-phone" : "")}>
         <div className="mapview-map"><Suspense fallback={<div className="cmap cmap--wait" style={{ height: phone ? 360 : 520 }}>正在展开校园…</div>}><CampusMap3D height={phone ? 360 : 520} focus={hl} onHover={setHov} phone={phone} /></Suspense></div>
         <ul className="mapview-list" onPointerLeave={() => setHl(null)}>
@@ -116,7 +116,7 @@ function Culture() {
   ];
   return (
     <>
-      <Section kicker="Culture" title="文化">
+      <Section title="文化">
         <ul className="culture">
           {items.map((it) => (
             <li key={it.to}>
@@ -128,7 +128,7 @@ function Culture() {
           ))}
         </ul>
       </Section>
-      <Section kicker="Since 1923" title="一百年">
+      <Section title="一百年">
         <div className="century">
           <figure><img src="img/campus/old_photo.jpg" alt="海南中学旧时校门与学生的老照片" loading="lazy" /><figcaption>旧时校园 · 图：海南中学官网</figcaption></figure>
           <figure><img src="img/campus/centennial_2020.jpg" alt="海南中学师生在操场上列队集会" loading="lazy" /><figcaption>今天的操场 · 师生集会 · 图：海南中学官网</figcaption></figure>

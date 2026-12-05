@@ -37,11 +37,10 @@ export function Inbox(_p: { phone: boolean }) {
   const counts = useMemo(() => ({ confirmed: inbox.filter((i) => i.status === "confirmed").length, dismissed: inbox.filter((i) => i.status === "dismissed").length }), [inbox]);
   return (
     <div className="inbox">
-      <PageHead kicker="Inbox · 班群通知" title="收件"
-        sub={<>从你选定的班群里，只留下和作业、考试、活动、截止有关的消息；识别都在本机完成，确认后才进入待办与日程。</>} />
+      <PageHead title="收件" sub="只保留所选班群中与作业、考试、活动有关的消息，在本机识别" />
       <IntakeSettings />
       <Paste />
-      <Section kicker="Recognised" title="识别结果"
+      <Section title="识别结果"
         action={<Segmented<Tab> value={tab} onChange={setTab} size="sm" label="收件分类"
           options={[{ id: "pending", label: `待确认 ${pending || ""}`.trim() }, { id: "confirmed", label: `已确认 ${counts.confirmed || ""}`.trim() }, { id: "dismissed", label: `已忽略 ${counts.dismissed || ""}`.trim() }]} />}>
         {list.length ? (
@@ -163,7 +162,7 @@ export function IntakeSettings() {
     : "正在接收。选定班群里与任务有关的新通知会出现在这里，等你确认。";
 
   return (
-    <Section kicker="Intake" title="接入设置" className="ib-set">
+    <Section title="接入设置" className="ib-set">
       <div className="ib-set-row">
         <div><b>接收班群通知</b><small>{status}</small></div>
         <Switch checked={cfg.enabled} disabled={!native} onChange={(v) => apply({ enabled: v, sources: v && !anySource ? { ...cfg.sources, wechat: true } : cfg.sources })} label="接收班群通知" />

@@ -22,6 +22,7 @@ import { Teacher } from "../pages/Teacher";
 import { clock } from "../kernel/motion";
 import { ThemeToggle } from "../ui/ThemeToggle";
 import { PhoneRail } from "../ui/PhoneRail";
+import { applyLamp } from "../afterword/lamp";
 
 const Rings = lazy(() => import("../pages/Rings"));
 const Tree = lazy(() => import("../pages/Tree"));
@@ -42,6 +43,8 @@ export function App() {
   const focus = useStore((s) => s.focus);
   const focusLive = focus.state === "running" || focus.state === "paused";
 
+  const lamp = useStore((s) => s.identity?.lamp);
+  useLayoutEffect(() => { applyLamp(lamp); }, [lamp]);
   useLayoutEffect(() => { applyTheme(); applyMotionVars(); const off = clock.onTelemetry(() => {}); return off; }, []);
   useEffect(() => {
     const mq = matchMedia("(prefers-color-scheme: dark)");

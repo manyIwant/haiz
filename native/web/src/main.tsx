@@ -7,6 +7,7 @@ import "./styles/base.css";
 import "./styles/icons.css";
 import "./ui/controls.css";
 import "./app/shell.css";
+import "./afterword/afterword.css";
 import { Root } from "./app/Root";
 import { installLight } from "./ui/light";
 

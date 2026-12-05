@@ -47,13 +47,13 @@ export function Teacher({ phone }: { phone: boolean }) {
   const published = notices.filter((n) => n.id.startsWith("p"));
   return (
     <div className="tw" data-role="teacher">
-      <PageHead kicker={`Workbench · ${TEACHER.subject} · ${TEACHER.classes.join("、")}`} title="教师工作台"
-        sub={<>发布的内容会立刻出现在学生的「今日」与校园公告里。<Demo>身份与班级为虚构</Demo> 完整的班级空间（班级码、修改与撤回同步、考勤、教室屏）在 <button type="button" className="link" onClick={() => go("class")}>班级</button>。</>} />
+      <PageHead kicker={`${TEACHER.subject} · ${TEACHER.classes.join("、")}`} title="教师工作台"
+        sub={<>发布后出现在学生的今日与公告里 <Demo>身份与班级为虚构</Demo> · <button type="button" className="link" onClick={() => go("class")}>班级码、考勤与教室屏</button></>} />
 
       <div className={"tw-grid" + (phone ? " is-phone" : "")} data-rv>
         <section className="tw-form">
           <div className="tw-form-h">
-            <span className="t-kicker">Compose</span>
+            <span className="t-kicker">发布</span>
             <Segmented<Kind> value={kind} onChange={setKind} size="sm" label="类型" options={[{ id: "notice", label: "通知" }, { id: "hw", label: "作业" }]} />
           </div>
           <Field label="标题" value={title} onChange={setTitle} placeholder={kind === "hw" ? "例如：导数练习 P58 第 1–8 题" : "例如：周五下午班会改到 16:10"} onEnter={publish} />
@@ -99,7 +99,7 @@ export function Teacher({ phone }: { phone: boolean }) {
       </div>
 
       <div className="cols tw-cols">
-        <Section kicker="Today" title="今天的课">
+        <Section title="今天的课">
           {mine.length ? (
             <ul className="tw-classes">
               {mine.map(({ c, p }) => (
@@ -109,7 +109,7 @@ export function Teacher({ phone }: { phone: boolean }) {
           ) : <p className="empty">今天没有您的课。</p>}
           <p className="foot-note"><Demo /> 课表为演示数据{sd.preview ? "；周末预览周一" : ""}。</p>
         </Section>
-        <Section kicker="Submissions" title="作业回收" action={<Demo />}>
+        <Section title="作业回收" action={<Demo />}>
           <ul className="tw-sub">
             {[["物理实验报告", 28, 45], ["导数练习 P56", 39, 45], ["《赤壁赋》默写", 44, 44]].map(([t, a, b]) => (
               <li key={t as string}>

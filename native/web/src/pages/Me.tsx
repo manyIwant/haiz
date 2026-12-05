@@ -36,7 +36,7 @@ export function Me({ phone }: { phone: boolean }) {
   const teacher = role === "teacher";
   return (
     <div className="me">
-      <PageHead kicker={teacher ? `Me · ${TEACHER.subject}` : `Me · ${STUDENT.cls}`} title={teacher ? TEACHER.name : STUDENT.name}
+      <PageHead kicker={teacher ? TEACHER.subject : STUDENT.cls} title={teacher ? TEACHER.name : STUDENT.name}
         sub={<>{teacher ? TEACHER.classes.join("、") : (STUDENT.no ? `学号 ${STUDENT.no}` : STUDENT.cls || "学生")} · 本学期第 <b className="t-num">{wk}</b> 周</>} />
 
       <div className="me-top" data-rv>
@@ -54,11 +54,11 @@ export function Me({ phone }: { phone: boolean }) {
         </div>
       </div>
 
-      <Section kicker="Identities" title="校园身份">
+      <Section title="校园身份">
         <IdentityPanel />
       </Section>
 
-      <Section kicker="Settings" title="设置">
+      <Section title="设置">
         <div className="set">
           <Row t="明暗" d="拨动玻璃开关，新的光从开关处铺满页面。">
             <ThemeToggle />
@@ -105,7 +105,7 @@ export function Me({ phone }: { phone: boolean }) {
         </div>
       </Section>
 
-      <Section kicker="About" title="关于这个原型">
+      <Section title="关于这个原型">
         <ul className="about">
           <li>
             <a className="about-row" href="https://haiz.space/" target="_blank" rel="noopener">

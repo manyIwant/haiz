@@ -33,7 +33,7 @@ export function Schedule({ phone }: { phone: boolean }) {
   const labels = WEEKDAYS.slice(0, 5).map((w, i) => { const d = new Date(monday); d.setDate(monday.getDate() + i); return { top: w, bottom: String(d.getDate()), mark: !sd.preview && i === sd.idx }; });
   return (
     <div className="sched">
-      <PageHead kicker={`Week ${teachingWeek()} · ${monday.getMonth() + 1}月${monday.getDate()}日起`} title="日程" sub={<>本周 <b className="t-num">{WEEK.flat().length}</b> 节课，下周三期中考试。<Demo /></>} />
+      <PageHead kicker={`第 ${teachingWeek()} 教学周 · ${monday.getMonth() + 1}月${monday.getDate()}日起`} title="日程" sub={<>本周 <b className="t-num">{WEEK.flat().length}</b> 节课 <Demo /></>} />
       {phone ? (
         <>
           <div className="sched-pick" data-rv><WeekPicker value={day} onChange={setDay} labels={labels} /></div>
@@ -53,7 +53,7 @@ export function Schedule({ phone }: { phone: boolean }) {
 
       <ScheduleImport />
 
-      <Section kicker="Upcoming" title="接下来">
+      <Section title="接下来">
         <ul className="events">
           {events.map((e) => (
             <li key={e.id} className={"event event--" + e.kind}>
