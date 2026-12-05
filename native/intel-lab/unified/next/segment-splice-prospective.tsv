@@ -1,0 +1,25 @@
+# id	thread	category	style	sender	review	subject	annotation
+sp01	sp01	保留时间再拆分	none	teacher	no	-	T t:明天操场点名前 a:擦好 o:借用的方形转盘 | T a:补上 o:桌签左边的短横线
+sp02	sp02	局部新增带归属	standard	teacher	no	-	T a:查对 o:底座重心的变化刻度 | R@0 r:在台签上写清检查人 | T a:归还 o:旁边配重的小方盒
+sp03	sp03	否定在后	none	teacher	no	-	T a:填回 o:外借物品的登记袋 | N n:灰夹里的旧工单先别 a:递过去
+sp04	sp04	保留条件和另项	standard	teacher	no	-	T c:校准旋钮试了两遍仍松动才 a:换 o:侧面那个备用扣 | T a:上交 o:桌边的新标签计数卡
+sp05	sp05	前后两项	none	teacher	no	-	T a:重描 o:弯梁的中间三道支线 | T a:收好 o:黄封套里给下组的编号纸
+sp06	sp06	独立豁免	standard	teacher	no	-	T a:搬回 o:走廊借用的绿标梯 | E e:已经查过自家序号的同学 f:不必重新签字
+sp07	sp07	原文引用	standard	teacher	no	-	T a:刻清 o:上面标着「无需举手」的示范木条 | T a:拉下 o:门边右上的备用短绳
+sp08	sp08	后置条件	none	teacher	no	-	T a:钩住 o:台灯底板上的紫色插扣 c:只有组长量完休息线以后才能钩
+sp09	sp09	共享时间	standard	teacher	no	-	T t:第二次集合以前 a:扣紧 o:车轮挡板下的中号袋 | T+@0 a:递还 o:盘边清点完成的绳圈
+sp10	sp10	普通老师叙述	standard	teacher	no	-	CHAT 早晨找过那几张新喷绘的比例签，有一张最终贴到了架子的背面。
+sp11	sp11	来源未知闲聊	standard	unknown	no	-	CHAT 昨天讲解员提过写下各处旧门标的编码，后来让别人替我做完了。
+sp12	sp12	传闻后独立事项	standard	teacher	no	-	U u:是不是午班那副木制拐板不用盖章我没收到正式消息 | T a:检查 o:正在使用的黑绒分流板
+sp13	sp13	局部暂缓	standard	teacher	no	-	D o:下一组立式转轮的领用 n:暂且先停一停 | T a:拧好 o:过道里那把短螺杆
+sp14	sp14	原时间两事项	standard	teacher	no	-	T t:周四第一轮下课前 a:归档 o:气泡垫的使用记录 | T t:明早布置会场前 a:搬回 o:图样袋里的窄长丝带
+sp15	sp15	独立发信人	standard	rep:地理	no	地理	T a:涂清 o:北面低处的降雨标志 | T a:留好 o:过程记录的草稿封页
+sp16	sp16	动作后没有对象	standard	teacher	no	-	T a:复查一下 o:正在渲染的立体尺寸变化稿
+sp17	sp17	共同对象	standard	teacher	no	-	T a:装回 o:右边新取的挂钩 | O@0 o:这只刚下架的拨片也照办
+sp18	sp18	三个事项	standard	teacher	no	-	T a:连通 o:铺在桌底的橙端短线 | T a:抽出 o:方夹底下的三页备用纸 | T a:还回 o:接力赛留下的软垫
+sp19	sp19	连续消息	standard	teacher:生物	no	生物	T t:周五第二次上课之前 a:上交 o:叶条边缘对比小卡
+sp20	sp19	连续调整	standard	teacher:生物	sp19	生物	M x:叶条边缘对比小卡的上交 a:改到 t:下午第二节课后
+sp21	sp21	连续消息	standard	teacher:物理	no	物理	T t:周三晨练后 a:交到 o:秤杆支点的上课记录
+sp22	sp21	已核实取消	standard	teacher:物理	sp21	物理	C x:秤杆支点上课记录的收表安排 n:取消
+sp23	sp23	普通无标点	none	teacher	no	-	T a:挪回 o:侧边窗台立着的铜芯小盒
+sp24	sp24	条件无标点另项	none	teacher	no	-	T c:要是区间牌左端还留着旧色号就 a:补贴 o:有三道划痕的新胶片 | T a:登记 o:拿走的剩余垫圈
