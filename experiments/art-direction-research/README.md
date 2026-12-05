@@ -1,0 +1,57 @@
+# HAIZ APP · 艺术指导研究与原创设计提案「下文」
+
+> 第三阶段 · 2026-12-05 · 状态：**提交审核**。只有得到认可，才进入完整资产制作与工程实现。
+> 本目录是独立实验，没有修改正式 App、线上网站、Signal 实验、实验 002 或 Intelligence 研究分支。
+
+## 打开方式
+
+在仓库根目录运行 `python3 -m http.server 8123`，然后打开：
+
+| 页面 | 地址 |
+|---|---|
+| 可浏览的提案（主文件） | `/experiments/art-direction-research/index.html` |
+| 关键屏原型（可播放、可拖动时间） | `/experiments/art-direction-research/proto/index.html?flow=intake` |
+| 验证样本 | `samples/mark.html`、`samples/confirm.html`、`samples/numerals.html`、`samples/light.html` |
+
+原型的 `flow` 可以是 `home`、`intake`、`notify`、`courses`、`zoom`、`focus`；加 `&t=秒` 冻结在某一刻，加 `&lamp=moon|jade|dusk` 换灯色。
+
+## 内容
+
+| 交付物 | 位置 |
+|---|---|
+| 精选参考档案（13 个案例 × 10 项） | `index.html#archive`，数据在 `data/cases.js`，纯文本版 `RESEARCH.md` |
+| 研究报告与七条结论 | `index.html#findings` |
+| 关键截图与动效分析（帧条） | `refs/`（46 张，已缩小） |
+| 原创方向「下文」 | `index.html#concept`，摘要 `PROPOSAL.md` |
+| 资产清单（11 项） | `index.html#assets` |
+| App 关键屏 | `index.html#screens`，图片在 `shots/` |
+| 动态分镜（6 组） | `index.html#boards` |
+| 交互规范 | `index.html#spec` |
+| 制作路线 | `index.html#road` |
+
+## 研究方法与诚实说明
+
+- 每个网站都用 Playwright 驱动的 Chromium 实际打开（桌面 1440×900，必要时 390×844 手机视口），滚动、移动鼠标、点击入口，全程录屏后抽帧。文章导出全文阅读。VIGA、TUMI 两段视频逐帧看完，每 3 秒抽一帧。
+- **没有看到的**：Awwwards（Immersive Garden、Flighty 页面）与 Commarts（Times Two 页面）被本环境网络拦截（upstream request failed）；landing.love 停在 Cloudflare 验证页；SiteInspire 停在 Vercel 安全检查页；Mobbin、Refero 只看到公开首页，库需要登录。
+- **部分看到的**：Unseen 第一次只看到入口门，后来用脚本点“Enter without audio”进入，截到 6 张进门后的画面，但进门后的录屏因脚本中途报错没有保存。Codrops 用 curl 会遇到 Cloudflare 验证，改用浏览器打开成功。
+- **App 本身**：Not Boring、Flighty、Things 都是 iOS App，本环境不能安装，只看了官网展示的实机画面与演示视频；关于“手感”的判断来自这些公开演示与 Not Boring 的设计文章。
+- 截图、帧条只用于内部研究，版权归原作者。原始录屏较大，只放在项目文件里，不进仓库。
+
+## 文件
+
+```
+index.html           可浏览的提案
+PROPOSAL.md          方向摘要
+RESEARCH.md          参考档案纯文本版（tools/report.mjs 生成）
+data/cases.js        档案数据
+kit/                 设计变量、三点标、时数字、三拍、声音、海口日光；fonts/ 为 Noto Sans SC 子集（SIL OFL 1.1）
+proto/               关键屏原型（确定性时间线，分镜帧就是真实动画的截图）
+samples/             四个验证样本
+refs/                参考截图与帧条（缩小）
+shots/               原型截帧（390×844 @2x）
+tools/               font.py（取字体子集）、frames.mjs（截分镜帧）、report.mjs（生成 RESEARCH.md）
+```
+
+重新生成：`python3 tools/font.py`（改了文字后）· `node tools/frames.mjs`（改了原型后，需本地服务器）· `node tools/report.mjs`（改了档案后）。
+
+所有示例中的人名、班级、通知内容均为虚构。
