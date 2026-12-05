@@ -143,7 +143,7 @@ export function PerfPanel() {
           {EXPERIMENTS.map(([k, label]) => (
             <label key={k}><input type="checkbox" checked={MAT.has(k)} onChange={(e) => { setMat(k, e.currentTarget.checked); setMatS([...MAT].join(",")); }} />{label}</label>
           ))}
-          <small>阴影与遮罩切换后重新打开页面生效；玻璃区域立即生效。</small>
+          <small>阴影与遮罩切换后重新打开页面生效；玻璃区域立即生效</small>
         </details>
         {diag?.results && <table className="perf-diag"><thead><tr><th>阶段</th><th>帧</th><th>issue p95</th><th>sync p95</th><th>总 p95</th></tr></thead><tbody>
           {diag.results.map((r) => <tr key={r.id}><td>{r.label}</td><td>{r.native?.frames ?? "—"}</td><td>{r.native?.stages?.commandIssue.p95?.toFixed(0) ?? "—"}</td><td>{r.native?.stages?.sync.p95?.toFixed(0) ?? "—"}</td><td>{r.native?.total.p95?.toFixed(0) ?? r.rafP95}</td></tr>)}

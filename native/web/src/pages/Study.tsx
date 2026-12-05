@@ -19,8 +19,8 @@ export function Study({ phone }: { phone: boolean }) {
   const counts = NOTES.reduce<Record<string, number>>((a, m) => ((a[m.subject] = (a[m.subject] ?? 0) + 1), a), {});
   return (
     <div className="study">
-      <PageHead kicker={`Study · 第 ${teachingWeek()} 教学周`} title="学习"
-        sub={<>下一节是<b>{n.course.subject}</b>：{n.course.topic}。预习只需要十分钟。</>}
+      <PageHead kicker={`第 ${teachingWeek()} 教学周`} title="学习"
+        sub={<>下一节 <b>{n.course.subject}</b> · {n.course.topic}</>}
         aside={!phone && <Button kind="pri" icon="focus" onClick={() => { startFocus(25, "预习"); go("focus"); }}>预习 25 分钟</Button>} />
 
       <div className="study-relay" data-rv>
@@ -33,7 +33,7 @@ export function Study({ phone }: { phone: boolean }) {
         <Button kind="sec" icon="relay" onClick={(e) => setState({ inspector: { kind: "note", id: "m1", from: e.currentTarget.getBoundingClientRect() } })}>继续</Button>
       </div>
 
-      <Section kicker="Notes" title="笔记" action={<span className="t-meta">{notes.length} 篇</span>}>
+      <Section title="笔记" action={<span className="t-meta">{notes.length} 篇</span>}>
         <div className="chips" role="tablist" aria-label="按学科筛选">
           {SUBJECTS.map((s) => <Chip key={s} on={sub === s} onClick={() => setSub(s)}>{s}{s !== "全部" && counts[s] ? <span className="chip-n t-num">{counts[s]}</span> : null}</Chip>)}
         </div>
@@ -47,12 +47,12 @@ export function Study({ phone }: { phone: boolean }) {
               </button>
             </li>
           ))}
-          {!notes.length && <li className="empty">这个学科还没有笔记。</li>}
+          {!notes.length && <li className="empty">这个学科还没有笔记</li>}
         </ul>
-        <p className="foot-note"><Demo /> 笔记为演示内容。</p>
+        <p className="foot-note"><Demo /> 笔记为演示内容</p>
       </Section>
 
-      <Section kicker="Lab book" title="交互实验册" action={<a className="link" href="https://haiz.space/lab/" target="_blank" rel="noopener">主站完整实验册 ↗</a>}>
+      <Section title="交互实验册" action={<a className="link" href="https://haiz.space/lab/" target="_blank" rel="noopener">主站完整实验册 ↗</a>}>
         <div className="labs">
           <div className="labs-tabs" role="tablist">
             {LABS.map((l) => (

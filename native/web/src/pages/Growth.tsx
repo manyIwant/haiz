@@ -24,13 +24,13 @@ export function Growth({ phone }: { phone: boolean }) {
   const arch = useMemo(() => rings(items), [items]);
   return (
     <div className="growth">
-      <PageHead kicker="Growth · 本周" title="成长记录" sub={<>只和上周的自己比较，不排名。<Demo /></>} />
+      <PageHead title="成长记录" sub={<>本周 <Demo /></>} />
       <div className="stats" data-rv>
         <div className="stat"><span className="stat-n t-num">{arch.reduce((a, r) => a + r.items.length, 0)}</span><span className="stat-l">年轮里的事 · 件</span></div>
         <div className="stat"><span className="stat-n t-num">{GROWTH.focus.reduce((a, b) => a + b, 0)}</span><span className="stat-l">本周专注 · 分钟</span></div>
         <div className="stat"><span className="stat-n t-num">{GROWTH.tasks.reduce((a, b) => a + b, 0)}</span><span className="stat-l">完成待办 · 项</span></div>
       </div>
-      <Section kicker="Week" title={`${META[k].label} · ${sum} ${META[k].unit}`} action={<Segmented<K> value={k} onChange={setK} size="sm" options={(Object.keys(META) as K[]).map((id) => ({ id, label: META[id].label }))} />}>
+      <Section title={`${META[k].label} · ${sum} ${META[k].unit}`} action={<Segmented<K> value={k} onChange={setK} size="sm" options={(Object.keys(META) as K[]).map((id) => ({ id, label: META[id].label }))} />}>
         <div className="band" onPointerLeave={() => setHi(null)}>
           {data.map((v, i) => (
             <div key={i} className={"band-c" + (hi === i ? " is-hi" : "") + (i === 6 ? " is-today" : "")} onPointerEnter={() => setHi(i)}>
@@ -42,7 +42,7 @@ export function Growth({ phone }: { phone: boolean }) {
         </div>
         <p className="foot-note">柱高表示当天的{META[k].label}{META[k].unit === "分钟" ? "时长" : "数量"}；周日为今天（演示）。</p>
       </Section>
-      <Section kicker="Archive · 年轮" title="我的年轮" action={<button type="button" className="link" onClick={async () => { const d = new Date().toISOString().slice(0, 10); await saveText(`haiz-nianlun-${d}.html`, yearbookHtml()); await saveText(`haiz-nianlun-${d}.json`, archiveJson()); toast("已导出：纪念册（HTML）和完整数据（JSON）"); }}>导出纪念册</button>}>
+      <Section title="我的年轮" action={<button type="button" className="link" onClick={async () => { const d = new Date().toISOString().slice(0, 10); await saveText(`haiz-nianlun-${d}.html`, yearbookHtml()); await saveText(`haiz-nianlun-${d}.json`, archiveJson()); toast("已导出：纪念册（HTML）和完整数据（JSON）"); }}>导出纪念册</button>}>
         <div className="arch">
           <div className="arch-ring" dangerouslySetInnerHTML={{ __html: ringSvg(arch, 280) }} />
           <ul className="arch-m">{arch.slice().reverse().slice(0, 6).map((r) => <li key={r.key}><b>{r.label}</b><span>{r.items.length} 件事 · 完成 {r.done}{r.changed ? ` · ${r.changed} 件有过变化` : ""}</span></li>)}</ul>

@@ -1,0 +1,49 @@
+/*
+ * 下文 · the ground rules shared by every page. Not a skin: paper, ink and one lamp stay as they
+ * were; this file only adds the lamp accent, the type weights that carry certainty, the rolling
+ * numerals, development and the certainty marks.
+ */
+:root[data-lamp] {
+  --lamp: var(--lamp-day, #b9661f);
+  --lit: var(--lamp);
+  --lit-soft: var(--lamp-soft);
+  --lit-line: var(--lamp-line);
+  --w-cand: 300;
+  --w-plain: 400;
+  --w-firm: 600;
+  --w-now: 700;
+}
+:root[data-lamp][data-theme="dark"] { --lamp: var(--lamp-night, #f0a35a); --lit: var(--lamp); }
+@media (prefers-color-scheme: dark) { :root[data-lamp]:not([data-theme="light"]) { --lamp: var(--lamp-night, #f0a35a); --lit: var(--lamp); } }
+
+/* ---------- rolling numerals ---------- */
+.roll { display: inline-flex; align-items: baseline; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
+.roll-col { display: inline-block; height: 1em; overflow: hidden; position: relative; }
+.roll-strip { display: flex; flex-direction: column; will-change: transform; transform: translateY(-10em); }
+.roll-strip > span { display: block; height: 1em; line-height: 1; text-align: center; }
+.roll-sep { display: inline-block; }
+
+/* ---------- development ---------- */
+.dev-in [data-dev] { animation: dev-develop calc(560ms / var(--ts, 1)) cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--dev-d, 0ms) / var(--ts, 1)); }
+.dev-in [data-dev="1"] { --dev-d: 110ms; }
+.dev-in [data-dev="2"] { --dev-d: 230ms; }
+.dev-in [data-dev="3"] { --dev-d: 360ms; }
+.dev-in [data-dev="4"] { --dev-d: 480ms; }
+.dev-in [data-dev="5"] { --dev-d: 600ms; }
+@keyframes dev-develop { from { opacity: 0; filter: blur(5px); } 60% { filter: blur(0.6px); } to { opacity: 1; filter: none; } }
+
+/* ---------- certainty ---------- */
+.seal { display: inline-grid; place-items: center; flex: none; width: 15px; height: 15px; border-radius: 3px; font-size: 9.5px; line-height: 1; font-weight: 600; color: var(--ink-3); box-shadow: inset 0 0 0 0.75px currentColor; vertical-align: 1px; margin-left: 6px; font-family: var(--font-sans); }
+.seal--t { color: var(--ink-2); box-shadow: inset 0 0 0 1.1px currentColor; }
+.seal--f { box-shadow: none; outline: 0.75px dashed currentColor; outline-offset: -1px; }
+.seal--m { border-radius: 50%; }
+.guess { text-decoration: underline dashed var(--ink-3); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.guess > i { font-style: normal; font-size: 0.78em; color: var(--ink-3); margin-left: 1px; vertical-align: 0.25em; }
+.fog { color: transparent; background: linear-gradient(90deg, var(--ink-2) 0%, var(--ink-2) 35%, rgba(127, 135, 129, 0.25) 100%); -webkit-background-clip: text; background-clip: text; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.unsure-note { display: flex; gap: 8px; align-items: baseline; margin: 10px 0 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+.unsure-note::before { content: "?"; flex: none; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; font-size: 11px; font-weight: 600; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-3); }
+.w-cand { font-weight: var(--w-cand) !important; }
+
+/* 下文 · the primary action carries the lamp (the one accent) */
+:root[data-lamp] .btn--pri { background: var(--lamp); color: var(--paper); }

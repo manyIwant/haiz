@@ -22,15 +22,17 @@ import { Teacher } from "../pages/Teacher";
 import { clock } from "../kernel/motion";
 import { ThemeToggle } from "../ui/ThemeToggle";
 import { PhoneRail } from "../ui/PhoneRail";
+import { applyLamp } from "../afterword/lamp";
 
 const Rings = lazy(() => import("../pages/Rings"));
 const Tree = lazy(() => import("../pages/Tree"));
 const Wander = lazy(() => import("../pages/Wander"));
 const ClassPage = lazy(() => import("../pages/Class").then((m) => ({ default: m.ClassPage })));
 const Intel = lazy(() => import("../pages/Intel").then((m) => ({ default: m.Intel })));
+const Post = lazy(() => import("../pages/Post").then((m) => ({ default: m.Post })));
 const Capture = lazy(() => import("../pages/Capture").then((m) => ({ default: m.Capture })));
 
-const PARENT: Record<string, string> = { today: "today", schedule: "today", focus: "today", growth: "me", study: "study", campus: "campus", rings: "campus", tree: "campus", wander: "campus", me: "me", teacher: "me", inbox: "today", intel: "me", class: "today" };
+const PARENT: Record<string, string> = { today: "today", schedule: "today", focus: "today", growth: "me", study: "study", campus: "campus", rings: "campus", tree: "campus", wander: "campus", me: "me", teacher: "me", inbox: "today", intel: "me", class: "today", post: "today" };
 
 export function App() {
   const vp = useViewport();
@@ -42,6 +44,8 @@ export function App() {
   const focus = useStore((s) => s.focus);
   const focusLive = focus.state === "running" || focus.state === "paused";
 
+  const lamp = useStore((s) => s.identity?.lamp);
+  useLayoutEffect(() => { applyLamp(lamp); }, [lamp]);
   useLayoutEffect(() => { applyTheme(); applyMotionVars(); const off = clock.onTelemetry(() => {}); return off; }, []);
   useEffect(() => {
     const mq = matchMedia("(prefers-color-scheme: dark)");
@@ -112,6 +116,7 @@ function PageHost({ route, phone }: { route: string; phone: boolean }) {
       case "inbox": return <Capture phone={phone} />;
       case "intel": return <Intel phone={phone} />;
       case "class": return <ClassPage phone={phone} sub={sub ?? ""} />;
+      case "post": return <Post phone={phone} sub={sub ?? ""} />;
     }
     return <Today phone={phone} />;
   })();
@@ -191,7 +196,7 @@ function PhoneDock({ active, focusLive, focusText, paused }: { active: string; f
                 </button>
               </li>
             ))}
-            {!res.length && <li className="sres-empty">没有找到。试试“专注”“图书馆”“期中”。</li>}
+            {!res.length && <li className="sres-empty">没有找到。试试“专注”“图书馆”“期中”</li>}
           </ul>
         </div>
       )}

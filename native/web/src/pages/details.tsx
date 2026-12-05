@@ -76,13 +76,13 @@ function course(id: string, close: () => void): Out {
 
 function TaskBody({ id, close }: { id: string; close: () => void }) {
   const t = useStore((s) => s.tasks.find((x) => x.id === id));
-  if (!t) return <p className="dt-p">这项待办已经不在了。</p>;
+  if (!t) return <p className="dt-p">这项待办已经不在了</p>;
   return (
     <>
       <div className="dt-k">{t.subject} · {t.due}{!t.mine && <Demo />}</div>
       <h3 className={"dt-t" + (t.done ? " is-done" : "")}>{t.title}</h3>
       {t.urgent && !t.done && <p className="dt-m lanren">今天截止</p>}
-      {t.note ? <p className="dt-p">{t.note}</p> : <p className="dt-p ink-3">没有备注。</p>}
+      {t.note ? <p className="dt-p">{t.note}</p> : <p className="dt-p ink-3">没有备注</p>}
       <div className="dt-acts">
         <Button kind={t.done ? "sec" : "pri"} onClick={() => { toggleTask(t.id); toast(t.done ? "已恢复为未完成" : "完成了一项", { tone: t.done ? "plain" : "lit" }); }}>{t.done ? "恢复未完成" : "标记完成"}</Button>
         {!t.done && <Button kind="sec" icon="focus" onClick={() => { startFocus(25, t.title.length > 12 ? t.title.slice(0, 12) + "…" : t.title); close(); go("focus"); }}>专注 25 分钟</Button>}
@@ -93,7 +93,7 @@ function TaskBody({ id, close }: { id: string; close: () => void }) {
 
 function NoticeBody({ id }: { id: string }) {
   const n = useStore((s) => s.notices.find((x) => x.id === id));
-  if (!n) return <p className="dt-p">这条通知已经撤回。</p>;
+  if (!n) return <p className="dt-p">这条通知已经撤回</p>;
   return (
     <>
       <div className="dt-k">{n.tag} · {n.from} · {n.time}{!n.id.startsWith("p") && <Demo />}</div>

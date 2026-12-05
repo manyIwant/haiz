@@ -16,6 +16,8 @@ import { HaizIntake, isNative, type IntakeNativeConfig } from "../platform/nativ
 import { CATEGORY_LABEL, KIND_LABEL, fmtWhen, type Kind } from "../intake/analyze";
 import { LISTEN_SOURCES, SOURCE_LABEL, type InboxItem } from "../intake/types";
 import { intakeOne, confirmAsEvent, confirmAsTask, deleteItem, dismissItem, editItem, importEntries, resetWebDiag, restoreItem, setIntake, view, webDiag } from "../intake/inbox";
+import { SealMark, Guess } from "../afterword/certainty";
+import { three, beatOn } from "../afterword/beat";
 import "./inbox.css";
 
 type Tab = "pending" | "confirmed" | "dismissed";
@@ -37,17 +39,16 @@ export function Inbox(_p: { phone: boolean }) {
   const counts = useMemo(() => ({ confirmed: inbox.filter((i) => i.status === "confirmed").length, dismissed: inbox.filter((i) => i.status === "dismissed").length }), [inbox]);
   return (
     <div className="inbox">
-      <PageHead kicker="Inbox · 班群通知" title="收件"
-        sub={<>从你选定的班群里，只留下和作业、考试、活动、截止有关的消息；识别都在本机完成，确认后才进入待办与日程。</>} />
+      <PageHead title="收件" sub="只保留所选班群中与作业、考试、活动有关的消息，在本机识别" />
       <IntakeSettings />
       <Paste />
-      <Section kicker="Recognised" title="识别结果"
+      <Section title="识别结果"
         action={<Segmented<Tab> value={tab} onChange={setTab} size="sm" label="收件分类"
           options={[{ id: "pending", label: `待确认 ${pending || ""}`.trim() }, { id: "confirmed", label: `已确认 ${counts.confirmed || ""}`.trim() }, { id: "dismissed", label: `已忽略 ${counts.dismissed || ""}`.trim() }]} />}>
         {list.length ? (
           <ul className="ib-list">{list.map((i, n) => <Card key={i.id} item={i} n={n} />)}</ul>
         ) : (
-          <p className="ib-empty">{tab === "pending" ? "没有待确认的通知。开启接入并选好班群后，新的作业、考试与截止会出现在这里；也可以先在上面粘贴一条试试。" : tab === "confirmed" ? "确认过的通知会留在这里，并链接到对应的待办或日程。" : "忽略的通知会留在这里，可以恢复或删除。"}</p>
+          <p className="ib-empty">{tab === "pending" ? "没有待确认的通知。开启接入并选好班群后，新的作业、考试与截止会出现在这里；也可以先在上面粘贴一条试试。" : tab === "confirmed" ? "确认过的通知会留在这里，并链接到对应的待办或日程" : "忽略的通知会留在这里，可以恢复或删除"}</p>
         )}
       </Section>
     </div>
@@ -73,15 +74,16 @@ function Card({ item, n }: { item: InboxItem; n: number }) {
       <div className="ib-read">
         <span className={`ib-kind ib-kind--${v.kind}`}>{KIND_LABEL[v.kind]}</span>
         <div className="ib-what">
-          <b className="ib-title">{v.title}</b>
+          <b className={"ib-title" + (item.status === "pending" ? " w-cand" : "")}>{v.title}<SealMark seal="群" /></b>
           <span className="ib-meta">
             <span>{v.subject}</span>
-            <span className={"ib-due" + (r.category === "urgent" ? " is-urgent" : "")}>{v.due ? (r.kind === "event" || r.kind === "exam" ? "时间 " : "截止 ") + fmtWhen(v.due, r.allDay) : "时间未识别"}</span>
+            <span className={"ib-due" + (r.category === "urgent" ? " is-urgent" : "")}><Guess guessed={!!v.due && (r.ambiguous || r.confidence === "low")}>{v.due ? (r.kind === "event" || r.kind === "exam" ? "时间 " : "截止 ") + fmtWhen(v.due, r.allDay) : "时间未识别"}</Guess></span>
             {r.where && <span>{r.where}</span>}
           </span>
         </div>
       </div>
 
+      {item.status === "pending" && v.due && (r.ambiguous || r.confidence === "low") && <p className="unsure-note">时间是从「{item.text.slice(0, 18)}{item.text.length > 18 ? "…" : ""}」推测的，加入前请核对；可以点「修改」改成准确时间</p>}
       {edit && (
         <div className="ib-edit">
           <label><span>标题</span><input value={v.title} onChange={(e) => editItem(item.id, { title: e.target.value })} /></label>
@@ -104,8 +106,8 @@ function Card({ item, n }: { item: InboxItem; n: number }) {
 
       <div className="ib-acts">
         {item.status === "pending" && <>
-          <button type="button" className="ib-act ib-act--pri" onClick={() => confirmAsTask(item.id)}>加入待办</button>
-          <button type="button" className="ib-act" onClick={() => confirmAsEvent(item.id)}>加入日程</button>
+          <button type="button" className="ib-act ib-act--pri" onClick={(e) => { beatOn(e.currentTarget.closest(".ib-card")); three(); confirmAsTask(item.id); }}>加入待办</button>
+          <button type="button" className="ib-act" onClick={(e) => { beatOn(e.currentTarget.closest(".ib-card")); three(); confirmAsEvent(item.id); }}>加入日程</button>
           <button type="button" className={"ib-act" + (edit ? " is-on" : "")} onClick={() => setEdit(!edit)}>{edit ? "完成" : "修改"}</button>
           <button type="button" className="ib-act ib-act--ghost" onClick={() => dismissItem(item.id)}>忽略</button>
         </>}
@@ -154,16 +156,16 @@ export function IntakeSettings() {
   const anySource = LISTEN_SOURCES.some((s) => cfg.sources[s]);
   // the state comes from the phone (wish, access, service, sources, groups are separate facts)
   const state = nat?.state ?? (!cfg.enabled ? "off" : !anySource ? "needs_source" : !cfg.groups.length ? "needs_groups" : "receiving");
-  const status = !native ? "浏览器里无法读取手机通知，可以用下面的粘贴来体验识别。"
-    : state === "off" ? "接入已关闭。可以先把下面的来源和班群设好，再打开。"
-    : state === "needs_access" ? "还差一步：在系统设置里允许 HAIZ 使用通知。允许之前不会收任何通知。"
-    : state === "needs_source" ? "还没有打开任何来源应用。"
-    : state === "needs_groups" ? "还没有选择班群：没有选定的群，就不会保存任何通知。"
+  const status = !native ? "浏览器里无法读取手机通知，可以用下面的粘贴来体验识别"
+    : state === "off" ? "接入已关闭。可以先把下面的来源和班群设好，再打开"
+    : state === "needs_access" ? "还差一步：在系统设置里允许 HAIZ 使用通知。允许之前不会收任何通知"
+    : state === "needs_source" ? "还没有打开任何来源应用"
+    : state === "needs_groups" ? "还没有选择班群：没有选定的群，就不会保存任何通知"
     : state === "not_connected" ? "已允许，但系统还没有启动 HAIZ 的通知服务。可以在系统设置里关闭再打开一次通知使用权。"
-    : "正在接收。选定班群里与任务有关的新通知会出现在这里，等你确认。";
+    : "正在接收。选定班群里与任务有关的新通知会出现在这里，等你确认";
 
   return (
-    <Section kicker="Intake" title="接入设置" className="ib-set">
+    <Section title="接入设置" className="ib-set">
       <div className="ib-set-row">
         <div><b>接收班群通知</b><small>{status}</small></div>
         <Switch checked={cfg.enabled} disabled={!native} onChange={(v) => apply({ enabled: v, sources: v && !anySource ? { ...cfg.sources, wechat: true } : cfg.sources })} label="接收班群通知" />
@@ -172,7 +174,7 @@ export function IntakeSettings() {
       {native && (
         <>
           <div className="ib-set-row">
-            <div><b>通知使用权</b><small>{nat?.granted ? "已允许。随时可以在系统设置里收回。" : "Android 需要你单独允许 HAIZ 读取通知；HAIZ 只保留选定群里与任务有关的内容。"}</small></div>
+            <div><b>通知使用权</b><small>{nat?.granted ? "已允许。随时可以在系统设置里收回" : "Android 需要你单独允许 HAIZ 读取通知；HAIZ 只保留选定群里与任务有关的内容。"}</small></div>
             <button type="button" className={"ib-pill" + (nat?.granted ? " is-ok" : "")} onClick={() => HaizIntake.openAccessSettings().catch(() => {})}>{nat?.granted ? "已允许" : "去允许"}</button>
           </div>
           <div className="ib-set-block">
@@ -255,14 +257,14 @@ function Paste() {
     if (!text) return;
     const r = intakeOne({ source: "paste", group: "手动粘贴", text, at: Date.now() }, getState().inbox);
     const n = r.skipped ? 0 : importEntries([{ source: "paste", group: "手动粘贴", text, at: Date.now() }]);
-    setMsg(n ? "已识别，见下方待确认。" : r.skipped ? "这条看起来和作业、考试、活动或截止无关，没有保留。" : "这条和已有的通知重复了。");
+    setMsg(n ? "已识别，见下方待确认" : r.skipped ? "这条看起来和作业、考试、活动或截止无关，没有保留" : "这条和已有的通知重复了");
     setT("");
   };
   return (
     <div className="ib-paste" data-rv>
       <textarea value={t} rows={2} placeholder="粘贴一条班群通知，例如：请大家周五 18:00 前在学习通提交物理实验报告" onChange={(e) => { setT(e.target.value); setMsg(""); }} />
       <div className="ib-paste-r">
-        <small>{msg || "也可以在别的应用里选中文字，分享给 HAIZ。"}</small>
+        <small>{msg || "也可以在别的应用里选中文字，分享给 HAIZ"}</small>
         <button type="button" className="ib-pill ib-pill--pri" onClick={go} disabled={!t.trim()}>识别</button>
       </div>
     </div>

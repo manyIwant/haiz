@@ -12,6 +12,8 @@ import { DEFAULT_PROFILE, type CampusItem, type Profile, type RawMessage } from 
 import type { LexiconEntry } from "../intel/types";
 import { projectEvents, projectTasks } from "../domain/views";
 import { complete, manual } from "../domain/ops";
+import { applyDaylight } from "../afterword/daylight";
+import type { Letter } from "../post/model";
 
 export type Theme = "system" | "light" | "dark";
 export type Role = "student" | "teacher";
@@ -59,6 +61,12 @@ export type State = {
   /** device-level: may Lite / Deep run when installed */
   /** clause: the bundled clause model advises Core (round 4; undefined = on) */
   intelPrefs: { lite: boolean; deep: boolean; clause?: boolean };
+  /** 未来信箱 · this identity's letters */
+  letters: Letter[];
+  /** 下文 · the paper follows the sun over Haikou (light theme only) */
+  daylight: boolean;
+  /** 下文 · sounds of confirmation, paper and stamps */
+  sound: boolean;
 };
 
 const pref = (k: string, d: any) => {
@@ -97,6 +105,9 @@ let state: State = {
   weekRev: 0,
   profile: DEFAULT_PROFILE,
   intelPrefs: pref("intelPrefs", { lite: true, deep: false }),
+  letters: [],
+  daylight: pref("daylight", true),
+  sound: pref("sound", true),
 };
 const subs = new Set<() => void>();
 const emit = () => subs.forEach((f) => f());
@@ -116,6 +127,8 @@ export function setState(p: Partial<State> | ((s: State) => Partial<State>)) {
   if ("railCompact" in patch) save("railCompact", state.railCompact);
   if ("keyboard" in patch) save("keyboard", state.keyboard);
   if ("perfPanel" in patch) save("perfPanel", state.perfPanel);
+  if ("daylight" in patch) { save("daylight", state.daylight); applyDaylight(); }
+  if ("sound" in patch) save("sound", state.sound);
   emit();
 }
 /** subscribe outside React (the identity session saves from here) */
@@ -131,6 +144,7 @@ export function applyTheme() {
   else r.setAttribute("data-theme", state.theme);
   const dark = state.theme === "dark" || (state.theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0f1210" : "#f4f2ec");
+  applyDaylight();
 }
 /** the last place a hand touched the page: a theme change spreads from there */
 let touchAt = { x: innerWidth - 120, y: 30 };

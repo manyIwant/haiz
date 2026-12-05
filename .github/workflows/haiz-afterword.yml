@@ -1,0 +1,138 @@
+name: HAIZ 下文 · experimental app (separate package)
+
+# Project AFTERWORD. Builds the 「下文」 experimental app from this branch as its OWN Android app:
+#   package space.haiz.app.afterword, label "HAIZ 下文", in-app updater switched off.
+# It installs beside the official HAIZ (space.haiz.app.preview) and never sees its data. It publishes
+# ONLY a prerelease haiz-afterword-v<versionName> (never latest). It does not touch releases/latest,
+# the experimental channel manifest, haiz.space/updates or main.
+on:
+  push:
+    branches: ['claude/project-thread-t9vhsr']
+    paths: ['native/release-afterword.json', '.github/workflows/haiz-afterword.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: haiz-afterword
+  cancel-in-progress: false
+
+env:
+  HAIZ_CERT_SHA256: fec8d3962d1d35cf6a975722734da7d525e166421994c5d175ab71fc3c89d169
+  HAIZ_FLAVOR: afterword
+
+jobs:
+  afterword:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { lfs: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - name: Version and package from native/release-afterword.json
+        id: v
+        shell: bash
+        run: |
+          set -euo pipefail
+          R=native/release-afterword.json
+          [[ "$(jq -r .channel $R)" == "afterword" ]] || { echo "::error::channel must be afterword"; exit 1; }
+          PKG=$(jq -r .applicationId $R)
+          [[ "$PKG" == "space.haiz.app.afterword" ]] || { echo "::error::the experimental app must not use the HAIZ package id"; exit 1; }
+          echo "HAIZ_APPLICATION_ID=$PKG" >> "$GITHUB_ENV"
+          echo "HAIZ_VERSION_NAME=$(jq -r .versionName $R)" >> "$GITHUB_ENV"
+          echo "HAIZ_VERSION_CODE=$(jq -r .versionCode $R)" >> "$GITHUB_ENV"
+          echo "HAIZ_APP_NAME=$(jq -r .appName $R)" >> "$GITHUB_ENV"
+          echo "publish=$(jq -r .publish $R)" >> "$GITHUB_OUTPUT"
+      - name: Install
+        run: |
+          npm ci --prefix native
+          npm ci --prefix native/web
+      - name: Web build (type check + Vite, afterword flavor) and unit tests
+        run: |
+          npm --prefix native/web run build
+          npm --prefix native/web test
+      - name: Assemble www, name the app, sync Capacitor
+        working-directory: native
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/prepare-www.mjs
+          jq --arg id "$HAIZ_APPLICATION_ID" --arg n "$HAIZ_APP_NAME" '.appId=$id | .appName=$n' capacitor.config.json > /tmp/cap.json && mv /tmp/cap.json capacitor.config.json
+          S=android/app/src/main/res/values/strings.xml
+          sed -i "s|<string name=\"app_name\">HAIZ</string>|<string name=\"app_name\">$HAIZ_APP_NAME</string>|; s|<string name=\"title_activity_main\">HAIZ</string>|<string name=\"title_activity_main\">$HAIZ_APP_NAME</string>|; s|space.haiz.app.preview|$HAIZ_APPLICATION_ID|g" "$S"
+          grep -n "app_name\|package_name\|custom_url_scheme" "$S"
+          # the package id changes only in this runner's checkout; the repository keeps HAIZ's id
+          sed -i "s|applicationId \"space.haiz.app.preview\"|applicationId \"$HAIZ_APPLICATION_ID\"|" android/app/build.gradle
+          grep -n "applicationId" android/app/build.gradle
+          npx cap sync android
+      - name: Restore the HAIZ signing key (runner only)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.HAIZ_ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.HAIZ_ANDROID_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.HAIZ_ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.HAIZ_ANDROID_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$KEYSTORE_BASE64" ]]; then echo "Signing key unavailable"; exit 0; fi
+          mkdir -p "$HOME/.config/haiz-android"
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/haiz-release.jks"
+          chmod 600 "$RUNNER_TEMP/haiz-release.jks"
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+            "$RUNNER_TEMP/haiz-release.jks" "$KEYSTORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" \
+            > "$HOME/.config/haiz-android/signing.properties"
+          chmod 600 "$HOME/.config/haiz-android/signing.properties"
+      - name: Gradle assembleRelease
+        working-directory: native/android
+        run: ./gradlew --no-daemon :app:assembleRelease
+      - name: Verify package (not the HAIZ id), version and certificate
+        id: apk
+        shell: bash
+        run: |
+          set -euo pipefail
+          BT="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          SRC=$(ls native/android/app/build/outputs/apk/release/*.apk | head -1)
+          mkdir -p out; cp "$SRC" out/HAIZ-Afterword.apk
+          "$BT/aapt2" dump badging out/HAIZ-Afterword.apk | head -8 | tee out/badging.txt
+          grep -q "package: name='$HAIZ_APPLICATION_ID' versionCode='${HAIZ_VERSION_CODE}' versionName='${HAIZ_VERSION_NAME}'" out/badging.txt
+          ! grep -q "name='space.haiz.app.preview'" out/badging.txt
+          "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest print out/HAIZ-Afterword.apk > out/manifest.xml
+          grep -o 'android:authorities="[^"]*"' out/manifest.xml | tee out/authorities.txt
+          ! grep -q '"space.haiz.app.preview\.' out/authorities.txt
+          if [[ -f "$HOME/.config/haiz-android/signing.properties" ]]; then
+            "$BT/apksigner" verify --verbose --print-certs out/HAIZ-Afterword.apk | tee out/signature.txt
+            actual=$(awk '/certificate SHA-256 digest:/{print tolower($NF); exit}' out/signature.txt)
+            [[ "$actual" == "$HAIZ_CERT_SHA256" ]] || { echo "::error::unexpected certificate $actual"; exit 1; }
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::signing secrets missing: unsigned build"
+            mv out/HAIZ-Afterword.apk out/HAIZ-Afterword-unsigned.apk
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+          (cd out && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          rm -f "$HOME/.config/haiz-android/signing.properties" "$RUNNER_TEMP/haiz-release.jks"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: haiz-afterword-${{ env.HAIZ_VERSION_NAME }}-${{ github.run_number }}
+          path: out/
+          retention-days: 30
+      - name: Publish a prerelease (never latest, no channel manifest)
+        if: steps.v.outputs.publish == 'true' && steps.apk.outputs.signed == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="haiz-afterword-v$HAIZ_VERSION_NAME"
+          SIZE=$(stat -c %s out/HAIZ-Afterword.apk); SHA=$(sha256sum out/HAIZ-Afterword.apk | awk '{print $1}')
+          printf '「下文」实验版，单独安装（包名 %s），不覆盖正式版 HAIZ，也不读取它的数据。不会推送给任何更新通道。\n\n%s\n\n安装包 %s 字节 · SHA-256 `%s` · 签名证书 SHA-256 `%s`\n' "$HAIZ_APPLICATION_ID" "$(jq -r .notes native/release-afterword.json)" "$SIZE" "$SHA" "$HAIZ_CERT_SHA256" > out/notes.md
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/HAIZ-Afterword.apk out/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" out/HAIZ-Afterword.apk out/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "HAIZ 下文 $HAIZ_VERSION_NAME · 实验版（独立安装）" --notes-file out/notes.md --prerelease --latest=false
+          fi

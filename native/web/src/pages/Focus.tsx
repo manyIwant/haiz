@@ -8,6 +8,8 @@ import { useStore, startFocus, pauseFocus, stopFocus, fmtClock } from "../app/st
 import { clock, clamp } from "../kernel/motion";
 import { useConst, useTick } from "../kernel/react";
 import { Button, Chip, Demo } from "../ui/controls";
+import { Roll } from "../afterword/Roll";
+import { three } from "../afterword/beat";
 import "./pages.css";
 
 const wob = (th: number, k: number) => 1 + 0.03 * Math.sin(2 * th + 0.6 + k * 0.3) + 0.017 * Math.sin(5 * th + 2.1 + k * 0.7) + 0.009 * Math.sin(9 * th + 4);
@@ -56,8 +58,8 @@ export function Focus({ phone }: { phone: boolean }) {
           <path ref={arc} className="fr-arc" />
         </svg>
         <div className="focus-read">
-          <span className="focus-k">{f.state === "done" ? "完成" : live ? (f.state === "paused" ? "已暂停" : f.label) : "准备好了吗"}</span>
-          <span className="focus-time t-num">{fmtClock(live || f.state === "done" ? f.left : m * 60)}</span>
+          <span className="focus-k">{f.state === "done" ? "完成" : live ? (f.state === "paused" ? "已暂停" : f.label) : "专注"}</span>
+          <Roll className="focus-time t-num" value={fmtClock(live || f.state === "done" ? f.left : m * 60)} label={`剩余 ${fmtClock(live || f.state === "done" ? f.left : m * 60)}`} />
           <span className="focus-m">{live ? `已经长出 ${rings} 圈 · 每 5 分钟一圈` : "每专注 5 分钟，长出一圈年轮"}</span>
         </div>
       </div>
@@ -65,7 +67,7 @@ export function Focus({ phone }: { phone: boolean }) {
         {!live ? (
           <>
             <div className="chips">{[15, 25, 45, 90].map((x) => <Chip key={x} on={m === x} onClick={() => setM(x)}><span className="t-num">{x}</span> 分钟</Chip>)}</div>
-            <Button kind="pri" size="lg" onClick={() => startFocus(m)}>{f.state === "done" ? "再来一段" : "开始专注"}</Button>
+            <Button kind="pri" size="lg" onClick={() => { three(); startFocus(m); }}>{f.state === "done" ? "再来一段" : "开始专注"}</Button>
           </>
         ) : (
           <div className="focus-run">
@@ -73,7 +75,7 @@ export function Focus({ phone }: { phone: boolean }) {
             <Button kind="line" size="lg" icon="stop" onClick={stopFocus}>结束</Button>
           </div>
         )}
-        <p className="focus-hint">{live ? (phone ? "底部的舰已经变成计时器的控制。" : "侧轨与顶栏暂时退后；底部的舰变成了计时器的控制。") : "开始后，界面其余部分会让出注意力。"}</p>
+        {live && <p className="focus-hint">{phone ? "底部栏现在是计时器的控制" : "计时期间侧栏和顶栏变暗，底部栏是计时器的控制"}</p>}
       </div>
       <section className="focus-log" data-rv>
         <h2 className="t-kicker">今天</h2>
@@ -82,7 +84,7 @@ export function Focus({ phone }: { phone: boolean }) {
             <li key={i}><span className="t-num">{t}</span><span>{l}</span><span className="t-num">{mm} 分钟</span><i style={{ width: `${clamp((mm as number) / 90, 0, 1) * 100}%` }} /></li>
           ))}
         </ul>
-        <p className="foot-note"><Demo /> 记录为演示数据。</p>
+        <p className="foot-note"><Demo /> 记录为演示数据</p>
       </section>
     </div>
   );

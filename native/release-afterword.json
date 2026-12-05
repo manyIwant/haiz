@@ -1,0 +1,10 @@
+{
+  "channel": "afterword",
+  "applicationId": "space.haiz.app.afterword",
+  "appName": "HAIZ 下文",
+  "versionName": "1.9.0-afterword.1",
+  "versionCode": 1,
+  "basedOn": "1.9.0-native.004-exp.4 (2115)",
+  "publish": true,
+  "notes": "HAIZ「下文」实验版 1：独立安装（包名 space.haiz.app.afterword），不覆盖、不读取正式版 HAIZ 的数据。新内容：今日页围绕下一件事重建；滚动数字、显影、三拍确认；确定性标记（来源印、推测虚线与问号、模糊时间）；未来信箱（写信、自动邮票与工坊手印、四种媒介、撕取分离、抵达、回信、重逢、相册）。不会自动更新。"
+}

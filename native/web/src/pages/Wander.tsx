@@ -116,7 +116,7 @@ export default function Wander({ phone }: { phone: boolean }) {
   const view = shown;
   return (
     <div className="wander">
-      <PageHead kicker="入画 · Painted lab" title="入画" sub="同一处校园，一张是渲染，一张是画。移动这片玻璃，看画笔怎样重写光线；再走进去，画是活的。"
+      <PageHead title="入画" sub="拖动玻璃，对照同一处校园的渲染与绘画"
         aside={!phone && <Segmented value={v} onChange={(x) => { setV(x); if (inside) leave(); }} options={VIEWS.map((x) => ({ id: x.id, label: x.label }))} label="选择画面" />} />
       {phone && <div className="wander-seg" data-rv><Segmented size="sm" value={v} onChange={(x) => { setV(x); if (inside) leave(); }} options={VIEWS.map((x) => ({ id: x.id, label: x.label }))} label="选择画面" /></div>}
       <div ref={box} className={"wander-stage" + (view ? " is-ready" : "") + (inside ? " is-inside" : "") + (live ? " is-live" : "")} data-rv

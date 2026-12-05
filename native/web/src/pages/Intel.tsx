@@ -38,8 +38,8 @@ export function Intel(_p: { phone: boolean }) {
   useEffect(() => { void refresh(); }, []);
   return (
     <div className="inbox intel">
-      <PageHead kicker="Intelligence · 智能与资源" title="智能与资源"
-        sub={<>规则引擎随应用内置，不下载任何模型也能用。轻量理解和文字识别是可选资源包，只在你点下载、看过大小之后才下载；全部在本机运行，不上传。</>} />
+      <PageHead title="智能与资源"
+        sub="规则引擎内置；轻量理解和文字识别是可选资源包，下载前显示大小，全部在本机运行" />
       <Segmented<Tab> value={tab} onChange={setTab} size="sm" label="分页" options={[{ id: "packs", label: "资源包" }, { id: "model", label: "专用模型" }, { id: "try", label: "试一试" }, { id: "dict", label: "词典" }, { id: "bench", label: "测评" }, { id: "diag", label: "诊断" }]} />
       {tab === "packs" && <Packs />}
       {tab === "model" && <ClauseLab />}
@@ -58,7 +58,7 @@ function Packs() {
   const [u, setU] = useState<{ packsBytes: number; freeBytes?: number }>();
   useEffect(() => { void usage().then(setU); }, [usePacks()]);
   return (
-    <Section kicker="Packs" title="资源包">
+    <Section title="资源包">
       <div className="pk-list">
         <div className="pk">
           <div className="pk-h"><b>规则引擎</b><small>内置 · 约 60 KB</small></div>
@@ -67,7 +67,7 @@ function Packs() {
         </div>
         {manifest().map((p) => <PackCard key={p.id} id={p.id} />)}
         <div className="set">
-          <div className="set-row"><div><b>允许轻量理解</b><small>装好后，复杂通知会在你停手时由 UIE 补全一遍，结果仍要过校验。</small></div><Switch checked={prefs.lite} onChange={(v) => setState({ intelPrefs: { ...prefs, lite: v } })} label="轻量理解" /></div>
+          <div className="set-row"><div><b>允许轻量理解</b><small>装好后，复杂通知会在你停手时由 UIE 补全一遍，结果仍要过校验</small></div><Switch checked={prefs.lite} onChange={(v) => setState({ intelPrefs: { ...prefs, lite: v } })} label="轻量理解" /></div>
         </div>
         {u && <p className="pk-meta">资源包共占用 {fmtMB(u.packsBytes)}{u.freeBytes !== undefined ? ` · 剩余空间 ${fmtMB(u.freeBytes)}` : ""}。删除资源包只会让对应功能回到不用模型的方式。</p>}
       </div>
@@ -133,11 +133,11 @@ function Try() {
     setRuns(out); setBusy(false);
   };
   return (
-    <Section kicker="Try" title="试一试">
+    <Section title="试一试">
       <div className="ib-paste cap-comp">
         <textarea rows={4} value={t} onChange={(e) => setT(e.target.value)} />
         <div className="ib-paste-r">
-          <small>{ocr || "这里的测试不会加入你的事项。"}</small>
+          <small>{ocr || "这里的测试不会加入你的事项"}</small>
           <span className="cap-btns">
             <input ref={file} type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ""; if (!f) return; try { setOcr("识别中…"); const r = await recognizeImage(f); setT(r.text); setOcr(`${r.engine} · ${Math.round(r.ms)} ms · ${r.lines?.length ?? 0} 行`); } catch (er) { setOcr((er as Error).message); } }} />
             <button type="button" className="ib-pill" title={ocrStatus().note} onClick={() => file.current?.click()}>图片</button>
@@ -183,7 +183,7 @@ function Dict() {
   const all = useMemo(() => { const m = new Map<string, LexiconEntry>(); for (const e of BUILTIN_LEXICON) m.set(e.term, e); for (const e of mine) m.set(e.term, e); return [...m.values()]; }, [mine]);
   const save = () => { if (!term.trim() || !val.trim()) return; setState((s) => ({ lexicon: [...s.lexicon.filter((e) => e.term !== term.trim()), { term: term.trim(), kind, value: val.trim(), by: "mine" }] })); setTerm(""); setVal(""); };
   return (
-    <Section kicker="Campus words" title="校园词典">
+    <Section title="校园词典">
       <p className="ib-hint">学校里的说法因校而异。HAIZ 遇到不认识或没有填写的词（比如「老地方」），会在收件里问你一次，记在这里，只存在本机。</p>
       <div className="ib-add">
         <input value={term} placeholder="词，例如 老地方" onChange={(e) => setTerm(e.target.value)} />
@@ -209,7 +209,7 @@ function Bench() {
   const rows = all.filter((r) => !r.blind), blind = all.filter((r) => r.blind);
   const M: [string, string][] = [["itemRecall", "召回"], ["itemPrecision", "精确"], ["multiSplitAccuracy", "多事项拆分"], ["timeAccuracy", "时间"], ["fabricationRate", "编造率"], ["changeLinkAccuracy", "变更关联"], ["irrelevantF1", "闲聊识别 F1"]];
   return (
-    <Section kicker="Bench" title="测评结果">
+    <Section title="测评结果">
       <p className="ib-hint">330 条虚构校园通知（165 条调试集 / 165 条测试集，下表为测试集）。每一行都注明在哪里测得：桌面、CI 服务器或真机，三者不能互相代替。</p>
       <div className="bench-wrap">
         <table className="bench">
@@ -293,14 +293,14 @@ function ClauseLab() {
   const save = async () => { if (!rep) return; try { const where = await saveText(`haiz-clause-bench-${Date.now()}.json`, JSON.stringify(rep, null, 1)); toast(`已保存：${where}`); } catch (e) { toast(`未保存：${(e as Error).message}`); } };
   const L = rep?.latency;
   return (
-    <Section kicker="Clause model" title="专用模型">
-      {meta === undefined ? <p className="ib-hint">读取中…</p> : meta === null ? <p className="ib-hint">这个版本没有内置专用模型，只用规则引擎。</p> : <>
+    <Section title="专用模型">
+      {meta === undefined ? <p className="ib-hint">读取中…</p> : meta === null ? <p className="ib-hint">这个版本没有内置专用模型，只用规则引擎</p> : <>
         <p className="ib-hint">HAIZ 自己训练的子句模型，随应用内置（{(meta.bytes / 1048576).toFixed(1)} MB），不需要下载。{meta.outputs?.includes("boundary_logits") ? "它先通读整条消息，找出每件事从哪里开始（不只看标点、空格和换行），再读每个子句和它前一句，" : "它读每个子句和它前一句，"}判断是新事项、补充说明、变更还是闲聊，并给出事项类型；规则引擎仍然做主，模型只在把握足够大时纠正规则。全部在本机运行，不联网。</p>
         <dl className="ib-diag-dl">
           <dt>模型</dt><dd>{meta.name}（{meta.base ?? "hfl/minirbt-h256 派生"}，{meta.license ?? "Apache-2.0"}）</dd>
           <dt>校验</dt><dd>sha256 {meta.sha256.slice(0, 12)}…</dd>
         </dl>
-        <div className="set-row"><div><b>让专用模型参与判断</b><small>关闭后只用规则。内存紧张或手机过热时会自动停用。</small></div><Switch checked={prefs.clause !== false} onChange={(v) => setState({ intelPrefs: { ...prefs, clause: v } })} label="专用模型" /></div>
+        <div className="set-row"><div><b>让专用模型参与判断</b><small>关闭后只用规则。内存紧张或手机过热时会自动停用</small></div><Switch checked={prefs.clause !== false} onChange={(v) => setState({ intelPrefs: { ...prefs, clause: v } })} label="专用模型" /></div>
         <p className="ib-hint">一键真机测试：冷启动加载模型，再把 {CLAUSE_BENCH_MSGS.length} 条内置示例通知各跑三轮，记录加载时间、每条耗时、内存变化，以及模型改变了几条规则判断。示例是训练用句子，只测速度和内存，不代表准确率。测试约需半分钟，期间可以看到进度。</p>
         <button type="button" className="ib-pill" onClick={run} disabled={!!busy}>{busy || "一键真机测试"}</button>
         {rep && <>
@@ -340,8 +340,8 @@ function Diag() {
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   };
   return (
-    <Section kicker="Diagnostics" title="诊断">
-      <p className="ib-hint">只包含设备与资源状态，不含任何消息文字。</p>
+    <Section title="诊断">
+      <p className="ib-hint">只包含设备与资源状态，不含任何消息文字</p>
       <dl className="ib-diag-dl">
         <dt>推理引擎</dt><dd>{isNative() ? (info?.error ? `原生 ONNX Runtime 不可用：${info.error}` : `原生 ONNX Runtime ${info?.ortVersion ?? "…"}，线程 ≤ ${info?.threads ?? 2}`) : "ONNX Runtime Web（WebAssembly）"}</dd>
         <dt>已加载模型</dt><dd>{info?.sessions?.length ? info.sessions.join("、") : "无（用到时加载，闲置一分钟释放）"}</dd>

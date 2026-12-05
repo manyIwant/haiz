@@ -130,7 +130,7 @@ export default function Tree({ phone }: { phone: boolean }) {
   const i0 = Math.floor(m) % 12;
   return (
     <div className="tree">
-      <PageHead kicker="榄仁 · Terminalia catappa" title="榄仁" sub="北门入口与一号教学楼前，各立一株大叶榄仁。拖动月份，看它的一年。" />
+      <PageHead title="榄仁" sub="大叶榄仁 Terminalia catappa · 北门与一号教学楼前各一株" />
       <div className="tree-body" data-rv>
         <figure className="tree-photo">
           <img src="img/web/lanshu-1600.jpg" alt="海南中学校园里的大叶榄仁树，枝干横展" loading="lazy" decoding="async" />
@@ -139,7 +139,7 @@ export default function Tree({ phone }: { phone: boolean }) {
         <div className="tree-fig">
           <div className={"tree-stage" + (ready ? " is-ready" : "")} onPointerMove={onMove}>
             <div ref={host} className="tree-canvas" aria-label={`三维榄仁树 · ${MONTHS[i0]} · ${season.label}。拖动可环绕。`} role="img" />
-            {!ready && <div className="tree-wait">{noGL ? "这台设备没有可用的 WebGL，三维榄仁无法显示；左侧照片与下方月份仍可使用。" : "正在载入真实的榄仁树…"}</div>}
+            {!ready && <div className="tree-wait">{noGL ? "这台设备没有可用的 WebGL，三维榄仁无法显示；左侧照片与下方月份仍可使用" : "正在载入真实的榄仁树…"}</div>}
             <div className="tree-modes">
               <Segmented size="sm" value={mode} onChange={pickMode} label="表达"
                 options={[{ id: "ink", label: "线稿" }, { id: "clay", label: "白模" }, { id: "real", label: "实景" }, { id: "lens", label: "透镜" }]} />
@@ -152,7 +152,7 @@ export default function Tree({ phone }: { phone: boolean }) {
           <div className="tree-months" aria-hidden="true">{MONTHS.map((x, k) => <span key={k} className={k === i0 ? "is-on" : ""}>{k + 1}</span>)}</div>
         </div>
       </div>
-      <Section kicker="Notes" title="关于这株树">
+      <Section title="关于这株树">
         <p className="prose">
           右边是 HAIZ 已有的真实榄仁资产：<code>tree.glb</code> 的树干与板根（约 25 万顶点）、10,947 个叶簇展开的 {count ? count.toLocaleString() : "约三万"} 片叶，和它站立的太湖石岛；同一个模型、同一台相机，画成线稿、白模或实景，像素对齐（Experiment 003 的同源显影）。
           每片叶有自己的萌发时间；月份滑块驱动的是主站「年轮」使用的物候模型：旧叶先转红、各自落下，新梢在早春抽出古铜色的嫩叶再转绿。它是对海口一带大叶榄仁常见物候的推演，不是这株树的逐年观测，模型也是树种的概念模型而非实测。<Demo>物候为推演</Demo>
