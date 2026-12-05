@@ -9,8 +9,6 @@ import { useStore } from "../app/store";
 import { go } from "../app/router";
 import { now as clockNow } from "../app/time";
 import { PageHead } from "../ui/PageHead";
-import { Roll } from "../afterword/Roll";
-import { Develop } from "../afterword/Develop";
 import { Chev } from "../afterword/certainty";
 import { LetterStamp } from "../post/StampView";
 import { Compose } from "../post/Compose";
@@ -30,7 +28,7 @@ export function Post({ phone, sub }: { phone: boolean; sub: string }) {
   const [preset] = useState(() => takePending());
   const [writing, setWriting] = useState(!!preset);
   const [shop, setShop] = useState<{ d: Draft; spec: StampSpec } | null>(null);
-  const [reading, setReading] = useState<string | null>(null);
+  const [reading, setReading] = useState<{ id: string; rect?: DOMRect } | null>(null);
   const now = clockNow().getTime();
 
   const road = letters.filter((l) => l.state === "sealed");
@@ -41,14 +39,15 @@ export function Post({ phone, sub }: { phone: boolean; sub: string }) {
   const nextDue = useMemo(() => road.map((l) => ({ l, at: dueAt(l, items) })).filter((x) => x.at).sort((a, b) => a.at! - b.at!)[0], [road, items]);
 
   const counts = [road.length + asking.length && `${road.length + asking.length} 封在路上`, album.length && `${album.length} 封已重逢`].filter(Boolean).join(" · ");
-  const write = <button type="button" className="btn-lamp" onClick={() => setWriting(true)}>写信</button>;
+  // one jade button per screen: 写信 leads only when no letter is waiting for you
+  const write = <button type="button" className={"btn " + (arrived.length || asking.length ? "btn--line" : "btn--pri")} onClick={() => setWriting(true)}>写信</button>;
 
   if (sub === "album") {
     return (
       <div className="post">
-        <PageHead title="相册" sub={album.length ? `${album.length} 枚` : undefined} aside={<button type="button" className="btn-sec" onClick={(e) => go("post", e.currentTarget)}>信箱</button>} />
+        <PageHead title="相册" sub={album.length ? `${album.length} 枚` : undefined} aside={<button type="button" className="btn btn--line" onClick={(e) => go("post", e.currentTarget)}>信箱</button>} />
         {album.length ? <Album list={album} big /> : <p className="td-empty">还没有重逢的信</p>}
-        {reading && <Arrival id={reading} onClose={() => setReading(null)} />}
+        {reading && <Arrival id={reading.id} onClose={() => setReading(null)} />}
       </div>
     );
   }
@@ -57,36 +56,15 @@ export function Post({ phone, sub }: { phone: boolean; sub: string }) {
     <div className="post">
       <PageHead title="信箱" sub={counts || undefined} aside={write} />
 
-      <Lead arrived={arrived[0]} asking={asking[0]} next={nextDue} now={now} items={items} onOpen={setReading} onWrite={() => setWriting(true)} />
+      <Lead arrived={arrived} asking={asking[0]} next={nextDue} now={now} items={items} onOpen={(id, rect) => setReading({ id, rect })} onWrite={() => setWriting(true)} />
 
       {(arrived.length ? asking : asking.slice(1)).map((l) => <Ask key={l.id} l={l} items={items} />)}
-      {arrived.slice(1).length > 0 && (
-        <section className="post-sec" data-rv>
-          <h2 className="td-h">到了，还没打开</h2>
-          {arrived.slice(1).map((l) => <Row key={l.id} l={l} f={1} meta={`走了 ${daysOnRoad(l, now)} 天`} onClick={() => setReading(l.id)} />)}
-        </section>
-      )}
 
       {road.length > 0 && (
         <section className="post-sec" data-rv>
           <h2 className="td-h">在路上<span className="td-h-n t-num">{road.length}</span></h2>
-          <ul className="post-road">
-            {road.map((l) => {
-              const f = developed(l, items, now);
-              const due = dueAt(l, items);
-              return (
-                <li key={l.id}>
-                  <LetterStamp letter={l} f={f} className="post-road-st" label={`${l.title}，未来半枚已显影 ${Math.round(f * 100)}%`} />
-                  <div className="post-road-m">
-                    <b>{l.title}</b>
-                    <span>{triggerText(l.trigger, items)}{due ? ` · 还有 ${Math.max(1, Math.ceil((due - now) / DAY))} 天` : ""}</span>
-                    <small>{md(l.sentAt)} 寄出 · {seriesName(l.stamp)}{l.print.auto ? "" : " · 亲手印"}{l.history.some((h) => h.op === "rerouted") ? " · 改寄过" : ""}</small>
-                    <span className="post-dev" aria-hidden="true"><i style={{ width: `${Math.round(f * 100)}%` }} /></span>
-                  </div>
-                  <Withdraw l={l} />
-                </li>
-              );
-            })}
+          <ul className="trips">
+            {road.map((l) => <Trip key={l.id} l={l} items={items} now={now} />)}
           </ul>
         </section>
       )}
@@ -94,7 +72,7 @@ export function Post({ phone, sub }: { phone: boolean; sub: string }) {
       {read.length > 0 && (
         <section className="post-sec" data-rv>
           <h2 className="td-h">读过，还没拼回</h2>
-          {read.map((l) => <Row key={l.id} l={l} f={1} meta={l.reply ? `回信「${l.reply.text}」` : `${md(l.arrivedAt ?? now)} 抵达`} onClick={() => setReading(l.id)} />)}
+          {read.map((l) => <Row key={l.id} l={l} f={1} meta={l.reply ? `回信「${l.reply.text}」` : `${md(l.arrivedAt ?? now)} 抵达`} onClick={(e) => setReading({ id: l.id, rect: e })} sel={l.id} />)}
         </section>
       )}
 
@@ -107,50 +85,57 @@ export function Post({ phone, sub }: { phone: boolean; sub: string }) {
 
       {writing && <Compose presetItem={preset ?? undefined} onClose={() => setWriting(false)} onWorkshop={(d, spec) => { setWriting(false); setShop({ d, spec }); }} />}
       {shop && <Workshop draft={shop.d} start={shop.spec} onClose={() => setShop(null)} onPosted={() => setShop(null)} />}
-      {reading && <Arrival id={reading} onClose={() => setReading(null)} />}
+      {reading && <Arrival id={reading.id} from={reading.rect ? { rect: reading.rect, sel: `[data-env="${reading.id}"]` } : undefined} onClose={() => setReading(null)} />}
     </div>
   );
 }
 
-/* ---------------- the lead: one letter, one action ---------------- */
-function Lead({ arrived, asking, next, now, items, onOpen, onWrite }: { arrived?: Letter; asking?: Letter; next?: { l: Letter; at: number | null }; now: number; items: any[]; onOpen(id: string): void; onWrite(): void }) {
-  if (arrived) {
-    const days = daysOnRoad(arrived, now);
+/* ---------------- the lead: the letter that needs you, as the object it is ---------------- */
+function Lead({ arrived, asking, next, now, items, onOpen, onWrite }: { arrived: Letter[]; asking?: Letter; next?: { l: Letter; at: number | null }; now: number; items: any[]; onOpen(id: string, rect: DOMRect): void; onWrite(): void }) {
+  if (arrived.length) {
     return (
-      <Develop as="section" className="post-lead" play={arrived.id}>
-        <div className="post-lead-st" data-dev="0"><LetterStamp letter={arrived} f={1} /></div>
-        <div className="post-lead-m">
-          <div className="hero2-k" data-dev="0"><i />一封信到了</div>
-          <h2 className="post-lead-t" data-dev="0">{arrived.title}</h2>
-          <div className="post-lead-num" data-dev="1"><Roll value={String(days)} className="post-roll" delay={200} label={`走了 ${days} 天`} /><span className="hero2-unit"><span>走了</span><span>天</span></span></div>
-          <p className="hero2-m" data-dev="2">{md(arrived.sentAt)} 寄出 · {triggerText(arrived.trigger, items)}</p>
-          <div className="hero2-acts" data-dev="3"><button type="button" className="hero2-act" onClick={() => onOpen(arrived.id)}>打开</button></div>
-        </div>
-      </Develop>
+      <section className="post-lead" data-rv aria-label={arrived.length > 1 ? `${arrived.length} 封信到了` : "一封信到了"}>
+        {arrived.map((l) => (
+          <button key={l.id} type="button" className="env env--big" data-env={l.id} onClick={(e) => onOpen(l.id, e.currentTarget.getBoundingClientRect())}>
+            <span className="env-stamp"><LetterStamp letter={l} f={1} /></span>
+            <span className="env-tx"><b className="t-voice">{l.title}</b><small>{md(l.sentAt)}寄出 · 走了 <span className="t-num">{daysOnRoad(l, now)}</span> 天{l.trigger.kind === "date" ? "" : ` · ${triggerText(l.trigger, items)}`}</small><em>拆开</em></span>
+          </button>
+        ))}
+      </section>
     );
   }
   if (asking) return <Ask l={asking} items={items} lead />;
-  if (next?.at) {
-    const d = Math.max(1, Math.ceil((next.at - now) / DAY));
-    const f = developed(next.l, items, now);
-    return (
-      <Develop as="section" className="post-lead" play={next.l.id}>
-        <div className="post-lead-st" data-dev="0"><LetterStamp letter={next.l} f={f} /></div>
-        <div className="post-lead-m">
-          <div className="hero2-k" data-dev="0"><i />下一封</div>
-          <h2 className="post-lead-t" data-dev="0">{next.l.title}</h2>
-          <div className="post-lead-num" data-dev="1"><Roll value={String(d)} className="post-roll" delay={200} label={`${d} 天后抵达`} /><span className="hero2-unit"><span>天后</span><span>{md(next.at)} 抵达</span></span></div>
-          <p className="hero2-m" data-dev="2">右边的半枚在路上，已经印了 {Math.round(f * 100)}%</p>
-        </div>
-      </Develop>
-    );
-  }
+  if (next?.at) return <ul className="trips trips--lead" data-rv><Trip l={next.l} items={items} now={now} lead /></ul>;
   return (
-    <Develop as="section" className="post-lead post-lead--empty" play="empty">
-      <h2 className="post-lead-t" data-dev="0">没有在路上的信</h2>
-      <p className="hero2-m" data-dev="1">写给某一天，或者某件事发生的时候。邮票会被撕成两半，一半留在这里，一半随信上路</p>
-      <div className="hero2-acts" data-dev="2"><button type="button" className="hero2-act" onClick={onWrite}>写信</button></div>
-    </Develop>
+    <section className="post-lead post-lead--empty" data-rv>
+      <h2 className="post-lead-t">没有在路上的信</h2>
+      <p className="post-lead-s">写给某一天，或者某件事发生的时候</p>
+      <button type="button" className="btn btn--pri" onClick={onWrite}>写信</button>
+    </section>
+  );
+}
+
+/**
+ * A letter on the road is drawn as its road: from the day it was posted to the day it arrives,
+ * with today marked. A letter waiting for an event has no end yet, so its road stays open.
+ */
+function Trip({ l, items, now, lead }: { l: Letter; items: any[]; now: number; lead?: boolean }) {
+  const f = developed(l, items, now);
+  const due = dueAt(l, items);
+  const sent = new Date(l.sentAt).getTime();
+  const p = due ? Math.min(1, Math.max(0, (now - sent) / Math.max(DAY, due - sent))) : null;
+  const left = due ? Math.max(1, Math.ceil((due - now) / DAY)) : null;
+  return (
+    <li className={"trip" + (lead ? " trip--lead" : "")}>
+      <LetterStamp letter={l} f={f} className="trip-st" label={`${l.title}，未来半枚已显影 ${Math.round(f * 100)}%`} />
+      <div className="trip-m">
+        <b className="t-voice">{l.title}</b>
+        <span className={"trip-road" + (p === null ? " is-open" : "")} aria-hidden="true"><i style={{ transform: `scaleX(${(p ?? 0.5).toFixed(3)})` }} /><em style={{ left: `${((p ?? 0.5) * 100).toFixed(1)}%` }} /></span>
+        <span className="trip-ends t-num"><span>{md(l.sentAt)} 寄出</span><span>{due ? <>{md(due)} 抵达 · 还有 {left} 天</> : triggerText(l.trigger, items)}</span></span>
+        {(l.history.some((h) => h.op === "rerouted") || !l.print.auto) && <small>{[!l.print.auto && "亲手印", l.history.some((h) => h.op === "rerouted") && "改寄过"].filter(Boolean).join(" · ")}</small>}
+      </div>
+      <Withdraw l={l} />
+    </li>
   );
 }
 
@@ -158,14 +143,12 @@ function Lead({ arrived, asking, next, now, items, onOpen, onWrite }: { arrived?
 function Ask({ l, items, lead }: { l: Letter; items: any[]; lead?: boolean }) {
   return (
     <section className={"post-ask" + (lead ? " is-lead" : "")} data-rv>
-      <div className="hero2-k"><i />等你确认</div>
-      <h2 className={lead ? "post-lead-t" : "post-ask-t"}>{l.title}</h2>
-      <p className="hero2-m">寄往{triggerText(l.trigger, items)}</p>
-      <p className="post-ask-q"><span className="guess">{l.candidate?.reason}<sup aria-hidden="true">?</sup></span></p>
-      <p className="unsure-note">这是 HAIZ 根据日程的推测，不一定对。只有你确认，信才会抵达；选「还没有」，它会继续等，以后不会再拿这件事来问</p>
-      <div className="hero2-acts">
-        <button type="button" className="hero2-act" onClick={() => answerCandidate(l.id, true)}>已经发生了</button>
-        <button type="button" className="hero2-act hero2-act--sec" onClick={() => answerCandidate(l.id, false)}>还没有</button>
+      <h2 className="post-ask-t t-voice">{l.title}</h2>
+      <p className="post-ask-q">{triggerText(l.trigger, items).replace(/发生时$/, "")}已经发生了吗</p>
+      {l.candidate?.reason && <p className="unsure-note">HAIZ 是这样猜的：{l.candidate.reason}。你确认了，信才抵达；选「还没有」，这次就不再问</p>}
+      <div className="post-acts">
+        <button type="button" className={"btn " + (lead ? "btn--pri" : "btn--line is-strong")} onClick={() => answerCandidate(l.id, true)}>已经发生了</button>
+        <button type="button" className="btn btn--line" onClick={() => answerCandidate(l.id, false)}>还没有</button>
       </div>
     </section>
   );
@@ -178,9 +161,9 @@ function Withdraw({ l }: { l: Letter }) {
   return <button type="button" className={"post-del" + (armed ? " is-armed" : "")} onClick={() => (armed ? deleteLetter(l.id) : setArmed(true))} aria-label={armed ? `确定撤回「${l.title}」，信会被删除` : `撤回「${l.title}」`}>{armed ? "确定撤回" : "撤回"}</button>;
 }
 
-function Row({ l, f, meta, onClick }: { l: Letter; f: number; meta: string; onClick(): void }) {
+function Row({ l, f, meta, onClick, sel }: { l: Letter; f: number; meta: string; onClick(rect: DOMRect): void; sel?: string }) {
   return (
-    <button type="button" className="post-row" onClick={onClick}>
+    <button type="button" className="post-row" data-env={sel} onClick={(e) => onClick(e.currentTarget.getBoundingClientRect())}>
       <LetterStamp letter={l} f={f} className="post-row-st" />
       <span className="post-row-m"><b>{l.title}</b><small>{meta}</small></span>
       <Chev size={16} />
@@ -231,7 +214,6 @@ function Rosette({ list }: { list: Letter[] }) {
         <g className="rosette-p">{petals}</g>
         <circle r="2.2" className="rosette-c" />
       </svg>
-      <figcaption>按寄出日排成一年，越长走得越久</figcaption>
     </figure>
   );
 }

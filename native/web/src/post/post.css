@@ -1,6 +1,7 @@
 /* 未来信箱 · page, compose sheet, ritual overlay */
 .btn-lamp, .btn-sec { height: 42px; padding: 0 20px; border-radius: 999px; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: transform calc(0.25s / var(--ts, 1)) var(--ease-lift), opacity 0.2s; white-space: nowrap; }
-.btn-lamp { background: var(--lamp); color: var(--paper); }
+.btn-lamp { background: var(--act, var(--jade)); color: var(--on-act, var(--paper)); }
+.rit.is-dark .btn-lamp { background: #e9e4d8; color: #17191c; }
 .btn-sec { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-3); font-weight: 400; }
 .btn-lamp:active, .btn-sec:active { transform: scale(0.97); }
 .btn-lamp:disabled, .btn-sec:disabled { opacity: 0.4; pointer-events: none; }
@@ -155,3 +156,37 @@
 @media (prefers-reduced-motion: reduce) {
   .qs-past, .qs-fut, .cmp, .rit-sheet { animation: none; }
 }
+
+/* ---------- 下文 II: the letter as an object, the road as a line ---------- */
+.post-lead { margin: 18px 0 26px; display: flex; flex-direction: column; gap: 12px; max-width: 520px; }
+.env--big { max-width: 520px; margin: 0; padding: 16px 18px 16px 16px; gap: 18px; }
+.env--big .env-stamp { width: 74px; height: 94px; }
+.env--big .env-stamp canvas { width: 74px; height: 94px; object-fit: contain; }
+.env--big .env-tx b { font-size: 20px; }
+.env--big .env-tx small { font-size: 13px; line-height: 1.5; }
+.env-tx em { font-style: normal; margin-top: 10px; align-self: flex-start; height: 34px; padding: 0 16px; border-radius: 17px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; background: var(--act); color: var(--on-act); }
+.post-lead--empty { gap: 8px; }
+.post-lead-s { font-size: 14px; color: var(--ink-2); margin-bottom: 8px; }
+.post-ask-k { font-size: 13px; color: var(--ink-2); }
+.post-ask-t { margin-top: 6px; font-size: 20px; }
+.post-ask-q i { font-style: normal; font-size: 0.78em; color: var(--ink-3); margin-left: 1px; vertical-align: 0.25em; }
+.post-acts { display: flex; gap: 10px; margin-top: 16px; }
+
+.trips { border-top: 0.5px solid var(--rule); }
+.trips--lead { margin: 18px 0 26px; max-width: 640px; }
+.trip { display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 0.5px solid var(--line); }
+.trip-st { width: 50px; }
+.trip--lead { grid-template-columns: 84px minmax(0, 1fr) auto; }
+.trip--lead .trip-st { width: 84px; }
+.trip-m { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.trip-m b { font-size: 16px; }
+.trip--lead .trip-m b { font-size: 20px; }
+.trip-m small { font-size: 12px; color: var(--ink-3); }
+.trip-road { position: relative; display: block; height: 2px; margin: 6px 5px 2px 0; background: var(--line-2); border-radius: 1px; }
+.trip-road i { position: absolute; inset: 0; background: var(--ink-2); border-radius: 1px; transform-origin: 0 50%; }
+.trip-road em { position: absolute; top: -4px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+.trip-road.is-open { background: repeating-linear-gradient(90deg, var(--line-3) 0 4px, transparent 4px 8px); }
+.trip-road.is-open i { opacity: 0.0; }
+.trip-road.is-open em { left: 0 !important; }
+.trip-ends { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--ink-3); }
+.trip-ends span:last-child { text-align: right; }

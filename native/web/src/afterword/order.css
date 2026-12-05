@@ -1,0 +1,208 @@
+/*
+ * 下文 II · 设计秩序 (design order). Loaded after every other sheet; it decides, it does not decorate.
+ *
+ * Three materials, each with one job:
+ *   纸 paper   — the ground. Information is printed straight onto it: type, rules, a time column.
+ *                No card around a list, no box around a heading.
+ *   物 object  — things that exist as things: a letter, a stamp, a photograph, the original slip of a
+ *                teacher's message. Only these have an edge and a shadow.
+ *   琉璃 glass — instruments held over the paper: the dock, the rail, sheets, the search lens.
+ *
+ * Three colours, three meanings, nothing else is coloured:
+ *   墨绿 --act   what you can press (the one primary action of a context)
+ *   灯   --lamp  now, here, you (the current lesson, the next thing, where you are in the nav)
+ *   榄仁 --due   time is running out, or something is unread
+ *
+ * Type: one sans for the interface. The serif is a voice, not a style: letters, and the titles of
+ * official notices. Numerals are as large as they are urgent.
+ */
+:root {
+  --act: var(--jade);
+  --on-act: var(--on-jade);
+  --due: var(--lanren);
+  --due-soft: var(--lanren-soft);
+  --rule: var(--line-2);
+  --t-page: 24px;
+  --t-sec: 17px;
+}
+@media (max-width: 759px) { :root { --t-page: 22px; } }
+
+/* ---------- type: the interface speaks sans; the serif is reserved for voices ---------- */
+:root .t-display { font-family: var(--font-sans); font-weight: 650; font-size: var(--t-page); line-height: 1.25; letter-spacing: -0.005em; }
+:root .t-title { font-family: var(--font-sans); font-weight: 600; font-size: var(--t-sec); line-height: 1.35; letter-spacing: 0; }
+:root .t-sub { font-family: var(--font-sans); font-weight: 600; font-size: 15px; line-height: 1.45; }
+:root .t-kicker { font-family: var(--font-sans); font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--ink-3); }
+:root .t-voice { font-family: var(--font-serif); font-weight: 600; letter-spacing: 0.01em; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* ---------- page head: says where you are, then gets out of the way ---------- */
+:root .phead { padding: 22px 0 2px; }
+:root .app--desk .phead { align-items: center; }
+:root .app--phone .phead { align-items: stretch; padding-top: 14px; }
+:root .phead .t-kicker { margin-bottom: 6px; }
+:root .phead-sub { margin-top: 6px; font-size: 14px; }
+:root .sec-h { align-items: center; }
+
+/* ---------- actions: one primary style everywhere, and it is not the lamp ---------- */
+:root[data-lamp] .btn--pri, .btn--pri { background: var(--act); color: var(--on-act); }
+:root .btn:not(:disabled):active { transform: scale(0.96); }
+:root .btn { transition-property: transform, background-color, filter; }
+
+/* things that are state or navigation, not "now": ink, not lamp */
+:root .ptop-back { color: var(--ink-2); }
+:root .pop-a, :root .sres-x { color: var(--ink-2); }
+:root .sw.is-on .sw-track { background: var(--act); }
+:root .chk-fill { fill: var(--act); }
+:root .toast--lit .toast-dot { background: var(--lamp); }
+
+/* ---------- certainty: marks speak only when they carry information ---------- */
+:root .seal { margin-left: 8px; }
+:root .unsure-note { color: var(--ink-2); }
+
+/* ---------- numerals ---------- */
+:root .t-num { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:not(:disabled):active { transform: none; }
+}
+
+/* ---------- sheets are glass instruments: the dock's rim and edge, no blur on a moving surface ---------- */
+:root .insp, :root .psheet { background: var(--glaze-solid); box-shadow: inset 0 0.5px 0 var(--glaze-rim), 0 0 0 0.5px var(--glaze-edge), 0 -12px 40px rgba(27, 31, 28, 0.12); }
+:root .insp { box-shadow: inset 0.5px 0 0 var(--glaze-rim), -0.5px 0 0 var(--glaze-edge), -18px 0 44px rgba(27, 31, 28, 0.08); }
+:root .dt-k { font-family: var(--font-sans); font-size: 12.5px; letter-spacing: 0; text-transform: none; }
+:root .dt-t { font-family: var(--font-sans); font-weight: 650; font-size: 22px; line-height: 1.3; letter-spacing: -0.005em; }
+:root .dt-acts .btn--ghost { padding: 0 10px; }
+
+/* the serif stays a voice: letters, official notices, the culture pages. Interface titles speak sans */
+:root .ib-title, :root .note-t, :root .nextcard-t, :root .desk-row b, :root .desk-away, :root .arch-m b, :root .stg-t, :root .pop-h b, :root .pk-h b, :root .klass-board header, :root .tw-phone-h b, :root .cmap3-chip em, :root .rail-who .rail-bt b, :root .upd-h b { font-family: var(--font-sans); letter-spacing: 0; }
+:root .ib-title { font-weight: 600; }
+
+/* identity rows: printed lines; the lamp itself says which one is you */
+:root .idp-list { gap: 0; border-top: 0.5px solid var(--rule); }
+:root .idp-row, :root .idp-row.is-cur { background: none; box-shadow: none; border-radius: 0; padding: 12px 0; border-bottom: 0.5px solid var(--line); }
+:root .idp-a button, :root .idp-ea button { color: var(--ink-2); font-weight: 500; }
+:root .idp-del { color: var(--due) !important; }
+:root .idp-now { background: none; color: var(--ink-3); padding: 4px 6px; }
+:root .idp-foot button { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); font-weight: 500; }
+:root .idp-ea .is-pri { background: var(--act); color: var(--on-act); }
+
+/* tags that were coloured chips are words */
+:root .event-k, :root .event--exam .event-k { background: none; padding: 0; color: var(--ink-3); font-size: 12px; }
+:root .event--exam .event-k { color: var(--due); }
+:root .app--phone .study-relay { padding: 0 0 18px; }
+:root .set-btn { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); font-weight: 500; }
+
+/* ---------- touch: every control a finger can hit is at least 44px, drawn smaller where it should look smaller ---------- */
+:root .chk { position: relative; }
+:root .chk::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
+:root .line-item .chk, :root .chk-sp { margin-left: 12px; margin-right: 2px; }
+:root .td-h-a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 2px 0 12px; }
+:root .ptop-btn { min-width: 44px; min-height: 44px; }
+:root .insp .btn--icon.btn--sm, :root .psheet-h .btn--icon.btn--sm { width: 44px; height: 44px; }
+:root .sch-row, :root .line-row { min-height: 44px; }
+
+/* ---------- item detail: one primary action, the rest behind 更多 ---------- */
+:root .dt-acts { align-items: center; }
+:root .dt-more { position: relative; }
+:root .dt-more > summary { list-style: none; cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; color: var(--ink-2); font-size: 14px; }
+:root .dt-more > summary::-webkit-details-marker { display: none; }
+:root .dt-more[open] > summary { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+:root .dt-more > div { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+:root .dt-more[open] { flex-basis: 100%; }
+:root .dt-clash { margin: 12px 0 0; font-size: 14px; line-height: 1.55; color: var(--due); }
+
+/* disclosures: a drawn chevron instead of the browser's ▸ */
+:root details:not(.dt-more) > summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+:root details > summary::-webkit-details-marker { display: none; }
+:root details:not(.dt-more) > summary::after { content: ""; width: 6px; height: 6px; margin-left: auto; border-right: 1.5px solid var(--ink-3); border-bottom: 1.5px solid var(--ink-3); transform: translateY(-2px) rotate(45deg); transition: transform 0.2s cubic-bezier(.32,.72,0,1); }
+:root details[open]:not(.dt-more) > summary::after { transform: translateY(1px) rotate(-135deg); }
+
+/* growth: only real data is drawn; a day that has not happened has no bar */
+:root .band { height: 128px; gap: 6px; border-bottom: 1px solid var(--rule, var(--line-2)); padding-bottom: 0; }
+:root .band-bar { background: none; border-radius: 0; max-width: 12px; }
+:root .band-bar i { border-radius: 3px 3px 0 0; background: var(--ink-4); }
+:root .band-c.is-today .band-bar i { background: var(--lamp); }
+:root .band-c.is-today .band-d { color: var(--lamp); }
+:root .band-c.is-future .band-d { color: var(--ink-4); }
+:root .band-d { padding: 6px 0 2px; }
+:root .arch { grid-template-columns: minmax(0, 220px) 1fr; }
+
+/* 我: what a student changes is in view, the rest is one tap away */
+:root .me-adv { margin-top: 24px; border-top: 1px solid var(--rule, var(--line-2)); }
+:root .me-adv > summary { font-size: 15px; font-weight: 600; color: var(--ink-2); padding: 4px 0; }
+:root .band-c.is-future .band-bar { background: none; }
+
+/* 公告: rows on paper, the official voice in the title, a photo as a small print */
+:root .nlist--all .nrow { grid-template-columns: 12px minmax(0, 1fr) auto; align-items: start; padding: 14px 0; column-gap: 10px; }
+:root .nlist--all .nrow:hover { background: none; }
+:root .nlist--all .nrow-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+:root .nlist--all .nrow-t { font-family: var(--font-serif); font-size: 16px; line-height: 1.45; color: var(--ink); }
+:root .nlist--all .nrow-x { font-size: 13px; line-height: 1.55; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+:root .nlist--all .nrow-m { grid-column: auto; }
+:root .nrow-img { width: 76px; height: 76px; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent), 0 1px 2px rgba(0,0,0,.08), 0 6px 14px -8px rgba(0,0,0,.25); transform: rotate(.6deg); }
+:root .nlist--all .nrow-dot { grid-row: auto; margin-top: 9px; }
+:root .nrow.is-unread .nrow-dot { background: var(--due); }
+:root .idp-ea .idp-del { margin-right: auto; color: var(--due); }
+:root .idp-ea .idp-del.is-armed { background: color-mix(in srgb, var(--due) 12%, transparent); }
+:root .idp-a button, :root .idp-ea button { min-height: 40px; }
+
+/* ================= afterword.3 · 从容、秩序、克制 =================
+   One focal thing per screen; facts in ranks (a leader, then a row of label-over-value pairs, then
+   the rest); boundaries only where a group ends. */
+:root .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 4px 20px; margin: 0; }
+:root .facts > div { min-width: 0; }
+:root .facts dt { font-size: 12px; line-height: 1.4; color: var(--ink-3); }
+:root .facts dd { margin: 3px 0 0; font-size: 14px; line-height: 1.35; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:root .facts dd b { font-size: 19px; font-weight: 600; color: var(--ink); margin-right: 2px; letter-spacing: -0.01em; }
+:root .facts dd a, :root .facts button { color: inherit; }
+
+/* 成长 · the dial is the one focal thing; the count leads; two facts follow */
+:root .gr-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 36px; align-items: center; margin: 22px 0 8px; }
+:root .app--phone .gr-top { grid-template-columns: 1fr; gap: 0; justify-items: start; margin-top: 8px; }
+:root .app--phone .gr-top .ydial { justify-self: center; margin: 4px 0 10px; }
+:root .gr-lead { margin: 0; display: flex; align-items: baseline; gap: 6px; }
+:root .gr-lead .gr-n { font-size: 44px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
+:root .gr-lead > .gr-u { font-size: 15px; color: var(--ink-2); }
+:root .gr-sub { margin: 6px 0 22px; font-size: 12.5px; color: var(--ink-3); }
+:root .gr-facts { width: 100%; max-width: 380px; }
+:root .arch--list { display: block; }
+:root .arch--list .arch-m { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px 20px; }
+.ydial { display: block; }
+
+/* a fact you can tap: label over value, no chevron, no box */
+:root .fact { display: grid; gap: 3px; width: 100%; min-height: 44px; padding: 6px 0; text-align: left; border-radius: 6px; }
+:root .fact-l { font-size: 12px; line-height: 1.4; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:root .fact-v { font-size: 15px; line-height: 1.35; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:root .fact-v b { font-size: 15px; font-weight: 600; margin-right: 2px; }
+:root .fact.is-due .fact-l::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--due); margin-right: 6px; vertical-align: 2px; }
+:root .fact:active { opacity: 0.6; }
+@media (hover: hover) { :root .fact:hover .fact-v { text-decoration: underline; text-decoration-color: var(--line-3); text-underline-offset: 3px; } }
+:root ul.facts { list-style: none; padding: 0; }
+:root .exc, :root .app--phone .exc { max-width: 640px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 20px; margin: 18px 0 2px; border: 0; }
+:root .app--desk .exc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:root .exc li { border: 0; }
+
+/* 克制 · rows in reading lists are held apart by rhythm, not rules; one hairline opens a group */
+:root .line-row, :root .line-fold button, :root .td-add, :root .nrow, :root .notes > li, :root .clubs > li,
+:root .agenda-row, :root .event, :root .focus-log li, :root .post-road li, :root .post-row, :root .trip, :root .task { border-bottom-color: transparent; }
+:root .td-add:focus-within { border-bottom-color: var(--line-3); }
+:root .me-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 460px; margin-top: 16px; }
+:root .fact-l .demo-tag { vertical-align: 1px; margin-left: 4px; }
+/* the semester as a row of the dial's week dots: same language on 我 and 成长 */
+:root .semline-r { display: flex; justify-content: space-between; align-items: center; height: 12px; margin-top: 12px; gap: 0; }
+:root .semline-r i { width: 5px; height: 5px; border-radius: 50%; background: var(--line-3, var(--line-2)); box-shadow: none; }
+:root .semline-r i.is-past { background: var(--ink-2); }
+:root .semline-r i.is-now { width: 9px; height: 9px; background: var(--lamp); }
+:root .semline-r i.is-mid:not(.is-past):not(.is-now) { background: none; box-shadow: inset 0 0 0 1.2px var(--ink-2); width: 7px; height: 7px; }
+/* 学习 · experiments rest as three quiet entries until one is picked */
+:root .labs.is-closed, :root .app--phone .labs.is-closed { display: block; }
+:root .labs.is-closed .labs-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 16px; margin: 0; padding: 0; overflow: visible; }
+:root .app--phone .labs.is-closed .labs-tabs { grid-template-columns: 1fr; }
+:root .labs.is-closed .labs-tab { padding: 10px 0; border-radius: 0; }
+:root .labs.is-closed .labs-tab small { display: block; }
+:root .labs.is-closed .labs-tab:hover { background: none; }
+@media (hover: hover) { :root .labs.is-closed .labs-tab:hover b { text-decoration: underline; text-decoration-color: var(--line-3); text-underline-offset: 3px; } }
+:root .labs.is-closed .labs-tab > svg, :root .labs.is-closed .labs-tab > .icon { display: none; }
+:root .btn--line.is-strong { font-weight: 600; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-3); }
+:root .t-display .demo-tag { margin-left: 10px; vertical-align: 6px; }

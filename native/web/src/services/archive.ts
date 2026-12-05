@@ -29,11 +29,12 @@ export function rings(items = getState().items): Ring[] {
 
 /** SVG of the rings: each month a ring, each 事项 a mark at its day of the month. Pure data, no grading. */
 export function ringSvg(rs: Ring[], size = 320): string {
-  const c = size / 2, inner = size * 0.08, step = rs.length ? (c - inner - 8) / rs.length : 0;
+  // rings are hairlines, like the focus tree; a month with few rings stays a few thin lines, not a grey disc
+  const c = size / 2, inner = size * 0.08, step = rs.length ? Math.min(36, (c - inner - 8) / rs.length) : 0;
   const parts: string[] = [];
   rs.forEach((r, k) => {
     const rad = inner + step * (k + 0.5);
-    parts.push(`<circle cx="${c}" cy="${c}" r="${rad.toFixed(1)}" fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-width="${Math.max(0.6, step * 0.5).toFixed(1)}"/>`);
+    parts.push(`<circle cx="${c}" cy="${c}" r="${rad.toFixed(1)}" fill="none" stroke="currentColor" stroke-opacity="0.32" stroke-width="0.8"/>`);
     for (const i of r.items) {
       const d = new Date(tsOf(i));
       const days = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();

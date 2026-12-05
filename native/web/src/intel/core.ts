@@ -189,6 +189,8 @@ function titleOf(text: string, cut: Span[], c: Clause): string {
   for (const x of loc) t = t.slice(0, x.s) + "\u0000".repeat(x.e - x.s) + t.slice(x.e);
   t = t.replace(/\u0000+/g, "");
   t = t.replace(/^\s*(?:\d{1,2}[.、)）]|[①②③④⑤⑥⑦⑧⑨⑩])\s*/, "").replace(/^(语文|数学|英语|物理|化学|生物|历史|地理|政治)\s*[:：]\s*/, "$1");
+  // 「班主任：交数学周测卷」: who is speaking is the source, not part of the thing to do
+  t = t.replace(/^(?:班主任|[\u4e00-\u9fa5]{1,3}老师|(?:各科|[\u4e00-\u9fa5]{1,2})?课代表|班长|副班长|学委|学习委员|团支书|组长|教务处|德育处|政教处|年级组|团委|学生会)\s*[：:]\s*/, "");
   t = t.replace(/^(?:另外|还有|补充|@所有人|各位同学|同学们|大家|请大家|请各位|请|麻烦|记得|务必|一定要|都|要|需要|统一|今天|明天)+[，,：:\s]*/g, "");
   const ba = /^把(.{1,14}?)(交给|交到|交至|发给|送到|上交)(.*)$/.exec(t);
   if (ba) t = "交" + ba[1] + (ba[3] && !RECIPIENT_TAIL.test(ba[3]) ? ba[3] : "");

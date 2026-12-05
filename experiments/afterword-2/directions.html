@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAIZ 下文 II · 三个场景，两种方向</title>
+<style>
+:root{
+  --paper:#f3f1ea; --paper-2:#ebe8df; --ink:#1b1f1c; --ink-2:#4a524c; --ink-3:#7d857f; --ink-4:#b3b8b2;
+  --line:rgba(27,31,28,.09); --line-2:rgba(27,31,28,.16);
+  --act:#22362c; --on-act:#f3f1ea; --lamp:#c2692a; --lamp-soft:rgba(194,105,42,.12); --due:#a8472a;
+  --glass:rgba(250,249,245,.72); --glass-edge:rgba(27,31,28,.10);
+  --sans:-apple-system,"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --num:"Sora",var(--sans);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:#d9d6cd;color:var(--ink);padding:28px 24px 60px}
+h1.doc{font-size:20px;font-weight:600;margin:0 0 4px}
+p.doc{font-size:14px;color:var(--ink-2);max-width:70ch;margin-bottom:22px}
+.row{display:flex;gap:28px;align-items:flex-start;margin-bottom:44px;flex-wrap:wrap}
+.row>h2{width:100%;font-size:15px;font-weight:600;margin-bottom:-12px}
+.col{display:flex;flex-direction:column;gap:8px}
+.cap{font-size:13px;color:var(--ink-2);max-width:390px;line-height:1.55}
+.cap b{color:var(--ink)}
+.phone{width:390px;height:844px;background:var(--paper);border-radius:34px;overflow:hidden;position:relative;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 24px 60px rgba(0,0,0,.18)}
+.scroll{position:absolute;inset:0;overflow:auto;padding:54px 20px 120px}
+.scroll::-webkit-scrollbar{display:none}
+.top{position:absolute;left:0;right:0;top:0;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:13px;color:var(--ink-3);z-index:3;background:linear-gradient(var(--paper) 60%,transparent)}
+.dock{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:6px;padding:7px;border-radius:30px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 0 0 .5px var(--glass-edge),0 10px 30px rgba(0,0,0,.12);z-index:4}
+.dock i{width:46px;height:40px;border-radius:20px;display:block;position:relative}
+.dock i::after{content:"";position:absolute;inset:13px 16px;border:1.4px solid var(--ink-2);border-radius:4px}
+.dock i.on{background:rgba(27,31,28,.07)}
+.t-num{font-family:var(--num);font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.btn{height:40px;padding:0 18px;border-radius:20px;background:var(--act);color:var(--on-act);font-size:15px;font-weight:600}
+.btn.sec{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.btn.sm{height:34px;padding:0 14px;font-size:14px}
+
+/* ---------- A · one line of time ---------- */
+.a-now{padding:6px 0 18px}
+.a-now .k{font-size:13px;color:var(--lamp);font-weight:600;display:flex;gap:8px;align-items:baseline}
+.a-now .t{font-size:30px;font-weight:650;letter-spacing:-.01em;margin-top:4px}
+.a-now .m{font-size:14px;color:var(--ink-2);margin-top:6px}
+.a-bar{height:3px;background:var(--line);border-radius:2px;margin-top:14px;position:relative;overflow:hidden}
+.a-bar>i{position:absolute;left:0;top:0;bottom:0;background:var(--lamp);border-radius:2px}
+.a-count{font-size:64px;font-weight:300;line-height:1;color:var(--lamp);margin-top:10px;letter-spacing:-.02em}
+.a-count small{font-size:14px;font-weight:400;color:var(--ink-2);margin-left:8px;letter-spacing:0}
+.a-flag{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.a-flag b{font-weight:600}
+.a-flag span{color:var(--ink-3);font-size:13px}
+.a-day{margin-top:8px;border-top:1px solid var(--line-2)}
+.a-h{font-size:13px;color:var(--ink-3);padding:18px 0 6px}
+.a-r{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:baseline;padding:9px 0;position:relative}
+.a-r .tm{font-size:13px;color:var(--ink-3)}
+.a-r .w{font-size:15px}
+.a-r .w small{display:block;font-size:12.5px;color:var(--ink-3);margin-top:2px}
+.a-r.lesson .w{color:var(--ink-2);font-size:14.5px}
+.a-r.lesson{padding:6px 0}
+.a-r.past{opacity:.38}
+.a-r.task .w{font-weight:600}
+.a-r.task.near .tm{color:var(--due);font-weight:600}
+.a-r.cur .w{color:var(--lamp);font-weight:650}
+.a-r .ck{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.4px var(--ink-3)}
+.a-nowline{height:0;border-top:1.5px solid var(--lamp);position:relative;margin:2px 0}
+.a-nowline::before{content:attr(data-t);position:absolute;left:0;top:-9px;background:var(--paper);padding-right:6px;font-size:11.5px;color:var(--lamp);font-weight:600;font-family:var(--num)}
+.a-guess{text-decoration:underline dashed var(--ink-3);text-underline-offset:3px}
+.scrub{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2)}
+.scrub input{width:260px}
+
+/* ---------- B · the day as a sentence ---------- */
+.b-lede{font-size:24px;line-height:1.55;font-weight:400;letter-spacing:.005em;padding:8px 0 20px;color:var(--ink-2)}
+.b-lede em{font-style:normal;color:var(--ink);font-weight:600;border-bottom:1.5px solid var(--line-2)}
+.b-lede em.lamp{color:var(--lamp);border-color:var(--lamp)}
+.b-idx{border-top:1px solid var(--line-2)}
+.b-idx li{list-style:none;display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.b-idx li span{color:var(--ink-3);font-size:13px}
+
+/* ---------- scene 2 ---------- */
+.slip{background:#fbfaf6;border-radius:4px;padding:16px 16px 14px;box-shadow:0 1px 1px rgba(0,0,0,.05),0 8px 22px rgba(0,0,0,.07);position:relative;font-size:15px;line-height:1.75}
+.slip .from{font-size:12.5px;color:var(--ink-3);margin-bottom:6px;display:flex;justify-content:space-between}
+.slip mark{background:none;border-bottom:1.5px solid var(--lamp);color:inherit;padding-bottom:1px}
+.slip mark.q{border-bottom:1.5px dashed var(--ink-3)}
+.land{margin-top:22px}
+.land .lbl{font-size:13px;color:var(--ink-3);margin-bottom:8px}
+.ruler{position:relative;height:64px;border-top:1px solid var(--line-2);margin-top:6px}
+.ruler .tick{position:absolute;top:0;height:7px;border-left:1px solid var(--ink-4)}
+.ruler .tick span{position:absolute;top:10px;left:-12px;font-size:10.5px;color:var(--ink-3);font-family:var(--num)}
+.ruler .les{position:absolute;top:-3px;height:5px;background:var(--ink-4);border-radius:2px;opacity:.55}
+.ruler .drop{position:absolute;top:-12px;width:2px;height:24px;background:var(--lamp)}
+.ruler .drop span{position:absolute;top:28px;left:-30px;width:80px;font-size:12px;color:var(--lamp);font-weight:600}
+.cand{padding:14px 0;border-top:1px solid var(--line)}
+.cand .ti{font-size:17px;font-weight:600}
+.cand .me{font-size:13.5px;color:var(--ink-2);margin-top:4px}
+.cand .q{font-size:13px;color:var(--ink-2);margin-top:8px;display:flex;gap:6px}
+.cand .q::before{content:"?";flex:none;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--ink-3);font-size:11px;display:grid;place-items:center}
+.cand .acts{display:flex;gap:8px;margin-top:12px}
+.b-ann{font-size:16px;line-height:2.1}
+.b-ann mark{background:var(--lamp-soft);border-radius:3px;padding:2px 3px;color:inherit;position:relative}
+.b-ann mark sup{font-size:10px;color:var(--lamp);font-weight:700;margin-left:2px}
+.b-margin{margin-top:18px;border-top:1px solid var(--line-2)}
+.b-margin li{list-style:none;display:grid;grid-template-columns:20px 1fr auto;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;align-items:center}
+.b-margin li sup{color:var(--lamp);font-weight:700;font-size:12px}
+
+/* ---------- scene 3 ---------- */
+.env{width:100%;height:96px;border-radius:3px;background:#f7f3e8;box-shadow:0 1px 1px rgba(0,0,0,.06),0 10px 26px rgba(0,0,0,.09);position:relative;display:flex;align-items:center;padding:0 16px;gap:14px;margin:4px 0 18px}
+.env .st{width:48px;height:60px;flex:none;background:repeating-linear-gradient(135deg,#2b4a3e 0 3px,#335649 3px 6px);border:3px solid #f7f3e8;outline:1px dashed rgba(0,0,0,.18);position:relative}
+.env .st::after{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e3b45a,#b8742d)}
+.env .tx b{font-size:16px;font-family:var(--serif);font-weight:600;display:block}
+.env .tx span{font-size:13px;color:var(--ink-2)}
+.desk{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 30%,#e9e4d6,#d8d1bf);display:flex;flex-direction:column;align-items:center;padding:90px 24px}
+.desk .big{width:220px;height:280px;background:repeating-linear-gradient(135deg,#2b4a3e 0 4px,#335649 4px 8px);border:10px solid #f7f3e8;box-shadow:0 2px 2px rgba(0,0,0,.1),0 30px 60px rgba(0,0,0,.25);position:relative}
+.desk .big::after{content:"";position:absolute;inset:40px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e3b45a,#b8742d)}
+.desk .seam{position:absolute;left:0;right:0;top:48%;border-top:2px dashed rgba(247,243,232,.8)}
+.desk p{margin-top:30px;font-family:var(--serif);font-size:18px;text-align:center;line-height:1.7}
+.desk small{font-size:13px;color:var(--ink-2);margin-top:6px}
+.trip{margin-top:18px}
+.trip .lt{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.trip .st{width:44px;height:54px;background:repeating-linear-gradient(135deg,#2b4a3e 0 3px,#335649 3px 6px);border:3px solid #f7f3e8;outline:1px dashed rgba(0,0,0,.16);opacity:.95}
+.trip .st.dev{filter:blur(1.2px) saturate(.5);opacity:.6}
+.trip b{font-family:var(--serif);font-size:16px;font-weight:600}
+.trip .path{height:2px;background:var(--line-2);margin:10px 0 6px;position:relative;border-radius:1px}
+.trip .path i{position:absolute;left:0;top:0;bottom:0;background:var(--ink-2);border-radius:1px}
+.trip .path em{position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink-2)}
+.trip .mt{font-size:12.5px;color:var(--ink-3);display:flex;justify-content:space-between}
+.grid3{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.grid3 .card{background:#fbfaf6;border-radius:14px;padding:12px;box-shadow:0 0 0 .5px var(--line-2)}
+.grid3 .card .st{width:100%;height:120px;background:repeating-linear-gradient(135deg,#2b4a3e 0 3px,#335649 3px 6px);border-radius:6px}
+.grid3 .card b{display:block;font-size:14px;margin-top:8px}
+.grid3 .card span{font-size:12px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<h1 class="doc">HAIZ 下文 II · 三个场景，两种方向</h1>
+<p class="doc">同一份示例数据（周一 12 月 7 日，高二（3）班，第 3 节物理课中）。A「一条时间」：一切按时间排在同一条线上，重量随接近程度变化。B「一句话」：先用一段话说清今天，再给索引。下面每行一个场景，左 A 右 B。拖动 A 的时间滑块看重量如何变化。</p>
+
+<div class="row">
+  <h2>场景一 · 日常查看校园安排</h2>
+  <div class="col">
+    <div class="phone"><div class="top"><span>12月7日 周一</span><span>第 14 周</span></div><div class="scroll" id="a1"></div><div class="dock"><i class="on"></i><i></i><i></i><i></i></div></div>
+    <div class="scrub">现在 <input type="range" id="tnow" min="420" max="1380" value="581"><span id="tlab" class="t-num">09:41</span></div>
+    <p class="cap"><b>A · 一条时间</b>：课和事放在同一条时间上，课是背景（细、浅），要做的事是前景（粗，有勾选）。「现在」只显示状态和下课时刻；只有离开始或截止不到 15 分钟，才出现跳动的大数字。</p>
+  </div>
+  <div class="col">
+    <div class="phone"><div class="top"><span>12月7日 周一</span><span>第 14 周</span></div><div class="scroll" id="b1"></div><div class="dock"><i class="on"></i><i></i><i></i><i></i></div></div>
+    <p class="cap"><b>B · 一句话</b>：顶部是由数据拼成的一段话，关键词可点；下方是索引。读起来亲切，但要读完一整句才知道全貌，扫一眼找不到 22:00 那份报告。</p>
+  </div>
+</div>
+
+<div class="row">
+  <h2>场景二 · 接收并确认一项重要信息</h2>
+  <div class="col">
+    <div class="phone"><div class="top"><span>收件</span><span></span></div><div class="scroll" id="a2"></div><div class="dock"><i class="on"></i><i></i><i></i><i></i></div></div>
+    <p class="cap"><b>A</b>：原文是一张纸条（来源写在纸上），HAIZ 读出的事落到一条小时间尺上，你能看到它会放在周四第七节之后、和哪节课挨着。拿不准的只有一处，用一句话说清。确认后这件事沿时间尺落进今日。</p>
+  </div>
+  <div class="col">
+    <div class="phone"><div class="top"><span>收件</span><span></span></div><div class="scroll" id="b2"></div><div class="dock"><i class="on"></i><i></i><i></i><i></i></div></div>
+    <p class="cap"><b>B</b>：直接在原文上做批注，编号对应下方字段。来源最清楚，但「放在哪一天哪一节」要自己在脑子里换算。</p>
+  </div>
+</div>
+
+<div class="row">
+  <h2>场景三 · 从今日进入未来信箱的抵达</h2>
+  <div class="col">
+    <div class="phone" id="a3p"><div class="top"><span>12月7日 周一</span><span></span></div><div class="scroll" id="a3"></div><div class="dock"><i class="on"></i><i></i><i></i><i></i></div></div>
+    <p class="cap"><b>A</b>：信到了，今日顶上多了一只真的信封（它是物件，所以有纸边和影子；别的内容都直接印在纸上）。点开时信封本身放大到桌面，撕开的缝就是寄出那天留下的。信箱页把在路上的信画成从寄出到抵达的一段路。点信封试试。</p>
+  </div>
+  <div class="col">
+    <div class="phone"><div class="top"><span>信箱</span><span></span></div><div class="scroll" id="b3"></div><div class="dock"><i></i><i></i><i></i><i></i></div></div>
+    <p class="cap"><b>B</b>：信箱是一本相册，每封信一张卡片。好看，但和日常的时间没有关系，信只在打开信箱时才存在。</p>
+  </div>
+</div>
+
+<script>
+const L=[["07:40","08:20","语文"],["08:30","09:10","数学"],["09:40","10:20","物理"],["10:30","11:10","英语"],["11:20","12:00","生物"],["14:30","15:10","体育"],["15:20","16:00","历史"],["16:10","16:50","班会"]];
+const T=[["18:00","数学 · 导数练习 P56 第 1–12 题","作业 · 王老师布置",false],["19:30","晚自习 · 物理答疑","一号教学楼 302",false],["22:00","物理实验报告《感应电流的方向》","作业 · 附数据表",true]];
+const m=s=>{const[a,b]=s.split(":").map(Number);return a*60+b};
+const hm=x=>String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0");
+function renderA(now){
+  let cur=L.find(l=>now>=m(l[0])&&now<m(l[1]));
+  let nextL=L.find(l=>m(l[0])>now);
+  let nextT=T.find(t=>m(t[0])>now);
+  let h="";
+  if(cur){const p=(now-m(cur[0]))/(m(cur[1])-m(cur[0]));const left=m(cur[1])-now;
+    h+=`<div class="a-now"><div class="k">正在上课 · 第 ${L.indexOf(cur)+1} 节</div><div class="t">${cur[2]}</div><div class="m">${cur[1]} 下课 · 一号教学楼 302</div><div class="a-bar"><i style="width:${(p*100).toFixed(1)}%"></i></div>${left<=5?`<div class="a-count t-num">${left}<small>分钟后下课</small></div>`:""}</div>`;
+  } else if(nextL && m(nextL[0])-now<=15){const left=m(nextL[0])-now;
+    h+=`<div class="a-now"><div class="k">下一节 · 第 ${L.indexOf(nextL)+1} 节</div><div class="t">${nextL[2]}</div><div class="m">${nextL[0]} 上课 · 一号教学楼 302</div><div class="a-count t-num">${left}<small>分钟后上课</small></div></div>`;
+  } else if(nextT){const left=m(nextT[0])-now;
+    h+=`<div class="a-now"><div class="k" style="color:${left<=60?"var(--due)":"var(--lamp)"}">${left<=60?"快到截止":"接下来"}</div><div class="t" style="font-size:24px">${nextT[1]}</div><div class="m">${nextT[0]} 前 · ${nextT[2]}</div>${left<=15?`<div class="a-count t-num" style="color:var(--due)">${left}<small>分钟后截止</small></div>`:""}</div>`;
+  } else h+=`<div class="a-now"><div class="t" style="font-size:22px">今天的事都过去了</div><div class="m">明天 07:40 语文</div></div>`;
+  h+=`<div class="a-flag"><b>2 条新消息等你确认</b><span>化学实验报告、考场座位表 ›</span></div>`;
+  h+=`<div class="a-day"><div class="a-h">今天</div>`;
+  const ev=[...L.map(l=>({t:m(l[0]),e:m(l[1]),k:"lesson",l})),...T.map(t=>({t:m(t[0]),k:"task",x:t}))].sort((a,b)=>a.t-b.t);
+  let placed=false;
+  for(const e of ev){
+    if(!placed && e.t>now){h+=`<div class="a-nowline" data-t="${hm(now)}"></div>`;placed=true}
+    if(e.k==="lesson"){const past=now>=e.e, c=now>=e.t&&now<e.e;h+=`<div class="a-r lesson${past?" past":""}${c?" cur":""}"><span class="tm t-num">${e.l[0]}</span><span class="w">${e.l[2]}</span><span></span></div>`}
+    else{const near=e.t-now<=60&&e.t>now;h+=`<div class="a-r task${near?" near":""}${e.t<now?" past":""}"><span class="tm t-num">${e.x[0]}<br><small style="font-size:11px">前</small></span><span class="w">${e.x[1]}<small>${e.x[2]}</small></span><i class="ck"></i></div>`}
+  }
+  if(!placed)h+=`<div class="a-nowline" data-t="${hm(now)}"></div>`;
+  h+=`<div class="a-h">明天</div><div class="a-r task"><span class="tm t-num">07:40<br><small style="font-size:11px">前</small></span><span class="w">背诵英语 Unit 4 第 3、4 段<small>课前抽查</small></span><i class="ck"></i></div><div class="a-r"><span class="tm t-num">16:10</span><span class="w">古筝社合奏排练<small>艺术教育活动中心 · 和第 8 节阅读课重叠</small></span><span></span></div>`;
+  h+=`</div>`;
+  document.getElementById("a1").innerHTML=h;
+}
+const r=document.getElementById("tnow");r.oninput=()=>{document.getElementById("tlab").textContent=hm(+r.value);renderA(+r.value)};renderA(581);
+
+document.getElementById("b1").innerHTML=`<p class="b-lede">物理课正在上，<em class="lamp">10:20</em> 下课。之后还有英语、生物和下午三节课。今天要交两份作业：<em>18:00</em> 前交<em>数学导数练习</em>，<em>22:00</em> 前交<em>物理实验报告</em>；晚上 19:30 有物理答疑。另外有 <em>2 条新消息</em>等你确认。</p><ul class="b-idx"><li>数学 · 导数练习 P56<span>18:00 前</span></li><li>晚自习 · 物理答疑<span>19:30</span></li><li>物理实验报告<span>22:00 前</span></li><li>背诵英语 Unit 4<span>明天 07:40 前</span></li><li>古筝社合奏排练<span>明天 16:10</span></li></ul>`;
+
+// scene 2
+const ticks=[[7*60+40,"07:40"],[12*60,"12:00"],[14*60+30,"14:30"],[16*60+50,"16:50"],[19*60,"19:00"]];
+const x0=7*60,x1=20*60,W=350;const px=t=>((t-x0)/(x1-x0)*W).toFixed(1);
+const thu=[["07:40","08:20"],["08:30","09:10"],["09:40","10:20"],["10:30","11:10"],["11:20","12:00"],["14:30","15:10"],["15:20","16:00"],["16:10","16:50"]];
+document.getElementById("a2").innerHTML=`<div class="slip"><div class="from"><span>高二（3）班群 · 吴老师</span><span>刚刚</span></div>各位同学：<mark>周四下午第七节课后</mark>到<mark>科学馆 302</mark> 交<mark>化学实验报告</mark>，带上<mark>实验记录本</mark>。下周三期中考试，考场座位表<mark class="q">周五前</mark>核对。</div>
+<div class="land"><div class="cand"><div class="ti">交化学实验报告</div><div class="me"><span class="t-num">周四 16:00</span> 前 · 科学馆 302 · 带实验记录本</div>
+<div class="ruler">${thu.map(l=>`<i class="les" style="left:${px(m(l[0]))}px;width:${(px(m(l[1]))-px(m(l[0]))).toString()}px"></i>`).join("")}${ticks.map(t=>`<i class="tick" style="left:${px(t[0])}px"><span>${t[1]}</span></i>`).join("")}<i class="drop" style="left:${px(16*60)}px"><span>第七节后</span></i></div>
+<div class="acts"><button class="btn sm">加入</button><button class="btn sec sm">不需要</button></div></div>
+<div class="cand"><div class="ti">核对考场座位表</div><div class="me"><span class="a-guess t-num">周五</span> 前 · 期中考试 12月16日 周三</div><div class="q">原文只写了「周五前」，没有写几点。会放在周五这一天，不会倒计时。</div><div class="acts"><button class="btn sm">加入</button><button class="btn sec sm">不需要</button></div></div></div>`;
+
+document.getElementById("b2").innerHTML=`<p class="b-ann">各位同学：<mark>周四下午第七节课后<sup>1</sup></mark>到<mark>科学馆 302<sup>2</sup></mark>交<mark>化学实验报告<sup>3</sup></mark>，带上<mark>实验记录本<sup>4</sup></mark>。下周三期中考试，考场座位表<mark>周五前<sup>5</sup></mark>核对。</p><ul class="b-margin"><li><sup>1</sup>周四 16:00 前<span>✓</span></li><li><sup>2</sup>地点 · 科学馆 302<span>✓</span></li><li><sup>3</sup>作业 · 化学实验报告<span>✓</span></li><li><sup>4</sup>携带 · 实验记录本<span>✓</span></li><li><sup>5</sup>截止 · 周五（未写几点）<span>?</span></li></ul><div class="acts" style="display:flex;gap:8px;margin-top:16px"><button class="btn sm">全部加入</button><button class="btn sec sm">逐条看</button></div>`;
+
+// scene 3
+function a3(){document.getElementById("a3").innerHTML=`<div class="env" id="env"><i class="st"></i><span class="tx"><b>期中考完的我</b><span>10 月 22 日寄出，走了 45 天</span></span></div>
+<div class="a-now" style="padding-top:0"><div class="k">正在上课 · 第 3 节</div><div class="t">物理</div><div class="m">10:20 下课 · 一号教学楼 302</div><div class="a-bar"><i style="width:2.5%"></i></div></div>
+<div class="a-h" style="border-top:1px solid var(--line-2)">在路上</div><div class="trip">
+<div class="lt"><i class="st dev"></i><div><b>化学实验做完那天</b><div class="path"><i style="width:70%"></i><em style="left:calc(70% - 5px)"></em></div><div class="mt"><span>11月30日 寄出</span><span>等「化学实验」发生</span></div></div></div>
+<div class="lt"><i class="st dev"></i><div><b>寒假第一天</b><div class="path"><i style="width:18%"></i><em style="left:calc(18% - 5px)"></em></div><div class="mt"><span>12月1日 寄出</span><span>1月24日 抵达</span></div></div></div></div>`;
+document.getElementById("env").onclick=()=>{const d=document.createElement("div");d.className="desk";d.innerHTML=`<div class="big"><i class="seam"></i></div><p>“考完那天，先别对答案。”</p><small>沿着缝撕开，和你留下的另一半对上</small>`;d.onclick=()=>d.remove();document.getElementById("a3p").appendChild(d);d.animate([{opacity:0,transform:"scale(.4) translateY(-260px)"},{opacity:1,transform:"none"}],{duration:420,easing:"cubic-bezier(.32,.72,0,1)"})}}
+a3();
+document.getElementById("b3").innerHTML=`<div style="font-size:30px;font-weight:650;margin-top:6px">信箱</div><div style="font-size:14px;color:var(--ink-2);margin-top:4px">4 封在路上 · 3 封已重逢</div><div class="grid3">${["期中考完的我","化学实验做完那天","寒假第一天","高考前一百天"].map((t,i)=>`<div class="card"><i class="st" style="display:block;${i?"filter:saturate(.4) blur(1px);opacity:.6":""}"></i><b>${t}</b><span>${i?"在路上":"到了"}</span></div>`).join("")}</div>`;
+</script>
+</body>
+</html>

@@ -257,7 +257,7 @@ function Paste() {
     if (!text) return;
     const r = intakeOne({ source: "paste", group: "手动粘贴", text, at: Date.now() }, getState().inbox);
     const n = r.skipped ? 0 : importEntries([{ source: "paste", group: "手动粘贴", text, at: Date.now() }]);
-    setMsg(n ? "已识别，见下方待确认" : r.skipped ? "这条看起来和作业、考试、活动或截止无关，没有保留" : "这条和已有的通知重复了");
+    setMsg(n ? "已识别，等你确认" : r.skipped ? "这条看起来和作业、考试、活动或截止无关，没有保留" : "这条和已有的通知重复了");
     setT("");
   };
   return (

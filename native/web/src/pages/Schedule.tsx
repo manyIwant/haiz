@@ -23,11 +23,17 @@ function periodState(r: number, isToday: boolean): { k: "past" | "now" | "next" 
   if (!isToday) return { k: "" };
   const n = nowMins(), s = mins(PERIODS[r].start), e = mins(PERIODS[r].end);
   if (n >= e) return { k: "past" };
-  if (n >= s) return { k: "now", left: e - n };
+  if (n >= s) return { k: "now", left: Math.ceil(e - n) };
   const firstAhead = PERIODS.findIndex((p) => mins(p.start) > n);
-  return r === firstAhead && !PERIODS.some((p) => n >= mins(p.start) && n < mins(p.end)) ? { k: "next", left: s - n } : { k: "" };
+  return r === firstAhead && !PERIODS.some((p) => n >= mins(p.start) && n < mins(p.end)) ? { k: "next", left: Math.ceil(s - n) } : { k: "" };
 }
 
+/** the room most of the day is in: said once in the header's sense, not on every row */
+const usual = (day: { building: string; room: string }[]) => {
+  const n = new Map<string, number>();
+  for (const c of day) { const k = `${c.building} ${c.room}`; n.set(k, (n.get(k) ?? 0) + 1); }
+  return [...n.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
+};
 const KIND: Record<string, string> = { exam: "考试", club: "社团", school: "学校", me: "我的" };
 
 export function Schedule({ phone }: { phone: boolean }) {
@@ -43,17 +49,17 @@ export function Schedule({ phone }: { phone: boolean }) {
   const labels = WEEKDAYS.slice(0, 5).map((w, i) => { const d = new Date(monday); d.setDate(monday.getDate() + i); return { top: w, bottom: String(d.getDate()), mark: !sd.preview && i === sd.idx }; });
   return (
     <div className="sched">
-      <PageHead kicker={`第 ${teachingWeek()} 教学周 · ${monday.getMonth() + 1}月${monday.getDate()}日起`} title="日程" sub={<>本周 <b className="t-num">{WEEK.flat().length}</b> 节课 <Demo /></>} />
+      <PageHead title="日程" sub={<>第 {teachingWeek()} 周 · {monday.getMonth() + 1}月{monday.getDate()}日起 · <span className="t-num">{WEEK.flat().length}</span> 节课 <Demo /></>} />
       {phone ? (
         <>
           <div className="sched-pick" data-rv><WeekPicker value={day} onChange={setDay} labels={labels} /></div>
           <ol className="agenda" data-rv>
-            {WEEK[day].map((c, i) => { const ps = periodState(i, !sd.preview && day === sd.idx); return (
+            {WEEK[day].map((c, i, all) => { const ps = periodState(i, !sd.preview && day === sd.idx); return (
               <li key={i} className={ps.k ? "is-" + ps.k : ""}>
                 <button type="button" className="agenda-row" onClick={(e) => setState({ inspector: { kind: "course", id: `${day}:${i + 1}`, from: e.currentTarget.getBoundingClientRect() } })}>
                   <span className="t-num agenda-t">{PERIODS[i].start}</span>
                   <span className="agenda-s">{c.subject}</span>
-                  <span className="agenda-m">{ps.k === "now" ? <b className="agenda-live">还有 {ps.left} 分钟下课</b> : ps.k === "next" && ps.left! <= 90 ? <b className="agenda-live">{ps.left} 分钟后</b> : `${c.building} ${c.room}`}</span>
+                  <span className="agenda-m">{ps.k === "now" ? <b className="agenda-live">{PERIODS[i].end} 下课</b> : ps.k === "next" && ps.left! <= 15 ? <b className="agenda-live">{ps.left} 分钟后上课</b> : `${c.building} ${c.room}` === usual(all) ? "" : `${c.building} ${c.room}`}</span>
                 </button>
               </li>
             ); })}
@@ -69,7 +75,7 @@ export function Schedule({ phone }: { phone: boolean }) {
             <li key={e.id} className={"event event--" + e.kind}>
               <span className="event-d"><b className="t-num">{dayLabel(e.day)}</b><small className="t-num">{e.time}</small></span>
               <span className="event-t">{e.title}<small>{e.place}</small></span>
-              <span className="event-k">{KIND[e.kind]}</span>
+              {e.kind !== "me" && <span className="event-k">{KIND[e.kind]}</span>}
             </li>
           ))}
         </ul>

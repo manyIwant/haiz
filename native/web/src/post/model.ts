@@ -76,7 +76,11 @@ export function developed(l: Letter, items: CampusItem[], now: number): number {
   if (due && due > s) { const total = Math.max(1, Math.round((due - s) / DAY)); return Math.min(0.95, days / total); }
   return Math.min(0.9, 1 - Math.exp(-days / 14)); // unknown date: develops slower and slower, never finishes alone
 }
-export function daysOnRoad(l: Letter, now: number) { return Math.max(0, Math.floor(((l.arrivedAt ?? now) - new Date(l.sentAt).getTime()) / DAY)); }
+/** calendar days between posting and arrival (10/22 evening → 12/7 morning is 46 days, as a person counts them) */
+export function daysOnRoad(l: Letter, now: number) {
+  const a = new Date(l.arrivedAt ?? now), s = new Date(l.sentAt);
+  return Math.max(0, Math.round((new Date(a.getFullYear(), a.getMonth(), a.getDate()).getTime() - new Date(s.getFullYear(), s.getMonth(), s.getDate()).getTime()) / DAY));
+}
 
 const norm = (s: string) => s.replace(/[\s·、，。,.!！?？「」“”"'（）()]/g, "").toLowerCase();
 function similar(a: string, b: string) {

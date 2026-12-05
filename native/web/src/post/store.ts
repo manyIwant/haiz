@@ -12,7 +12,8 @@ export type Draft = { title: string; body: string; trigger: Trigger };
 
 /** the letter as the stamp engine reads it (send = now, arrive = the date, when there is one) */
 export function letterFor(d: Draft, sentAt = clockNow().toISOString()) {
-  return { title: d.title.trim() || "给未来的我", send: sentAt, arrive: d.trigger.kind === "date" ? d.trigger.at : null };
+  // the body is read on this device only, to pick a theme; it is not copied into the stamp spec
+  return { title: d.title.trim() || "给未来的我", body: d.body ?? "", send: sentAt, arrive: d.trigger.kind === "date" ? d.trigger.at : null };
 }
 /** the quick path: HAIZ composes the stamp from the letter (the first of the three smart candidates) */
 export function autoStamp(d: Draft, sentAt?: string): StampSpec {
