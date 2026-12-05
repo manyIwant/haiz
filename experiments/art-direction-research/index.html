@@ -104,6 +104,9 @@
   .road ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); }
   .redlines td:nth-child(2) { color: var(--ink); }
   .note { font-size: 12px; color: var(--ink-3); }
+  .stampRow { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px; margin: 18px 0 8px; }
+  .stampRow svg { width: 100%; height: auto; filter: drop-shadow(0 6px 12px rgba(0,0,0,.10)); }
+  @media (max-width: 900px) { .stampRow { grid-template-columns: repeat(4, 1fr); } }
   #lb { position: fixed; inset: 0; background: rgba(15,16,14,.92); display: none; place-items: center; z-index: 100; cursor: zoom-out; padding: 30px; }
   #lb img { max-width: 100%; max-height: 100%; }
   #lb.on { display: grid; }
@@ -119,7 +122,7 @@
 <body>
 <nav class="toc"><div class="wrap" id="toc">
   <span class="brand"><span id="navmark"></span>HAIZ · 下文</span>
-  <a href="#method">方法</a><a href="#archive">参考档案</a><a href="#self">HAIZ 自身</a><a href="#findings">研究结论</a><a href="#concept">方向</a><a href="#visual">视觉系统</a><a href="#assets">原创资产</a><a href="#motion">动效识别</a><a href="#screens">关键屏</a><a href="#boards">分镜</a><a href="#spec">交互规范</a><a href="#redlines">红线自检</a><a href="#road">制作路线</a>
+  <a href="#method">方法</a><a href="#archive">参考档案</a><a href="#self">HAIZ 自身</a><a href="#findings">研究结论</a><a href="#concept">方向</a><a href="#visual">视觉系统</a><a href="#assets">原创资产</a><a href="#motion">动效识别</a><a href="#screens">关键屏</a><a href="#boards">分镜</a><a href="#spec">交互规范</a><a href="#redlines">红线自检</a><a href="#post"><b style="color:var(--lamp)">未来信箱</b></a><a href="#road">制作路线</a>
 </div></nav>
 
 <div class="wrap">
@@ -129,7 +132,7 @@
     <h1>下文<span class="thin">。</span></h1>
     <div class="mission">让每一件事，都有下文。</div>
     <p style="margin-top:22px">一个方向，而不是三个。它不用一种物件解释整个产品；统一性来自一套共同的艺术指导：<b>字重即确定性、一屏一盏灯、一镜到底、三拍落定</b>。静止时只有纸、墨和发丝线；动起来时，字重、位置和节奏都在说话。</p>
-    <div class="facts"><div><b>13</b>个案例实际打开、录屏、抽帧</div><div><b>11</b>项原创资产</div><div><b>6</b>组关键屏与动态分镜</div></div>
+    <div class="facts"><div><b>13</b>个案例实际打开、录屏、抽帧</div><div><b>11 + 26</b>项原创资产与邮票部件</div><div><b>8</b>组关键屏与动态分镜</div></div><p style="margin-top:22px"><a href="#post">重点方向：未来信箱 →</a></p>
   </div>
   <div class="markbox" id="coverMark" title="点一下：三拍"></div>
 </section>
@@ -318,6 +321,74 @@
   <p class="note">还没解决的风险，也写在这里：①中文可变字重在旧安卓机上的渲染与性能需要真机验证；②“字重即确定性”需要学生实测能否看懂（母本 §2.2 的访谈）；③分句模型 F1 51.2，候选出错率高，收件页必须让“改”比“确认”更容易发现；④月白灯在白天对比度偏低。</p>
 </section>
 
+<!-- 未来信箱 -->
+<section id="post">
+  <div class="kicker"><b>重点方向</b>　·　未来信箱 Future Post</div>
+  <h2>让“下文”成为一种机制。</h2>
+  <p class="lead">传统信箱连接不同地点的人；未来信箱连接不同时间的同一个人。一件被确认的事，可以作为一封信寄给未来的自己；信到了，你做完这件事，再给过去的自己回一封信。原信是起点，回信是结果。</p>
+  <div class="rules">
+    <div class="rule"><span class="n">它是什么</span><b>一件事的两端</b><p>不是把待办改名叫信。待办照常可以一键完成；信是叠在确认过的事情上的一层，记下“当时的我怎么想”和“后来怎样了”。</p></div>
+    <div class="rule"><span class="n">寄往哪里</span><b>一个日期，或一件还没发生的事</b><p>寄往“12 月 14 日 20:00”，或寄往“下一次物理实验”。寄往事件的信先是一团雾；Intelligence 找到可能匹配的课或通知时，会问你“是这一次吗？”，你确认后它才有日期。</p></div>
+    <div class="rule"><span class="n">情感价值</span><b>和自己说话</b><p>住校生一周只有周末能拿到手机。周六写给“月考前一晚的自己”，周日晚上收到上周的自己的回信——一周两次的手机时间，被连成一条线。</p></div>
+    <div class="rule"><span class="n">实用价值</span><b>带着上下文的提醒</b><p>到点出现的不只是“月考”，而是当时的你写下的话：要复习哪一章、要带什么、上次哪里错了。回信把结果记下来，下一次同样的事情会用得上。</p></div>
+    <div class="rule"><span class="n">艺术空间</span><b>艺术住在邮票里</b><p>界面仍然是纸和墨。每封信有一枚独一无二的邮票——这是继专注形体之后，「下文」允许出现丰富图像的第二个地方，也是唯一一个“可以收藏”的地方。</p></div>
+    <div class="rule"><span class="n">不变的原则</span><b>重要的事永远看得见</b><p>信上事项的名称、时间、来源用正文字直接写在邮票之上，从不藏进图里；模型识别、事件匹配、改期都要你确认；不寄信也能完成一切。</p></div>
+  </div>
+
+  <h3>一封信的一生：分离、路上、抵达、回信、重逢</h3>
+  <p>以下每一帧都截自可运行的样本（虚构的信）。<a class="live" href="future-post/diptych.html">播放这段动画（可开声音）→</a></p>
+  <div class="board"><div class="frames" id="dipFrames"></div></div>
+
+  <h3>双联邮票：一件作品跨过两个时间</h3>
+  <table>
+    <tr><td>分离</td><td>寄出的那一刻，邮票沿一条“时间缝”撕成两半。缝的齿形由寄出时刻（日、时、分）决定，所以世界上只有这两半能对上。过去的一半落进“存根”，未来的一半沿下文线飞走。</td></tr>
+    <tr><td>路上：显影</td><td>未来的那一半每过一个真实的日子，就多一圈细线，像照片在显影；右缘的小月亮是那一天真实的月相。等待本身变成了材料。过去的那一半不变——它就是“当时的你”。</td></tr>
+    <tr><td>抵达</td><td>到期时，未来的一半盖上抵达邮戳（真实日期），带着原信回到你面前。</td></tr>
+    <tr><td>回信</td><td>你确认事项的结果，写一句回信；回信的关键词以字重由细到粗的方式压进未来的那一半（“考完了”）。</td></tr>
+    <tr><td>重逢</td><td>过去的一半从存根里回来，两半靠近，齿一颗一颗咬合（每颗一声极轻的 tick），合上的瞬间缝亮一下灯色，然后变成一条印好的线，旁边写着跨过的日子：12.05 → 12.16 · 11 天。</td></tr>
+    <tr><td>新的形态</td><td>重逢的邮票按周落进年轮（一圈一周，角度是星期）；它同时贡献一条曲线，长进三年后的“重逢纹”。</td></tr>
+  </table>
+
+  <h3>HAIZ POST：程序化邮票引擎</h3>
+  <p>本地模型不生成图片，也不调用付费图片 API。邮票由原创的程序化线稿部件，按一套构图规则组合：15 种主体（摆、干涉、晶格、烧瓶、叶脉、细胞、李萨如、螺线、字、跑道、海上日、椰叶、铃、台风眼、真实月相）、6 种底纹（扭索纹、波纹线、等高线、排线、网点、素纸）、5 种构图（居中、地平线、大裁切、大面值、重复）、7 套色板。<a href="future-post/gallery.html">打开邮票库，看智能、随机生成和全部部件 →</a></p>
+  <div class="stampRow" id="stampRow"></div>
+  <table>
+    <tr><td>智能生成</td><td>按 Intelligence 提取的学科、事件类型、日期选主体和色板；“字”主体用事项里的关键字（考、电、返）。</td></tr>
+    <tr><td>自由创作</td><td>在邮票工坊里换印版、换油墨、决定按多久、错位多少。</td></tr>
+    <tr><td>随机生成</td><td>种子随机，但规则不随机：最多三种油墨；密的主体配疏的底纹；字主体不做重复构图；夜印只配细底纹。</td></tr>
+    <tr><td>稳定复现</td><td>寄出时把组合结果（spec，约 300 字节的 JSON，含引擎版本）随信保存；重新打开 App、换手机、引擎升级，邮票都不会变。</td></tr>
+    <tr><td>真实与意象</td><td>真实数据只有：寄出与抵达日期、路上天数（面值）、真实月相、教学周。它们旁边印一个小小的“实”字。其余都是艺术意象；不生成天气，没有日期的信面值写“号”而不是“天”。</td></tr>
+  </table>
+
+  <h3>邮票工坊：一个现实里不存在的印刷台</h3>
+  <p>没有参数面板和下拉菜单。工坊只有一张 2×2 的整版纸和四块印版（底纹、主体、面值与字、油墨）。<a href="future-post/workshop.html">亲手试一试（建议用手机打开）→</a></p>
+  <div class="board"><div class="frames" id="wsFrames"></div></div>
+  <table>
+    <tr><td>压印</td><td>把印版拖到纸上按住：墨从手指下面晕开。<b>按得越久，墨越浓</b>（按一下是淡印，按满是浓印）。</td></tr>
+    <tr><td>错位</td><td>按住时拖动，这一层就错开几像素——套印不准在这里是一种创作，而不是错误。</td></tr>
+    <tr><td>兄弟版</td><td>整版上的四枚是“兄弟种子”：同一套选择，裁切和细节各不相同，你从中挑一枚。</td></tr>
+    <tr><td>撕取</td><td>按住一枚往外拉：先有阻力，齿孔一颗一颗断开（每两颗一声 tick），过了阈值整枚脱离。</td></tr>
+    <tr><td>贴附</td><td>松手后邮票以三拍飞到信上贴好。寄出时，它再被时间缝分成两半。</td></tr>
+    <tr><td>快</td><td>不想做的时候：确认事项时长按“寄给未来”，智能邮票立刻生成，整个过程不到两秒。工坊永远是可选的。</td></tr>
+  </table>
+
+  <h3>我另外提出的六个新机制</h3>
+  <div class="findings">
+    <div class="finding"><div><b>显影：等待成为材料</b><p>信在路上的每一个真实日子都会改变未来的那一半。等待不再是空白，它在邮票上留下看得见的痕迹。</p></div></div>
+    <div class="finding"><div><b>时间缝：寄出的时刻就是钥匙</b><p>分割线的齿形由寄出时刻生成，两半只能和彼此咬合。重逢因此是“唯一的那一个”，而不是两张图拼在一起。</p></div></div>
+    <div class="finding"><div><b>改寄：信也会收到更正</b><p>当王老师更正“体检改到周四”，寄往“体检那天”的信会盖一个改寄邮戳、换一条路，旧的日期作为谱系保留——前提是你确认这次更正。</p></div></div>
+    <div class="finding"><div><b>回声：明年的同一件事</b><p>高二的物理实验前一天，高一那次实验后写的回信可以（经你同意）再次抵达：“去年的你说，数据表一定要先画好。”校园的年复一年，变成个人的经验。</p></div></div>
+    <div class="finding"><div><b>存根簿：学期末装订</b><p>每学期结束，所有过去的那一半按寄出顺序装订成一本存根簿；重逢的那页是完整的，没重逢的保持一半——“未完”，不评价。</p></div></div>
+    <div class="finding"><div><b>重逢纹：三年长成的毕业邮票</b><p>每一对重逢的邮票贡献一条扭索纹曲线（花瓣数来自学科、起伏来自在路上的天数、半径来自寄出的周）。三年后，它们叠成一枚只属于你的扭索纹——钞票上用来防伪的纹样，因为没有人能复制另一个人的三年。<a href="future-post/rosette.html">拖动时间看它生长 →</a></p></div></div>
+  </div>
+  <div class="demo-row" style="grid-template-columns:repeat(3,1fr)">
+    <figure><img src="shots/post-rosette-20.png" style="width:100%" alt=""><figcaption>第 20 周</figcaption></figure>
+    <figure><img src="shots/post-rosette-60.png" style="width:100%" alt=""><figcaption>第 60 周</figcaption></figure>
+    <figure><img src="shots/post-rosette-120.png" style="width:100%" alt=""><figcaption>第 120 周 · 毕业（虚构的 140 封信）</figcaption></figure>
+  </div>
+  <p class="note">研究说明：你提到的“明信片投进碎纸机、碎纸长成一棵树”的 App，我没能找到原作（搜到的 Animade “plantable postcards” 页面已经 404），所以没有把它当作已体验的参考。未来信箱的设计只借用了它“行为创造出另一件会持续存在的东西”这一层意思。</p>
+</section>
+
 <!-- 样本 -->
 <section id="samples">
   <div class="kicker">13　验证样本</div>
@@ -340,7 +411,7 @@
     <div><b>阶段 1 · 定稿（1–2 周）</b><ul><li>根据审核意见修改方向</li><li>四盏灯 × 日 / 夜的对比度定稿</li><li>时数字完整字形（含 : / - 与小号）</li><li>三点标矢量定稿与 App 图标</li><li>和 3–5 位住校生做纸面测试：字重能否被看懂</li></ul></div>
     <div><b>阶段 2 · 资产（2–3 周）</b><ul><li>三拍、蓄力、钟声的正式声音设计与触感曲线（iOS Core Haptics / Android VibrationEffect）</li><li>三点标与时数字做成 Rive 或 Lottie 状态机</li><li>分句动画接入真实的边界概率</li><li>专注形体的生成器（WebGL 或原生）与性能预算</li></ul></div>
     <div><b>阶段 3 · 工程（3–4 周）</b><ul><li>在 native 分支上先做“今天”和“收件”两屏</li><li>字体子集与可变字重的真机性能</li><li>海口日光纸色接入</li><li>读屏、减少动态效果、44 pt 目标的验收</li></ul></div>
-    <div><b>阶段 4 · 扩展</b><ul><li>课程、一卷（接年轮 v4）、专注</li><li>网页版沿用同一套艺术指导</li><li>学生实测后再调参数（字重档位、三拍时长）</li></ul></div>
+    <div><b>阶段 4 · 扩展</b><ul><li>未来信箱：信的数据模型（寄往日期 / 事件、匹配确认、改寄谱系）、spec 持久化、双联与重逢动画原生实现</li><li>邮票部件扩充到每类 3–5 倍，由美术逐件审定；工坊的触感曲线</li><li>课程、一卷（接年轮 v4）、专注</li><li>网页版沿用同一套艺术指导</li><li>学生实测后再调参数（字重档位、三拍时长）</li></ul></div>
   </div>
   <p class="note" style="margin-top:30px">本阶段没有修改正式 App、线上网站、Signal 实验、实验 002 或 Intelligence 研究分支；全部内容在 experiments/art-direction-research/。</p>
 </section>
@@ -350,6 +421,7 @@
 <script type="module">
 import { CASES, RESOURCES, SELF } from "./data/cases.js";
 import { makeMark, numeralSVG, sound } from "./kit/kit.js";
+import { compose, renderStamp, hashStr } from "./future-post/stamp.js";
 sound.enabled = false;
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -420,8 +492,16 @@ const B = {
 $("#boardList").innerHTML = Object.entries(B).map(([k, [title, frames]]) => `
   <div class="board"><h3>${title}</h3><a class="live" href="proto/index.html?flow=${k}">播放这个分镜</a>
   <div class="frames">${frames.map(([t, h, d]) => `<figure><img loading="lazy" src="shots/${k}-${t.toFixed(2).replace(".", "_")}.png" alt="${h}"><figcaption><b>${t.toFixed(2)} s　${h}</b>${d}</figcaption></figure>`).join("")}</div></div>`).join("");
+
+// 未来信箱：邮票与分镜
+const SI = [["physics","物理实验报告","电","2026-12-07T00:00:00Z"],["exam","月考","考","2026-12-14T12:00:00Z"],["chemistry","化学错题","化","2026-12-12T03:00:00Z"],["return","返校","返","2026-12-06T10:30:00Z"],["biology","下一次生物实验","生",null],["chinese","作文","文","2026-12-20T01:00:00Z"],["math","数学周末卷","数","2026-12-06T02:00:00Z"],["pe","体测","体","2026-12-18T07:00:00Z"]];
+$("#stampRow").innerHTML = SI.map(([sub, ti, k, ar], i) => { const it = { id: "s" + i, subject: sub, title: ti, keyChar: k, send: "2026-12-05T07:20:00Z", arrive: ar }; return renderStamp(compose({ seed: hashStr(it.id + ti), mode: "smart", item: it }), { width: 300, uid: "row" + i }); }).join("");
+const DF = [[0.8, "写信", "给月考前一晚的自己。寄往一个日期。"], [2.4, "寄出 · 分离", "邮票沿时间缝撕开。"], [3.0, "存根与路上", "过去的一半留下，未来的一半沿下文线飞走。"], [4.4, "显影", "路上第 5 天：每个真实的日子多一圈线，月相为真。"], [5.6, "抵达", "抵达邮戳以三拍落下。"], [6.0, "原信", "当时的你写的话回到眼前。"], [7.2, "回信", "“考完了”由细到粗压进未来的一半。"], [8.8, "重逢", "过去的一半回来，两半靠近。"], [9.4, "咬合", "齿一颗颗咬合，缝亮起灯色。"], [10.2, "完成", "12.05 → 12.16 · 11 天。"], [11.8, "年轮", "重逢的邮票按周落进年轮。"]];
+$("#dipFrames").innerHTML = DF.map(([t, h, d]) => `<figure><img loading="lazy" src="shots/post-diptych-${t.toFixed(2).replace(".", "_")}.png" alt="${h}"><figcaption><b>${t.toFixed(1)} s　${h}</b>${d}</figcaption></figure>`).join("");
+const WF = [["0", "空白整版", "2×2 的纸，四块印版。"], ["1-press", "压印", "把底纹拖到纸上按住，墨从手指下晕开。"], ["2-ground", "印好底纹", "按满：浓印。"], ["3-press2", "叠印主体", "按住时拖动会错位。"], ["4-printed", "三层完成", "四枚兄弟版，细节各不相同。"], ["5-tear", "撕取", "齿孔一颗颗断开。"], ["6-fly", "飞向信", "三拍。"], ["7-stuck", "贴好", "寄出时再分成两半。"]];
+$("#wsFrames").innerHTML = WF.map(([n, h, d]) => `<figure><img loading="lazy" src="shots/post-workshop-${n}.png" alt="${h}"><figcaption><b>${h}</b>${d}</figcaption></figure>`).join("");
 // 放大
-document.addEventListener("click", (e) => { if (e.target.matches(".shots img, .screen img, .board img")) { $("#lb img").src = e.target.src; $("#lb").classList.add("on"); } });
+document.addEventListener("click", (e) => { if (e.target.matches(".shots img, .screen img, .board img, .demo-row img")) { $("#lb img").src = e.target.src; $("#lb").classList.add("on"); } });
 $("#lb").onclick = () => $("#lb").classList.remove("on");
 // 目录高亮
 const links = [...document.querySelectorAll("#toc a")];

@@ -28,6 +28,11 @@
 | 动态分镜（6 组） | `index.html#boards` |
 | 交互规范 | `index.html#spec` |
 | 制作路线 | `index.html#road` |
+| 未来信箱（重点方向） | `index.html#post` |
+| HAIZ POST 邮票引擎与邮票库 | `future-post/stamp.js`、`future-post/gallery.html` |
+| 邮票工坊（可上手） | `future-post/workshop.html` |
+| 双联邮票：分离、显影、抵达、回信、重逢 | `future-post/diptych.html` |
+| 重逢纹（三年积累的作品） | `future-post/rosette.html` |
 
 ## 研究方法与诚实说明
 
@@ -35,6 +40,7 @@
 - **没有看到的**：Awwwards（Immersive Garden、Flighty 页面）与 Commarts（Times Two 页面）被本环境网络拦截（upstream request failed）；landing.love 停在 Cloudflare 验证页；SiteInspire 停在 Vercel 安全检查页；Mobbin、Refero 只看到公开首页，库需要登录。
 - **部分看到的**：Unseen 第一次只看到入口门，后来用脚本点“Enter without audio”进入，截到 6 张进门后的画面，但进门后的录屏因脚本中途报错没有保存。Codrops 用 curl 会遇到 Cloudflare 验证，改用浏览器打开成功。
 - **App 本身**：Not Boring、Flighty、Things 都是 iOS App，本环境不能安装，只看了官网展示的实机画面与演示视频；关于“手感”的判断来自这些公开演示与 Not Boring 的设计文章。
+- 用户提到的“明信片投进碎纸机长成树”的 App 没有找到原作（Animade 的 plantable postcards 页面 404），没有当作已体验的参考。
 - 截图、帧条只用于内部研究，版权归原作者。原始录屏较大，只放在项目文件里，不进仓库。
 
 ## 文件
@@ -47,6 +53,7 @@ data/cases.js        档案数据
 kit/                 设计变量、三点标、时数字、三拍、声音、海口日光；fonts/ 为 Noto Sans SC 子集（SIL OFL 1.1）
 proto/               关键屏原型（确定性时间线，分镜帧就是真实动画的截图）
 samples/             四个验证样本
+future-post/         未来信箱：邮票引擎、邮票库、工坊、双联、重逢纹
 refs/                参考截图与帧条（缩小）
 shots/               原型截帧（390×844 @2x）
 tools/               font.py（取字体子集）、frames.mjs（截分镜帧）、report.mjs（生成 RESEARCH.md）
