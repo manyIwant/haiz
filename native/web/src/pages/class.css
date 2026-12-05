@@ -41,8 +41,8 @@
 
 /* 下文 · today's periods: the past compresses, the current one carries the lamp */
 .agenda li.is-past .agenda-row { opacity: 0.45; padding-top: 6px; padding-bottom: 6px; }
-.agenda li.is-now .agenda-row, .agenda li.is-next .agenda-row { box-shadow: inset 2px 0 0 var(--lamp); padding-left: 10px; }
-.agenda li.is-now .agenda-s { font-weight: 700; }
+.agenda li.is-now .agenda-s, .agenda li.is-now .agenda-t { color: var(--lamp); }
+.agenda li.is-now .agenda-s { font-weight: 650; }
 .agenda-live { color: var(--lamp); font-weight: 600; }
 .wg-c.is-past b { color: var(--ink-4); font-weight: 400; }
 .wg-c.is-now, .wg-c.is-next { box-shadow: inset 0 0 0 1.5px var(--lamp-line, var(--lit-line)); }

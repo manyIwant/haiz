@@ -1,30 +1,43 @@
 /**
- * 下文 · 时数字 that roll. Every digit is a column of 0–9 behind a one-digit window. When the value
- * changes, each column turns forward to its new digit and stops exactly on it (no overshoot: a
- * number must never read wrong for a frame after it lands). On first appearance the columns spin
- * up from 0, lower-order digits further, right to left — so a number arrives the way a counter
- * does, and the layout never moves because every column is already there at its final width.
+ * 下文 · numerals that roll — the way a counter mechanism moves, not a slot machine.
  *
- * Interrupting is natural: a new value retargets from wherever the column is. At intensity 0 (or
- * reduced motion) the digits are simply set.
+ * Every digit is a column of 0–9 behind a one-digit window. What decides the motion:
+ *
+ *   direction  the whole number's direction. A countdown going 54 → 53 turns its columns BACK one
+ *              step; it never spins forward through 4-5-6-7-8-9-0-1-2-3 to get there (the bug in
+ *              afterword.1). Each column takes the shortest turn in that direction.
+ *   magnitude  a one-step change is a short, quiet step (≈180 ms); a change of several steps travels
+ *              further but is capped (≤ 460 ms), so a big jump never becomes a show.
+ *   arrival    only the first appearance may count up from zero, low digits a little further, and
+ *              only when the number is the point of the screen (`arrive`).
+ *   quiet      for values that change every second (a running timer): no travel at all, the digit
+ *              is set — the change is visible, the motion is not.
+ *
+ * Interrupting is natural: a new value retargets from wherever the column visibly is. Under
+ * reduced motion (clock intensity ≈ 0) digits are simply set. The layout never moves: every column
+ * is already at its final width, and the label carries the value for screen readers.
  */
 import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import { clock } from "../kernel/motion";
+import { turnTarget, turnDuration } from "./motionmath";
 
 type Props = {
   value: string;
-  /** spin up from zero the first time it is shown */
+  /** count up from zero the first time it is shown (only for the one number a screen is about) */
   arrive?: boolean;
-  /** delay before the first spin (ms), to sequence several numbers */
+  /** delay before the first count (ms), to sequence several numbers */
   delay?: number;
+  /** a value that changes every second: set digits without travel */
+  quiet?: boolean;
   className?: string;
   style?: CSSProperties;
   label?: string;
 };
 
-const REP = 3; // strip repeats 0–9 three times so a forward turn never needs to jump mid-motion
+const REP = 3; // the strip repeats 0–9 three times; a column rests in the middle band
+const num = (s: string) => { const d = s.replace(/\D/g, ""); return d ? Number(d) : NaN; };
 
-export function Roll({ value, arrive = true, delay = 0, className, style, label }: Props) {
+export function Roll({ value, arrive = false, delay = 0, quiet = false, className, style, label }: Props) {
   const box = useRef<HTMLSpanElement>(null);
   const prev = useRef<string | null>(null);
   const chars = [...value];
@@ -34,49 +47,61 @@ export function Roll({ value, arrive = true, delay = 0, className, style, label 
     if (!el) return;
     const still = clock.intensity < 0.04;
     const scale = 1 / Math.max(0.1, clock.scale);
-    const cols = [...el.querySelectorAll<HTMLElement>(".roll-col")];
     const old = prev.current;
-    const digitsLeft = (i: number) => chars.slice(i + 1).filter((c) => /\d/.test(c)).length; // 0 = rightmost
-    cols.forEach((col) => {
+    const sameShape = old !== null && old.length === value.length;
+    const a = old === null ? NaN : num(old), b = num(value);
+    const down = sameShape && Number.isFinite(a) && Number.isFinite(b) && b < a;
+    const digitsRight = (i: number) => chars.slice(i + 1).filter((c) => /\d/.test(c)).length; // 0 = rightmost
+    el.querySelectorAll<HTMLElement>(".roll-col").forEach((col) => {
       const i = Number(col.dataset.i);
       const strip = col.firstElementChild as HTMLElement;
       const to = Number(chars[i]);
-      const cur = Number(col.dataset.pos ?? "NaN");
-      const first = old === null || !Number.isFinite(cur);
-      if (still || (first && !arrive)) {
-        strip.style.transition = "none";
-        strip.style.transform = `translateY(${-(10 + to)}em)`;
-        col.dataset.pos = String(10 + to);
-        return;
-      }
-      // retarget from where the column visibly is (a turn may be interrupted halfway)
-      let from = 0;
+      const rest = 10 + to;
+      const known = Number.isFinite(Number(col.dataset.pos));
+      const first = old === null || !known;
+      const set = () => { strip.style.transition = "none"; strip.style.transform = `translateY(${-rest}em)`; col.dataset.pos = String(rest); };
+      const pending = (col as any).__done as (() => void) | null;
+      if (pending) { strip.removeEventListener("transitionend", pending); (col as any).__done = null; }
+      if (still || quiet || (first && !arrive)) { set(); return; }
+
+      // where the column visibly is now (a turn may have been interrupted halfway)
+      let from = 10;
       if (!first) {
-        const em = parseFloat(getComputedStyle(strip).fontSize) || 16;
-        const m = new DOMMatrixReadOnly(getComputedStyle(strip).transform === "none" ? undefined : getComputedStyle(strip).transform);
-        from = -m.m42 / em;
-        if (!Number.isFinite(from)) from = cur;
+        const cs = getComputedStyle(strip);
+        const em = parseFloat(cs.fontSize) || 16;
+        const m = cs.transform && cs.transform !== "none" ? new DOMMatrixReadOnly(cs.transform) : null;
+        from = m ? -m.m42 / em : Number(col.dataset.pos);
+        if (!Number.isFinite(from)) from = Number(col.dataset.pos) || rest;
       }
-      from = ((from % 10) + 10) % 10;
-      (col as any).__done && strip.removeEventListener("transitionend", (col as any).__done);
-      let target = 10 + to;
-      if (first) { if (digitsLeft(i) === 0) target += 10; }
-      else { if (target <= from) target += 10; if (target - from > 9.999) target -= 10; if (Math.abs(target - from) < 0.001) return; }
-      const steps = target - from;
-      const dur = (first ? 880 + steps * 16 : 360 + steps * 30) * scale;
-      const wait = (first ? delay + digitsLeft(i) * 46 : 0) * scale;
+      let target: number;
+      if (first) {
+        // arrival: count up from 0, the rightmost column one more turn
+        from = 10;
+        target = 10 + to + (digitsRight(i) === 0 ? 10 : 0);
+      } else {
+        target = turnTarget(from, to, down);
+        if (Math.abs(target - from) < 0.001) { set(); return; }
+        // keep inside the strip: shifting by a whole band is invisible
+        while (target < 0.5 || from < 0.5) { target += 10; from += 10; }
+        while (target > 10 * REP - 1.5 || from > 10 * REP - 1.5) { target -= 10; from -= 10; }
+      }
+      const steps = Math.abs(target - from);
+      const dur = turnDuration(steps, first) * scale;
+      const wait = (first ? delay + digitsRight(i) * 40 : 0) * scale;
+      const ease = first ? "cubic-bezier(.18,.72,.16,1)" : "cubic-bezier(.22,1,.36,1)";
       strip.style.transition = "none";
       strip.style.transform = `translateY(${-from}em)`;
       void strip.offsetHeight;
-      strip.style.transition = `transform ${Math.max(200, dur).toFixed(0)}ms cubic-bezier(.18,.72,.16,1) ${wait.toFixed(0)}ms`;
+      strip.style.transition = `transform ${dur.toFixed(0)}ms ${ease} ${wait.toFixed(0)}ms`;
       strip.style.transform = `translateY(${-target}em)`;
       col.dataset.pos = String(target);
-      // after landing, fold back into the middle band without motion so the next turn has room
-      const done = () => { strip.removeEventListener("transitionend", done); (col as any).__done = null; strip.style.transition = "none"; strip.style.transform = `translateY(${-(10 + to)}em)`; col.dataset.pos = String(10 + to); };
+      // after landing, fold back into the middle band without motion, so the next turn has room
+      const done = (e?: TransitionEvent) => { if (e && e.target !== strip) return; strip.removeEventListener("transitionend", done); (col as any).__done = null; set(); };
       (col as any).__done = done;
       strip.addEventListener("transitionend", done);
     });
     prev.current = value;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
 
   return (

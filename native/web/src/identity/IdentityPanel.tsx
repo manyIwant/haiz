@@ -90,7 +90,7 @@ export function IdentityPanel() {
         </div>
       )}
       <div className="idp-foot">
-        <button type="button" className="set-btn" onClick={() => setState({ wallOpen: true })}>灯墙 · 切换或新建</button>
+        <button type="button" className="set-btn" onClick={() => setState({ wallOpen: true })}>切换或新建身份</button>
         <button type="button" className="set-btn" onClick={() => void backup()}>导出备份</button>
         <button type="button" className="set-btn" onClick={() => void restore()}>导入备份</button>
       </div>

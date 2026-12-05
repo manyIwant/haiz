@@ -36,7 +36,7 @@ function Notices({ phone }: { phone: boolean }) {
   const featured = notices.find((n) => n.img) ?? lead;
   return (
     <>
-      <Section title="公告" action={<Demo>公告内容为演示</Demo>}>
+      <Section>
         <div className={"notice-grid" + (phone ? " is-phone" : "")}>
           <button type="button" className="notice-feature" onClick={(e) => { readNotice(featured.id); setState({ inspector: { kind: "notice", id: featured.id, from: e.currentTarget.getBoundingClientRect() } }); }}>
             {featured.img && <img src={featured.img} alt="" loading="lazy" />}
@@ -51,12 +51,13 @@ function Notices({ phone }: { phone: boolean }) {
             {[lead, ...rest].filter((n) => n !== featured).map((n) => (
               <li key={n.id}>
                 <button type="button" className={"nrow" + (n.unread ? " is-unread" : "")} onClick={(e) => { readNotice(n.id); setState({ inspector: { kind: "notice", id: n.id, from: e.currentTarget.getBoundingClientRect() } }); }}>
-                  <i className="nrow-dot" /><span className="nrow-t">{n.title}</span><span className="nrow-m">{n.from} · {n.time}</span><span className="nrow-tag">{n.tag}</span>
+                  <i className="nrow-dot" /><span className="nrow-t">{n.title}</span><span className="nrow-m">{n.from}　{n.time}</span>
                 </button>
               </li>
             ))}
           </ul>
         </div>
+        <p className="foot-note"><Demo /> 公告内容为演示</p>
       </Section>
     </>
   );
@@ -64,7 +65,7 @@ function Notices({ phone }: { phone: boolean }) {
 
 function Clubs() {
   return (
-    <Section title="社团" action={<Demo>活动安排为演示</Demo>}>
+    <Section>
       <ul className="clubs">
         {CLUBS.map((c) => (
           <li key={c.id}>
@@ -75,11 +76,12 @@ function Clubs() {
                 <span>{c.meta}</span>
                 <span className="club-next"><i />{c.next}</span>
               </span>
-              <span className="club-n t-num">{c.members}<small>人</small></span>
+              <span className="club-n t-num">{c.members} 人</span>
             </button>
           </li>
         ))}
       </ul>
+      <p className="foot-note"><Demo /> 活动安排为演示</p>
     </Section>
   );
 }
@@ -89,7 +91,7 @@ function MapView({ phone }: { phone: boolean }) {
   const [hl, setHl] = useState<string | null>(null);
   const [hov, setHov] = useState<string | null>(null);
   return (
-    <Section title="地图" action={<span className="t-meta">{list.length} 处地点</span>}>
+    <Section>
       <div className={"mapview" + (phone ? " is-phone" : "")}>
         <div className="mapview-map"><Suspense fallback={<div className="cmap cmap--wait" style={{ height: phone ? 360 : 520 }}>正在展开校园…</div>}><CampusMap3D height={phone ? 360 : 520} focus={hl} onHover={setHov} phone={phone} /></Suspense></div>
         <ul className="mapview-list" onPointerLeave={() => setHl(null)}>
@@ -116,7 +118,7 @@ function Culture() {
   ];
   return (
     <>
-      <Section title="文化">
+      <Section>
         <ul className="culture">
           {items.map((it) => (
             <li key={it.to}>

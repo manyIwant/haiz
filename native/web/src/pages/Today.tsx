@@ -1,16 +1,23 @@
 /**
- * 今日 · 下文 (experimental). The page answers one question first: what is the next thing, and how
- * long until it? That answer is the only large type on the screen; it develops in order (the
- * thing, then the time, then what it is) and its digits roll to the exact remaining time.
- * Everything else steps back by size, weight and space:
- *   - the rest of the next 36 hours, as one quiet list with sources and uncertainty marked;
- *   - messages waiting for a decision, as one line;
- *   - the day's lessons, as the datum timeline (a preview of Monday at the weekend, folded);
- *   - what has passed, compressed into hairline strata, never red.
- * Removed from 005: the greeting, the "去年今日" chip, the duplicated to-do and notice lists and the
- * campus photo card (they live on their own pages).
+ * 今日 · 下文 II. One line of time.
+ *
+ * The day is one column ordered by time. Lessons and the things a student has to do sit on the same
+ * line, because that is how a school day is lived: the bell sets the rhythm, the tasks fall between
+ * the bells. What decides how loud something is, is how near it is and what happens if it is missed:
+ *
+ *   - lessons are the background (light, one line each); the one in progress carries the lamp;
+ *   - things to do are the foreground (heavier, with a check); one about to run out turns 榄仁;
+ *   - what has passed fades, then folds into hairline strata.
+ *
+ * Above the line, "现在" says the state in words and clock times. A big number appears only when a
+ * number is what the student needs to act on: a lesson starting within 15 minutes, one ending in
+ * the last 5, a deadline within the hour — and only when the time is known to the minute. Something
+ * known only to the day is never counted down.
+ *
+ * Exceptions (messages to confirm, changes, clashes, unread notices) are listed only when there are
+ * any. A letter that has arrived is the one object on the page: it has an edge and a stamp.
  */
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useStore, setState, updateItem, toast, addTask } from "../app/store";
 import { go } from "../app/router";
 import { todayCourses, schoolDay, nowMins, mins, dateLine, teachingWeek, now as clockNow } from "../app/time";
@@ -23,29 +30,31 @@ import { prevSeenAt } from "../identity/session";
 import { contextNow } from "../services/intel";
 import type { CampusItem, Profile } from "../domain/model";
 import { Roll } from "../afterword/Roll";
+import { urgency, type Urgent } from "../afterword/motionmath";
 import { Develop } from "../afterword/Develop";
-import { SealMark, sealOf, Guess, When, uncertaintyNote, timeUnsettled, Chev } from "../afterword/certainty";
+import { SealMark, sealOf, Guess, When, uncertaintyNote, guessedWhen, Chev } from "../afterword/certainty";
 import { three, beatOn } from "../afterword/beat";
-import { PostLine } from "../post/PostLine";
+import { daysOnRoad, dueAt, DAY } from "../post/model";
 import "./pages.css";
 import "./today.css";
 
-const open = (id: string, el: Element) => setState({ inspector: { kind: "item", id, from: el.getBoundingClientRect() } });
-const pad = (n: number) => String(n).padStart(2, "0");
+const LetterStamp = lazy(() => import("../post/StampView").then((m) => ({ default: m.LetterStamp })));
+const Arrival = lazy(() => import("../post/Ritual").then((m) => ({ default: m.Arrival })));
 
-/** re-render on the boundary that the visible digits change at (seconds under an hour, else minutes) */
+const open = (id: string, el: Element) => setState({ inspector: { kind: "item", id, from: el.getBoundingClientRect() } });
+const openCourse = (n: number, el: Element) => setState({ inspector: { kind: "course", id: String(n), from: el.getBoundingClientRect() } });
+const pad = (n: number) => String(n).padStart(2, "0");
+const hm = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const day0 = (d: Date) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
+
+/** re-render each minute on the minute (each second only while a counted-down number is showing) */
 function useNow(fine: boolean) {
   const [t, setT] = useState(() => clockNow());
   useEffect(() => {
     let id = 0;
-    const tick = () => {
-      const n = clockNow();
-      setT(n);
-      const ms = fine ? 1000 - n.getMilliseconds() : 60000 - (n.getSeconds() * 1000 + n.getMilliseconds());
-      id = window.setTimeout(tick, ms + 8);
-    };
-    const n = clockNow();
-    id = window.setTimeout(tick, (fine ? 1000 - n.getMilliseconds() : 60000 - (n.getSeconds() * 1000 + n.getMilliseconds())) + 8);
+    const wait = (n: Date) => (fine ? 1000 - n.getMilliseconds() : 60000 - (n.getSeconds() * 1000 + n.getMilliseconds())) + 8;
+    const tick = () => { const n = clockNow(); setT(n); id = window.setTimeout(tick, wait(n)); };
+    id = window.setTimeout(tick, wait(clockNow()));
     const vis = () => { if (!document.hidden) setT(clockNow()); };
     document.addEventListener("visibilitychange", vis);
     return () => { clearTimeout(id); document.removeEventListener("visibilitychange", vis); };
@@ -53,68 +62,64 @@ function useNow(fine: boolean) {
   return t;
 }
 
-/* ---------------- what is next ---------------- */
-type Next =
-  | { kind: "item"; item: CampusItem; at: number; label: string; why: string }
-  | { kind: "course"; at: number; end: number; live: boolean; subject: string; topic?: string; place: string; label: string; n: number }
-  | { kind: "return"; at: number; label: string }
+/* ---------------- what "now" is ---------------- */
+type Now =
+  | { kind: "lesson"; live: boolean; n: number; subject: string; topic?: string; place: string; start: number; end: number }
+  | { kind: "item"; item: CampusItem; at: number; exact: boolean }
+  | { kind: "return"; at: number }
   | { kind: "none" };
+
+const dueOf = (i: CampusItem) => {
+  if (!i.when?.start) return Infinity;
+  const s = new Date(i.when.start);
+  if (i.when.precision === "day") s.setHours(i.when.deadline ? 23 : 8, i.when.deadline ? 59 : 0);
+  return s.getTime();
+};
+const exactTime = (i: CampusItem) => !!i.when?.start && i.when.precision === "minute";
 
 function nextReturn(p: Profile, t: Date): number | null {
   if (!p.boarding || !p.returnTime) return null;
   const [h, m] = p.returnTime.time.split(":").map(Number);
-  const wd = p.returnTime.weekday % 7; // 7 → Sunday (0)
+  const wd = p.returnTime.weekday % 7;
   const d = new Date(t.getFullYear(), t.getMonth(), t.getDate(), h, m);
   let add = (wd - t.getDay() + 7) % 7;
   if (add === 0 && d.getTime() <= t.getTime()) add = 7;
   d.setDate(d.getDate() + add);
   return d.getTime();
 }
-const startOf = (i: CampusItem) => (i.when?.start ? new Date(i.when.start).getTime() : Infinity);
-const dueOf = (i: CampusItem) => {
-  if (!i.when?.start) return Infinity;
-  const s = new Date(i.when.start);
-  if (i.when.precision === "day") { s.setHours(i.when.deadline ? 23 : 8, i.when.deadline ? 59 : 0); }
-  return s.getTime();
-};
 
-export function pickNext(items: CampusItem[], profile: Profile, t: Date): Next {
+export function pickNow(items: CampusItem[], profile: Profile, t: Date): Now {
   const ms = t.getTime();
-  const ret = nextReturn(profile, t);
   const sd = schoolDay();
+  const base = day0(t).getTime();
   const live = items.filter((i) => i.status === "active" && i.appliesToMe !== false && i.when?.start && i.when.precision !== "vague" && dueOf(i) > ms).sort((a, b) => dueOf(a) - dueOf(b));
-  // on a school day, a lesson within the next 90 minutes (or the one in progress) is the next thing
+  const first = live[0];
   if (!sd.preview) {
     const n = nowMins();
     for (const c of todayCourses()) {
       const s = mins(c.start), e = mins(c.end);
-      if (n >= s && n < e) { const base = new Date(t); base.setHours(0, 0, 0, 0); return { kind: "course", at: base.getTime() + e * 6e4, end: base.getTime() + e * 6e4, live: true, subject: c.subject, topic: c.topic, place: `${c.building} ${c.room}`, label: `第 ${c.n} 节 · ${c.start}–${c.end}`, n: c.n }; }
-      if (n < s && s - n <= 90) {
-        const base = new Date(t); base.setHours(0, 0, 0, 0);
-        const first = live[0];
-        if (!first || dueOf(first) > base.getTime() + s * 6e4) return { kind: "course", at: base.getTime() + s * 6e4, end: base.getTime() + e * 6e4, live: false, subject: c.subject, topic: c.topic, place: `${c.building} ${c.room}`, label: `第 ${c.n} 节 · ${c.start}`, n: c.n };
-        break;
+      const L = { kind: "lesson" as const, n: c.n, subject: c.subject, topic: c.topic, place: `${c.building} ${c.room}`, start: base + s * 6e4, end: base + e * 6e4 };
+      if (n >= s && n < e) {
+        // an exact deadline inside this lesson outranks the lesson itself
+        if (first && exactTime(first) && dueOf(first) < L.end) break;
+        return { ...L, live: true };
       }
+      if (n < s && s - n <= 15 && (!first || dueOf(first) > L.start)) return { ...L, live: false };
+      if (n < s) break;
     }
   }
-  const first = live[0];
-  if (first && (!ret || dueOf(first) <= ret)) {
-    const why = ret && dueOf(first) <= ret && sd.preview ? "返校前" : dueOf(first) - ms < 36 * 36e5 ? "接下来" : "这周";
-    return { kind: "item", item: first, at: dueOf(first), label: fmtTime(first.when, t), why };
-  }
-  if (ret) { const d = new Date(ret); return { kind: "return", at: ret, label: `周${WEEKDAY_CN[d.getDay()]} ${pad(d.getHours())}:${pad(d.getMinutes())} 返校` }; }
-  if (first) return { kind: "item", item: first, at: dueOf(first), label: fmtTime(first.when, t), why: "接下来" };
+  const ret = nextReturn(profile, t);
+  if (first && (!ret || dueOf(first) <= ret)) return { kind: "item", item: first, at: dueOf(first), exact: exactTime(first) };
+  if (ret) return { kind: "return", at: ret };
   return { kind: "none" };
 }
 
-/** remaining time as the digits and the unit line under them */
-function remaining(ms: number): { v: string; unit: string; fine: boolean } {
-  const s = Math.max(0, Math.floor(ms / 1000));
-  if (s < 3600) return { v: `${pad(Math.floor(s / 60))}:${pad(s % 60)}`, unit: "分 : 秒", fine: true };
-  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
-  if (h < 72) return { v: `${pad(h)}:${pad(m)}`, unit: "时 : 分", fine: false };
-  const d = Math.floor(h / 24);
-  return { v: `${d}`, unit: `天 ${h % 24} 小时`, fine: false };
+/** the number to show, if a number is what helps now (see urgency: minutes, never a fake precision) */
+function countdown(nw: Now, t: Date): Urgent | null {
+  const ms = t.getTime();
+  if (nw.kind === "lesson") return nw.live ? urgency("lessonEnd", nw.end - ms, true) : urgency("lessonStart", nw.start - ms, true);
+  if (nw.kind === "item") return urgency(nw.item.when?.deadline ? "deadline" : "start", nw.at - ms, nw.exact);
+  return null;
 }
 
 export function Today({ phone }: { phone: boolean }) {
@@ -122,165 +127,277 @@ export function Today({ phone }: { phone: boolean }) {
   const raws = useStore((s) => s.raws);
   const profile = useStore((s) => s.profile);
   const unread = useStore((s) => s.notices.filter((n) => n.unread).length);
-  const [fine, setFine] = useState(false);
-  const t = useNow(fine);
-  const next = useMemo(() => pickNext(items, profile, t), [items, profile, t]);
-  const rem = next.kind === "none" ? null : remaining(next.at - t.getTime());
-  useEffect(() => { setFine(!!rem?.fine); }, [rem?.fine]);
-  const d = useMemo(() => digest(items, raws, prevSeenAt, clockNow()), [items, raws]);
+  const t = useNow(false);
+  const nw = useMemo(() => pickNow(items, profile, t), [items, profile, t]);
+  const d = useMemo(() => digest(items, raws, prevSeenAt, clockNow()), [items, raws, t]);
   const clash = useMemo(() => conflicts(items, contextNow().schedule).slice(0, 2), [items]);
-  const heroId = next.kind === "item" ? next.item.id : null;
-  const list = [...d.now, ...d.week].filter((i) => i.id !== heroId);
   const dl = dateLine(t);
   const sd = schoolDay();
+  const mine = useMemo(() => items.filter((i) => (i.status === "active" || i.status === "done") && i.appliesToMe !== false && i.when?.start && i.when.precision !== "vague"), [items]);
+  const today0 = day0(t).getTime();
+  const todays = mine.filter((i) => { const s = dueOf(i); return s >= today0 && s < today0 + DAY; });
+  const later = mine.filter((i) => { const s = dueOf(i); return s >= today0 + DAY && s < today0 + 8 * DAY && i.status === "active"; }).sort((a, b) => dueOf(a) - dueOf(b));
 
   return (
     <div className="td">
-      <div className="td-date" data-rv>{dl.md} · {dl.wd} · 第 {teachingWeek(t)} 周</div>
+      <div className="td-date" data-rv>{dl.md} {dl.wd}<span>第 {teachingWeek(t)} 周</span></div>
 
-      <Hero next={next} rem={rem} phone={phone} />
+      <Letter />
+      <NowBlock nw={nw} t={t} />
 
-      {d.review.length > 0 && (
-        <button type="button" className="td-review" data-rv onClick={(e) => go("inbox", e.currentTarget)}>
-          <b className="t-num">{d.review.length}</b>
-          <span>条新消息待确认<small>{d.review.slice(0, 2).map((r) => r.result!.items[0]?.title ?? r.text.slice(0, 10)).join("、")}{d.review.length > 2 ? "…" : ""}</small></span>
-          <Chev size={16} />
-        </button>
-      )}
-
-      <PostLine />
-
-      {d.changes.length > 0 && (
-        <section className="td-sec" data-rv aria-label="有变化">
-          <h2 className="td-h">有变化</h2>
-          <ul className="td-changes">
-            {d.changes.slice(0, 3).map(({ item, entry }) => (
-              <li key={entry.id}><button type="button" onClick={(e) => open(item.id, e.currentTarget)}>
-                <b>{item.title}</b><span>{entry.op === "cancel" || entry.op === "retract" ? "取消了" : entry.note}</span>
-              </button></li>
-            ))}
-          </ul>
-        </section>
-      )}
-      {clash.length > 0 && <p className="td-clash" data-rv>{clash.map((c, i) => <span key={i}>「{c.a.title}」{c.b ? `和「${c.b.title}」` : ""}{c.why}</span>)}</p>}
+      <Exceptions review={d.review} changes={d.changes} clash={clash} unread={unread} />
 
       <div className="td-grid">
-        <section className="td-sec" data-rv aria-label="接下来">
-          <h2 className="td-h">{sd.preview && profile.boarding ? "返校前后" : "接下来"}<span className="td-h-n t-num">{list.length || ""}</span></h2>
-          <UpList list={list} />
+        <section className="td-sec" data-rv aria-label={sd.preview ? "周一" : "今天"}>
+          <h2 className="td-h">{sd.preview ? "周一的课" : "今天"}{!sd.preview && <button type="button" className="link td-h-a" onClick={(e) => go("schedule", e.currentTarget)}>本周课表</button>}</h2>
+          {sd.preview ? <Folded /> : <Line items={todays} t={t} />}
           <QuickAdd />
           {d.bring.length > 0 && (
             <p className="td-bring"><span>{sd.preview && profile.boarding ? "返校记得带" : "明天带上"}</span>{[...new Set(d.bring.flatMap((b) => b.things))].slice(0, 8).map((x) => <em key={x}>{x}</em>)}</p>
           )}
           <Strata passed={d.passed} undated={d.undated} />
         </section>
-
-        <section className="td-sec td-lessons" data-rv aria-label="课程">
-          <Lessons preview={sd.preview} />
-          {unread > 0 && <button type="button" className="td-notice" onClick={(e) => go("campus/notice", e.currentTarget)}><i />{unread} 条未读通知<Chev size={14} /></button>}
+        <section className="td-sec td-later" data-rv aria-label="之后">
+          <Later list={later} t={t} />
         </section>
       </div>
     </div>
   );
 }
 
-/* ---------------- the hero ---------------- */
-function Hero({ next, rem, phone }: { next: Next; rem: ReturnType<typeof remaining> | null; phone: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const key = next.kind === "item" ? next.item.id : next.kind;
-  // the hero sinks slower than the page when scrolled: the one big number stays a moment longer
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    let raf = 0;
-    const f = () => { raf = 0; const y = Math.min(260, window.scrollY); el.style.transform = y > 0 ? `translate3d(0, ${(y * 0.32).toFixed(1)}px, 0)` : ""; el.style.opacity = y > 0 ? String(Math.max(0.25, 1 - y / 420)) : ""; };
-    const on = () => { if (!raf) raf = requestAnimationFrame(f); };
-    window.addEventListener("scroll", on, { passive: true });
-    return () => { window.removeEventListener("scroll", on); cancelAnimationFrame(raf); };
-  }, []);
-  if (next.kind === "none") {
+/* ---------------- now ---------------- */
+function NowBlock({ nw, t }: { nw: Now; t: Date }) {
+  const cd = countdown(nw, t);
+  const [, setFine] = useState(false);
+  useEffect(() => setFine(!!cd), [!!cd]);
+  const key = nw.kind === "item" ? nw.item.id : nw.kind === "lesson" ? `L${nw.n}${nw.live}` : nw.kind;
+  if (nw.kind === "none") {
     return (
-      <Develop as="header" className="hero2 hero2--calm" play={key}>
-        <h1 className="hero2-t" data-dev="0">接下来没有安排</h1>
-        <p className="hero2-m" data-dev="1">收到通知时，粘贴或分享给 HAIZ，确认后会出现在这里</p>
-        <button type="button" className="hero2-act" data-dev="2" onClick={(e) => go("inbox", e.currentTarget)}>去收件</button>
+      <Develop as="header" className="now now--calm" play={key}>
+        <h1 className="now-t" data-dev="0">接下来没有安排</h1>
+        <button type="button" className="link now-act" data-dev="1" onClick={(e) => go("inbox", e.currentTarget)}>粘贴一条通知</button>
       </Develop>
     );
   }
-  const it = next.kind === "item" ? next.item : null;
-  const note = it ? uncertaintyNote(it) : null;
-  const kicker = next.kind === "item" ? next.why : next.kind === "course" ? (next.live ? "正在上课" : "下一节") : "返校";
-  const title = next.kind === "item" ? next.item.title : next.kind === "course" ? next.subject : "回到学校";
-  const sub = next.kind === "item"
-    ? <>{<When w={it!.when} text={next.label} />}{[ITEM_KIND_LABEL[it!.kind], it!.place, it!.recipient && `交给${it!.recipient}`].filter(Boolean).map((x) => <span key={x as string}>&nbsp;·&nbsp;{x}</span>)}<SealMark seal={sealOf(it!)} /></>
-    : next.kind === "course" ? <>{next.label} · {next.place}{next.topic ? ` · ${next.topic}` : ""}</> : <>{next.label}</>;
-  const unitLead = next.kind === "item" ? (it!.when?.deadline ? "距截止" : "距开始") : next.kind === "course" ? (next.live ? "距下课" : "距上课") : "距返校";
-  const onOpen = (e: React.MouseEvent<HTMLElement>) => {
-    if (it) open(it.id, e.currentTarget);
-    else if (next.kind === "course") setState({ inspector: { kind: "course", id: String(next.n), from: e.currentTarget.getBoundingClientRect() } });
-  };
-  return (
-    <div ref={ref} className="hero2-wrap">
-      <Develop as="header" className={"hero2" + (next.kind === "course" && next.live ? " is-live" : "")} play={key}>
-        <div className="hero2-k" data-dev="0"><i />{kicker}</div>
-        <button type="button" className="hero2-t" data-dev="0" onClick={onOpen}>{title}</button>
-        <div className="hero2-num" data-dev="1" onClick={onOpen}>
-          <Roll value={rem!.v} className="hero2-roll" delay={160} label={`${unitLead} ${rem!.v.replace(":", " ")} ${rem!.unit}`} />
-          <span className="hero2-unit"><span>{unitLead}</span><span className="t-num">{rem!.unit}</span></span>
-        </div>
-        <p className="hero2-m" data-dev="2">{sub}</p>
-        {note && <p className="unsure-note" data-dev="3">{note}</p>}
-        {it && !phone && <div className="hero2-acts" data-dev="3"><button type="button" className="hero2-act" onClick={(e) => { beatOn(e.currentTarget.closest(".hero2")); three(); updateItem(it.id, (x) => complete(x, true)); toast("完成了一项", { tone: "lit" }); }}>完成</button><button type="button" className="hero2-act hero2-act--sec" onClick={onOpen}>详情</button></div>}
+  if (nw.kind === "return") {
+    const r = new Date(nw.at);
+    return (
+      <Develop as="header" className="now" play={key}>
+        <div className="now-k" data-dev="0">返校</div>
+        <h1 className="now-t" data-dev="0">周{WEEKDAY_CN[r.getDay()]} {hm(r)} 回到学校</h1>
       </Develop>
+    );
+  }
+  if (nw.kind === "lesson") {
+    const p = nw.live ? Math.min(1, Math.max(0, (t.getTime() - nw.start) / (nw.end - nw.start))) : 0;
+    return (
+      <Develop as="header" className={"now" + (nw.live ? " is-live" : "")} play={key}>
+        <div className="now-k" data-dev="0">{nw.live ? `第 ${nw.n} 节` : `下一节 · 第 ${nw.n} 节`}</div>
+        <button type="button" className="now-t" data-dev="0" onClick={(e) => openCourse(nw.n, e.currentTarget)}>{nw.subject}</button>
+        <p className="now-m" data-dev="1"><span className="t-num">{hm(new Date(nw.live ? nw.end : nw.start))}</span> {nw.live ? "下课" : "上课"}<span>{nw.place}</span>{nw.topic && <span>{nw.topic}</span>}</p>
+        {nw.live && <div className="now-bar" data-dev="1" role="progressbar" aria-label="这节课已过" aria-valuenow={Math.round(p * 100)} aria-valuemin={0} aria-valuemax={100}><i style={{ transform: `scaleX(${p.toFixed(4)})` }} /></div>}
+        {cd && <Count cd={cd} />}
+      </Develop>
+    );
+  }
+  const it = nw.item;
+  const note = uncertaintyNote(it);
+  const dlv = !!it.when?.deadline;
+  const near = dlv && nw.exact && nw.at - t.getTime() <= 3 * 36e5;
+  return (
+    <Develop as="header" className={"now" + (near ? " is-due" : "")} play={key}>
+      <div className="now-k" data-dev="0">{near ? "快到截止" : "接下来"}</div>
+      <button type="button" className="now-t now-t--item" data-dev="0" onClick={(e) => open(it.id, e.currentTarget)}>{it.title}</button>
+      <p className="now-m" data-dev="1">
+        <When w={it.when} text={fmtTime(it.when, t)} />
+        {[ITEM_KIND_LABEL[it.kind], it.place, it.recipient && `交给${it.recipient}`].filter(Boolean).map((x) => <span key={x as string}>{x}</span>)}
+        {sealOf(it) !== "我" && <SealMark seal={sealOf(it)} />}
+      </p>
+      {note && <p className="unsure-note" data-dev="2">{note}</p>}
+      {cd && <Count cd={cd} />}
+    </Develop>
+  );
+}
+
+function Count({ cd }: { cd: NonNullable<ReturnType<typeof countdown>> }) {
+  return (
+    <div className={"now-count is-" + cd.tone} data-dev="1">
+      <Roll value={String(Math.max(0, cd.v))} className="now-roll" arrive label={`${cd.v} ${cd.unit}`} />
+      <span>{cd.unit}</span>
     </div>
   );
 }
 
-/* ---------------- the quiet list ---------------- */
-function UpList({ list }: { list: CampusItem[] }) {
-  const [all, setAll] = useState(false);
-  const shown = all ? list : list.slice(0, 6);
-  const t = clockNow();
-  if (!list.length) return <p className="td-empty">36 小时内没有别的安排</p>;
+/* ---------------- exceptions: only when there are any ---------------- */
+function Exceptions({ review, changes, clash, unread }: { review: ReturnType<typeof digest>["review"]; changes: ReturnType<typeof digest>["changes"]; clash: ReturnType<typeof conflicts>; unread: number }) {
+  if (!review.length && !changes.length && !clash.length && !unread) return null;
   return (
-    <>
-      <ol className="up">
-        {shown.map((it) => {
-          const done = it.status === "done";
-          const unsure = timeUnsettled(it.when) || it.origin.when === "inferred";
-          const s = it.when?.start ? new Date(it.when.start) : null;
-          const far = s && s.getTime() - t.getTime() > 36 * 36e5;
-          return (
-            <li key={it.id} className={"up-row" + (done ? " is-done" : "")}>
-              <Check checked={done} onChange={() => { const el = document.querySelector(`[data-up="${it.id}"]`); if (!done) { beatOn(el); three(); } updateItem(it.id, (x) => complete(x, !done)); }} label={it.title} />
-              <button type="button" className="up-b" data-up={it.id} onClick={(e) => open(it.id, e.currentTarget)}>
-                <WhenCell it={it} t={t} far={!!far} />
-                <span className="up-main"><b>{it.title}</b><small>{[ITEM_KIND_LABEL[it.kind], it.place, it.recipient && `交给${it.recipient}`].filter(Boolean).join(" · ")}{unsure ? " · 时间待核对" : ""}</small></span>
-                <SealMark seal={sealOf(it)} />
-              </button>
-            </li>
-          );
-        })}
-      </ol>
-      {list.length > 6 && <button type="button" className="td-more" onClick={() => setAll((v) => !v)}>{all ? "收起" : `另外 ${list.length - 6} 项`}</button>}
-    </>
+    <ul className="exc" data-rv aria-label="需要你看一下">
+      {review.length > 0 && (
+        <li><button type="button" onClick={(e) => go("inbox", e.currentTarget)}>
+          <b>{review.length} 条新消息等你确认</b>
+          <small>{review.slice(0, 2).map((r) => r.result!.items[0]?.title ?? r.text.slice(0, 10)).join("、")}{review.length > 2 ? "…" : ""}</small><Chev size={14} />
+        </button></li>
+      )}
+      {changes.slice(0, 2).map(({ item, entry }) => (
+        <li key={entry.id}><button type="button" onClick={(e) => open(item.id, e.currentTarget)}>
+          <b>{item.title}</b><small>{entry.op === "cancel" || entry.op === "retract" ? "取消了" : entry.note}</small><Chev size={14} />
+        </button></li>
+      ))}
+      {clash.map((c, i) => (
+        <li key={"c" + i}><button type="button" onClick={(e) => open(c.a.id, e.currentTarget)}>
+          <b>{c.a.title}</b><small>{c.b ? `和「${c.b.title}」` : ""}{c.why}</small><Chev size={14} />
+        </button></li>
+      ))}
+      {unread > 0 && (
+        <li><button type="button" onClick={(e) => go("campus/notice", e.currentTarget)}>
+          <b className="exc-unread">{unread} 条未读通知</b><small /><Chev size={14} />
+        </button></li>
+      )}
+    </ul>
   );
 }
 
-/** the time column: the day on top (omitted for today), the clock time below; a deadline says 前 */
-function WhenCell({ it, t, far }: { it: CampusItem; t: Date; far: boolean }) {
-  const w = it.when;
-  if (!w?.start || w.precision === "vague") return <span className="up-when"><When w={w} text={w?.label || "未定"} /></span>;
-  const full = fmtTime(w, t);
-  const m = full.match(/^(\S+)(?: (\d{2}:\d{2}(?:–\d{2}:\d{2})?))?( 前)?/);
-  const day = m?.[1] ?? full, tm = m?.[2] ?? "", dl = m?.[3] ? "前" : "";
-  const s = new Date(w.start);
-  const top = far ? `周${WEEKDAY_CN[s.getDay()]}` : day === "今天" ? "" : day;
+/* ---------------- the letter: the one object on the page ---------------- */
+function Letter() {
+  const letters = useStore((s) => s.letters);
+  const items = useStore((s) => s.items);
+  const [reading, setReading] = useState<{ id: string; rect: DOMRect } | null>(null);
+  const ritual = reading && <Suspense fallback={null}><Arrival id={reading.id} from={{ rect: reading.rect, sel: `[data-env="${reading.id}"]` }} onClose={() => setReading(null)} /></Suspense>;
+  if (!letters.length) return ritual || null;
+  const now = clockNow().getTime();
+  const arrived = letters.filter((l) => l.state === "arrived");
+  const asking = letters.find((l) => l.state === "candidate");
+  if (arrived.length) {
+    const l = arrived[0];
+    return (
+      <>
+      <button type="button" className="env" data-rv data-env={l.id} onClick={(e) => setReading({ id: l.id, rect: e.currentTarget.getBoundingClientRect() })} aria-label={`${arrived.length > 1 ? arrived.length + " 封信到了" : "一封信到了"}：${l.title}`}>
+        <span className="env-stamp"><Suspense fallback={<i className="env-stamp-ph" />}><LetterStamp letter={l} f={1} className="env-cv" /></Suspense></span>
+        <span className="env-tx"><b className="t-voice">{l.title}</b><small>{arrived.length > 1 ? `还有 ${arrived.length - 1} 封也到了 · ` : ""}{md(l.sentAt)}寄出，走了 {daysOnRoad(l, now)} 天</small></span>
+      </button>
+      {ritual}
+      </>
+    );
+  }
+  if (ritual) return ritual;
+  if (asking) {
+    return (
+      <button type="button" className="exc-letter" data-rv onClick={(e) => go("post", e.currentTarget)}>
+        <b>「{asking.title}」在等你确认</b><small>{asking.candidate?.reason ?? ""}</small><Chev size={14} />
+      </button>
+    );
+  }
+  const soon = letters.filter((l) => l.state === "sealed").map((l) => ({ l, at: dueAt(l, items) })).filter((x) => x.at && x.at - now < 2 * DAY && x.at > now).sort((a, b) => a.at! - b.at!)[0];
+  if (!soon) return null;
   return (
-    <span className="up-when t-num">
-      {top && <small>{top}</small>}
-      <Guess guessed={it.origin.when === "inferred"}>{tm || (top ? "" : day)}{tm && dl}{!tm && dl ? "截止" : ""}</Guess>
-    </span>
+    <button type="button" className="exc-letter" data-rv onClick={(e) => go("post", e.currentTarget)}>
+      <b>{new Date(soon.at!).getDate() === new Date(now).getDate() ? "今天" : "明天"}有一封信抵达</b><small>「{soon.l.title}」</small><Chev size={14} />
+    </button>
+  );
+}
+const md = (iso: string) => { const d = new Date(iso); return `${d.getMonth() + 1}月${d.getDate()}日`; };
+
+/* ---------------- the line: lessons and tasks on one time axis ---------------- */
+type Row = { at: number; end?: number; lesson?: ReturnType<typeof todayCourses>[number]; item?: CampusItem };
+
+function Line({ items, t }: { items: CampusItem[]; t: Date }) {
+  const base = day0(t).getTime();
+  const ms = t.getTime();
+  const rows: Row[] = ([
+    ...todayCourses().map((c): Row => ({ at: base + mins(c.start) * 6e4, end: base + mins(c.end) * 6e4, lesson: c })),
+    ...items.map((i): Row => ({ at: dueOf(i), item: i })),
+  ] as Row[]).sort((a, b) => a.at - b.at || (a.lesson ? -1 : 1));
+  const inLesson = rows.some((r) => r.lesson && r.at <= ms && ms < r.end!);
+  const nowIdx = inLesson ? -2 : rows.findIndex((r) => r.at > ms);
+  // the morning that has passed folds to one line once two or more lessons are behind
+  const pastLessons = rows.filter((r) => r.lesson && r.end! <= ms).length;
+  const [unfold, setUnfold] = useState(false);
+  const fold = pastLessons >= 3 && !unfold;
+  let shownFold = false;
+  return (
+    <ol className="line">
+      {rows.map((r, i) => {
+        const out: JSX.Element[] = [];
+        if (i === nowIdx) out.push(<li key="now" className="line-now" aria-label={`现在 ${hm(t)}`}><span className="t-num">{hm(t)}</span><i /></li>);
+        if (r.lesson) {
+          const c = r.lesson;
+          const past = r.end! <= ms, cur = r.at <= ms && ms < r.end!;
+          if (past && fold) {
+            if (!shownFold) { shownFold = true; out.push(<li key="fold" className="line-fold"><button type="button" onClick={() => setUnfold(true)}><span className="t-num">{c.start}</span><span>上过 {pastLessons} 节 · {rows.filter((x) => x.lesson && x.end! <= ms).map((x) => x.lesson!.subject).join(" ")}</span></button></li>); }
+            return out;
+          }
+          out.push(
+            <li key={"L" + c.n} className={"line-row line-lesson" + (past ? " is-past" : "") + (cur ? " is-now" : "")}>
+              <button type="button" onClick={(e) => openCourse(c.n, e.currentTarget)}>
+                <span className="line-t t-num">{c.start}</span>
+                <span className="line-w">{c.subject}{cur && c.topic ? <small>{c.topic}</small> : null}</span>
+                <span className="line-r">{c.building === "一号教学楼" && c.room === "302" ? "" : c.room}</span>
+              </button>
+            </li>,
+          );
+          return out;
+        }
+        out.push(<ItemRow key={r.item!.id} it={r.item!} t={t} />);
+        return out;
+      })}
+      {nowIdx === -1 && rows.length > 0 && <li key="now" className="line-now" aria-label={`现在 ${hm(t)}`}><span className="t-num">{hm(t)}</span><i /></li>}
+    </ol>
+  );
+}
+
+function ItemRow({ it, t, day }: { it: CampusItem; t: Date; day?: boolean }) {
+  const done = it.status === "done";
+  const s = dueOf(it);
+  const ms = t.getTime();
+  const exact = exactTime(it);
+  const near = !done && it.when?.deadline && exact && s > ms && s - ms <= 3 * 36e5;
+  const past = !done && s < ms;
+  const w = it.when!;
+  const tm = exact ? hm(new Date(w.start!)) : "";
+  const meta = [ITEM_KIND_LABEL[it.kind], it.place, it.recipient && `交给${it.recipient}`].filter(Boolean).join(" · ");
+  return (
+    <li className={"line-row line-item" + (done ? " is-done" : "") + (near ? " is-near" : "") + (past ? " is-late" : "")}>
+      <button type="button" className="line-b" data-up={it.id} onClick={(e) => open(it.id, e.currentTarget)}>
+        <span className="line-t t-num">
+          {day && <small>{dayWord(new Date(s), t)}</small>}
+          {tm ? <Guess guessed={guessedWhen(it)}>{tm}</Guess> : <Guess guessed={guessedWhen(it)}>{w.deadline ? "截止" : "全天"}</Guess>}
+          {w.deadline && tm && <small>前</small>}
+        </span>
+        <span className="line-w"><b>{it.title}</b>{meta && <small>{meta}</small>}</span>
+        {sealOf(it) !== "我" ? <SealMark seal={sealOf(it)} /> : <span />}
+      </button>
+      {doable(it) ? <Check checked={done} onChange={() => { const el = document.querySelector(`[data-up="${it.id}"]`); if (!done) { beatOn(el?.closest(".line-row") ?? el); three(); } updateItem(it.id, (x) => complete(x, !done)); }} label={it.title} /> : <span className="chk-sp" />}
+    </li>
+  );
+}
+/** something you finish (a task, a deadline, a thing to bring) gets a check; an event or exam happens */
+const doable = (it: CampusItem) => !!it.when?.deadline || it.kind === "homework" || it.kind === "deadline" || it.kind === "bring";
+const dayWord = (d: Date, t: Date) => {
+  const diff = Math.round((day0(d).getTime() - day0(t).getTime()) / DAY);
+  return diff === 0 ? "今天" : diff === 1 ? "明天" : diff === 2 ? "后天" : `周${WEEKDAY_CN[d.getDay()]}`;
+};
+
+/* ---------------- later: the rest of the week, things only ---------------- */
+function Later({ list, t }: { list: CampusItem[]; t: Date }) {
+  const [all, setAll] = useState(false);
+  if (!list.length) return <><h2 className="td-h">之后</h2><p className="td-empty">这一周没有别的安排</p></>;
+  const groups: { label: string; items: CampusItem[] }[] = [];
+  for (const it of all ? list : list.slice(0, 7)) {
+    const lab = dayWord(new Date(dueOf(it)), t);
+    const g = groups.find((x) => x.label === lab);
+    if (g) g.items.push(it); else groups.push({ label: lab, items: [it] });
+  }
+  return (
+    <>
+      {groups.map((g) => (
+        <div key={g.label} className="later-g">
+          <h2 className="td-h">{g.label}</h2>
+          <ol className="line">{g.items.map((it) => <ItemRow key={it.id} it={it} t={t} />)}</ol>
+        </div>
+      ))}
+      {list.length > 7 && <button type="button" className="td-more" onClick={() => setAll((v) => !v)}>{all ? "收起" : `另外 ${list.length - 7} 项`}</button>}
+    </>
   );
 }
 
@@ -295,18 +412,18 @@ function QuickAdd() {
   return (
     <label className="td-add">
       <Icon kind="plus" size={16} />
-      <input ref={input} value={v} placeholder="记一件事" aria-label="添加待办" onChange={(e) => setV(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && v.trim()) { addTask(v.trim()); setV(""); toast("已加入"); } }} />
+      <input ref={input} value={v} placeholder="记一件事…" aria-label="添加待办" enterKeyHint="done" onChange={(e) => setV(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && v.trim()) { addTask(v.trim()); setV(""); toast("已加入"); } }} />
     </label>
   );
 }
 
-/** the past is compressed: one hairline per item, denser as there are more; tap to unfold */
+/** the past is compressed: one hairline per item; tap to unfold */
 function Strata({ passed, undated }: { passed: CampusItem[]; undated: CampusItem[] }) {
   const [openP, setOpenP] = useState(false);
   if (!passed.length && !undated.length) return null;
   return (
     <div className="strata">
-      {undated.length > 0 && <button type="button" className="strata-row" onClick={(e) => open(undated[0].id, e.currentTarget)}><span className="fog">{undated.length} 项没有写时间</span><small>点开补上</small></button>}
+      {undated.length > 0 && <button type="button" className="strata-row" onClick={(e) => open(undated[0].id, e.currentTarget)}><span>{undated.length} 项没有写时间</span><small>补上时间</small></button>}
       {passed.length > 0 && (
         <button type="button" className="strata-row" aria-expanded={openP} onClick={() => setOpenP((v) => !v)}>
           <span className="strata-lines" aria-hidden="true">{passed.slice(0, 12).map((_, i) => <i key={i} style={{ opacity: 1 - i * 0.07 }} />)}</span>
@@ -318,81 +435,23 @@ function Strata({ passed, undated }: { passed: CampusItem[]; undated: CampusItem
   );
 }
 
-/* ---------------- lessons: the datum timeline (kept from 005), folded at the weekend ---------------- */
-function Lessons({ preview }: { preview: boolean }) {
-  const [unfold, setUnfold] = useState(!preview);
+/** the weekend: Monday's lessons fold to one line */
+function Folded() {
+  const [unfold, setUnfold] = useState(false);
   const list = todayCourses();
   if (!unfold) {
     return (
-      <>
-        <h2 className="td-h">周一的课</h2>
-        <button type="button" className="td-fold" onClick={() => setUnfold(true)}>
-          <span className="t-num">{list.length} 节</span><span>{list[0].start} {list[0].subject} 起 · {list.map((c) => c.subject).slice(0, 4).join(" ")}…</span><Chev size={14} />
-        </button>
-      </>
+      <button type="button" className="td-fold" onClick={() => setUnfold(true)}>
+        <span className="t-num">{list.length} 节</span><span>{list[0].start} {list[0].subject} 起 · {list.map((c) => c.subject).slice(0, 4).join(" ")}…</span><Chev size={14} />
+      </button>
     );
   }
   return (
-    <>
-      <h2 className="td-h">{preview ? "周一的课" : "今天的课"}<button type="button" className="link td-h-a" onClick={(e) => go("schedule", e.currentTarget)}>本周</button></h2>
-      <Timeline preview={preview} />
-    </>
-  );
-}
-
-function Timeline({ preview }: { preview: boolean }) {
-  const list = todayCourses();
-  const box = useRef<HTMLOListElement>(null);
-  const [now, setNow] = useState(nowMins());
-  const [nowY, setNowY] = useState<number | null>(null);
-  useEffect(() => { const t = setInterval(() => setNow(nowMins()), 20000); return () => clearInterval(t); }, []);
-  const measure = () => {
-    const ol = box.current;
-    if (preview || !ol) { setNowY(null); return; }
-    const top0 = ol.getBoundingClientRect().top;
-    const rows = [...ol.querySelectorAll<HTMLElement>(".tl-row")].map((r) => { const b = r.getBoundingClientRect(); return { top: b.top - top0, bottom: b.bottom - top0 }; });
-    let y: number | null = null;
-    for (let i = 0; i < list.length; i++) {
-      const s = mins(list[i].start), e = mins(list[i].end), r = rows[i];
-      if (!r) continue;
-      if (now >= s && now < e) { y = r.top + ((now - s) / (e - s)) * (r.bottom - r.top); break; }
-      if (now < s) { const prev = rows[i - 1]; y = prev ? (prev.bottom + r.top) / 2 : r.top - 6; break; }
-    }
-    if (y === null && rows.length) y = rows[rows.length - 1].bottom + 8;
-    setNowY(y);
-  };
-  useLayoutEffect(measure, [now, preview]);
-  useEffect(() => {
-    if (!box.current) return;
-    const ro = new ResizeObserver(() => measure());
-    ro.observe(box.current);
-    return () => ro.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [now, preview]);
-  const t = clockNow();
-  return (
-    <ol ref={box} className="tl">
-      {list.map((c, i) => {
-        const s = mins(c.start), e = mins(c.end);
-        const state = preview ? "" : now >= e ? "is-past" : now >= s ? "is-now" : "";
-        const brk = i === 2 ? "大课间" : i === 5 ? "午休" : null;
-        return (
-          <li key={i} className={"tl-li" + (brk ? " has-break" : "")}>
-            {brk && <span className="tl-break">{brk}</span>}
-            <button type="button" className={"tl-row " + state} onClick={(ev) => setState({ inspector: { kind: "course", id: String(c.n), from: ev.currentTarget.getBoundingClientRect() } })}>
-              <span className="tl-time t-num">{c.start}<small>{c.end}</small></span>
-              <span className="tl-tick" />
-              <span className="tl-main"><b>{c.subject}</b><span>{c.topic}</span></span>
-              <span className="tl-room">{c.building} · {c.room}</span>
-            </button>
-          </li>
-        );
-      })}
-      {nowY !== null && (
-        <li className="tl-now" style={{ transform: `translateY(${nowY}px)` }} aria-label="现在">
-          <span className="t-num">{pad(t.getHours())}:{pad(t.getMinutes())}</span><i />
-        </li>
-      )}
+    <ol className="line">
+      {list.map((c) => (
+        <li key={c.n} className="line-row line-lesson"><button type="button" onClick={(e) => openCourse(c.n, e.currentTarget)}><span className="line-t t-num">{c.start}</span><span className="line-w">{c.subject}</span><span className="line-r">{c.room}</span></button></li>
+      ))}
     </ol>
   );
 }
+

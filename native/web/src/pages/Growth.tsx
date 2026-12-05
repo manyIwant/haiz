@@ -5,6 +5,7 @@ import { PageHead } from "../ui/PageHead";
 import { Section } from "../ui/Section";
 import { Demo, Segmented } from "../ui/controls";
 import { useStore, toast } from "../app/store";
+import { now as clockNow } from "../app/time";
 import { rings, ringSvg, yearbookHtml, archiveJson } from "../services/archive";
 import { saveText } from "../platform/native";
 import "./pages.css";
@@ -16,38 +17,36 @@ const META: Record<K, { label: string; unit: string }> = { focus: { label: "专�
 
 export function Growth({ phone }: { phone: boolean }) {
   const [k, setK] = useState<K>("focus");
-  const data = GROWTH[k];
-  const max = Math.max(...data);
-  const sum = data.reduce((a, b) => a + b, 0);
+  // the week runs Monday → today; days that have not happened yet have no value (the demo data does)
+  const todayIdx = (clockNow().getDay() + 6) % 7;
+  const data = GROWTH[k].map((v, i) => (i <= todayIdx ? v : null));
+  const max = Math.max(1, ...data.map((v) => v ?? 0));
+  const sum = data.reduce<number>((a, b) => a + (b ?? 0), 0);
+  const weekSum = (x: number[]) => x.slice(0, todayIdx + 1).reduce((a, b) => a + b, 0);
   const [hi, setHi] = useState<number | null>(null);
   const items = useStore((st) => st.items);
   const arch = useMemo(() => rings(items), [items]);
   return (
     <div className="growth">
-      <PageHead title="成长记录" sub={<>本周 <Demo /></>} />
-      <div className="stats" data-rv>
-        <div className="stat"><span className="stat-n t-num">{arch.reduce((a, r) => a + r.items.length, 0)}</span><span className="stat-l">年轮里的事 · 件</span></div>
-        <div className="stat"><span className="stat-n t-num">{GROWTH.focus.reduce((a, b) => a + b, 0)}</span><span className="stat-l">本周专注 · 分钟</span></div>
-        <div className="stat"><span className="stat-n t-num">{GROWTH.tasks.reduce((a, b) => a + b, 0)}</span><span className="stat-l">完成待办 · 项</span></div>
-      </div>
+      <PageHead title="成长记录" />
+      <p className="growth-lede" data-rv>这周专注 <b className="t-num">{weekSum(GROWTH.focus)}</b> 分钟，完成 <b className="t-num">{weekSum(GROWTH.tasks)}</b> 项待办；年轮里记下了 <b className="t-num">{arch.reduce((a, r) => a + r.items.length, 0)}</b> 件事 <Demo /></p>
       <Section title={`${META[k].label} · ${sum} ${META[k].unit}`} action={<Segmented<K> value={k} onChange={setK} size="sm" options={(Object.keys(META) as K[]).map((id) => ({ id, label: META[id].label }))} />}>
         <div className="band" onPointerLeave={() => setHi(null)}>
           {data.map((v, i) => (
-            <div key={i} className={"band-c" + (hi === i ? " is-hi" : "") + (i === 6 ? " is-today" : "")} onPointerEnter={() => setHi(i)}>
-              <span className="band-v t-num">{v}</span>
-              <span className="band-bar"><i style={{ height: `${max ? (v / max) * 100 : 0}%` }} /></span>
+            <div key={i} className={"band-c" + (hi === i ? " is-hi" : "") + (i === todayIdx ? " is-today" : "") + (v === null ? " is-future" : "")} onPointerEnter={() => setHi(i)}>
+              <span className="band-v t-num">{v ?? ""}</span>
+              <span className="band-bar"><i style={{ height: `${v ? (v / max) * 100 : 0}%` }} /></span>
               <span className="band-d">{DAYS[i]}</span>
             </div>
           ))}
         </div>
-        <p className="foot-note">柱高表示当天的{META[k].label}{META[k].unit === "分钟" ? "时长" : "数量"}；周日为今天（演示）。</p>
       </Section>
       <Section title="我的年轮" action={<button type="button" className="link" onClick={async () => { const d = new Date().toISOString().slice(0, 10); await saveText(`haiz-nianlun-${d}.html`, yearbookHtml()); await saveText(`haiz-nianlun-${d}.json`, archiveJson()); toast("已导出：纪念册（HTML）和完整数据（JSON）"); }}>导出纪念册</button>}>
         <div className="arch">
           <div className="arch-ring" dangerouslySetInnerHTML={{ __html: ringSvg(arch, 280) }} />
           <ul className="arch-m">{arch.slice().reverse().slice(0, 6).map((r) => <li key={r.key}><b>{r.label}</b><span>{r.items.length} 件事 · 完成 {r.done}{r.changed ? ` · ${r.changed} 件有过变化` : ""}</span></li>)}</ul>
         </div>
-        <p className="foot-note">每一圈是一个月，每个点是一件做过、改过或取消的事，随日常使用自然长出来。不是分数，不排名。毕业时可以整体导出，保存在你选的位置。</p>
+        <p className="foot-note">一圈一个月，一个点是一件做过、改过或取消的事。不是分数，不排名</p>
       </Section>
     </div>
   );

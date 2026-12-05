@@ -38,22 +38,16 @@ export function Me({ phone }: { phone: boolean }) {
   const teacher = role === "teacher";
   return (
     <div className="me">
-      <PageHead kicker={teacher ? TEACHER.subject : STUDENT.cls} title={teacher ? TEACHER.name : STUDENT.name}
-        sub={<>{teacher ? TEACHER.classes.join("、") : (STUDENT.no ? `学号 ${STUDENT.no}` : STUDENT.cls || "学生")} · 本学期第 <b className="t-num">{wk}</b> 周</>} />
+      <PageHead title={teacher ? TEACHER.name : STUDENT.name}
+        sub={<>{teacher ? `${TEACHER.subject} · ${TEACHER.classes.join("、")}` : [STUDENT.cls, STUDENT.no && `学号 ${STUDENT.no}`].filter(Boolean).join(" · ") || "学生"}</>} />
 
       <div className="me-top" data-rv>
-        <SemesterArc week={wk} />
-        <div className="me-nums">
-          <button type="button" className="me-num" onClick={(e) => go("growth", e.currentTarget)}>
-            <span className="t-num">{items.filter((i) => i.status === "done" || i.status === "archived").length}</span><small>做完的事项</small>
-          </button>
-          <button type="button" className="me-num" onClick={(e) => go("today", e.currentTarget)}>
-            <span className="t-num">{tasks.filter((t) => !t.done).length}</span><small>未完成待办</small>
-          </button>
-          <button type="button" className="me-num" onClick={(e) => go("growth", e.currentTarget)}>
-            <span className="t-num">{GROWTH.focus.reduce((a, b) => a + b, 0)}</span><small>本周专注 · 分钟</small>
-          </button>
-        </div>
+        <SemesterLine week={wk} />
+        <p className="me-lede">
+          做完 <button type="button" className="me-num" onClick={(e) => go("growth", e.currentTarget)}><b className="t-num">{items.filter((i) => i.status === "done" || i.status === "archived").length}</b> 件事</button>，
+          还有 <button type="button" className="me-num" onClick={(e) => go("today", e.currentTarget)}><b className="t-num">{items.filter((i) => i.status === "active" && (i.when?.deadline || i.kind === "homework")).length}</b> 项没做</button>，
+          这周专注 <button type="button" className="me-num" onClick={(e) => go("growth", e.currentTarget)}><b className="t-num">{GROWTH.focus.slice(0, (new Date().getDay() + 6) % 7 + 1).reduce((a, b) => a + b, 0)}</b> 分钟</button> <Demo />
+        </p>
       </div>
 
       <Section title="校园身份">
@@ -141,35 +135,14 @@ function Row({ t, d, children, wide }: { t: string; d: React.ReactNode; children
 }
 
 /** the semester as a datum: twenty weeks on an arc, the one lit mark is this week */
-function SemesterArc({ week }: { week: number }) {
-  const R = 92, cx = 110, cy = 112, a0 = Math.PI * 0.8, a1 = Math.PI * 2.2;
-  const at = (i: number, r = R) => {
-    const a = a0 + ((a1 - a0) * i) / (WEEKS - 1);
-    return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
-  };
-  const arc = (from: number, to: number) => {
-    const [x0, y0] = at(from), [x1, y1] = at(to);
-    const large = ((a1 - a0) * (to - from)) / (WEEKS - 1) > Math.PI ? 1 : 0;
-    return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 ${large} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
-  };
-  const [lx, ly] = at(week - 1);
+/** the semester as a ruler of weeks: where you are on it, and where the mid-term falls */
+function SemesterLine({ week }: { week: number }) {
   return (
-    <figure className="sem">
-      <svg viewBox="0 0 220 200" aria-label={`本学期第 ${week} 周，共 ${WEEKS} 周`}>
-        <path d={arc(0, WEEKS - 1)} className="hl-sub" />
-        {week > 1 && <path d={arc(0, week - 1)} className="hl-pri" />}
-        {Array.from({ length: WEEKS }, (_, i) => {
-          const [x0, y0] = at(i, R - 5), [x1, y1] = at(i, R + 5);
-          const mid = i === 9;
-          return <path key={i} d={`M${x0.toFixed(2)} ${y0.toFixed(2)}L${x1.toFixed(2)} ${y1.toFixed(2)}`} className={i < week ? "hl-sec" : "hl-sub"} strokeWidth={mid ? 1.6 : undefined} />;
-        })}
-        <circle cx={lx} cy={ly} r={4.2} className="hl-lit" />
-        <circle cx={lx} cy={ly} r={9} className="sem-halo" />
-      </svg>
-      <figcaption>
-        <span className="t-num sem-n">{week}<small>/{WEEKS}</small></span>
-        <span className="sem-l">教学周 · 期中在第 10 周</span>
-      </figcaption>
+    <figure className="semline" aria-label={`本学期第 ${week} 周，共 ${WEEKS} 周，期中在第 10 周`}>
+      <figcaption><span>第 <b className="t-num">{week}</b> 周</span><small>共 {WEEKS} 周 · 期中第 10 周</small></figcaption>
+      <span className="semline-r" aria-hidden="true">
+        {Array.from({ length: WEEKS }, (_, i) => <i key={i} className={(i < week ? "is-past" : "") + (i === week - 1 ? " is-now" : "") + (i === 9 ? " is-mid" : "")} />)}
+      </span>
     </figure>
   );
 }

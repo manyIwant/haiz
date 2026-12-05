@@ -11,7 +11,7 @@ import { fmtTime } from "../intel/time";
 import { ITEM_KIND_LABEL, type TimeValue } from "../intel/types";
 import { complete, cancel, edit, toggleStep, addStep, dropStep } from "../domain/ops";
 import { SOURCE_NAME } from "../domain/model";
-import { SealMark, sealOf, Guess, When, uncertaintyNote } from "../afterword/certainty";
+import { SealMark, sealOf, Guess, When, uncertaintyNote, guessedWhen } from "../afterword/certainty";
 import { writeTo } from "../post/clock";
 
 const ORIGIN: Record<string, string> = { lexicon: "词典", schedule: "课表", inferred: "HAIZ 推断", user: "我改的" };
@@ -35,10 +35,10 @@ export function ItemBody({ id, close }: { id: string; close: () => void }) {
   };
   return (
     <>
-      <div className="dt-k">{ITEM_KIND_LABEL[it.kind]}{it.subject && <> · {it.subject}{o("subject")}</>}{gone && " · 已取消"}<SealMark seal={sealOf(it)} /></div>
+      <div className="dt-k">{ITEM_KIND_LABEL[it.kind]}{it.subject && <> · {it.subject}{o("subject")}</>}{gone && " · 已取消"}{sealOf(it) !== "我" && <SealMark seal={sealOf(it)} />}</div>
       <h3 className={"dt-t" + (done || gone ? " is-done" : "")}>{it.title}</h3>
       <div className="dt-rows">
-        <div className="dt-row"><span>时间</span><span className="t-num"><Guess guessed={it.origin.when === "inferred"}><When w={it.when} text={it.when ? fmtTime(it.when) : "待确认"} /></Guess>{o("when")}</span></div>
+        <div className="dt-row"><span>时间</span><span className="t-num"><Guess guessed={guessedWhen(it)}><When w={it.when} text={it.when ? fmtTime(it.when) : "待确认"} /></Guess>{o("when")}</span></div>
         {it.place && <div className="dt-row"><span>地点</span><span>{it.place}{o("place")}</span></div>}
         {it.recipient && <div className="dt-row"><span>交给</span><span>{it.recipient}{o("recipient")}</span></div>}
         {it.scope && <div className="dt-row"><span>范围</span><span>{it.scope}</span></div>}

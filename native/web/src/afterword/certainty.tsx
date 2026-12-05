@@ -42,17 +42,23 @@ export function When({ w, text }: { w?: TimeValue | null; text: string }) {
 }
 
 const guessed = (o?: Origin) => o === "inferred";
+/**
+ * Did HAIZ guess this item's time from a message? Only a message can be misread: an item the
+ * student wrote themselves (no source; older builds marked migrated to-dos "inferred") is theirs.
+ */
+export const guessedWhen = (it: Pick<CampusItem, "origin" | "sources">) => guessed(it.origin.when) && (it.sources?.length ?? 0) > 0;
 
 /** the sentence that must accompany important uncertainty */
 export function uncertaintyNote(it: CampusItem): string | null {
   const parts: string[] = [];
+  const fromMsg = (it.sources?.length ?? 0) > 0;
   if (timeUnsettled(it.when)) parts.push(it.when?.label ? `只写了「${it.when.label}」，具体时间未定` : "没有写时间");
-  else if (guessed(it.origin.when)) parts.push(it.when?.label ? `原文写的是「${it.when.label}」，具体时间是推测的` : "原文没有写时间，这个时间是推测的");
-  if (guessed(it.origin.place) && it.place) parts.push(`地点「${it.place}」是推测的`);
-  if (guessed(it.origin.recipient) && it.recipient) parts.push(`交给「${it.recipient}」是推测的`);
+  else if (fromMsg && guessed(it.origin.when)) parts.push(it.when?.label ? `原文写的是「${it.when.label}」，具体时间是推测的` : "原文没有写时间，这个时间是推测的");
+  if (fromMsg && guessed(it.origin.place) && it.place) parts.push(`地点「${it.place}」是推测的`);
+  if (fromMsg && guessed(it.origin.recipient) && it.recipient) parts.push(`交给「${it.recipient}」是推测的`);
   if (it.appliesToMe == null && it.audience) parts.push(`只针对「${it.audience}」，不确定包括你`);
   if (!parts.length) return null;
-  return parts.join("；") + "，以老师的通知为准";
+  return parts.join("；") + (fromMsg ? "，以老师的通知为准" : "");
 }
 
 /** a hairline chevron: "this opens" */

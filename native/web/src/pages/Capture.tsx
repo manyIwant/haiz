@@ -5,7 +5,9 @@
  * changes to existing 事项 are shown as a before → after the student confirms. Nothing is added
  * from a message without that tap, and HAIZ never claims it received everything.
  */
-import { SealMark, Guess, When } from "../afterword/certainty";
+import { Guess, When } from "../afterword/certainty";
+import { WEEK, PERIODS } from "../data/demo";
+import { mins, now as clockNow } from "../app/time";
 import { three, beatOn } from "../afterword/beat";
 import { useMemo, useRef, useState } from "react";
 import { useStore, setState, toast } from "../app/store";
@@ -15,7 +17,7 @@ import { Section } from "../ui/Section";
 import { Segmented } from "../ui/controls";
 import { ingest, acceptAll, acceptCandidate, applyProposal, dismiss, ignoreRaw, forgetRaw } from "../services/capture";
 import { fmtTime } from "../intel/time";
-import { CHANGE_LABEL, ITEM_KIND_LABEL, type Candidate, type ChangeProposal, type Origin, type Span } from "../intel/types";
+import { CHANGE_LABEL, ITEM_KIND_LABEL, type Candidate, type ChangeProposal, type Origin, type Span, type TimeValue } from "../intel/types";
 import { SOURCE_NAME, type RawMessage } from "../domain/model";
 import { IntakeSettings } from "./Inbox";
 import { recognizeImage, ocrStatus } from "../services/ocr";
@@ -107,12 +109,15 @@ function RawCard({ raw, n }: { raw: RawMessage; n: number }) {
   const pendingItems = (r?.items ?? []).filter((i) => !raw.decisions[i.id]);
   return (
     <li className={"ib-card cap-card" + (raw.settled ? " is-dismissed" : "")} style={{ ["--i" as any]: Math.min(n, 8) }}>
-      <div className="ib-src">
-        <span className={`ib-app ib-app--${raw.source}`}>{SOURCE_NAME[raw.source] ?? raw.source}</span>
-        <span className="ib-grp">{raw.group || "—"}{raw.sender && <em> · {raw.sender}</em>}{raw.also.length ? <em> · 另有 {raw.also.length} 处相同</em> : null}</span>
-        <time>{ago(raw.receivedAt)}</time>
+      <div className="cap-slip">
+        <div className="ib-src">
+          <span className={`ib-app ib-app--${raw.source}`}>{SOURCE_NAME[raw.source] ?? raw.source}</span>
+          {(raw.group || raw.sender) && <span className="ib-grp">{raw.group}{raw.sender && <em>{raw.group ? " · " : ""}{raw.sender}</em>}</span>}
+          {raw.also.length ? <span className="ib-grp"><em>另有 {raw.also.length} 处相同</em></span> : null}
+          <time>{ago(raw.receivedAt)}</time>
+        </div>
+        <Marked raw={raw} />
       </div>
-      <Marked raw={raw} />
       {raw.image && <figure className="cap-img">{raw.image.dataUrl && <img src={raw.image.dataUrl} alt="原图" loading="lazy" />}<figcaption>由这张图识别（{raw.image.engine}{raw.image.confidence ? `，平均置信 ${Math.round(raw.image.confidence * 100)}%` : ""}）· 原图只存在本机</figcaption></figure>}
       {r?.irrelevant && <p className="ib-empty">没有需要做的事：{r.irrelevantWhy}</p>}
       {r?.unresolved.map((u) => <AskTerm key={u.term} term={u.term} hint={u.hint} />)}
@@ -143,7 +148,7 @@ function CandidateRow({ raw, c }: { raw: RawMessage; c: Candidate }) {
       <div className="ib-read">
         <span className={`ib-kind ib-kind--${c.kind}`}>{ITEM_KIND_LABEL[c.kind]}</span>
         <div className="ib-what">
-          <b className={"ib-title" + (d ? "" : " w-cand")}>{c.title}<SealMark seal={raw.source === "manual" || raw.source === "voice" ? "我" : ["share", "paste", "ocr", "file"].includes(raw.source as string) ? "转" : "群"} /></b>
+          <b className={"ib-title" + (d ? "" : " w-cand")}>{c.title}</b>
           <span className="ib-meta">
             {c.subject && <span>{c.subject.value}<OriginTag o={c.subject.origin} /></span>}
             <span className={c.when ? "ib-due" : "cap-missing"}>{c.when ? <Guess guessed={c.when.origin === "inferred"}><When w={c.when.value} text={fmtTime(c.when.value)} /></Guess> : "时间待确认（原文没有写）"}{c.when && <OriginTag o={c.when.origin} />}</span>
@@ -161,6 +166,7 @@ function CandidateRow({ raw, c }: { raw: RawMessage; c: Candidate }) {
           {c.requirements.map((q, i) => <span key={i} className="cap-sub">要求：{q.value}</span>)}
           {c.exceptions.map((q, i) => <span key={i} className="cap-sub">例外：{q.value}</span>)}
           {c.steps.length > 0 && <ol className="cap-steps">{c.steps.map((s) => <li key={s.id} className={"cap-step--" + s.origin}>{s.text}<em>{s.origin === "notice" ? "通知要求" : s.origin === "haiz" ? "HAIZ 建议" : "我加的"}</em></li>)}</ol>}
+          {!d && c.when?.value?.start && <Landing w={c.when.value} />}
           {!d && c.when?.origin === "inferred" && <span className="unsure-note">原文没有写明时间，{fmtTime(c.when.value)}是 HAIZ 推测的，加入前请核对</span>}
           {dup && <span className="cap-dup">可能已经有了：「{dup.title}」</span>}
         </div>
@@ -175,6 +181,43 @@ function CandidateRow({ raw, c }: { raw: RawMessage; c: Candidate }) {
     </div>
   );
 }
+
+/**
+ * 下文 II · where it will land. Before the student accepts, the candidate is shown on a small ruler
+ * of that day: the day's lessons as a faint rhythm, the item as one mark. A time known only to the
+ * day is drawn as the whole day, dashed — never as a point it does not have.
+ */
+function Landing({ w }: { w: TimeValue }) {
+  const d = new Date(w.start!);
+  const wd = (d.getDay() + 6) % 7;
+  const lessons = wd < 5 ? WEEK[wd] : null;
+  const x0 = 7 * 60, x1 = 22 * 60;
+  const px = (m: number) => `${(((Math.min(x1, Math.max(x0, m)) - x0) / (x1 - x0)) * 100).toFixed(2)}%`;
+  const m = d.getHours() * 60 + d.getMinutes();
+  const exact = w.precision === "minute";
+  let where = "";
+  if (exact && lessons) {
+    PERIODS.forEach((p) => { const s0 = mins(p.start), e0 = mins(p.end); if (m === e0) where = `第 ${p.n} 节后`; else if (m >= s0 && m < e0) where = `第 ${p.n} 节${lessons[p.n - 1]?.subject ?? ""}课上`; });
+    if (!where && m > mins(PERIODS[PERIODS.length - 1].end)) where = "放学后";
+  }
+  return (
+    <span className={"land" + (exact ? "" : " is-day")} aria-label={exact ? `放在${dayLabelOf(d)} ${where}` : `放在${dayLabelOf(d)}这一天，没有具体时间`}>
+      <span className="land-day">{dayLabelOf(d)}{exact ? (where ? ` · ${where}` : "") : " · 只写了这一天"}</span>
+      <span className="land-ruler" aria-hidden="true">
+        {lessons && PERIODS.map((p) => <i key={p.n} className="land-les" style={{ left: px(mins(p.start)), width: `calc(${px(mins(p.end))} - ${px(mins(p.start))})` }} />)}
+        {[8, 12, 17, 21].map((h) => <b key={h} className="land-tick" style={{ left: px(h * 60) }}><small>{h}</small></b>)}
+        {exact ? <em className="land-mark" style={{ left: px(m) }} /> : <em className="land-span" />}
+      </span>
+    </span>
+  );
+}
+const dayLabelOf = (d: Date) => {
+  const t0 = new Date(clockNow()); t0.setHours(0, 0, 0, 0);
+  const x = new Date(d); x.setHours(0, 0, 0, 0);
+  const diff = Math.round((x.getTime() - t0.getTime()) / 864e5);
+  const wdn = "日一二三四五六"[d.getDay()];
+  return diff === 0 ? "今天" : diff === 1 ? "明天" : diff > 1 && diff < 7 ? `周${wdn}` : `${d.getMonth() + 1}月${d.getDate()}日 周${wdn}`;
+};
 
 function ChangeRow({ raw, ch }: { raw: RawMessage; ch: ChangeProposal }) {
   const d = raw.decisions[ch.id];

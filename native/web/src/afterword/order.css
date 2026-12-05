@@ -1,0 +1,92 @@
+/*
+ * 下文 II · 设计秩序 (design order). Loaded after every other sheet; it decides, it does not decorate.
+ *
+ * Three materials, each with one job:
+ *   纸 paper   — the ground. Information is printed straight onto it: type, rules, a time column.
+ *                No card around a list, no box around a heading.
+ *   物 object  — things that exist as things: a letter, a stamp, a photograph, the original slip of a
+ *                teacher's message. Only these have an edge and a shadow.
+ *   琉璃 glass — instruments held over the paper: the dock, the rail, sheets, the search lens.
+ *
+ * Three colours, three meanings, nothing else is coloured:
+ *   墨绿 --act   what you can press (the one primary action of a context)
+ *   灯   --lamp  now, here, you (the current lesson, the next thing, where you are in the nav)
+ *   榄仁 --due   time is running out, or something is unread
+ *
+ * Type: one sans for the interface. The serif is a voice, not a style: letters, and the titles of
+ * official notices. Numerals are as large as they are urgent.
+ */
+:root {
+  --act: var(--jade);
+  --on-act: var(--on-jade);
+  --due: var(--lanren);
+  --due-soft: var(--lanren-soft);
+  --rule: var(--line-2);
+  --t-page: 24px;
+  --t-sec: 17px;
+}
+@media (max-width: 759px) { :root { --t-page: 22px; } }
+
+/* ---------- type: the interface speaks sans; the serif is reserved for voices ---------- */
+:root .t-display { font-family: var(--font-sans); font-weight: 650; font-size: var(--t-page); line-height: 1.25; letter-spacing: -0.005em; }
+:root .t-title { font-family: var(--font-sans); font-weight: 600; font-size: var(--t-sec); line-height: 1.35; letter-spacing: 0; }
+:root .t-sub { font-family: var(--font-sans); font-weight: 600; font-size: 15px; line-height: 1.45; }
+:root .t-kicker { font-family: var(--font-sans); font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--ink-3); }
+:root .t-voice { font-family: var(--font-serif); font-weight: 600; letter-spacing: 0.01em; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* ---------- page head: says where you are, then gets out of the way ---------- */
+:root .phead { padding: 22px 0 2px; align-items: center; }
+:root .phead .t-kicker { margin-bottom: 6px; }
+:root .phead-sub { margin-top: 6px; font-size: 14px; }
+:root .sec-h { align-items: center; }
+
+/* ---------- actions: one primary style everywhere, and it is not the lamp ---------- */
+:root[data-lamp] .btn--pri, .btn--pri { background: var(--act); color: var(--on-act); }
+:root .btn:not(:disabled):active { transform: scale(0.96); }
+:root .btn { transition-property: transform, background-color, filter; }
+
+/* things that are state or navigation, not "now": ink, not lamp */
+:root .ptop-back { color: var(--ink-2); }
+:root .pop-a, :root .sres-x { color: var(--ink-2); }
+:root .sw.is-on .sw-track { background: var(--act); }
+:root .chk-fill { fill: var(--act); }
+:root .toast--lit .toast-dot { background: var(--lamp); }
+
+/* ---------- certainty: marks speak only when they carry information ---------- */
+:root .seal { margin-left: 8px; }
+:root .unsure-note { color: var(--ink-2); }
+
+/* ---------- numerals ---------- */
+:root .t-num { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:not(:disabled):active { transform: none; }
+}
+
+/* ---------- sheets are glass instruments: the dock's rim and edge, no blur on a moving surface ---------- */
+:root .insp, :root .psheet { background: var(--glaze-solid); box-shadow: inset 0 0.5px 0 var(--glaze-rim), 0 0 0 0.5px var(--glaze-edge), 0 -12px 40px rgba(27, 31, 28, 0.12); }
+:root .insp { box-shadow: inset 0.5px 0 0 var(--glaze-rim), -0.5px 0 0 var(--glaze-edge), -18px 0 44px rgba(27, 31, 28, 0.08); }
+:root .dt-k { font-family: var(--font-sans); font-size: 12.5px; letter-spacing: 0; text-transform: none; }
+:root .dt-t { font-family: var(--font-sans); font-weight: 650; font-size: 22px; line-height: 1.3; letter-spacing: -0.005em; }
+:root .dt-acts .btn--ghost { padding: 0 10px; }
+
+/* the serif stays a voice: letters, official notices, the culture pages. Interface titles speak sans */
+:root .ib-title, :root .note-t, :root .nextcard-t, :root .desk-row b, :root .desk-away, :root .arch-m b, :root .stg-t, :root .pop-h b, :root .pk-h b, :root .klass-board header, :root .tw-phone-h b, :root .cmap3-chip em, :root .rail-who .rail-bt b, :root .upd-h b { font-family: var(--font-sans); letter-spacing: 0; }
+:root .ib-title { font-weight: 600; }
+
+/* identity rows: printed lines; the lamp itself says which one is you */
+:root .idp-list { gap: 0; border-top: 0.5px solid var(--rule); }
+:root .idp-row, :root .idp-row.is-cur { background: none; box-shadow: none; border-radius: 0; padding: 12px 0; border-bottom: 0.5px solid var(--line); }
+:root .idp-a button, :root .idp-ea button { color: var(--ink-2); font-weight: 500; }
+:root .idp-del { color: var(--due) !important; }
+:root .idp-now { background: none; color: var(--ink-3); padding: 4px 6px; }
+:root .idp-foot button { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); font-weight: 500; }
+:root .idp-ea .is-pri { background: var(--act); color: var(--on-act); }
+
+/* tags that were coloured chips are words */
+:root .event-k, :root .event--exam .event-k { background: none; padding: 0; color: var(--ink-3); font-size: 12px; }
+:root .event--exam .event-k { color: var(--due); }
+:root .app--phone .study-relay { padding: 0 0 18px; }
+:root .set-btn { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); font-weight: 500; }

@@ -39,20 +39,52 @@ function useStage(mode: "make" | "arrive", opts: Record<string, unknown>) {
   return { cv, st, snap };
 }
 
-function Shell({ snap, onClose, cv, st, children, label }: { snap: Snap | null; onClose(): void; cv: React.RefObject<HTMLCanvasElement>; st: React.MutableRefObject<any>; children?: React.ReactNode; label: string }) {
+/**
+ * 下文 II · continuity. When a ritual opens from an object on the page (an envelope), the desk
+ * grows out of that object: the layer is clipped to the envelope's rectangle and opens to the full
+ * screen, so the student sees the thing they touched become the place they are in. Closing folds
+ * the desk back into the envelope if it is still there; otherwise it fades. One clip-path animation,
+ * no blur on a moving surface. Under reduced motion it is a cross-fade.
+ */
+const clipOf = (r: DOMRect) => `inset(${Math.max(0, r.top).toFixed(1)}px ${Math.max(0, innerWidth - r.right).toFixed(1)}px ${Math.max(0, innerHeight - r.bottom).toFixed(1)}px ${Math.max(0, r.left).toFixed(1)}px round 3px)`;
+const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function Shell({ snap, onClose, cv, st, children, label, from, shut }: { snap: Snap | null; onClose(): void; cv: React.RefObject<HTMLCanvasElement>; st: React.MutableRefObject<any>; children?: React.ReactNode; label: string; from?: { rect: DOMRect; sel?: string }; shut?: React.MutableRefObject<() => void> }) {
+  const root = useRef<HTMLDivElement>(null);
+  const closing = useRef(false);
+  const close = () => {
+    if (closing.current) return;
+    closing.current = true;
+    const el = root.current;
+    const src = from?.sel ? document.querySelector(from.sel) : null;
+    if (!el || reduced()) { onClose(); return; }
+    const a = src && src.isConnected
+      ? el.animate([{ clipPath: "inset(0px 0px 0px 0px round 0px)" }, { clipPath: clipOf(src.getBoundingClientRect()) }], { duration: 300, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" })
+      : el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: "ease-out", fill: "forwards" });
+    a.onfinish = () => onClose();
+  };
+  if (shut) shut.current = close;
+  useLayoutEffect(() => {
+    const el = root.current;
+    if (!el || !from) return;
+    el.style.animation = "none";
+    if (reduced()) { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "ease-out" }); return; }
+    el.animate([{ clipPath: clipOf(from.rect) }, { clipPath: "inset(0px 0px 0px 0px round 0px)" }], { duration: 460, easing: "cubic-bezier(.32,.72,0,1)" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
     window.addEventListener("keydown", k);
     const html = document.documentElement; const prev = html.style.overflow; html.style.overflow = "hidden";
     return () => { window.removeEventListener("keydown", k); html.style.overflow = prev; };
   }, [onClose]);
   const h = snap?.hint;
   return createPortal(
-    <div className={"rit" + (snap?.dark ? " is-dark" : "")} role="dialog" aria-modal="true" aria-label={label}>
+    <div ref={root} className={"rit" + (snap?.dark ? " is-dark" : "")} role="dialog" aria-modal="true" aria-label={label}>
       <div className="rit-stage">
         <canvas ref={cv} className="rit-cv" aria-hidden="true" />
         <div className="rit-top">
-          <button type="button" className="rit-x" onClick={onClose} aria-label="关闭">
+          <button type="button" className="rit-x" onClick={close} aria-label="关闭">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
           </button>
           {snap?.skippable && <button type="button" className="rit-skip" onClick={() => st.current?.skip()}>跳过</button>}
@@ -158,8 +190,9 @@ function Chip2({ on, onClick, children }: { on?: boolean; onClick(): void; child
 }
 
 /* ================================================================ arrival */
-export function Arrival({ id, onClose }: { id: string; onClose(): void }) {
+export function Arrival({ id, onClose, from }: { id: string; onClose(): void; from?: { rect: DOMRect; sel?: string } }) {
   const letter = useStore((s) => s.letters.find((l) => l.id === id));
+  const shut = useRef<() => void>(onClose);
   const first = useRef(letter).current;
   const [reply, setReply] = useState(first?.reply?.text ?? "");
   const { cv, st, snap } = useStage("arrive", {
@@ -172,7 +205,7 @@ export function Arrival({ id, onClose }: { id: string; onClose(): void }) {
   const l = letter ?? first;
   const sent = new Date(l.sentAt);
   return (
-    <Shell snap={snap} onClose={onClose} cv={cv} st={st} label={`来信：${l.title}`}>
+    <Shell snap={snap} onClose={onClose} cv={cv} st={st} label={`来信：${l.title}`} from={from} shut={shut}>
       {snap?.sheet === "read" && (
         <div className="rit-sheet rit-sheet--read">
           <div className="letter-meta t-num">{sent.getFullYear()}.{sent.getMonth() + 1}.{sent.getDate()} 寄出</div>
@@ -203,7 +236,7 @@ export function Arrival({ id, onClose }: { id: string; onClose(): void }) {
         <div className="rit-sheet">
           <b className="rit-sheet-t">{snap.hint.h}</b>
           <p className="rit-sheet-s">收进相册了</p>
-          <div className="rit-acts"><button type="button" className="btn-lamp" onClick={onClose}>好</button></div>
+          <div className="rit-acts"><button type="button" className="btn-lamp" onClick={() => shut.current()}>好</button></div>
         </div>
       )}
     </Shell>

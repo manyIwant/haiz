@@ -2,7 +2,7 @@ import { useState } from "react";
 import { setState, startFocus } from "../app/store";
 import { go } from "../app/router";
 import { NOTES, LABS } from "../data/demo";
-import { nextCourse, teachingWeek } from "../app/time";
+import { nextCourse } from "../app/time";
 import { PageHead } from "../ui/PageHead";
 import { Section } from "../ui/Section";
 import { Button, Chip, Demo, Icon } from "../ui/controls";
@@ -19,15 +19,15 @@ export function Study({ phone }: { phone: boolean }) {
   const counts = NOTES.reduce<Record<string, number>>((a, m) => ((a[m.subject] = (a[m.subject] ?? 0) + 1), a), {});
   return (
     <div className="study">
-      <PageHead kicker={`第 ${teachingWeek()} 教学周`} title="学习"
-        sub={<>下一节 <b>{n.course.subject}</b> · {n.course.topic}</>}
+      <PageHead title="学习"
+        sub={<>下一节 <b>{n.course.subject}</b>　{n.course.topic}</>}
         aside={!phone && <Button kind="pri" icon="focus" onClick={() => { startFocus(25, "预习"); go("focus"); }}>预习 25 分钟</Button>} />
 
       <div className="study-relay" data-rv>
         <div className="relay-l">
-          <span className="t-kicker">学习接力</span>
-          <b className="t-sub">楞次定律 · 第 2 页</b>
-          <span className="t-meta">昨晚 21:40 停在“增反减同”的例题 3 <Demo /></span>
+          <span className="relay-k">上次停在</span>
+          <b className="relay-t">楞次定律 第 2 页</b>
+          <span className="t-meta">昨晚 21:40，“增反减同”的例题 3 <Demo /></span>
         </div>
         <div className="relay-bar" aria-label="进度 2/3"><i style={{ width: "62%" }} /></div>
         <Button kind="sec" icon="relay" onClick={(e) => setState({ inspector: { kind: "note", id: "m1", from: e.currentTarget.getBoundingClientRect() } })}>继续</Button>
@@ -35,15 +35,15 @@ export function Study({ phone }: { phone: boolean }) {
 
       <Section title="笔记" action={<span className="t-meta">{notes.length} 篇</span>}>
         <div className="chips" role="tablist" aria-label="按学科筛选">
-          {SUBJECTS.map((s) => <Chip key={s} on={sub === s} onClick={() => setSub(s)}>{s}{s !== "全部" && counts[s] ? <span className="chip-n t-num">{counts[s]}</span> : null}</Chip>)}
+          {SUBJECTS.filter((s) => s === "全部" || counts[s]).map((s) => <Chip key={s} on={sub === s} onClick={() => setSub(s)}>{s}{s !== "全部" && counts[s] ? <span className="chip-n t-num">{counts[s]}</span> : null}</Chip>)}
         </div>
         <ul className="notes">
           {notes.map((m) => (
             <li key={m.id}>
               <button type="button" className="note" onClick={(e) => setState({ inspector: { kind: "note", id: m.id, from: e.currentTarget.getBoundingClientRect() } })}>
-                <span className="note-k"><span className="note-sub">{m.subject}</span><span>{m.when} · {m.pages} 页</span></span>
-                <span className="note-t">{m.title}</span>
-                <span className="note-x">{m.excerpt}</span>
+                <span className="note-sub">{m.subject}</span>
+                <span className="note-m"><span className="note-t">{m.title}</span><span className="note-x">{m.excerpt}</span></span>
+                <span className="note-k t-num">{m.when}<small>{m.pages} 页</small></span>
               </button>
             </li>
           ))}

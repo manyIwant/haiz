@@ -91,3 +91,29 @@
 .ib-diag-dl { display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; margin: 10px 0 14px; font-size: 13px; }
 .ib-diag-dl dt { color: var(--ink-3); white-space: nowrap; }
 .ib-diag-dl dd { margin: 0; color: var(--ink); line-height: 1.5; }
+
+/* ---------- 下文 II: the message is a slip of paper (an object); what HAIZ read is printed below ---------- */
+.ib-card.cap-card { background: none; box-shadow: none; border: 0; padding: 0; margin: 0 0 26px; animation: none; }
+.ib-card.cap-card::before { display: none; }
+.cap-slip { padding: 14px 16px 14px; border-radius: 3px; background: color-mix(in srgb, var(--paper-raised) 90%, #f3ead6); box-shadow: 0 0 0 0.5px rgba(80, 60, 30, 0.10), 0 1px 1px rgba(40, 30, 10, 0.04), 0 8px 22px -8px rgba(40, 30, 10, 0.16); }
+:root[data-theme="dark"] .cap-slip { background: #23221e; }
+.cap-slip .ib-src { margin-bottom: 6px; }
+.cap-slip .cap-text { font-size: 15px; line-height: 1.8; color: var(--ink); }
+.cap-text mark, .cap-text .m-time, .cap-text .m-place, .cap-text .m-who, .cap-text .m-aud, .cap-text .m-subj { box-shadow: none; background: none; text-decoration: underline; text-decoration-color: var(--ink-3); text-decoration-thickness: 1.2px; text-underline-offset: 4px; }
+.cap-text .m-ask { text-decoration: underline dashed var(--due); text-decoration-thickness: 1.2px; }
+.cap-card .cap-item { padding: 14px 0; border-bottom: 0.5px solid var(--line); background: none; border-radius: 0; margin: 0; }
+.cap-card .cap-item:first-of-type { margin-top: 6px; }
+.cap-card .ib-read { display: block; }
+.cap-card .ib-kind, .cap-item .ib-kind, .cap-change .ib-kind { display: inline; min-width: 0; height: auto; padding: 0; margin: 0 0 2px; background: none; color: var(--ink-3); font-size: 12.5px; font-weight: 400; border-radius: 0; }
+.cap-card .ib-title { font-size: 16.5px; }
+.cap-card .ib-acts { margin-top: 12px; }
+.cap-card > .ib-acts { padding-top: 4px; }
+
+.land { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; max-width: 420px; }
+.land-day { font-size: 12.5px; color: var(--ink-2); }
+.land-ruler { position: relative; display: block; height: 22px; border-top: 0.5px solid var(--line-3); }
+.land-les { position: absolute; top: -2px; height: 4px; border-radius: 2px; background: var(--ink-4); opacity: 0.55; }
+.land-tick { position: absolute; top: 0; height: 5px; border-left: 0.5px solid var(--ink-4); }
+.land-tick small { position: absolute; top: 6px; left: -4px; font-size: 10px; font-weight: 400; color: var(--ink-3); font-family: var(--font-num); }
+.land-mark { position: absolute; top: -9px; width: 2px; height: 17px; margin-left: -1px; border-radius: 1px; background: var(--lamp); }
+.land-span { position: absolute; top: -3px; left: 0; right: 0; height: 5px; border-radius: 3px; background: repeating-linear-gradient(90deg, var(--lamp-line, var(--lit-line)) 0 5px, transparent 5px 9px); }

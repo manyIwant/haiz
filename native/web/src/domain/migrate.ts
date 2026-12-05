@@ -19,9 +19,9 @@ export function migrateLegacy(o: { tasks?: Task[]; events?: Event[]; inbox?: Inb
   for (const t of o.tasks ?? []) {
     const th = t.due ? readTime(t.due, ctx) : null;
     items.push({
-      id: t.id, kind: /考|测/.test(t.title) ? "exam" : "homework", title: t.title, subject: t.subject, when: th ? { ...th.field.value, deadline: true } : null,
+      id: t.id, kind: /考试|测验|小测|月考|期中|期末|模考/.test(t.title) ? "exam" : "homework", title: t.title, subject: t.subject, when: th ? { ...th.field.value, deadline: true } : null,
       materials: [], requirements: t.note ? [t.note] : [], steps: [], status: t.done ? "done" : "active", doneAt: t.done ? now : undefined,
-      origin: { title: "user", when: th ? "inferred" : undefined, subject: "user" }, sources: [], history: mig(`从旧版待办迁移（原截止「${t.due}」）`),
+      origin: { title: "user", when: th ? "user" : undefined, subject: "user" }, sources: [], history: mig(`从旧版待办迁移（原截止「${t.due}」）`),
       createdAt: now, updatedAt: now, version: 1,
     });
   }
