@@ -545,3 +545,13 @@ node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARC
 先用 `dense-edit-data.mjs history|evaluation CAPTURE.gz CANDIDATES.gz LOCKED_MODEL.json OUT.gz` 生成数据，再用 `train_dense_edits.py ENCODER RECIPE HISTORY.gz HISTORY.jsonl HISTORY.tokens.json EVAL.gz OUTPUT --suite NAME JSONL TOKENS`。包含阶段无候选输入的走查，空套件输出原路由。
 
 [20 条前瞻通知](dense-edit-prospective.tsv) · [全拟合器、校准与逐条结果](https://github.com/manyIwant/haiz-intelligence-weights/tree/9290d42/unified-semi-markov/dense-edit-verification)
+
+## 扩大实际编辑训练样本
+
+从已发表的虚构组合训练数据中按 8 种通知类型各抽 48 条，已核对与用来校准和评测的真实输入无归一化重合。384 条只用于训练，实际运行冻结 R9 和同一单路候选头。获得 234 个额外编辑，其中 48 个有净益，增广拟合 303 个候选。历史校准仍使用完全相同的 62 个候选。
+
+独立 20 条前瞻 JSONL SHA-256 `a0da2d62432843b4d0da98bae9577b9307ade48400d9426ef4f06ee11033c14f`。两路原训练对照未触发，增广稠密方案改写 1 条，完整 11/20、严格 10/20、真匹配 16、额外 5、高风险 1、待核对 10 均持平。增广数值方案未获阈值。增广稠密在主集完整和严格各多 1，真匹配 263→262、错加 36→37、高风险 15→16。旧回归 45 不变。现有路由维持，继续考察独立于 R9 的中文句法边界证据。
+
+运行 `edit_opportunity_bank.py CORPUS OUT RECIPE --exclude HOLDOUTS...`，用同一冻结模型生成新候选。用 `dense-edit-data.mjs augmentation CAPTURE.gz CANDIDATES.gz LOCKED_MODEL.json OUT.gz` 及 `merge_edit_bank.py HISTORY.gz HISTORY.jsonl ADD.gz ADD.jsonl OUT.gz OUT.jsonl` 合并拟合候选，再沿用比较脚本。合并与编码阶段均检查指纹或输入一致。
+
+[20 条新冻通知](bank-edit-prospective.tsv) · [输入、完整拟合器与对照](https://github.com/manyIwant/haiz-intelligence-weights/tree/c6396da/unified-semi-markov/augmented-edit-verification)

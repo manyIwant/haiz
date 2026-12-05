@@ -5,14 +5,16 @@ import {changed, editCandidates, selectEdit} from "../../../web/src/intel/unifie
 import {measure} from "../../fusion/metrics.mjs";
 
 const [mode, baseFile, candidatesFile, modelFile, output] = process.argv.slice(2);
-if (!output || !["history","evaluation"].includes(mode)) throw Error("Usage: dense-edit-data MODE CAPTURE.gz CANDIDATES.gz LOCKED_SELECTOR.json OUT.gz");
+if (!output || !["history","augmentation","evaluation"].includes(mode)) throw Error("Usage: dense-edit-data MODE CAPTURE.gz CANDIDATES.gz LOCKED_SELECTOR.json OUT.gz");
 const read = file => JSON.parse(gunzipSync(readFileSync(file)));
 const sha = file => createHash("sha256").update(readFileSync(file)).digest("hex");
 const capture = read(baseFile), candidate = read(candidatesFile), stable = JSON.parse(readFileSync(modelFile));
-const historical = mode === "history";
+const historical = mode !== "evaluation";
 const group = historical ? {dev:capture.examples} : capture.sets;
 if (candidate.encoder !== stable.encoder || candidate.head !== stable.head ||
-    candidate.r9 !== stable.meta.r9 || (historical && (candidate.eval.dev.hash !== capture.hash || capture.hash !== stable.data))) {
+    candidate.r9 !== stable.meta.r9 || (historical && candidate.eval.dev.hash !== capture.hash) ||
+    (mode === "history" && capture.hash !== stable.data) ||
+    (mode === "augmentation" && capture.examples.some(({row}) => row.split !== "fit" || !row.id.startsWith("aug-")))) {
   throw Error("Dense edit training lineage differs");
 }
 const compact = ({value}) => ({complete:value.complete, strict:value.labelComplete, highRisk:value.highRisk,
