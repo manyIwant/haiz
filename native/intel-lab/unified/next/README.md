@@ -455,3 +455,11 @@ node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARC
 这项机制使主集有正确且通过保护的候选从 7 条增至 12 条，实际修复从双路的 2 条到 4 条，但同时发生 5 个原完整回退。继续保留旧选择器，下一步只校准对旧选择器的补充修订，使它保持已经证实的选择。
 
 归档中的 `segment-splice-candidates.gz` 在候选 JSON 顶层启用 `"splice": true`，沿用 `segment-edits.mjs features`、`train_segment_edits.py`、`segment-edits.mjs score` 的入口。原两组对照使用归档预测及各自已锁定的选择器。可复用 [逐条输出、候选、拟合器和校验](https://github.com/manyIwant/haiz-intelligence-weights/tree/affe936/unified-semi-markov/graph-splice) · [24 条新原文](segment-splice-prospective.tsv) · [完整指标](results/segment-splice-candidates-results.json)
+
+## 锁定原选择器后的补充拼接
+
+只在原单路选择器保留扩展 R9 时生成补充编辑。拟合和校准沿用原历史划分，另冻结 20 条。JSONL SHA-256 `f61dcd54d1359b0b8a239dad13b770150775465fa7ade76ac3144a79fe8770fd`。前瞻完整 9→10、严格 8→9、真匹配 17→19、错加 8→7、高风险 2。旧回归完整 45/56。主集完整 255→236、严格 244→225、真匹配 263→267、错加 36→57、高风险 15。19 条主集回退中 17 条归于附加要求。代码检查发现带父项的原片段仍可被替换，故保留现有选择器与 APK。
+
+使用 `segment-edits.mjs residual-features CANDIDATES.gz DEV.gz FEATURES.json CONTROL.gz STABLE.json`，再用 `train_segment_edits.py FEATURES.json OUT_DIR`。评分使用 `segment-edits.mjs residual-score CANDIDATES.gz MODEL.json PROSPECTIVE.gz MAIN.gz OUT.gz REPORT.json FROZEN_SHA CONTROL.gz STABLE.json`。
+
+[新冻结原文](splice-residual-prospective.tsv) · [源预测、特征、校准与完整拟合器](https://github.com/manyIwant/haiz-intelligence-weights/tree/f947cb3/unified-semi-markov/residual-splice)

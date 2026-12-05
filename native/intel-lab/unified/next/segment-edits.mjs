@@ -26,6 +26,21 @@ function aligned(examples, predicted, base, splice = false) {
   });
 }
 
+function residual(examples, candidate, control, stable, name, baseline) {
+  if (control.eval[name].hash !== candidate.eval[name].hash || control.head !== stable.head || control.r9 !== candidate.r9 ||
+      control.encoder !== stable.encoder || control.encoder !== candidate.encoder || !candidate.splice) {
+    throw Error("The locked upstream route and local splice data differ");
+  }
+  const original = aligned(examples, control.eval[name].rows, baseline);
+  return aligned(examples, candidate.eval[name].rows, baseline, true).map((row, i) => {
+    const upstream = original[i];
+    const {selected} = selectEdit(upstream.edits, stable);
+    if (selected < 0) return {...row, edits: row.edits.filter(e => e.type === "splice")};
+    const {result, stop} = upstream.edits[selected];
+    return {...row, source: result, start: stop, edits: [], review: true};
+  });
+}
+
 const compact = ({value}) => ({tp: value.tp, fp: value.fp, fn: value.fn, highRisk: value.highRisk,
   complete: value.complete, strict: value.labelComplete, invalidEvidence: value.invalidEvidence});
 
@@ -53,25 +68,31 @@ function evaluate(rows, model, threshold) {
 }
 
 const [mode, ...args] = process.argv.slice(2);
-if (mode === "features" && args.length === 3) {
-  const [candidateFile, baselineFile, output] = args;
+if ((mode === "features" && args.length === 3) || (mode === "residual-features" && args.length === 5)) {
+  const [candidateFile, baselineFile, output, controlFile, stableFile] = args;
   const candidate = read(candidateFile), baseline = read(baselineFile);
   if (candidate.eval.dev.hash !== baseline.hash || candidate.r9 !== baseline.meta.r9) throw Error("Development lineage differs");
-  const rows = aligned(baseline.examples, candidate.eval.dev.rows, "Expanded", candidate.splice).map(entry => ({
+  const control = controlFile ? read(controlFile) : null;
+  const stableBytes = stableFile ? readFileSync(stableFile) : null;
+  const entries = control ? residual(baseline.examples, candidate, control, JSON.parse(stableBytes), "dev", "Expanded") :
+    aligned(baseline.examples, candidate.eval.dev.rows, "Expanded", candidate.splice);
+  const rows = entries.map(entry => ({
     id: entry.id, group: entry.group, split: entry.row.split, evidence: compact(entry.start),
     edits: entry.edits.map(edit => ({features: edit.features, allowed: edit.allowed, result: compact(edit.stop)})),
   }));
   const state = {featuresSource: sha(readFileSync(baselineFile)), data: baseline.hash, meta: baseline.meta,
-    head: candidate.head, encoder: candidate.encoder, rows, ...(candidate.splice ? {splice: true} : {})};
+    head: candidate.head, encoder: candidate.encoder, rows, ...(candidate.splice ? {splice: true} : {}), ...(control ? {residual: sha(stableBytes)} : {})};
   writeFileSync(output, JSON.stringify(state) + "\n");
-} else if (mode === "score" && (args.length === 6 || args.length === 7)) {
+} else if ((mode === "score" && (args.length === 6 || args.length === 7)) || (mode === "residual-score" && args.length === 9)) {
   const [candidateFile, modelFile, initialFile, archiveFile, output, metrics,
-    expected="0558f62320c08c7104335dfadc32161d3fb81d3eb800980f48cf8c44f22ce330"] = args;
+    expected="0558f62320c08c7104335dfadc32161d3fb81d3eb800980f48cf8c44f22ce330", controlFile, stableFile] = args;
   const candidate = read(candidateFile), model = JSON.parse(readFileSync(modelFile));
   const initial = read(initialFile), fixed = read(archiveFile);
+  const control = controlFile ? read(controlFile) : null;
+  const stableBytes = stableFile ? readFileSync(stableFile) : null;
   if (candidate.eval.prospective.hash !== initial.hash || candidate.eval.main.hash !== fixed.hash ||
       candidate.eval.dev.hash !== model.data || candidate.head !== model.head || candidate.encoder !== model.encoder ||
-      Boolean(candidate.splice) !== Boolean(model.splice) ||
+      Boolean(candidate.splice) !== Boolean(model.splice) || (stableBytes ? sha(stableBytes) : undefined) !== model.residual ||
       candidate.r9 !== model.meta.r9 || fixed.meta.r9 !== model.meta.r9 || fixed.meta.clause !== model.meta.clause ||
       Object.entries(model.meta).some(([k, v]) => v !== initial.meta[k]) ||
       initial.hash !== expected) {
@@ -82,16 +103,19 @@ if (mode === "features" && args.length === 3) {
   const sets = {};
   const summary = {};
   for (const [name, [examples, baseline]] of Object.entries(references)) {
-    const comparison = evaluate(aligned(examples, candidate.eval[name].rows, baseline, candidate.splice), model, model.threshold);
+    const entries = control ? residual(examples, candidate, control, JSON.parse(stableBytes), name, baseline) :
+      aligned(examples, candidate.eval[name].rows, baseline, candidate.splice);
+    const comparison = evaluate(entries, model, model.threshold);
     sets[name] = comparison.data;
     summary[name] = {metrics: comparison.summary, changed: comparison.changed,
       candidates: comparison.data.reduce((n, e) => n + e.edits.length, 0)};
   }
   const lineage = {head: candidate.head, encoder: candidate.encoder, model: sha(readFileSync(modelFile)),
-    prospective: initial.hash, main: fixed.hash, ...(candidate.field ? {actionObjectHead: candidate.field} : {}), ...(candidate.splice ? {splice: true} : {})};
+    prospective: initial.hash, main: fixed.hash, ...(candidate.field ? {actionObjectHead: candidate.field} : {}), ...(candidate.splice ? {splice: true} : {}),
+    ...(model.residual ? {residualAgainst: model.residual} : {})};
   writeFileSync(output, gzipSync(JSON.stringify({lineage, summary, sets}) + "\n"));
   writeFileSync(metrics, JSON.stringify({lineage, summary}, null, 2) + "\n");
   console.log(JSON.stringify(summary));
 } else {
-  throw Error("Usage: segment-edits features CANDIDATES.gz DEV_CAPTURE.gz FEATURES.json | score CANDIDATES.gz MODEL.json FRESH.gz MAIN.gz OUT.gz METRICS.json [FRESH_SHA]");
+  throw Error("Usage: segment-edits features CANDIDATES.gz DEV_CAPTURE.gz FEATURES.json | score CANDIDATES.gz MODEL.json FRESH.gz MAIN.gz OUT.gz METRICS.json [FRESH_SHA]. For residual-features and residual-score append CONTROL.gz LOCKED_MODEL.json.");
 }
