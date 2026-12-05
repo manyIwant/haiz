@@ -4,6 +4,7 @@ import type { Role } from "../intel/sender/context";
 import { runUnified } from "../intel/unified/runtime";
 import { makeContext } from "../intel/context";
 import type { SenderContext } from "../intel/sender/context";
+import type { KnownEvent } from "../intel/types";
 import type { runSegmentStudy } from "../intel/unified/segment-runtime";
 import { classifyDirective } from "../intel/unified/directive.mjs";
 import directiveWeights from "../../../intel-lab/unified/next/results/directive.json";
@@ -13,6 +14,15 @@ import "./style.css";
 type Result = Awaited<ReturnType<typeof runUnified>>;
 const reminder = {review:"条件或来源待确认","suggested-after-confirmation":"确认后可设置提醒",
   "retain-words":"保留相对时间","no-time":"没有明确时间"};
+
+function historyEvents(input:string,group:string,lastMentionAt:number):KnownEvent[] {
+  return input.split("\n").map(line => {
+    const [title,subject] = line.split("|",2).map(value => value.trim());
+    return {title,subject:subject||undefined};
+  }).filter(event=>event.title).slice(0,6).map((event,i)=>({
+    ...event,id:"history-"+(i+1),group,lastMentionAt,status:"active",
+  }));
+}
 
 function App() {
   const [raw,setRaw] = useState("晚饭过后交读书交流页，旧版的先别传。");
@@ -34,9 +44,7 @@ function App() {
   async function exportTeacher() {
     if (!raw.trim()||!now) return;
     const group="Unified Lab";
-    const events=history.split("\n").map(v=>v.trim()).filter(Boolean).slice(0,6).map((title,i)=>({
-      id:"history-"+(i+1),title,group,lastMentionAt:new Date(now).getTime()-120000,status:"active",
-    }));
+    const events=historyEvents(history,group,new Date(now).getTime()-120_000);
     const input={id:"lab-fictional",fictional:true,text:raw,now,channel:group,events, sender:source?"official":"unknown",
       senderContext:role?{state:"confirmed",assignment:{role,subject:subject.trim()||undefined}}:{state:"unknown"}};
     const payload=JSON.stringify(input)+"\n";
@@ -77,9 +85,7 @@ function App() {
       if (import.meta.env.VITE_HAIZ_SEGMENT_LAB==="1" && segmentMode) {
         const {runSegmentStudy}=await import("../intel/unified/segment-runtime");
         const context=makeContext({now,group:"Unified Lab"});
-        context.events=titles.map(s=>s.trim()).filter(Boolean).slice(0,6).map((title,i)=>({
-          id:"history-"+(i+1),title,group:context.group,lastMentionAt:context.now.getTime()-120_000,status:"active",
-        }));
+        context.events=historyEvents(history,"Unified Lab",context.now.getTime()-120_000);
         setSegmentResult(await runSegmentStudy({raw,context,sender,source:trust}));
         return;
       }
@@ -132,7 +138,9 @@ function App() {
           <label>已确认任教学科<input value={subject} onChange={e=>setSubject(e.target.value)} maxLength={20}/></label>
           <label><input type="checkbox" checked={source} onChange={e=>setSource(e.target.checked)}/> 将通知来源设为独立已核实</label>
         </div>
-        <label>已确认历史事项（每行一条）<textarea value={history} onChange={e=>setHistory(e.target.value)} maxLength={1500}/></label>
+        <label>已确认历史事项（每行一条）<textarea value={history} onChange={e=>setHistory(e.target.value)} maxLength={1500}
+          aria-describedby={segmentMode?"history-format":undefined}/></label>
+        {segmentMode&&<small id="history-format">可填写「事项标题 | 科目」。</small>}
         {!segmentApk&&import.meta.env.VITE_HAIZ_SEGMENT_LAB==="1"&&<label><input type="checkbox" checked={segmentMode}
           onChange={e=>setSegmentMode(e.target.checked)}/> 对照半马尔可夫候选</label>}
         <button type="submit">实时运行</button>
@@ -153,11 +161,13 @@ function App() {
     {segmentResult&&<section className="panel">
       <h2>本地结构候选对照</h2>
       <p>{segmentResult.selected<0?"验证器保留扩展 R9 的建议。":"验证器采纳一处修订。建议仍需人工确认。"}</p>
+      {segmentResult.historyChanges>0&&<p>已重新核对 {segmentResult.historyChanges} 处历史变更。</p>}
       {[[ "扩展 R9", segmentResult.baseline ], [ "候选择优", segmentResult.adjusted ]].map(([name, graph])=>{
         const output=graph as Result["r9"];
         return <section key={String(name)}><h3>{String(name)}</h3>
           {output.frames.length?<ul>{output.frames.map((frame,i)=>
             <li key={i}>{frame.role} · {frame.span.text} {frame.reviewReason}
+              {frame.change&&<small> {frame.change.reason}</small>}
               {frame.fields.filter(f=>f.type==="action"||f.type==="object").map((f,j)=>
                 <small key={j}> {f.type==="action"?"动作":"对象"} {f.text}</small>)}</li>)}</ul>:<p>无事项结构</p>}
         </section>;

@@ -583,3 +583,13 @@ node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARC
 用 `replay_stable_candidates.sh STUDY_DIR PYTHON FROZEN_JSONL OUTPUT_PREFIX` 锁定原始回放。另获取 Stanza 解析，再执行 `dependency-proposals.mjs DEPENDENCY.gz STABLE.gz STRUCTURE.gz OUT.gz REPORT.json`。
 
 [20 条冻结原文](dependency-proposals-prospective.tsv) · [句法提议及实际输出](https://github.com/manyIwant/haiz-intelligence-weights/tree/e1a7d0d/unified-semi-markov/dependency-generated-candidates) · [锁定依存二次确认](https://github.com/manyIwant/haiz-intelligence-weights/tree/80bebd7/unified-semi-markov/dependency-edit-confirmation)
+
+## 历史目标原文证据与 Lab 2113
+
+针对历史变更的审核目标先做字面证据对照。对所有审核强制保留完整标题会丢失已识别的简写。最终只处理已经进入原有审核流程且完整历史标题实际出现在通知里的情况。同一小句存在被截断的目标原文时，可以扩展当前变更证据而不接触其它事项；完整标题只在相邻小句，或正文同一小句明确说明未核对时，撤掉自动关联并保留本人确认。保留 Core、Sender Context 和原有历史规则。
+
+30 条冻结数据的 SHA-256 为 `70876b5ea25f2e1d194ab3d5c77da519250fb995119a17d4fe4b0aebfb85fb83`。错误关联审核 6→4、已正确关联 5/6 保留、高风险 1→0、完整与严格 23/30，召回 14/19、额外 7、待核对 13。第二套既有 24 条逐条保持。主集完整 255→257、严格 244→246、风险 15→12，真匹配 263/290、额外 36、待核对 124。全部 255 条原完整保留。旧回归完整 45/56，对原 Unified 的 44 条正确全部保留。
+
+用 `replay_stable_candidates.sh` 和 `score-history-evidence.mjs ROUTES.gz REPORT.json OUTPUT.gz` 复现。Lab 中可给输入的历史事项逐项填写科目。8 项历史单测通过。浏览器通过 `verify-history-browser.py BUILD_WEB RAW OUT.json` 外网阻断回放 14 个带历史的通知，2 个显示了范围校正，保留证据的 UTF-16 坐标。
+
+[30 条冻结通知](history-evidence-prospective.tsv) · [实际回放及对照](https://github.com/manyIwant/haiz-intelligence-weights/tree/99ecda8/unified-semi-markov/history-target-evidence) · [Lab 2113](../product/README.md#独立-android-lab)

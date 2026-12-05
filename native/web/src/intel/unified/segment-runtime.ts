@@ -12,6 +12,7 @@ import { assembleUnified, captureUnified, frozenUnifiedModules, type UnifiedInpu
 import { changed, editCandidates, selectEdit, type EditModel, type SegmentPlan } from "./segment-routing.mjs";
 import { openFieldModel } from "../fields/runtime";
 import { attachActionEvidence } from "./segment-action.mjs";
+import { realignHistory } from "./segment-history.mjs";
 
 const HIDDEN = "/enc/encoder/layer.2/output/LayerNorm/LayerNormalization_output_0";
 const ENCODER = "fd6a4f29e119b17292f7ee837c82528455601a994d7a31ed7eab5281b61a41f9";
@@ -239,7 +240,7 @@ export async function runSegmentStudy(input: UnifiedInput) {
     const captured = await captureUnified(input, shared.model, encoder.meta.r10 ?? null, clause, true);
     if (!shared.ready()) throw Error("研究编码器未收到全部窗口");
     const baseline = assembleUnified(input, captured, frozenUnifiedModules);
-    if (!shared.characters) return {baseline: baseline.output, adjusted: baseline.output, plans: [], edits: [], selected: -1};
+    if (!shared.characters) return {baseline: baseline.output, adjusted: baseline.output, plans: [], edits: [], selected: -1, historyChanges: 0};
     const decoder = await openSession("unified-segment-head", isNative() ?
       {path: "asset:" + folder + "head.onnx"} : {bytes: headBytes});
     try {
@@ -251,9 +252,13 @@ export async function runSegmentStudy(input: UnifiedInput) {
       const candidates = editCandidates({text: input.raw, sender: input.source}, baseline.output, captured.fast, plans);
       const {selected, scores} = selectEdit(candidates, verifier);
       const revised = selected >= 0 ? changed(baseline.output, candidates[selected]) : baseline.output;
-      const adjusted = import.meta.env.VITE_HAIZ_SEGMENT_ACTION === "1" ?
+      const withFields = import.meta.env.VITE_HAIZ_SEGMENT_ACTION === "1" ?
         {...revised, frames: await reviewActionFields(input.raw, revised.frames, plans, shared.features, folder)} : revised;
-      return {baseline: baseline.output, adjusted, plans, edits: candidates.map((edit, i) => ({...edit, score: scores[i]})), selected};
+      const adjusted = realignHistory({text: input.raw, sender: input.source, channel: input.context.group,
+        events: input.context.events}, withFields, true);
+      const historyChanges = adjusted.frames.reduce((count, frame, i) => count + Number(frame !== withFields.frames[i]), 0);
+      return {baseline: baseline.output, adjusted, plans, edits: candidates.map((edit, i) => ({...edit, score: scores[i]})),
+        selected, historyChanges};
     } finally {
       await decoder.release();
     }
