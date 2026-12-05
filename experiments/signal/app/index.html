@@ -314,7 +314,7 @@ nav.tabs button:focus-visible{outline:2px solid var(--bone);outline-offset:-4px}
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
-import { decodeClimate, drawRings, hitRings } from "../lib/rings.js";
+import { decodeClimate, drawRings, hitRings, fetchBin } from "../lib/rings.js";
 {
 const $ = (id) => document.getElementById(id);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -471,7 +471,7 @@ const doyNow = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDa
 async function initRings() {
   if (ringsStarted) return; ringsStarted = true;
   try {
-    const [b, m] = await Promise.all([fetch(root + "lanren/rings/data/climate.bin").then((r) => r.arrayBuffer()), fetch(root + "lanren/rings/data/climate.json").then((r) => r.json())]);
+    const [b, m] = await Promise.all([fetchBin(root + "lanren/rings/data/climate.bin"), fetch(root + "lanren/rings/data/climate.json").then((r) => r.json())]);
     climate = decodeClimate(b, m);
     $("rDays").textContent = climate.days.toLocaleString("en-US");
     redraw(); new ResizeObserver(redraw).observe($("disc"));

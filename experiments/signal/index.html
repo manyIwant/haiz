@@ -207,8 +207,8 @@ section{position:relative}
     <div class="nums">
       <div><b id="n1">0</b><span>栋建筑模型</span></div>
       <div><b id="n2">0</b><span>个三角面</span></div>
-      <div><b id="n3">0</b><span>棵测绘树木点位</span></div>
-      <div><b id="n4">0</b><span>棵榄仁（冬叶红）</span></div>
+      <div><b id="n3">0</b><span>棵树木点位（模型布置）</span></div>
+      <div><b id="n4">0</b><span>其中榄仁（冬叶红）</span></div>
     </div>
   </div>
 </section>
@@ -276,15 +276,18 @@ $("skip").onclick = liftBoot;
 
 // ---------- renderer ----------
 const canvas = $("gl");
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setClearColor(0x000000, 0);
+let renderer = null;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
+} catch (e) { renderer = null; canvas.style.display = "none"; }
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 4000);
 camera.position.set(30, 10, 34);
 const look = new THREE.Vector3(0, 8, 0);
 const camGoal = camera.position.clone(), lookGoal = look.clone();
-function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+function resize() { if (!renderer) return; renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 addEventListener("resize", resize); resize();
 
 let T = null, C = null, climate = null;
@@ -292,6 +295,13 @@ let T = null, C = null, climate = null;
 // ---------- load ----------
 (async () => {
   try {
+    if (!renderer) {
+      say("! 这台设备没有可用的 WebGL：跳过三维，只读取年轮数据。");
+      const [climB, cmetaB] = await Promise.all([loader.get("lanren/rings/data/climate.bin", 3.5e5), loader.get("lanren/rings/data/climate.json", 1500)]);
+      const cmeta = JSON.parse(new TextDecoder().decode(cmetaB));
+      climate = decodeClimate(climB, cmeta); setupClimate(cmeta);
+      pctTarget = 1; setTimeout(liftBoot, 1200); return;
+    }
     say("> 载入 榄仁树 · tree.glb ........");
     const [treeB, islB, rosB, metaB, archB, campB, climB, cmetaB] = await Promise.all([
       loader.get("lanren/assets/tree.glb", 4.4e6), loader.get("lanren/assets/island.glb", 3.4e5),
@@ -474,7 +484,7 @@ function frame(now) {
   $("m1").style.transform = `translateX(${-my % ($("m1").scrollWidth / 3)}px)`;
   $("m2").style.transform = `translateX(${(my % ($("m2").scrollWidth / 3)) - $("m2").scrollWidth / 3}px)`;
 
-  if (T) {
+  if (T && renderer) {
     const f = reduce ? 1 : 0.07;
     camera.position.lerp(camGoal, f); look.lerp(lookGoal, f); camera.lookAt(look);
     const L = T.leafU;

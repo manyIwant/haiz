@@ -33,7 +33,9 @@ export function makeLoader(onProgress) {
   async function get(path, guess) {
     const rec = { got: 0, total: 0, guess };
     files.set(path, rec);
-    const res = await fetch(rootURL() + path);
+    const packed = isPacked(path);
+    if (packed) rec.guess = guess * 1.37;
+    const res = await fetch(rootURL() + path + (packed ? ".json" : ""));
     if (!res.ok) throw new Error(path + " " + res.status);
     rec.total = +res.headers.get("content-length") || 0;
     if (!res.body) { const b = await res.arrayBuffer(); rec.got = b.byteLength; report(); return b; }
@@ -46,9 +48,18 @@ export function makeLoader(onProgress) {
     const out = new Uint8Array(rec.got); let o = 0;
     for (const p of parts) { out.set(p, o); o += p.length; }
     rec.total = rec.got; report();
-    return out.buffer;
+    return packed ? unpackB64(out) : out.buffer;
   }
   return { get };
+}
+
+// Hosts that serve no .glb/.bin get each binary as <name>.json = {"b64": "..."} (see tools/pack-artifact.sh).
+export const isPacked = (path) => /\.(glb|bin)$/.test(path) && (document.querySelector('meta[name="haiz-pack"]') || {}).content === "b64";
+export function unpackB64(bytes) {
+  const s = JSON.parse(new TextDecoder().decode(bytes)).b64;
+  const bin = atob(s), out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out.buffer;
 }
 
 const gltf = new GLTFLoader();

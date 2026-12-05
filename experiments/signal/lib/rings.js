@@ -1,5 +1,13 @@
 // HAIZ · Signal — the ERA5 daily archive drawn as rings (one ring per year, one arc per day).
 // No three.js here, so the app can draw rings without loading the 3D layer.
+/** fetch a binary file; on hosts that cannot serve .bin it was packed as <name>.json = {"b64": ...} */
+export async function fetchBin(url) {
+  const packed = (document.querySelector('meta[name="haiz-pack"]') || {}).content === "b64";
+  if (!packed) return (await fetch(url)).arrayBuffer();
+  const s = (await (await fetch(url + ".json")).json()).b64, bin = atob(s), out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out.buffer;
+}
 const STOPS = [[17, [214, 207, 192]], [23, [226, 190, 150]], [28, [246, 128, 74]], [32, [226, 52, 18]], [36, [92, 16, 4]]];
 const lerp = (a, b, t) => a + (b - a) * t;
 export function tempColour(t) {
