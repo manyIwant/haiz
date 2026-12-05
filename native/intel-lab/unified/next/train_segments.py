@@ -223,6 +223,8 @@ def training(model, items, dev, output, recipe):
             rng.shuffle(chunk)
             batches.extend(chunk[i:i + 12] for i in range(0, len(chunk), 12))
         rng.shuffle(batches)
+        if recipe["steps"]:
+            batches = batches[:recipe["steps"]]
         total = np.zeros(2)
         for batch in batches:
             x, y, sizes, path = batch_examples(batch)
@@ -264,10 +266,13 @@ def main():
     cli.add_argument("output", type=Path)
     cli.add_argument("--suite", nargs=3, action="append", required=True, metavar=("NAME", "JSONL", "TOKENS"))
     cli.add_argument("--epochs", type=int, default=10)
+    cli.add_argument("--steps", type=int, help="Cap shuffled minibatches to compare training budgets")
     args = cli.parse_args()
     encoder_recipe = json.loads(args.encoder_recipe.read_text())
     if encoder_recipe["r9"] != R9_SHA or encoder_recipe["vocab"] != VOCAB_SHA or encoder_recipe["graph"] != fingerprints(args.encoder):
         raise ValueError("Expected verified Android R9 feature graph")
+    if args.steps is not None and args.steps < 1:
+        raise ValueError("Training steps must be positive")
     if len({name for name, _, _ in args.suite}) != len(args.suite):
         raise ValueError("Repeated suite")
     source, pieces = bundle(args.corpus, args.tokens)
@@ -296,7 +301,7 @@ def main():
     dev = [row for row in items if row[0]["split"] == "dev"]
     recipe = {"r9": R9_SHA, "encoder": encoder_recipe["graph"], "data": fingerprints(args.corpus),
               "tokens": fingerprints(args.tokens), "seed": SEED, "train": len(train), "dev": len(dev),
-              "epochs": args.epochs, "maxSpan": LIMIT, "beam": N_BEST, "roles": ROLES, "fieldTags": TAGS,
+              "epochs": args.epochs, "steps": args.steps, "maxSpan": LIMIT, "beam": N_BEST, "roles": ROLES, "fieldTags": TAGS,
               "parameters": sum(p.numel() for p in model.parameters()), "torch": str(torch.__version__),
               "suites": {name: fingerprints(Path(data)) for name, data, _ in args.suite}}
     logs, epoch = training(model, train, dev, args.output, recipe)

@@ -1,0 +1,383 @@
+{
+  "control": {
+    "checkpoint": "92cf0bae961cc32c13b9b917b077b3fd3c963df85222cd577220c3c5bf1bac2f",
+    "prediction": "74fa9a651d56d421d9f3a0c595ac4531346e5a8cefc8e19f44c2b443dac64f8c",
+    "rawBaseline": "61d3790145bc1a3b3349ef4b7faa2637f5de349afebf8437599f0f4884d10003",
+    "suiteHashes": {
+      "prospective": "d3cbf15e2d8f02f74970a0e54d2d0b2c4cc98056af13035f145806583d2c2516",
+      "main": "ecf1af1d13d03de17e9895fd0d2479cacfbc956d207dc4484efbc54c31385583",
+      "regression": "fdb61496c23791788c3ce259726fcb0dae5cca4206cf52c25ef9114f41d87850"
+    },
+    "data": "b5cb611fb6dcd9cb57c307d8dadfabdefb5f543bf9fdc46eda6d0d093312b834"
+  },
+  "augmented": {
+    "checkpoint": "04e456d9df5bcbe47d8c89b85fe93710912fe86177710c330760521a78da4f77",
+    "prediction": "bf7c579ac792eedb5639ca81477455db60cfb0dcc312d1fb34735355c141acf2",
+    "rawBaseline": "61d3790145bc1a3b3349ef4b7faa2637f5de349afebf8437599f0f4884d10003",
+    "suiteHashes": {
+      "prospective": "d3cbf15e2d8f02f74970a0e54d2d0b2c4cc98056af13035f145806583d2c2516",
+      "main": "ecf1af1d13d03de17e9895fd0d2479cacfbc956d207dc4484efbc54c31385583",
+      "regression": "fdb61496c23791788c3ce259726fcb0dae5cca4206cf52c25ef9114f41d87850"
+    },
+    "data": "a574b2574b23a11bc8954a3210fcd929abda2fd7f7f3dbd969d98794f152948e"
+  },
+  "result": {
+    "prospective": {
+      "messages": 30,
+      "control": {
+        "messages": 30,
+        "variants": {
+          "Baseline": {
+            "complete": 13,
+            "strict": 11,
+            "task": {
+              "tp": 16,
+              "fp": 10,
+              "fn": 12,
+              "precision": 0.6153846153846154,
+              "recall": 0.5714285714285714,
+              "f1": 0.5925925925925926
+            },
+            "actionObject": [
+              3,
+              28
+            ],
+            "condition": [
+              0,
+              5
+            ],
+            "invalidEvidence": 0,
+            "highRisk": 2
+          },
+          "Semi-Markov": {
+            "complete": 16,
+            "strict": 15,
+            "task": {
+              "tp": 24,
+              "fp": 13,
+              "fn": 4,
+              "precision": 0.6486486486486487,
+              "recall": 0.8571428571428571,
+              "f1": 0.7384615384615385
+            },
+            "actionObject": [
+              7,
+              28
+            ],
+            "condition": [
+              1,
+              5
+            ],
+            "invalidEvidence": 0,
+            "highRisk": 4
+          }
+        },
+        "missing": 12,
+        "missingInTop": 8,
+        "missingInBeam": 12,
+        "missingWithExactActionObject": 2,
+        "missingWithExactCondition": 1,
+        "planOracleComplete": 26,
+        "planOracleUnionWithBaseline": 27
+      },
+      "augmented": {
+        "messages": 30,
+        "variants": {
+          "Baseline": {
+            "complete": 13,
+            "strict": 11,
+            "task": {
+              "tp": 16,
+              "fp": 10,
+              "fn": 12,
+              "precision": 0.6153846153846154,
+              "recall": 0.5714285714285714,
+              "f1": 0.5925925925925926
+            },
+            "actionObject": [
+              3,
+              28
+            ],
+            "condition": [
+              0,
+              5
+            ],
+            "invalidEvidence": 0,
+            "highRisk": 2
+          },
+          "Semi-Markov": {
+            "complete": 17,
+            "strict": 14,
+            "task": {
+              "tp": 27,
+              "fp": 10,
+              "fn": 1,
+              "precision": 0.7297297297297297,
+              "recall": 0.9642857142857143,
+              "f1": 0.8307692307692308
+            },
+            "actionObject": [
+              10,
+              28
+            ],
+            "condition": [
+              1,
+              5
+            ],
+            "invalidEvidence": 0,
+            "highRisk": 5
+          }
+        },
+        "missing": 12,
+        "missingInTop": 11,
+        "missingInBeam": 12,
+        "missingWithExactActionObject": 5,
+        "missingWithExactCondition": 1,
+        "planOracleComplete": 26,
+        "planOracleUnionWithBaseline": 27
+      },
+      "union": {
+        "complete": 28,
+        "strict": 27
+      }
+    },
+    "main": {
+      "messages": 330,
+      "control": {
+        "messages": 330,
+        "variants": {
+          "Baseline": {
+            "complete": 252,
+            "strict": 244,
+            "task": {
+              "tp": 263,
+              "fp": 39,
+              "fn": 27,
+              "precision": 0.8708609271523179,
+              "recall": 0.906896551724138,
+              "f1": 0.8885135135135135
+            },
+            "actionObject": [
+              94,
+              289
+            ],
+            "condition": [
+              8,
+              34
+            ],
+            "invalidEvidence": 0,
+            "highRisk": 18
+          },
+          "Semi-Markov": {
+            "complete": 229,
+            "strict": 225,
+            "task": {
+              "tp": 279,
+              "fp": 74,
+              "fn": 11,
+              "precision": 0.7903682719546742,
+              "recall": 0.9620689655172414,
+              "f1": 0.8678071539657853
+            },
+            "actionObject": [
+              137,
+              289
+            ],
+            "condition": [
+              7,
+              34
+            ],
+            "invalidEvidence": 0,
+            "highRisk": 31
+          }
+        },
+        "missing": 27,
+        "missingInTop": 22,
+        "missingInBeam": 24,
+        "missingWithExactActionObject": 10,
+        "missingWithExactCondition": 2,
+        "planOracleComplete": 305,
+        "planOracleUnionWithBaseline": 313
+      },
+      "augmented": {
+        "messages": 330,
+        "variants": {
+          "Baseline": {
+            "complete": 252,
+            "strict": 244,
+            "task": {
+              "tp": 263,
+              "fp": 39,
+              "fn": 27,
+              "precision": 0.8708609271523179,
+              "recall": 0.906896551724138,
+              "f1": 0.8885135135135135
+            },
+            "actionObject": [
+              94,
+              289
+            ],
+            "condition": [
+              8,
+              34
+            ],
+            "invalidEvidence": 0,
+            "highRisk": 18
+          },
+          "Semi-Markov": {
+            "complete": 207,
+            "strict": 198,
+            "task": {
+              "tp": 277,
+              "fp": 73,
+              "fn": 13,
+              "precision": 0.7914285714285715,
+              "recall": 0.9551724137931035,
+              "f1": 0.865625
+            },
+            "actionObject": [
+              137,
+              289
+            ],
+            "condition": [
+              5,
+              34
+            ],
+            "invalidEvidence": 0,
+            "highRisk": 30
+          }
+        },
+        "missing": 27,
+        "missingInTop": 23,
+        "missingInBeam": 25,
+        "missingWithExactActionObject": 7,
+        "missingWithExactCondition": 1,
+        "planOracleComplete": 302,
+        "planOracleUnionWithBaseline": 309
+      },
+      "union": {
+        "complete": 318,
+        "strict": 304
+      }
+    },
+    "regression": {
+      "messages": 56,
+      "control": {
+        "messages": 56,
+        "variants": {
+          "Baseline": {
+            "complete": 45,
+            "strict": 41,
+            "task": {
+              "tp": 46,
+              "fp": 5,
+              "fn": 5,
+              "precision": 0.9019607843137255,
+              "recall": 0.9019607843137255,
+              "f1": 0.9019607843137255
+            },
+            "actionObject": [
+              23,
+              51
+            ],
+            "condition": [
+              0,
+              5
+            ],
+            "invalidEvidence": 0,
+            "highRisk": 1
+          },
+          "Semi-Markov": {
+            "complete": 38,
+            "strict": 36,
+            "task": {
+              "tp": 46,
+              "fp": 13,
+              "fn": 5,
+              "precision": 0.7796610169491526,
+              "recall": 0.9019607843137255,
+              "f1": 0.8363636363636363
+            },
+            "actionObject": [
+              31,
+              51
+            ],
+            "condition": [
+              3,
+              5
+            ],
+            "invalidEvidence": 0,
+            "highRisk": 4
+          }
+        },
+        "missing": 5,
+        "missingInTop": 3,
+        "missingInBeam": 3,
+        "missingWithExactActionObject": 3,
+        "missingWithExactCondition": 2,
+        "planOracleComplete": 49,
+        "planOracleUnionWithBaseline": 51
+      },
+      "augmented": {
+        "messages": 56,
+        "variants": {
+          "Baseline": {
+            "complete": 45,
+            "strict": 41,
+            "task": {
+              "tp": 46,
+              "fp": 5,
+              "fn": 5,
+              "precision": 0.9019607843137255,
+              "recall": 0.9019607843137255,
+              "f1": 0.9019607843137255
+            },
+            "actionObject": [
+              23,
+              51
+            ],
+            "condition": [
+              0,
+              5
+            ],
+            "invalidEvidence": 0,
+            "highRisk": 1
+          },
+          "Semi-Markov": {
+            "complete": 34,
+            "strict": 32,
+            "task": {
+              "tp": 47,
+              "fp": 10,
+              "fn": 4,
+              "precision": 0.8245614035087719,
+              "recall": 0.9215686274509803,
+              "f1": 0.8703703703703703
+            },
+            "actionObject": [
+              30,
+              51
+            ],
+            "condition": [
+              1,
+              5
+            ],
+            "invalidEvidence": 0,
+            "highRisk": 5
+          }
+        },
+        "missing": 5,
+        "missingInTop": 2,
+        "missingInBeam": 4,
+        "missingWithExactActionObject": 3,
+        "missingWithExactCondition": 0,
+        "planOracleComplete": 48,
+        "planOracleUnionWithBaseline": 51
+      },
+      "union": {
+        "complete": 52,
+        "strict": 50
+      }
+    }
+  }
+}

@@ -5,8 +5,9 @@ import { counts, measure } from "../../fusion/metrics.mjs";
 import { matchSpans } from "../../r7/scoring.mjs";
 import { valid } from "../../../web/src/intel/fusion/types.ts";
 
-const [candidateFile, freshFile, archiveFile, output, metrics] = process.argv.slice(2);
-if (!metrics) throw Error("Usage: score-segments SEGMENT_PREDICTIONS.gz FRESH_CAPTURE.gz ARCHIVE.gz OUT.gz METRICS.json");
+const [candidateFile, freshFile, archiveFile, output, metrics,
+  expected = "140df63d4da73521d654329b15163bfcafd52d119fe6d53567f4c6cdff96da96"] = process.argv.slice(2);
+if (!metrics) throw Error("Usage: score-segments SEGMENT_PREDICTIONS.gz FRESH_CAPTURE.gz ARCHIVE.gz OUT.gz METRICS.json [FRESH_SHA]");
 
 const read = path => JSON.parse(gunzipSync(readFileSync(path)));
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
@@ -18,7 +19,7 @@ const task = frame => frame.role === "task";
 const exact = (a, b) => a.s === b.s && a.e === b.e && a.type === b.type;
 if (predictions.recipe.r9 !== capture.meta.r9 || predictions.recipe.r9 !== archive.meta.r9 ||
   predictions.recipe.suites.prospective !== capture.hash || predictions.recipe.suites.main !== archive.hash ||
-  capture.hash !== "140df63d4da73521d654329b15163bfcafd52d119fe6d53567f4c6cdff96da96" ||
+  capture.hash !== expected ||
   capture.meta.clause !== archive.meta.clause) throw Error("Segment-study lineage differs");
 
 function matches(row, plan) {

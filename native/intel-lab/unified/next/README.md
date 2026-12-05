@@ -407,3 +407,22 @@ node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARC
 [逐条输出](results/post-action-evidence.gz) · [完整指标](results/post-action-evidence.json) · [反向对照及重放资料](https://github.com/manyIwant/haiz-intelligence-weights/tree/dfd1969/unified-semi-markov/task-conditioned-fields/post-routing) · [Android Lab 2112](https://github.com/manyIwant/haiz-intelligence-weights/blob/dfd1969/unified-semi-markov/android-lab-2112/HAIZ-Unified-Lab.apk)
 
 在 `replay_action_object.py` 追加 `--plan-replay OUTPUT.gz --selector-lineage EDIT_CANDIDATES.gz` 为四种原始结构逐条生成动作对象字段，再运行 `attach-action-evidence.mjs UNCHANGED_FIELD_ROUTE.gz DONOR_PLANS.gz OUT.gz METRICS.json`。这一步无需训练新权重。回放目录归档了这两个输入。
+
+## 组合语料与两路候选覆盖
+
+用 477 个来自旧训练集的动作对象片段构造 1,580 条虚构通知，涵盖单事项、并列事项、条件、否定、引用、叙述和豁免。增广训练共 2,398 条，每轮 69 个 minibatch。开发仍为原 68 条，继续使用冻结 R9、10 轮、原结构与随机种子。新冻 30 条 JSONL 指纹 `d3cbf15e2d8f02f74970a0e54d2d0b2c4cc98056af13035f145806583d2c2516`。全量训练文件 SHA-256 `a574b2574b23a11bc8954a3210fcd929abda2fd7f7f3dbd969d98794f152948e`。
+
+| 首选研究候选 | 完整 | 严格 | 真实事项匹配 | 错加 | 高风险 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 30 条新集，旧训练 | 16 | 15 | 24/28 | 13 | 4 |
+| 30 条新集，组合语料 | 17 | 14 | 27/28 | 10 | 5 |
+| 330 条主集，旧训练 | 229 | 225 | 279/290 | 74 | 31 |
+| 330 条主集，组合语料 | 207 | 198 | 277/290 | 73 | 30 |
+| 56 条旧回归，旧训练 | 38 | 36 | 46/51 | 13 | 4 |
+| 56 条旧回归，组合语料 | 34 | 32 | 47/51 | 10 | 5 |
+
+两个模型分别提供四种结构。用金标选择原基线或任一候选，完整覆盖为新集 28/30、主集 318/330、旧回归 52/56，严格覆盖分别为 27、304、50。这是候选上限，实际路由尚未达到。增广单独替换会伤及主集和回归的完整结果，保留作为补充候选。
+
+运行 `compositional_corpus.py TRAIN OUT RECIPE --exclude HOLDOUT...` 生成数据。然后按「半马尔可夫联合抽取」复现，增加 `--steps 69`，改用本节训练数据和冻结集。用 `compare-compositional.mjs CONTROL.gz AUGMENTED.gz OUT.json` 核对候选覆盖。
+
+[新冻结集](compositional-prospective.tsv) · [对照及候选覆盖](results/compositional-comparison.json) · [完整训练状态与输出](https://github.com/manyIwant/haiz-intelligence-weights/tree/7203b0d/unified-semi-markov/compositional-training)
