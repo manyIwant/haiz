@@ -27,6 +27,17 @@ test("rejects changing the extent of a protected time frame",()=>{
   const changed={frames:[proposed.frames[0],frame(4,8,"task",[action(6,7)]),proposed.frames[2]]};
   assert.equal(splicePlan(row,base,{frames:[]},changed,[]),null);
 });
+test("attachment protection prevents promoting a dependent requirement to an independent task",()=>{
+  const original = {frames:[unchanged,{...base.frames[1],parent:0}]};
+  assert.equal(splicePlan(row,original,{frames:[]},proposed,[])[2].role,"task");
+  assert.equal(splicePlan(row,original,{frames:[]},proposed,[],true),null);
+  assert.equal(splicePlan(row,base,{frames:[]},proposed,[],true)[2].role,"task");
+});
+test("attachment protection remaps a retained requirement to its original owner",()=>{
+  const original = {frames:[unchanged,{...base.frames[1],parent:0}]};
+  const inserted = {frames:[proposed.frames[0],proposed.frames[1],base.frames[1]]};
+  assert.equal(splicePlan(row,original,{frames:[]},inserted,[],true)[2].parent,1);
+});
 test("verified source is required",()=>{
   assert.equal(splicePlan({...row,sender:"unknown"},base,{frames:[]},proposed,[]),null);
 });

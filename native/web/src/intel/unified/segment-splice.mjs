@@ -20,7 +20,7 @@ function reindex(frame, toIndex) {
     ...(frame.semanticTimes ? {semanticTimes: frame.semanticTimes.map(t => ({...t, owner: toIndex(t.owner)}))} : {})};
 }
 
-export function splicePlan(row, original, fast, candidate, siblings) {
+export function splicePlan(row, original, fast, candidate, siblings, protectAttachments = false) {
   const raw = row.text;
   const existing = original.frames;
   const fresh = candidate.frames;
@@ -42,7 +42,8 @@ export function splicePlan(row, original, fast, candidate, siblings) {
       if (owners(frame).some(j => !anchor.has(j))) return null;
       continue;
     }
-    if (protectedRoles.has(frame.role) || frame.change || frame.sharedTime || frame.time ||
+    if ((protectAttachments && frame.parent != null) || protectedRoles.has(frame.role) ||
+        frame.change || frame.sharedTime || frame.time ||
         frame.semanticTimes?.length || frame.fields.some(f => evidenceTypes.has(f.type))) return null;
     if (frame.role === "uncertain" && (uncertainty.test(frame.span.text) || changeCue.test(frame.span.text) ||
         forbidden.test(frame.span.text) || !newFrames.some(f => positive(f) && similarity(f.span, frame.span) >= .8 && followed(f)))) return null;

@@ -463,3 +463,13 @@ node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARC
 使用 `segment-edits.mjs residual-features CANDIDATES.gz DEV.gz FEATURES.json CONTROL.gz STABLE.json`，再用 `train_segment_edits.py FEATURES.json OUT_DIR`。评分使用 `segment-edits.mjs residual-score CANDIDATES.gz MODEL.json PROSPECTIVE.gz MAIN.gz OUT.gz REPORT.json FROZEN_SHA CONTROL.gz STABLE.json`。
 
 [新冻结原文](splice-residual-prospective.tsv) · [源预测、特征、校准与完整拟合器](https://github.com/manyIwant/haiz-intelligence-weights/tree/f947cb3/unified-semi-markov/residual-splice)
+
+## 父项保护确认
+
+在补充拼接中保护原本带父项的框架。保留同角色同范围的原结构，插入独立事项时重映射原父项索引。新增两项测试，全部 6 项结构测试通过。另冻 22 条，SHA-256 `535dba38cda02cca5ac95608e33447e96f3cfae95493391466108b71dbdbc500`。
+
+历史拟合候选降至 0，校准仅剩 1 个可减少误报的候选。拟合器因此没有产生新 checkpoint。用冻结的原残差拟合器做一次转移诊断，前瞻完整和严格均为 10/22，真匹配 19/24、错加 6、高风险 2、需核对 12，逐条与原配置相同。主集 15 个提议中包含 2 条可修复完整结果，选择器未采纳。实际回放只改了一条并增加一个误报，主集完整 254/330、严格 243/330、真匹配 263/290、高风险 15；旧回归完整 45/56。维持现有选择器及 APK。下一步从有金标的片段学习依附关系，再对实际候选确认其效果。
+
+在候选中设置 `"splice":"protect-attachments"`，以 `residual-features` 导出拟合计数，随后使用 `residual-transfer-score` 和固定的原残差模型执行诊断，其他参数与 `residual-score` 一致。
+
+[22 条冻结通知](splice-attachment-prospective.tsv) · [冻结参数和实际输出](https://github.com/manyIwant/haiz-intelligence-weights/tree/f06d092/unified-semi-markov/attachment-guard)

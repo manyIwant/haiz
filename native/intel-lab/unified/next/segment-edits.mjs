@@ -32,7 +32,7 @@ function residual(examples, candidate, control, stable, name, baseline) {
     throw Error("The locked upstream route and local splice data differ");
   }
   const original = aligned(examples, control.eval[name].rows, baseline);
-  return aligned(examples, candidate.eval[name].rows, baseline, true).map((row, i) => {
+  return aligned(examples, candidate.eval[name].rows, baseline, candidate.splice).map((row, i) => {
     const upstream = original[i];
     const {selected} = selectEdit(upstream.edits, stable);
     if (selected < 0) return {...row, edits: row.edits.filter(e => e.type === "splice")};
@@ -81,18 +81,22 @@ if ((mode === "features" && args.length === 3) || (mode === "residual-features" 
     edits: entry.edits.map(edit => ({features: edit.features, allowed: edit.allowed, result: compact(edit.stop)})),
   }));
   const state = {featuresSource: sha(readFileSync(baselineFile)), data: baseline.hash, meta: baseline.meta,
-    head: candidate.head, encoder: candidate.encoder, rows, ...(candidate.splice ? {splice: true} : {}), ...(control ? {residual: sha(stableBytes)} : {})};
+    head: candidate.head, encoder: candidate.encoder, rows, ...(candidate.splice ? {splice: candidate.splice} : {}), ...(control ? {residual: sha(stableBytes)} : {})};
   writeFileSync(output, JSON.stringify(state) + "\n");
-} else if ((mode === "score" && (args.length === 6 || args.length === 7)) || (mode === "residual-score" && args.length === 9)) {
+} else if ((mode === "score" && (args.length === 6 || args.length === 7)) ||
+    (["residual-score", "residual-transfer-score"].includes(mode) && args.length === 9)) {
   const [candidateFile, modelFile, initialFile, archiveFile, output, metrics,
     expected="0558f62320c08c7104335dfadc32161d3fb81d3eb800980f48cf8c44f22ce330", controlFile, stableFile] = args;
   const candidate = read(candidateFile), model = JSON.parse(readFileSync(modelFile));
   const initial = read(initialFile), fixed = read(archiveFile);
   const control = controlFile ? read(controlFile) : null;
   const stableBytes = stableFile ? readFileSync(stableFile) : null;
+  const spliceMatches = mode === "residual-transfer-score" ?
+    candidate.splice === "protect-attachments" && model.splice === true :
+    (candidate.splice ?? false) === (model.splice ?? false);
   if (candidate.eval.prospective.hash !== initial.hash || candidate.eval.main.hash !== fixed.hash ||
       candidate.eval.dev.hash !== model.data || candidate.head !== model.head || candidate.encoder !== model.encoder ||
-      Boolean(candidate.splice) !== Boolean(model.splice) || (stableBytes ? sha(stableBytes) : undefined) !== model.residual ||
+      !spliceMatches || (stableBytes ? sha(stableBytes) : undefined) !== model.residual ||
       candidate.r9 !== model.meta.r9 || fixed.meta.r9 !== model.meta.r9 || fixed.meta.clause !== model.meta.clause ||
       Object.entries(model.meta).some(([k, v]) => v !== initial.meta[k]) ||
       initial.hash !== expected) {
@@ -111,11 +115,12 @@ if ((mode === "features" && args.length === 3) || (mode === "residual-features" 
       candidates: comparison.data.reduce((n, e) => n + e.edits.length, 0)};
   }
   const lineage = {head: candidate.head, encoder: candidate.encoder, model: sha(readFileSync(modelFile)),
-    prospective: initial.hash, main: fixed.hash, ...(candidate.field ? {actionObjectHead: candidate.field} : {}), ...(candidate.splice ? {splice: true} : {}),
-    ...(model.residual ? {residualAgainst: model.residual} : {})};
+    prospective: initial.hash, main: fixed.hash, ...(candidate.field ? {actionObjectHead: candidate.field} : {}), ...(candidate.splice ? {splice: candidate.splice} : {}),
+    ...(model.residual ? {residualAgainst: model.residual} : {}),
+    ...(mode === "residual-transfer-score" ? {transferFrom: model.splice} : {})};
   writeFileSync(output, gzipSync(JSON.stringify({lineage, summary, sets}) + "\n"));
   writeFileSync(metrics, JSON.stringify({lineage, summary}, null, 2) + "\n");
   console.log(JSON.stringify(summary));
 } else {
-  throw Error("Usage: segment-edits features CANDIDATES.gz DEV_CAPTURE.gz FEATURES.json | score CANDIDATES.gz MODEL.json FRESH.gz MAIN.gz OUT.gz METRICS.json [FRESH_SHA]. For residual-features and residual-score append CONTROL.gz LOCKED_MODEL.json.");
+  throw Error("Usage: segment-edits features CANDIDATES.gz DEV_CAPTURE.gz FEATURES.json | score CANDIDATES.gz MODEL.json FRESH.gz MAIN.gz OUT.gz METRICS.json [FRESH_SHA]. For residual-features, residual-score and residual-transfer-score append CONTROL.gz LOCKED_MODEL.json.");
 }

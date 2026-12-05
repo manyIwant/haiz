@@ -78,7 +78,7 @@ export function editCandidates(row, base, fast, plans, splice = false) {
   }
   for (const [rank, plan] of plans.entries()) {
     if (splice) {
-      const spliced = splicePlan(row, base, fast, plan, plans);
+      const spliced = splicePlan(row, base, fast, plan, plans, splice === "protect-attachments");
       if (spliced) offer("splice", null, spliced, rank, plan.score, true);
     }
     const history = f => f.role === "cancel" || f.role === "reschedule";
