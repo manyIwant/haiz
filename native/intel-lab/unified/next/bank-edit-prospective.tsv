@@ -1,0 +1,21 @@
+# id	thread	category	style	sender	review	subject	annotation
+be01	be01	条件内嵌否定	none	teacher	no	-	T c:如果窄板的背面还没用水洗过就 a:擦一遍 o:右下角两个脚码 | T a:卸下 o:桌脚前方已经松落的斜挡
+be02	be02	无分隔真事项	none	teacher	no	-	T a:卡紧 o:门上没刷颜色的弯扣 | T a:贴上 o:刚印好的人流图反面标签
+be03	be03	单条时间含动作对象	standard	teacher	no	-	T t:后天早练的第一声铃前 a:收齐 o:接头测试所用的三张软糊纸
+be04	be04	两项相同动词	standard	teacher	no	-	T a:标亮 o:打结线最松的黄圈 | T a:标亮 o:上回彩稿右外侧忘记画的椭圆点
+be05	be05	非执行与额外真事项	none	teacher	no	-	N n:先别 a:压弯画框下面的竹皮短条 | T a:拍实 o:右端那堆散开的复印纸
+be06	be06	两个附加要求夹在两项间	standard	teacher	no	-	T a:接回 o:分配到中桌的红蓝接线扣 | R@0 r:第一节扣得留一道短缝 | R@0 r:接口都要朝向靠窗一面 | T a:叠整 o:挂在软轮轴上的厚纸封
+be07	be07	暂缓尾缀	none	teacher	no	-	T a:校对 o:旧展框斜边的镀色编号 | D n:校勘横梁上新沾的标识先放一放
+be08	be08	豁免复合	standard	teacher	no	-	F e:量完右侧碎纸挡的人 f:不用再量 | E e:自己备了细头线轴的各组 f:免领那盒空轴 | T a:写下 o:装配段剩下的八位件码
+be09	be09	正式发信人叙述	standard	teacher	no	-	CHAT 我已经把三块绿压片重新摆在抽架上了，没有给工具台增加别的要求。
+be10	be10	低可信转述	standard	unknown	no	-	U u:可能要换下立柜顶部的红条但是还没人见到管钥匙的同学
+be11	be11	带条件才开始的另一项	none	teacher	no	-	T c:等壳口里面的白色印记完全消失才 a:送走 o:两只椭圆矮底框 | T a:记录 o:支架轴左侧的三种凹口长度
+be12	be12	时间不继承	standard	teacher	no	-	T t:周四晨读快结束时 a:抬走 o:背板框斜撑上的米色线束 | T t:周五午间做操前 a:放回 o:工具窗后面的五孔端片
+be13	be13	明确共用时限	standard	teacher	no	-	T t:第三节实验刚下课以前 a:归还 o:通风架上的木制比角套 | T+@0 a:提交 o:磨切台几次试用情况的清点表
+be14	be14	取消之前的任务	standard	teacher:物理	no	物理	T t:明天课间操前 a:收回 o:细铁丝弹力试条的绘图页
+be15	be14	可验证的取消	standard	teacher:物理	be14	物理	C x:细铁丝弹力试条绘图页的收回 n:取消
+be16	be16	正常源消息步骤	standard	teacher:美术	no	美术	T t:下周二晚自习前 a:汇齐 o:深棕轮廓拼接图的方格纸
+be17	be16	改期并带一项真待办	standard	teacher:美术	be16	美术	M x:深棕轮廓拼接图方格纸的汇齐 a:改到 t:星期三午自习 | T a:提交 o:纸框附带的角码账单
+be18	be18	引用作为对象说明	standard	teacher	no	-	T a:折叠 o:写着「暂时别开」的薄牛皮纸 | T a:补齐 o:储备小抽里有裂纹的窄袋
+be19	be19	条件是附件	standard	teacher	no	-	T a:删掉 o:新贴边条上重复的宽度值 | R@0 r:只有印了双斜线的那一列允许改
+be20	be20	有名无动词的问句	standard	teacher	no	-	U u:你们知道漏斗底上的细黑线为什么又变弯了吗
