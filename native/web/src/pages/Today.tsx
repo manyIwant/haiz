@@ -17,7 +17,7 @@
  * Exceptions (messages to confirm, changes, clashes, unread notices) are listed only when there are
  * any. A letter that has arrived is the one object on the page: it has an edge and a stamp.
  */
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useStore, setState, updateItem, toast, addTask } from "../app/store";
 import { go } from "../app/router";
 import { todayCourses, schoolDay, nowMins, mins, dateLine, teachingWeek, now as clockNow } from "../app/time";
@@ -229,32 +229,29 @@ function Count({ cd }: { cd: NonNullable<ReturnType<typeof countdown>> }) {
   );
 }
 
-/* ---------------- exceptions: only when there are any ---------------- */
+/* ---------------- exceptions: only when there are any ----------------
+   The middle rank under the lesson: each is a small label over one fact, side by side, so the eye
+   takes them in one pass instead of reading a stack of sentences. Tap opens the thing itself. */
 function Exceptions({ review, changes, clash, unread, t }: { review: ReturnType<typeof digest>["review"]; changes: ReturnType<typeof digest>["changes"]; clash: ReturnType<typeof conflicts>; unread: number; t: Date }) {
   if (!review.length && !changes.length && !clash.length && !unread) return null;
+  const facts: { k: string; l: ReactNode; v: ReactNode; due?: boolean; go: (el: HTMLElement) => void; title?: string }[] = [];
+  if (review.length) facts.push({ k: "r", l: "等你确认", v: <><b className="t-num">{review.length}</b> 条新消息</>, go: (el) => go("inbox", el), title: review.slice(0, 3).map((r) => r.result!.items[0]?.title ?? r.text.slice(0, 10)).join("、") });
+  for (const { item, entry } of changes.slice(0, 2)) {
+    const off = entry.op === "cancel" || entry.op === "retract";
+    facts.push({ k: entry.id, l: off ? "取消了" : entry.note.length <= 12 ? entry.note : "有变化", v: item.title, go: (el) => open(item.id, el), title: entry.note });
+  }
+  for (const [i, c] of clash.entries()) {
+    const at = new Date(c.a.when!.start!);
+    facts.push({ k: "c" + i, l: `${dayWord(at, t)} ${c.a.when!.start!.slice(11, 16)} ${c.lesson ? `撞第 ${c.lesson.n} 节` : "挨得太近"}`, v: c.a.title, go: (el) => open(c.a.id, el), title: c.lesson ? `和第 ${c.lesson.n} 节${c.lesson.subject}课冲突` : c.b ? `和「${c.b.title}」相隔不到半小时` : c.why });
+  }
+  if (unread) facts.push({ k: "u", l: "未读通知", v: <><b className="t-num">{unread}</b> 条</>, due: true, go: (el) => go("campus/notice", el) });
   return (
-    <ul className="exc" data-rv aria-label="需要你看一下">
-      {review.length > 0 && (
-        <li><button type="button" onClick={(e) => go("inbox", e.currentTarget)}>
-          <b>{review.length} 条新消息等你确认</b>
-          <small>{review.slice(0, 2).map((r) => r.result!.items[0]?.title ?? r.text.slice(0, 10)).join("、")}{review.length > 2 ? "…" : ""}</small><Chev size={14} />
-        </button></li>
-      )}
-      {changes.slice(0, 2).map(({ item, entry }) => (
-        <li key={entry.id}><button type="button" onClick={(e) => open(item.id, e.currentTarget)}>
-          <b>{item.title}</b><small>{entry.op === "cancel" || entry.op === "retract" ? "取消了" : entry.note}</small><Chev size={14} />
+    <ul className="facts exc" data-rv aria-label="需要你看一下">
+      {facts.map((f) => (
+        <li key={f.k}><button type="button" className={"fact" + (f.due ? " is-due" : "")} title={f.title} onClick={(e) => f.go(e.currentTarget)}>
+          <span className="fact-l">{f.l}</span><span className="fact-v">{f.v}</span>
         </button></li>
       ))}
-      {clash.map((c, i) => (
-        <li key={"c" + i}><button type="button" onClick={(e) => open(c.a.id, e.currentTarget)}>
-          <b>{c.a.title}</b><small>{dayWord(new Date(c.a.when!.start!), t)} {c.a.when!.start!.slice(11, 16)}，{c.lesson ? `和第 ${c.lesson.n} 节${c.lesson.subject}课冲突` : c.b ? `和「${c.b.title}」相隔不到半小时` : c.why}</small><Chev size={14} />
-        </button></li>
-      ))}
-      {unread > 0 && (
-        <li><button type="button" onClick={(e) => go("campus/notice", e.currentTarget)}>
-          <b className="exc-unread">{unread} 条未读通知</b><small /><Chev size={14} />
-        </button></li>
-      )}
     </ul>
   );
 }

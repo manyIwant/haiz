@@ -39,7 +39,8 @@ export function Post({ phone, sub }: { phone: boolean; sub: string }) {
   const nextDue = useMemo(() => road.map((l) => ({ l, at: dueAt(l, items) })).filter((x) => x.at).sort((a, b) => a.at! - b.at!)[0], [road, items]);
 
   const counts = [road.length + asking.length && `${road.length + asking.length} 封在路上`, album.length && `${album.length} 封已重逢`].filter(Boolean).join(" · ");
-  const write = <button type="button" className="btn btn--pri" onClick={() => setWriting(true)}>写信</button>;
+  // one jade button per screen: 写信 leads only when no letter is waiting for you
+  const write = <button type="button" className={"btn " + (arrived.length || asking.length ? "btn--line" : "btn--pri")} onClick={() => setWriting(true)}>写信</button>;
 
   if (sub === "album") {
     return (
@@ -146,7 +147,7 @@ function Ask({ l, items, lead }: { l: Letter; items: any[]; lead?: boolean }) {
       <p className="post-ask-q">{triggerText(l.trigger, items).replace(/发生时$/, "")}已经发生了吗</p>
       {l.candidate?.reason && <p className="unsure-note">HAIZ 是这样猜的：{l.candidate.reason}。你确认了，信才抵达；选「还没有」，这次就不再问</p>}
       <div className="post-acts">
-        <button type="button" className="btn btn--pri" onClick={() => answerCandidate(l.id, true)}>已经发生了</button>
+        <button type="button" className={"btn " + (lead ? "btn--pri" : "btn--line is-strong")} onClick={() => answerCandidate(l.id, true)}>已经发生了</button>
         <button type="button" className="btn btn--line" onClick={() => answerCandidate(l.id, false)}>还没有</button>
       </div>
     </section>

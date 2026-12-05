@@ -6,8 +6,10 @@ import { PageHead } from "../ui/PageHead";
 import { Section } from "../ui/Section";
 import { Demo, Segmented } from "../ui/controls";
 import { useStore, toast } from "../app/store";
-import { now as clockNow } from "../app/time";
-import { rings, ringSvg, yearbookHtml, archiveJson } from "../services/archive";
+import { now as clockNow, teachingWeek } from "../app/time";
+import { Roll } from "../afterword/Roll";
+import { YearDial, WEEKS, midtermWeek, weekWeights } from "../afterword/YearDial";
+import { rings, yearbookHtml, archiveJson } from "../services/archive";
 import { saveText } from "../platform/native";
 import "./pages.css";
 import "./desk.css";
@@ -28,10 +30,25 @@ export function Growth({ phone }: { phone: boolean }) {
   const weekSum = (kk: K) => weekSoFar(kk, clockNow(), dn).reduce<number>((a, b) => a + (b ?? 0), 0);
   const [hi, setHi] = useState<number | null>(null);
   const arch = useMemo(() => rings(items), [items]);
+  const wk = Math.min(WEEKS, teachingWeek());
+  const weights = useMemo(() => weekWeights(items, clockNow()), [items]);
+  const kept = weights.reduce((a, b) => a + b, 0);
+  const [pick, setPick] = useState<number | null>(null);
   return (
     <div className="growth">
       <PageHead title="成长记录" />
-      <p className="growth-lede" data-rv>这周专注 <b className="t-num">{weekSum("focus")}</b> 分钟，完成 <b className="t-num">{weekSum("tasks")}</b> 项待办；年轮里记下了 <b className="t-num">{arch.reduce((a, r) => a + r.items.length, 0)}</b> 件事 <Demo /></p>
+      <div className="gr-top" data-rv>
+        <YearDial weeks={WEEKS} week={wk} mid={midtermWeek(items)} weights={weights} size={phone ? 256 : 280} onPick={setPick} />
+        <div className="gr-facts">
+          <p className="gr-lead" aria-live="polite"><Roll value={String(pick === null ? kept : weights[pick])} className="gr-n t-num" label={`${pick === null ? kept : weights[pick]} 件事`} /><span className="gr-u">件事</span></p>
+          <p className="gr-sub">{pick === null ? "这学期记下的" : pick === wk - 1 ? "这周记下的" : `第 ${pick + 1} 周记下的`} <Demo /></p>
+          <dl className="facts">
+            <div><dt>这是第</dt><dd><b className="t-num">{wk}</b> 周</dd></div>
+            <div><dt>这周专注</dt><dd><b className="t-num">{weekSum("focus")}</b> 分钟</dd></div>
+            <div><dt>这周完成</dt><dd><b className="t-num">{weekSum("tasks")}</b> 项</dd></div>
+          </dl>
+        </div>
+      </div>
       <Section title={`${META[k].label} · ${sum} ${META[k].unit}`} action={<Segmented<K> value={k} onChange={setK} size="sm" options={(Object.keys(META) as K[]).map((id) => ({ id, label: META[id].label }))} />}>
         <div className="band" onPointerLeave={() => setHi(null)}>
           {data.map((v, i) => (
@@ -43,12 +60,10 @@ export function Growth({ phone }: { phone: boolean }) {
           ))}
         </div>
       </Section>
-      <Section title="我的年轮" action={<button type="button" className="link" onClick={async () => { const d = new Date().toISOString().slice(0, 10); await saveText(`haiz-nianlun-${d}.html`, yearbookHtml()); await saveText(`haiz-nianlun-${d}.json`, archiveJson()); toast("已导出：纪念册（HTML）和完整数据（JSON）"); }}>导出纪念册</button>}>
-        <div className="arch">
-          <div className="arch-ring" dangerouslySetInnerHTML={{ __html: ringSvg(arch, 280) }} />
+      <Section title="每个月" action={<button type="button" className="link" onClick={async () => { const d = new Date().toISOString().slice(0, 10); await saveText(`haiz-nianlun-${d}.html`, yearbookHtml()); await saveText(`haiz-nianlun-${d}.json`, archiveJson()); toast("已导出：纪念册（HTML）和完整数据（JSON）"); }}>导出纪念册</button>}>
+        <div className="arch arch--list">
           <ul className="arch-m">{arch.slice().reverse().slice(0, 6).map((r) => <li key={r.key}><b>{r.label}</b><span>{r.items.length} 件事 · 完成 {r.done}{r.changed ? ` · ${r.changed} 件有过变化` : ""}</span></li>)}</ul>
         </div>
-        <p className="foot-note">一圈一个月，一个点一件事</p>
       </Section>
     </div>
   );

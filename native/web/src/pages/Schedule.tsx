@@ -28,6 +28,12 @@ function periodState(r: number, isToday: boolean): { k: "past" | "now" | "next" 
   return r === firstAhead && !PERIODS.some((p) => n >= mins(p.start) && n < mins(p.end)) ? { k: "next", left: Math.ceil(s - n) } : { k: "" };
 }
 
+/** the room most of the day is in: said once in the header's sense, not on every row */
+const usual = (day: { building: string; room: string }[]) => {
+  const n = new Map<string, number>();
+  for (const c of day) { const k = `${c.building} ${c.room}`; n.set(k, (n.get(k) ?? 0) + 1); }
+  return [...n.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
+};
 const KIND: Record<string, string> = { exam: "考试", club: "社团", school: "学校", me: "我的" };
 
 export function Schedule({ phone }: { phone: boolean }) {
@@ -48,12 +54,12 @@ export function Schedule({ phone }: { phone: boolean }) {
         <>
           <div className="sched-pick" data-rv><WeekPicker value={day} onChange={setDay} labels={labels} /></div>
           <ol className="agenda" data-rv>
-            {WEEK[day].map((c, i) => { const ps = periodState(i, !sd.preview && day === sd.idx); return (
+            {WEEK[day].map((c, i, all) => { const ps = periodState(i, !sd.preview && day === sd.idx); return (
               <li key={i} className={ps.k ? "is-" + ps.k : ""}>
                 <button type="button" className="agenda-row" onClick={(e) => setState({ inspector: { kind: "course", id: `${day}:${i + 1}`, from: e.currentTarget.getBoundingClientRect() } })}>
                   <span className="t-num agenda-t">{PERIODS[i].start}</span>
                   <span className="agenda-s">{c.subject}</span>
-                  <span className="agenda-m">{ps.k === "now" ? <b className="agenda-live">{PERIODS[i].end} 下课</b> : ps.k === "next" && ps.left! <= 15 ? <b className="agenda-live">{ps.left} 分钟后上课</b> : `${c.building} ${c.room}`}</span>
+                  <span className="agenda-m">{ps.k === "now" ? <b className="agenda-live">{PERIODS[i].end} 下课</b> : ps.k === "next" && ps.left! <= 15 ? <b className="agenda-live">{ps.left} 分钟后上课</b> : `${c.building} ${c.room}` === usual(all) ? "" : `${c.building} ${c.room}`}</span>
                 </button>
               </li>
             ); })}
@@ -69,7 +75,7 @@ export function Schedule({ phone }: { phone: boolean }) {
             <li key={e.id} className={"event event--" + e.kind}>
               <span className="event-d"><b className="t-num">{dayLabel(e.day)}</b><small className="t-num">{e.time}</small></span>
               <span className="event-t">{e.title}<small>{e.place}</small></span>
-              <span className="event-k">{KIND[e.kind]}</span>
+              {e.kind !== "me" && <span className="event-k">{KIND[e.kind]}</span>}
             </li>
           ))}
         </ul>

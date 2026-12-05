@@ -15,7 +15,7 @@ export function Campus({ phone, sub }: { phone: boolean; sub: string }) {
   const tab: Sub = (["notice", "club", "map", "culture"] as Sub[]).includes(sub as Sub) ? (sub as Sub) : "notice";
   return (
     <div className="campus">
-      <PageHead title="校园" sub={(tab === "notice" || tab === "club") ? <Demo /> : undefined}
+      <PageHead title={<>校园{(tab === "notice" || tab === "club") && <Demo />}</>}
         aside={!phone && <Segmented<Sub> value={tab} onChange={(v) => go("campus/" + v)} label="校园分区" options={[{ id: "notice", label: "公告" }, { id: "club", label: "社团" }, { id: "map", label: "地图" }, { id: "culture", label: "文化" }]} />} />
       {phone && (
         <div className="campus-seg" data-rv>

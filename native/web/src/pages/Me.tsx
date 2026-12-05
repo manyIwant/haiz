@@ -8,6 +8,7 @@ import { go } from "../app/router";
 import { STUDENT, TEACHER, weekSoFar } from "../data/demo";
 import { doneToday } from "../domain/ops";
 import { teachingWeek, now as clockNow } from "../app/time";
+import { WEEKS, midtermWeek } from "../afterword/YearDial";
 import { PageHead } from "../ui/PageHead";
 import { Section } from "../ui/Section";
 import { Demo, Segmented, Slider, Switch, Icon } from "../ui/controls";
@@ -18,7 +19,6 @@ import { useEffect, useState } from "react";
 import { HaizUpdater } from "../platform/native";
 import "./pages.css";
 
-const WEEKS = 20;
 const level = (v: number) => (v < 0.04 ? "静止" : v < 0.45 ? "克制" : v < 0.9 ? "柔和" : "完整");
 
 export function Me({ phone }: { phone: boolean }) {
@@ -43,12 +43,12 @@ export function Me({ phone }: { phone: boolean }) {
         sub={<>{teacher ? `${TEACHER.subject} · ${TEACHER.classes.join("、")}` : [STUDENT.cls, STUDENT.no && `学号 ${STUDENT.no}`].filter(Boolean).join(" · ") || "学生"}</>} />
 
       <div className="me-top" data-rv>
-        <SemesterLine week={wk} mid={(() => { const ex = items.filter((i) => i.kind === "exam" && i.status === "active" && i.when?.start && /期中/.test(i.title)).map((i) => i.when!.start!).sort()[0]; return ex ? teachingWeek(new Date(ex.slice(0, 10) + "T12:00")) : null; })()} />
-        <p className="me-lede">
-          做完 <button type="button" className="me-num" onClick={(e) => go("growth", e.currentTarget)}><b className="t-num">{items.filter((i) => i.status === "done" || i.status === "archived").length}</b> 件事</button>，
-          还有 <button type="button" className="me-num" onClick={(e) => go("today", e.currentTarget)}><b className="t-num">{items.filter((i) => i.status === "active" && (i.when?.deadline || i.kind === "homework")).length}</b> 项没做</button>，
-          这周专注 <button type="button" className="me-num" onClick={(e) => go("growth", e.currentTarget)}><b className="t-num">{weekSoFar("focus", clockNow(), doneToday(items, clockNow())).reduce<number>((a, b) => a + (b ?? 0), 0)}</b> 分钟</button> <Demo />
-        </p>
+        <SemesterLine week={wk} mid={midtermWeek(items)} />
+        <ul className="facts me-facts">
+          <li><button type="button" className="fact" onClick={(e) => go("growth", e.currentTarget)}><span className="fact-l">做完</span><span className="fact-v"><b className="t-num">{items.filter((i) => i.status === "done" || i.status === "archived").length}</b> 件</span></button></li>
+          <li><button type="button" className="fact" onClick={(e) => go("today", e.currentTarget)}><span className="fact-l">还没做</span><span className="fact-v"><b className="t-num">{items.filter((i) => i.status === "active" && (i.when?.deadline || i.kind === "homework")).length}</b> 项</span></button></li>
+          <li><button type="button" className="fact" onClick={(e) => go("growth", e.currentTarget)}><span className="fact-l">这周专注 <Demo /></span><span className="fact-v"><b className="t-num">{weekSoFar("focus", clockNow(), doneToday(items, clockNow())).reduce<number>((a, b) => a + (b ?? 0), 0)}</b> 分钟</span></button></li>
+        </ul>
       </div>
 
       <Section title="校园身份">
@@ -148,7 +148,6 @@ function Row({ t, d, children, wide }: { t: string; d?: React.ReactNode; childre
   );
 }
 
-/** the semester as a datum: twenty weeks on an arc, the one lit mark is this week */
 /** the semester as a ruler of weeks: where you are on it, and where the mid-term falls */
 function SemesterLine({ week, mid }: { week: number; mid: number | null }) {
   return (

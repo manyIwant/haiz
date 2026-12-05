@@ -13,7 +13,8 @@ const SUBJECTS = ["全部", "语文", "数学", "英语", "物理", "化学", "�
 
 export function Study({ phone }: { phone: boolean }) {
   const [sub, setSub] = useState("全部");
-  const [lab, setLab] = useState(LABS[0].id);
+  // a live experiment is a second focal point: it waits until one is picked
+  const [lab, setLab] = useState<string | null>(null);
   const notes = NOTES.filter((n) => sub === "全部" || n.subject === sub);
   const n = nextCourse();
   const counts = NOTES.reduce<Record<string, number>>((a, m) => ((a[m.subject] = (a[m.subject] ?? 0) + 1), a), {});
@@ -52,20 +53,20 @@ export function Study({ phone }: { phone: boolean }) {
       </Section>
 
       <Section title="交互实验册" action={<a className="link" href="https://haiz.space/lab/" target="_blank" rel="noopener">主站完整实验册 ↗</a>}>
-        <div className="labs">
+        <div className={"labs" + (lab ? "" : " is-closed")}>
           <div className="labs-tabs" role="tablist">
             {LABS.map((l) => (
-              <button key={l.id} type="button" role="tab" aria-selected={lab === l.id} className={"labs-tab" + (lab === l.id ? " is-on" : "")} onClick={() => setLab(l.id)}>
+              <button key={l.id} type="button" role="tab" aria-selected={lab === l.id} className={"labs-tab" + (lab === l.id ? " is-on" : "")} onClick={() => setLab(lab === l.id ? null : l.id)}>
                 <Icon kind="lab" size={18} active={lab === l.id} />
                 <span><b>{l.title}</b><small>{l.desc}</small></span>
               </button>
             ))}
           </div>
-          <div className="labs-stage">
+          {lab && <div className="labs-stage">
             {lab === "l1" && <Pendulum />}
             {lab === "l2" && <MagnetCoil />}
             {lab === "l3" && <Lens />}
-          </div>
+          </div>}
         </div>
       </Section>
     </div>

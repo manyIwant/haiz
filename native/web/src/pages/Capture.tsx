@@ -38,7 +38,7 @@ export function Capture(_p: { phone: boolean }) {
       <Composer />
       <Section title="待处理" action={<Segmented value={tab} onChange={setTab} size="sm" label="收件分类" options={[{ id: "open", label: `待处理 ${open || ""}`.trim() }, { id: "done", label: "已处理" }]} />}>
         {list.length ? <ul className="ib-list">{list.map((r, n) => <RawCard key={r.id} raw={r} n={n} />)}</ul>
-          : <p className="ib-empty">{tab === "open" ? "没有待处理的消息。粘贴一条通知、分享文字或选一张通知截图，HAIZ 会拆成可以执行的事项。" : "处理过的消息会留在这里，可以回看原文"}</p>}
+          : <p className="ib-empty">{tab === "open" ? "没有待处理的消息" : "处理过的消息会留在这里，可以回看原文"}</p>}
       </Section>
       <Boundary />
       <details className="cap-fold"><summary>班群通知接入（Android）</summary><IntakeSettings /></details>
