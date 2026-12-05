@@ -573,3 +573,13 @@ node --import ./native/web/tests/register.mjs "$s/segment-edits.mjs" score "$ARC
 用 `replay_dense_edits.py ENCODER SAVED_DIR EVALUATION.gz OUTPUT --suite NAME RAW TOKENS` 重放原模型，不重新拟合。需传入有无依存的对应候选文件。完整新旧对照在资源工作树提交 `80bebd7`。
 
 [24 条独立原文](syntax-confirm-prospective.tsv)
+
+## 依存弧直接生成事项候选
+
+在固定 Stanza 图中寻找动词和唯一直接对象，扩展对象子树，保留 UTF-16 原文范围，并排除引用、非执行词和跨标点。不直接路由候选。另用候选为同时缺动作对象的当前范围试填字段，原条件和时间约束保持。
+
+新冻 20 条，JSONL SHA-256 `1373c577a3c4cf9090d0098df3074b7d8beb2220f301f295bbce4fcf5e708c49`。17 个候选中 10 个带独立谓词或协调提示，3 个与任何真实待办的范围无重叠匹配。原路由的 9 个范围漏项中，依存提议覆盖 4 个，这 4 个已有单路结构候选。主集根据同一范围诊断漏 26 个，原候选覆盖 23、依存提议覆盖 2；没有新增独立覆盖。字段补全没有触发，日程及 APK 维持。该结果明确了独立句法信号的覆盖边界，后续将独立验证历史审核的目标原文证明。
+
+用 `replay_stable_candidates.sh STUDY_DIR PYTHON FROZEN_JSONL OUTPUT_PREFIX` 锁定原始回放。另获取 Stanza 解析，再执行 `dependency-proposals.mjs DEPENDENCY.gz STABLE.gz STRUCTURE.gz OUT.gz REPORT.json`。
+
+[20 条冻结原文](dependency-proposals-prospective.tsv) · [句法提议及实际输出](https://github.com/manyIwant/haiz-intelligence-weights/tree/e1a7d0d/unified-semi-markov/dependency-generated-candidates) · [锁定依存二次确认](https://github.com/manyIwant/haiz-intelligence-weights/tree/80bebd7/unified-semi-markov/dependency-edit-confirmation)
