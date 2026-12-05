@@ -1,0 +1,19 @@
+# id	thread	category	style	sender	review	subject	annotation
+es01	es01	无标点禁令与真待办	none	teacher	no	-	N n:别 a:摇动新装的藤编储物篮 | T a:量完 o:北侧圆木横档的剩余宽度
+es02	es02	无标点先待办后豁免	none	teacher	no	-	T a:整理 o:修订过的回流斜度表 | E e:先前已擦除刻码的小组 f:免贴这张记号纸
+es03	es03	带条件的暂缓相邻	none	teacher	no	-	D n:旋下四号水嘴先等等 | T c:等指示碟变成白色才 a:拉出 o:备案过的细纱托片
+es04	es04	条件本身带否定	standard	teacher	no	-	T c:防潮隔板还没升起就 a:摆直 o:贴纸朝上的旧抽槽 | T a:送回 o:靠外面两只短口箱
+es05	es05	内容引用	standard	teacher	no	-	T a:核对 o:第二张写有「先别摇动」的纸条 | T a:补写 o:转盘内层空白的颜色栏
+es06	es06	两项有效无分隔	none	teacher	no	-	T a:留好 o:昨日试做的褐色斜脚贴 | T a:找出 o:最角落标过黄点的三块灰片
+es07	es07	双豁免分隔	standard	teacher	no	-	F e:把圆边薄架洗好的人 f:不用重新冲洗 | E e:已经备好绕线棒的同学 f:免领新棒 | T a:送去 o:最后摆在画架旁边的面罩
+es08	es08	不执行与附加要求	standard	teacher	no	-	N n:不用 a:清空小凹台的花盆 | T a:交齐 o:挂扣坏过两次的那套袋 | R@1 r:提手夹在袋底收好
+es09	es09	暂缓是闲谈	standard	peer	no	-	CHAT 他们上午说暂缓切圆角板，后来我看见那组板已经全切完了。
+es10	es10	传言先核对	standard	unknown	no	-	U u:我听说批量裁方孔纸的事已经取消了但不知道是不是我们这一队
+es11	es11	时间借用对照	standard	teacher	no	-	T t:周五第三节课前 a:归位 o:沿边能折一下的反光牌 | T+@0 a:写明 o:装订台预留扣环的数量
+es12	es12	同群事项目标	standard	teacher:物理	no	物理	T t:下周四午自习结束前 a:收取 o:横向拉簧的测量凭据
+es13	es12	正式取消加新事	standard	teacher:物理	es12	物理	C x:横向拉簧测量凭据的收取 n:取消 | T a:补齐 o:木背板侧边未装的防滑螺柱
+es14	es14	带动作的方式	none	teacher	no	-	T a:封回 o:透明有槽的标签盒 | R@0 r:别把凹槽压出额外折线
+es15	es15	时间前缀加两项	none	teacher	no	-	T t:明天晚点以前 a:修回 o:扶条上的圆铆角 | T a:放好 o:从裁判桌下借出的折叠印钩
+es16	es16	条件豁免邻接	none	rep:地理	no	地理	E e:交过滤芯外沿尺寸的小组 f:免写这次的备份尺寸 | T a:覆上 o:架顶平放的两张残缺皮纸
+es17	es17	无条件禁止	standard	teacher	no	-	N n:别 a:移下沙袋后粘好的蓝扣 | T a:刷好 o:隔壁木梁左端的发白条
+es18	es18	用双重否定表示缺项	standard	teacher	no	-	T c:要是还没见到配套的小罩帽就 a:登记 o:缺盖的浅盘编号 | T a:取下 o:新夹在背带中段的空袋
