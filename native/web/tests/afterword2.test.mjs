@@ -33,3 +33,14 @@ test('a deadline within the hour turns 榄仁; a date-only deadline is never cou
   assert.equal(urgency('deadline', 40 * 6e4, false), null);
   assert.equal(urgency('deadline', 61 * 6e4, true), null);
 });
+
+const { readLetter, smart } = await import("../src/post/engine/compose.ts");
+test("the stamp theme is read from the letter, title first, and says where it came from", () => {
+  assert.equal(readLetter("给周末的我", "车票放在书包最里层").tag, "回家");
+  assert.equal(readLetter("期中前一周的我", "物理最后一道大题").tag, "考试", "a title word outweighs one body word");
+  const r = readLetter("随便写写", "流星雨那天晚上在天台");
+  assert.equal(r.tag, "星"); assert.equal(r.where, "正文"); assert.equal(r.word, "流星");
+  const c = smart({ title: "随便写写", body: "流星雨那天晚上在天台", send: "2026-12-07T13:00:00Z", arrive: null });
+  assert.match(c[0].why[0], /正文里的「流星」/);
+  assert.equal(JSON.stringify(c).includes("天台"), false, "the body is never copied into a stamp spec");
+});
