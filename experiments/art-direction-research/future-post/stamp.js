@@ -140,7 +140,7 @@ function motifSVG(m, spec, r, ink, spot) {
 }
 
 // ───────── 齿孔边 ─────────
-function perforated(w, h, tooth = 7.5, gap = 18) {
+export function perforated(w, h, tooth = 7.5, gap = 18) {
   // 用路径减去半圆孔：顺时针画边，每隔 gap 挖一个半圆
   let d = `M0,0`;
   const edge = (x0, y0, x1, y1) => { const L = Math.hypot(x1 - x0, y1 - y0), n = Math.round(L / gap), ux = (x1 - x0) / L, uy = (y1 - y0) / L; let s = ""; for (let i = 0; i < n; i++) { const c = (i + 0.5) * (L / n); const ax = x0 + ux * (c - tooth), ay = y0 + uy * (c - tooth), bx = x0 + ux * (c + tooth), by = y0 + uy * (c + tooth); s += `L${f(ax)},${f(ay)}A${tooth},${tooth} 0 0 0 ${f(bx)},${f(by)}`; } return s + `L${x1},${y1}`; };

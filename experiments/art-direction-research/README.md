@@ -10,6 +10,10 @@
 | 页面 | 地址 |
 |---|---|
 | 可浏览的提案（主文件） | `/experiments/art-direction-research/index.html` |
+| **第二轮展示页** | `/experiments/art-direction-research/v2/index.html` |
+| 第二轮 · 仪式原型（32 秒，`?t=秒` 冻结） | `v2/ritual.html` |
+| 第二轮 · 第一辑邮票（雕刻引擎 0.2） | `v2/stamps.html` |
+| 第二轮 · 信息确定性四通道 | `v2/certainty.html` |
 | 关键屏原型（可播放、可拖动时间） | `/experiments/art-direction-research/proto/index.html?flow=intake` |
 | 验证样本 | `samples/mark.html`、`samples/confirm.html`、`samples/numerals.html`、`samples/light.html` |
 
