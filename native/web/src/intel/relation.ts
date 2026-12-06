@@ -51,6 +51,7 @@ export function relate(u: Understanding, ctx: Context): Understanding {
     // items of this very message can be the target of a change in the same message
     ...u.items.map((i) => ({ id: i.id, title: i.title, subject: i.subject?.value, kind: i.kind, start: i.when?.value.start, group: ctx.group, lastMentionAt: ctx.now.getTime() } as KnownEvent)),
   ];
+  const announced: ChangeProposal[] = [];
   for (const ch of u.changes) {
     if (ch.target.inMessageItem) { ch.match = { eventId: ch.target.inMessageItem, score: 5, why: ["同一条消息里刚说的事项"] }; continue; }
     // a change can point at an item said earlier in this message, never at one said after it
@@ -64,10 +65,30 @@ export function relate(u: Understanding, ctx: Context): Understanding {
     else if (best && !second && best.score >= 2) ch.match = { eventId: best.e.id, score: best.score, why: [...best.why, "唯一可能的事项"] };
     else ch.match = null;
     ch.alternatives = scored.slice(0, 4).map((x) => ({ eventId: x.e.id, score: x.score }));
+    // 「月考改到12月18日」 with nothing it could be moving: the student never had it in HAIZ, so the
+    // notice is in effect announcing it. Asking "which one?" over unrelated items helps nobody.
+    if (!ch.match && ch.op === "reschedule" && ch.newWhen && !ch.target.explicitPast && ch.target.text && NAMED_RE.test(ch.target.text)
+      && !scored.some((x) => x.why.some((w) => w.startsWith("都提到") || w === "同一科目" || w === "用词相近"))) announced.push(ch);
+  }
+  for (const ch of announced) {
+    const name = ch.target.text!;
+    // a short clause right after it that only says more about it (「考场另行通知」) belongs to it
+    const tail = u.items.find((i) => i.span.s >= ch.span.e && i.span.s - ch.span.e <= 2 && !i.when && /另行通知|待定|再通知/.test(i.title));
+    const it: Candidate = {
+      id: "an" + ch.id, kind: EXAM_WORD.test(name) ? "exam" : "event", title: name,
+      subject: ch.target.subject ? { value: ch.target.subject, origin: "explicit" } : undefined,
+      when: ch.newWhen, materials: [], requirements: tail ? [{ value: tail.title, origin: "explicit", evidence: tail.span }] : [], exceptions: [], steps: [],
+      missing: tail ? [] : ["place"], confidence: 0.7, span: tail ? { s: ch.span.s, e: tail.span.e, text: u.text.slice(ch.span.s, tail.span.e) } : ch.span,
+    };
+    u.items = [...u.items.filter((i) => i !== tail), it].sort((a, b) => a.span.s - b.span.s);
+    u.changes = u.changes.filter((c) => c !== ch);
   }
   for (const it of u.items) it.duplicateOf = dupOf(it, ctx);
   return u;
 }
+const EXAM_WORD = /(考试|测验|小测|周测|月考|期中|期末|模考|联考|听写|默写)/;
+/** a thing with a name of its own, not 「这个」「作业」 */
+const NAMED_RE = /(考试|测验|小测|周测|月考|期中|期末|模考|联考|听写|默写|运动会|家长会|开学典礼|班会|讲座|比赛|演出|体检)/;
 
 function dupOf(it: Candidate, ctx: Context): Candidate["duplicateOf"] {
   let best: { eventId: string; score: number } | null = null;

@@ -12,6 +12,7 @@ import { Button, Demo } from "../ui/controls";
 import { useCampus } from "./CampusMap";
 import { Pendulum, MagnetCoil, Lens } from "./labs";
 import { ItemBody } from "./ItemDetail";
+import { SlipRedo } from "./Mistakes";
 
 type Out = { title: string; body: ReactNode } | null;
 
@@ -28,6 +29,7 @@ export function renderDetail(kind: string, id: string, close: () => void): Out {
     case "task": return getState().items.some((i) => i.id === id) ? { title: "事项", body: <ItemBody id={id} close={close} /> } : { title: "待办", body: <TaskBody id={id} close={close} /> };
     case "notice": return { title: "通知", body: <NoticeBody id={id} /> };
     case "note": return note(id, close);
+    case "slip": return { title: "回看错题", body: <SlipRedo id={id} close={close} /> };
     case "club": return club(id);
     case "lab": return lab(id);
     case "building": return { title: "校园建筑", body: <BuildingBody name={id} close={close} /> };

@@ -13,7 +13,7 @@ export type Identity = {
 };
 export type Prefs = { theme: "system" | "light" | "dark"; intensity: number; notify: boolean; railCompact: boolean; keyboard: "haiz" | "system" };
 export const DEFAULT_PREFS: Prefs = { theme: "system", intensity: 1, notify: true, railCompact: false, keyboard: "haiz" };
-export const KINDS = ["week", "tasks", "notes", "events", "growth", "notices", "favorites", "prefs", "teacher", "inbox", "intake", "items", "raws", "lexicon", "profile", "classes", "letters"] as const;
+export const KINDS = ["week", "tasks", "notes", "events", "growth", "notices", "favorites", "prefs", "teacher", "inbox", "intake", "items", "raws", "lexicon", "profile", "classes", "letters", "mistakes"] as const;
 export type Kind = (typeof KINDS)[number];
 
 const toIdentity = (r: Row): Identity => ({
@@ -58,6 +58,7 @@ export async function createIdentity(n: NewIdentity): Promise<Identity> {
     inbox: [],
     intake: { enabled: false, groups: [], sources: {} },
     items: null, raws: [], lexicon: [], profile: null, classes: [], letters: blank ? [] : (await import("../post/sample")).sampleLetters(now),
+    mistakes: blank ? [] : null,
   };
   await e.run([
     { sql: "INSERT INTO identities (id, school, name, cls, no, role, lamp, seq, created_at, updated_at, last_used_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)",
@@ -112,7 +113,7 @@ export async function writeRecords(id: string, recs: Partial<Record<Kind, unknow
 }
 
 /** everything the app needs to become this identity */
-export async function loadIdentity(id: string): Promise<{ identity: Identity; data: IdentityData; prefs: Prefs; notices: Record<string, boolean>; favorites: string[]; inbox: any[]; intake: any; items: any[] | null; raws: any[]; lexicon: any[]; profile: any; classes: any[]; letters: any[] } | null> {
+export async function loadIdentity(id: string): Promise<{ identity: Identity; data: IdentityData; prefs: Prefs; notices: Record<string, boolean>; favorites: string[]; inbox: any[]; intake: any; items: any[] | null; raws: any[]; lexicon: any[]; profile: any; classes: any[]; letters: any[]; mistakes: any[] | null } | null> {
   const identity = await getIdentity(id);
   if (!identity) return null;
   const r = await readRecords(id);
@@ -134,6 +135,8 @@ export async function loadIdentity(id: string): Promise<{ identity: Identity; da
     profile: r.profile ?? null,
     classes: Array.isArray(r.classes) ? r.classes : [],
     letters: Array.isArray(r.letters) ? r.letters : [],
+    // an identity from before the 错题本 gets the sample book only if it started from the sample
+    mistakes: Array.isArray(r.mistakes) ? r.mistakes : (Array.isArray(r.notes) && r.notes.length ? null : []),
   };
 }
 

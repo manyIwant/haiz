@@ -7,6 +7,7 @@ import { PageHead } from "../ui/PageHead";
 import { Section } from "../ui/Section";
 import { Button, Chip, Demo, Icon } from "../ui/controls";
 import { Pendulum, MagnetCoil, Lens } from "./labs";
+import { StudySlips } from "./Mistakes";
 import "./pages.css";
 
 const SUBJECTS = ["全部", "语文", "数学", "英语", "物理", "化学", "生物", "历史"];
@@ -33,6 +34,8 @@ export function Study({ phone }: { phone: boolean }) {
         <div className="relay-bar" aria-label="进度 2/3"><i style={{ width: "62%" }} /></div>
         <Button kind="sec" icon="relay" onClick={(e) => setState({ inspector: { kind: "note", id: "m1", from: e.currentTarget.getBoundingClientRect() } })}>继续</Button>
       </div>
+
+      <StudySlips />
 
       <Section title="笔记" action={<span className="t-meta">{notes.length} 篇</span>}>
         <div className="chips" role="tablist" aria-label="按学科筛选">
