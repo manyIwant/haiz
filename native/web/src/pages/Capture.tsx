@@ -15,12 +15,14 @@ import { go } from "../app/router";
 import { PageHead } from "../ui/PageHead";
 import { Section } from "../ui/Section";
 import { Segmented } from "../ui/controls";
-import { ingest, acceptAll, acceptCandidate, applyProposal, dismiss, ignoreRaw, forgetRaw } from "../services/capture";
+import { ingest, acceptAll, acceptCandidate, applyProposal, dismiss, ignoreRaw, forgetRaw, pointRaw } from "../services/capture";
+import { POINT_LABEL, type PointAs } from "../intel/point";
 import { fmtTime } from "../intel/time";
 import { CHANGE_LABEL, ITEM_KIND_LABEL, type Candidate, type ChangeProposal, type Origin, type Span, type TimeValue } from "../intel/types";
 import { SOURCE_NAME, type RawMessage } from "../domain/model";
 import { IntakeSettings } from "./Inbox";
 import { recognizeImage, ocrStatus } from "../services/ocr";
+import { looksMarked, handPaper } from "../mistakes/cut";
 import "./inbox.css";
 import "./capture.css";
 
@@ -52,6 +54,8 @@ function Composer() {
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
   const [img, setImg] = useState<RawMessage["image"]>();
+  // a marked paper is not a notice: say so, and hand it to the 错题本
+  const [paper, setPaper] = useState<File | null>(null);
   const file = useRef<HTMLInputElement>(null);
   const send = async (text: string, source: "paste" | "ocr", image?: RawMessage["image"]) => {
     const r = await ingest({ source, group: source === "paste" ? "" : "图片", text, image });
@@ -59,7 +63,8 @@ function Composer() {
     setMsg(!r ? "这条和已经收到的消息重复了" : r.result?.irrelevant ? `没有找到需要做的事（${r.result.irrelevantWhy}）` : `读出 ${r.result!.items.length} 个事项${r.result!.changes.length ? `、${r.result!.changes.length} 处变更` : ""}`);
   };
   const pick = async (f: File) => {
-    setBusy(true); setMsg("正在本机识别图片…");
+    setBusy(true); setMsg("正在本机识别图片…"); setPaper(null);
+    void looksMarked(f).then((y) => { if (y) setPaper(f); });
     try {
       const r = await recognizeImage(f);
       if (!r.text.trim()) { setMsg(`没有识别到文字（${r.engine}）。`); return; }
@@ -73,7 +78,7 @@ function Composer() {
     <div className="ib-paste cap-comp" data-rv>
       <textarea value={t} rows={3} placeholder="粘贴班群通知、老师的消息或作业要求。例如：周日晚自习之前把物理实验报告交给课代表，数学练习册做到第38页" onChange={(e) => { setT(e.target.value); setMsg(""); }} />
       <div className="ib-paste-r">
-        <small>{msg || "也可以在微信里长按文字 → 分享给 HAIZ；或者选一张通知截图"}</small>
+        <small>{paper ? <>这像是批改过的卷子 <button type="button" className="link" onClick={() => { handPaper(paper); setPaper(null); go("mistakes"); }}>去剪错题</button></> : msg || "也可以在微信里长按文字 → 分享给 HAIZ；或者选一张通知截图"}</small>
         <span className="cap-btns">
           <input ref={file} type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) void pick(f); e.target.value = ""; }} />
           <button type="button" className="ib-pill" disabled={busy} onClick={() => file.current?.click()} title={ocrStatus().note}>图片</button>
@@ -98,18 +103,32 @@ function Marked({ raw }: { raw: RawMessage }) {
   const ms = marks(raw.text, raw.result);
   const parts: JSX.Element[] = [];
   let k = 0;
-  for (const m of ms) { if (m.s > k) parts.push(<span key={k}>{raw.text.slice(k, m.s)}</span>); parts.push(<mark key={"m" + m.s} className={m.cls} title={m.tip}>{raw.text.slice(m.s, m.e)}</mark>); k = m.e; }
-  if (k < raw.text.length) parts.push(<span key={k}>{raw.text.slice(k)}</span>);
+  for (const m of ms) { if (m.s > k) parts.push(<span key={k} data-o={k}>{raw.text.slice(k, m.s)}</span>); parts.push(<mark key={"m" + m.s} data-o={m.s} className={m.cls} title={m.tip}>{raw.text.slice(m.s, m.e)}</mark>); k = m.e; }
+  if (k < raw.text.length) parts.push(<span key={k} data-o={k}>{raw.text.slice(k)}</span>);
   return <p className="cap-text">{parts}</p>;
+}
+/** where a DOM selection falls in the message text (each run carries its offset as data-o) */
+function selIn(root: Element | null): { s: number; e: number } | null {
+  const sel = window.getSelection();
+  if (!root || !sel || sel.isCollapsed || !sel.rangeCount) return null;
+  const off = (n: Node, o: number) => { const el = (n.nodeType === 3 ? n.parentElement : n as Element)?.closest("[data-o]"); return el && root.contains(el) ? Number(el.getAttribute("data-o")) + (n.nodeType === 3 ? o : 0) : null; };
+  const r = sel.getRangeAt(0);
+  const a = off(r.startContainer, r.startOffset), b = off(r.endContainer, r.endOffset);
+  return a === null || b === null || b <= a ? null : { s: a, e: b };
 }
 
 function RawCard({ raw, n }: { raw: RawMessage; n: number }) {
   const r = raw.result;
   const [why, setWhy] = useState(false);
+  const slip = useRef<HTMLDivElement>(null);
+  const [pt, setPt] = useState<{ s: number; e: number } | null>(null);
+  const [ptMsg, setPtMsg] = useState("");
+  const look = () => { const s = selIn(slip.current?.querySelector(".cap-text") ?? null); if (s) { setPt(s); setPtMsg(""); } };
+  const point = (as: PointAs) => { if (!pt) return; const err = pointRaw(raw.id, pt, as); if (err) setPtMsg(err); else { setPt(null); window.getSelection()?.removeAllRanges(); toast(`记下了：「${raw.text.slice(pt.s, pt.e).trim().slice(0, 12)}」是${POINT_LABEL[as]}`); } };
   const pendingItems = (r?.items ?? []).filter((i) => !raw.decisions[i.id]);
   return (
     <li className={"ib-card cap-card" + (raw.settled ? " is-dismissed" : "")} style={{ ["--i" as any]: Math.min(n, 8) }}>
-      <div className="cap-slip">
+      <div className="cap-slip" ref={slip} onMouseUp={look} onTouchEnd={() => setTimeout(look, 30)} onKeyUp={look}>
         <div className="ib-src">
           <span className={`ib-app ib-app--${raw.source}`}>{SOURCE_NAME[raw.source] ?? raw.source}</span>
           {(raw.group || raw.sender) && <span className="ib-grp">{raw.group}{raw.sender && <em>{raw.group ? " · " : ""}{raw.sender}</em>}</span>}
@@ -117,6 +136,14 @@ function RawCard({ raw, n }: { raw: RawMessage; n: number }) {
           <time>{ago(raw.receivedAt)}</time>
         </div>
         <Marked raw={raw} />
+        {pt && !raw.settled && (
+          <div className="cap-point" role="group" aria-label="指着原文改">
+            <span>「{raw.text.slice(pt.s, pt.e).trim().slice(0, 14)}」是</span>
+            {(Object.keys(POINT_LABEL) as PointAs[]).map((k) => <button key={k} type="button" className="ib-pill" onClick={() => point(k)}>{POINT_LABEL[k]}</button>)}
+            <button type="button" className="link" onClick={() => { setPt(null); setPtMsg(""); }}>算了</button>
+            {ptMsg && <small>{ptMsg}</small>}
+          </div>
+        )}
       </div>
       {raw.image && <figure className="cap-img">{raw.image.dataUrl && <img src={raw.image.dataUrl} alt="原图" loading="lazy" />}<figcaption>由这张图识别（{raw.image.engine}{raw.image.confidence ? `，平均置信 ${Math.round(raw.image.confidence * 100)}%` : ""}）· 原图只存在本机</figcaption></figure>}
       {r?.irrelevant && <p className="ib-empty">没有需要做的事：{r.irrelevantWhy}</p>}
@@ -151,7 +178,7 @@ function CandidateRow({ raw, c }: { raw: RawMessage; c: Candidate }) {
           <b className={"ib-title" + (d ? "" : " w-cand")}>{c.title}</b>
           <span className="ib-meta">
             {c.subject && <span>{c.subject.value}<OriginTag o={c.subject.origin} /></span>}
-            <span className={c.when ? "ib-due" : "cap-missing"}>{c.when ? <Guess guessed={c.when.origin === "inferred"}><When w={c.when.value} text={fmtTime(c.when.value)} /></Guess> : "时间待确认（原文没有写）"}{c.when && <OriginTag o={c.when.origin} />}</span>
+            <span className={c.when ? "ib-due" : "cap-missing"}>{c.when ? <Guess guessed={c.when.origin === "inferred"}><When w={c.when.value} text={fmtTime(c.when.value)} /></Guess> : <>时间待确认（原文没有写）<small className="cap-hint">原文里其实有？选中那几个字</small></>}{c.when && <OriginTag o={c.when.origin} />}</span>
             {c.place && <span>{c.place.value}<OriginTag o={c.place.origin} /></span>}
             {c.recipient && <span>交给 {c.recipient.value}</span>}
             {c.scope && <span>{c.scope.value}</span>}

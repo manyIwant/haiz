@@ -1,0 +1,100 @@
+/* 错题本 · slips are objects (edge + shadow); the page around them is paper. Red is the teacher's,
+   never the interface's: the interface keeps to --act, --lamp and --due. */
+
+/* ---------- one slip: the lifted copy underneath, the marked copy over it at the ink level ---------- */
+.slip { position: relative; display: block; width: 100%; border-radius: 3px; overflow: hidden; background: #f6f3ea;
+  box-shadow: 0 0 0 0.5px rgba(27, 31, 28, 0.14), 0 1px 2px rgba(27, 31, 28, 0.08), 0 6px 18px -8px rgba(27, 31, 28, 0.18); }
+.slip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.slip .slip-red { opacity: var(--ink, 1); transition: opacity calc(0.42s / var(--ts, 1)) cubic-bezier(0.22, 0.8, 0.2, 1); }
+:root[data-theme="dark"] .slip { filter: brightness(0.9); }
+
+/* ---------- 学习 · the section ---------- */
+.ss-due { display: grid; grid-template-columns: 112px 1fr auto; align-items: center; gap: 16px; padding: 4px 0 6px; }
+.ss-stack { position: relative; height: 72px; display: block; }
+.ss-stack .slip { position: absolute; left: 0; right: 0; top: 50%; aspect-ratio: auto !important; height: 46px;
+  transform: translateY(calc(-50% + var(--k, 0) * -7px)) rotate(calc(var(--k, 0) * -2.2deg)) scale(calc(1 - var(--k, 0) * 0.04)); }
+.ss-stack .slip img { object-position: left center; }
+.ss-say { display: grid; gap: 2px; min-width: 0; }
+.ss-say b { font-size: 16px; font-weight: 600; }
+.ss-say .t-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ss-facts { padding: 2px 0 4px; }
+.ss-empty { color: var(--ink-2); font-size: 14px; line-height: 1.6; }
+.ss-empty .link { margin-left: 4px; }
+.app--phone .ss-due { grid-template-columns: 88px 1fr auto; gap: 12px; }
+
+/* ---------- the page ---------- */
+.mistakes .mk-shoot { margin-top: 14px; }
+.mk-err { margin-top: 14px; color: var(--ink-2); font-size: 14px; }
+.mk-due { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px 26px; margin-top: 4px; }
+.mk-slip { display: grid; gap: 10px; width: 100%; text-align: left; }
+.mk-slip:active .slip { transform: scale(0.985); }
+.mk-slip .slip { transition: transform calc(0.2s / var(--ts, 1)) ease-out; }
+.mk-cap { display: flex; align-items: baseline; gap: 8px; font-size: 13px; color: var(--ink-2); min-width: 0; }
+.mk-cap b { font-size: 14px; font-weight: 600; color: var(--ink); }
+.mk-cap em { margin-left: auto; font-style: normal; color: var(--ink-3); white-space: nowrap; }
+
+.mk-rows { display: grid; }
+.mk-row { display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 8px 0; text-align: left; }
+.mk-row .slip--thumb { height: 44px; aspect-ratio: auto !important; }
+.mk-row .slip--thumb img { object-position: left top; }
+.mk-row-m { display: grid; gap: 2px; min-width: 0; }
+.mk-row-m b { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mk-row-m small { font-size: 12.5px; color: var(--ink-3); }
+.mk-row-k { font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+.mk-kept { margin-top: 26px; font-size: 13px; color: var(--ink-3); }
+.mk-kept b { color: var(--ink-2); font-weight: 600; }
+.mk-empty { margin-top: 22px; max-width: 34em; }
+
+/* ---------- cutting: the paper is an object on the page, the cut lines are drawn on it ---------- */
+.mk-tray { display: grid; grid-template-columns: minmax(0, 560px) minmax(260px, 1fr); gap: 28px; align-items: start; margin-top: 22px; padding-bottom: 24px; border-bottom: 0.5px solid var(--rule); }
+.app--phone .mk-tray { grid-template-columns: 1fr; gap: 18px; }
+.mk-paper { position: relative; width: 100%; border-radius: 4px; overflow: hidden; touch-action: none; user-select: none;
+  box-shadow: 0 0 0 0.5px rgba(27, 31, 28, 0.14), 0 2px 4px rgba(27, 31, 28, 0.06), 0 14px 32px -14px rgba(27, 31, 28, 0.28); }
+.mk-paper > img { display: block; width: 100%; height: 100%; object-fit: fill; -webkit-user-drag: none; }
+
+/* what the reader saw develops first, then where it would cut */
+.mk-mark { position: absolute; border-radius: 50%; pointer-events: none; outline-offset: 4px; opacity: 0; animation: mk-dev calc(0.5s / var(--ts, 1)) ease-out var(--d, 0ms) forwards; }
+.mk-mark--cross { outline: 2px solid var(--due); }
+.mk-mark--tick { outline: 1px solid var(--ink-3); }
+.mk-mark--other { outline: 1.5px dashed var(--ink-2); }
+@keyframes mk-dev { from { opacity: 0; transform: scale(1.25); } to { opacity: 1; transform: none; } }
+
+.mk-cut { position: absolute; left: 0; right: 0; opacity: 0; animation: mk-in calc(0.4s / var(--ts, 1)) ease-out var(--d, 300ms) forwards; }
+.mk-cut::before, .mk-cut::after { content: ""; position: absolute; left: 0; right: 0; height: 0; border-top: 1.5px dashed var(--ink-3); }
+.mk-cut::before { top: 0; } .mk-cut::after { bottom: 0; }
+.mk-cut.is-on { background: color-mix(in srgb, var(--act) 7%, transparent); }
+.mk-cut.is-on::before, .mk-cut.is-on::after { border-top: 2px dashed var(--act); }
+@keyframes mk-in { from { opacity: 0; clip-path: inset(-40px 100% -40px 0); } to { opacity: 1; clip-path: inset(-40px 0 -40px 0); } }
+.mk-edge { position: absolute; left: 0; right: 0; height: 44px; cursor: ns-resize; touch-action: none; }
+.mk-edge--t { top: -22px; } .mk-edge--b { bottom: -22px; }
+.mk-edge::after { content: ""; position: absolute; right: 10px; top: 50%; width: 26px; height: 6px; margin-top: -3px; border-radius: 3px; background: var(--paper-raised, #fff); box-shadow: 0 0 0 0.5px rgba(27, 31, 28, 0.3), 0 1px 3px rgba(27, 31, 28, 0.2); }
+.mk-cut:not(.is-on) .mk-edge { pointer-events: none; }
+.mk-cut:not(.is-on) .mk-edge::after { display: none; }
+.mk-toggle { position: absolute; left: 8px; top: 0; transform: translateY(-50%); min-width: 44px; height: 28px; padding: 0 12px; border-radius: 999px; font-size: 13px;
+  background: var(--glaze-solid, rgba(255, 255, 255, 0.9)); color: var(--ink-2); box-shadow: 0 0 0 0.5px var(--glaze-edge, rgba(0, 0, 0, 0.12)), 0 2px 8px rgba(27, 31, 28, 0.12); }
+.mk-toggle::before { content: ""; position: absolute; inset: -7px -2px; }
+.mk-cut.is-on .mk-toggle { background: var(--act); color: var(--on-act); box-shadow: none; }
+
+.mk-form { display: grid; gap: 14px; align-content: start; }
+.mk-read { font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.mk-name { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; font-size: 13px; color: var(--ink-3); }
+.mk-name input { height: 40px; border: 0; border-bottom: 0.5px solid var(--rule); background: none; font: inherit; font-size: 15px; color: var(--ink); outline: none; }
+.mk-name input:focus { border-bottom-color: var(--act); }
+.mk-acts { display: flex; gap: 10px; align-items: center; }
+
+/* ---------- redo ---------- */
+.redo { display: grid; gap: 12px; padding-top: 4px; }
+.redo-slip { display: block; width: 100%; margin-top: 6px; touch-action: manipulation; -webkit-touch-callout: none; user-select: none; }
+.redo-slip .slip { transition: transform calc(0.25s / var(--ts, 1)) ease-out; }
+.redo-slip.is-hold .slip { transform: scale(1.01); }
+.redo-hint { font-size: 13px; color: var(--ink-3); min-height: 1.4em; }
+.redo-cause { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--ink-3); }
+.redo-cause span { margin-right: 2px; }
+.redo-facts { margin-top: 8px; padding-top: 12px; border-top: 0.5px solid var(--rule); }
+.redo-del { justify-self: start; min-height: 44px; font-size: 13px; color: var(--ink-3); }
+.redo-del.is-armed { color: var(--due); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-mark, .mk-cut { animation: none; opacity: 1; }
+  .slip .slip-red { transition: none; }
+}

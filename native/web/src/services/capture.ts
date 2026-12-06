@@ -11,6 +11,7 @@ import { applyChange, fromCandidate, newId } from "../domain/ops";
 import type { CampusItem, RawMessage, SourceKind } from "../domain/model";
 import { contextNow, understandQueued } from "./intel";
 import { relate } from "../intel/relation";
+import { pointAt } from "../intel/point";
 
 const DUP_MS = 7 * 864e5;
 const USER_SOURCES = new Set<SourceKind>(["paste", "manual", "ocr", "share", "voice", "file"]);
@@ -81,4 +82,14 @@ export function applyProposal(rawId: string, changeId: string, itemId?: string):
   setState((st) => ({ items: st.items.map((i) => (i.id === item.id ? next : i)), raws: st.raws.map(decide(rawId, changeId, "accepted", item.id)) }));
   toast(`已更新：${item.title.slice(0, 16)}`, { tone: "lit" });
   return true;
+}
+
+/** 指着原文改: the student says what a few selected words of the message are */
+export function pointRaw(rawId: string, sel: { s: number; e: number }, as: import("../intel/point").PointAs): string | null {
+  const raw = getState().raws.find((r) => r.id === rawId);
+  if (!raw?.result) return "这条消息还没有读完";
+  const out = pointAt(raw.result, sel, as, contextNow({ group: raw.group, now: new Date() }), (id) => !!raw.decisions[id]);
+  if ("error" in out) return out.error;
+  setState((s) => ({ raws: s.raws.map((r) => (r.id === rawId ? { ...r, result: out.u, settled: false } : r)) }));
+  return null;
 }

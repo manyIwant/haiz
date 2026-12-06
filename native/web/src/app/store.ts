@@ -14,6 +14,7 @@ import { projectEvents, projectTasks } from "../domain/views";
 import { complete, manual } from "../domain/ops";
 import { applyDaylight } from "../afterword/daylight";
 import type { Letter } from "../post/model";
+import type { Slip } from "../mistakes/model";
 
 export type Theme = "system" | "light" | "dark";
 export type Role = "student" | "teacher";
@@ -63,6 +64,8 @@ export type State = {
   intelPrefs: { lite: boolean; deep: boolean; clause?: boolean };
   /** 未来信箱 · this identity's letters */
   letters: Letter[];
+  /** 错题本 · slips cut from marked papers (null: the sample book has not been cut yet) */
+  mistakes: Slip[] | null;
   /** 下文 · the paper follows the sun over Haikou (light theme only) */
   daylight: boolean;
   /** 下文 · sounds of confirmation, paper and stamps */
@@ -106,6 +109,7 @@ let state: State = {
   profile: DEFAULT_PROFILE,
   intelPrefs: pref("intelPrefs", { lite: true, deep: false }),
   letters: [],
+  mistakes: [],
   daylight: pref("daylight", true),
   sound: pref("sound", true),
 };
