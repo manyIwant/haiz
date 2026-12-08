@@ -391,7 +391,7 @@ export async function boot() {
   });
   function renderExplore() {
     const s = store.get();
-    $$('input[type=range][data-ctl]', explore).forEach((r) => { r.value = getK(r.dataset.ctl); const b = $(`[data-cv="${r.dataset.ctl}"]`); if (b) b.textContent = (+getK(r.dataset.ctl)).toFixed(r.step < 0.1 ? 2 : 1); });
+    $$('input[type=range][data-ctl]', explore).forEach((r) => { r.value = getK(r.dataset.ctl); const b = $(`[data-cv="${r.dataset.ctl}"]`); if (b) { const lm = liveMap[r.dataset.ctl]; b.textContent = lm && lm.fmt ? lm.fmt(+getK(r.dataset.ctl)) : (+getK(r.dataset.ctl)).toFixed(r.step < 0.1 ? 2 : r.step >= 1 ? 0 : 1); } });
     $$('.seg[data-ctl]', explore).forEach((seg) => $$('button', seg).forEach((b) => b.setAttribute('aria-pressed', String(getK(seg.dataset.ctl)) === b.dataset.v)));
     $$('.b-views [data-view]', explore).forEach((b) => b.setAttribute('aria-pressed', s.viewName === b.dataset.view));
     $('[data-rec=add]').disabled = mod.recordReady ? !mod.recordReady(s) : !s.ended;

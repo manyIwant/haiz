@@ -22,7 +22,8 @@ export function bindLive(root, store, { onChange, map = {} } = {}) {
       const o = opts.find((o) => String(o[0]) === String(val)) || opts[0];
       el.textContent = o[1];
     } else {
-      el.textContent = (+val).toFixed(+(el.dataset.digits || 1));
+      const k = el.dataset.key;
+      el.textContent = map[k] && map[k].fmt ? map[k].fmt(+val) : (+val).toFixed(+(el.dataset.digits || 1));
     }
   });
   els.forEach((el) => {

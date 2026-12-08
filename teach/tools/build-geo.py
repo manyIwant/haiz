@@ -91,3 +91,9 @@ for f in json.load(open(src / 'ne_10m_rivers_lake_centerlines.json'))['features'
 json.dump({'source': 'Natural Earth 1:50m coastline, 1:10m rivers (public domain)', 'box': BOX, 'coast': coast, 'rivers': rivers},
           open(out / 'china-early.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('ok', len(coast), 'coast runs', len(rivers), 'river runs')
+
+# regional shaded relief for the early-China map: 95–125°E, 18–45°N, 30 px per degree (equirectangular crop)
+W0, H0 = im.size
+ppd = W0 / 360
+box = (int((95 + 180) * ppd), int((90 - 45) * ppd), int((125 + 180) * ppd), int((90 - 18) * ppd))
+im.crop(box).resize((900, 810), Image.LANCZOS).save(out / 'china-relief.jpg', quality=82)
