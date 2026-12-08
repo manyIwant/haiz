@@ -63,18 +63,24 @@ export function createInk(surface, store, { keyOf }) {
     store.set({ ink });
   };
   const pos = (e) => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+  // palm rejection: once a stylus has touched the board, finger and palm contacts are ignored for a while;
+  // a second finger never starts a second stroke
+  let penSeen = 0, curId = null;
   c.addEventListener('pointerdown', (e) => {
     if (!tool) return;
-    e.preventDefault(); c.setPointerCapture(e.pointerId);
+    if (e.pointerType === 'pen') penSeen = Date.now();
+    if (e.pointerType === 'touch' && Date.now() - penSeen < 8000) return;
+    if (cur && curId !== e.pointerId) return;
+    e.preventDefault(); c.setPointerCapture(e.pointerId); curId = e.pointerId;
     cur = { tool, pts: [pos(e)] };
     draw();
   });
   c.addEventListener('pointermove', (e) => {
-    if (!cur) return;
+    if (!cur || e.pointerId !== curId) return;
     const p = pos(e); const q = cur.pts[cur.pts.length - 1];
     if (Math.hypot((p[0] - q[0]) * W, (p[1] - q[1]) * H) > 1.5) { cur.pts.push(p); draw(); }
   });
-  const end = () => { if (!cur) return; const st = cur; cur = null; commit([...strokes(), st]); };
+  const end = (e) => { if (!cur || (e && e.pointerId !== curId)) return; const st = cur; cur = null; commit([...strokes(), st]); };
   c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
   const unsub = store.subscribe((s, ch) => { if (ch.includes('ink') || ch.includes('step') || ch.includes('__restore')) draw(); });
 

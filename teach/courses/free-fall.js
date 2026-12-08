@@ -151,7 +151,7 @@ export default {
       margin: ['位移段 ÷ Δt = 速度柱。同一段数据，两种读法。'],
       teach: [
         { say: '每一段位移 ÷ Δt = 这一段的平均速度。', view: 'bars' },
-        { say: '柱顶连成直线，斜率是多少？', view: 'fit', poll: true },
+        { say: '柱顶连成直线，斜率是多少？', view: 'fit' },
       ],
       ask: ['为什么“平均速度”可以放在这一段时间的中间时刻？'],
     },
@@ -168,7 +168,7 @@ export default {
       teach: [
         { say: '海口：g ≈ 9.786 m/s²。', state: { place: 'haikou', g: 9.786 } },
         { say: '到北极去。', state: { place: 'pole', g: 9.832, t: 0 }, play: true },
-        { say: '到月球去：同样 1.8 m 要落多久？', state: { place: 'moon', g: 1.62, t: 0 }, play: true, poll: true },
+        { say: '到月球去：同样 1.8 m 要落多久？', state: { place: 'moon', g: 1.62, t: 0 }, play: true },
       ],
       ask: ['在月球上从 1.8 m 高处释放，下落时间是地球上的几倍？'],
     },
