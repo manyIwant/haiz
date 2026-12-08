@@ -78,6 +78,26 @@ export function recordRow(s, inst) {
   return { h: s.h, T, g: (2 * s.h) / (T * T), body: s.lanes[0], air: s.air, place: s.place };
 }
 
+// The record book's chart: h against t² with a least-squares line through the origin (slope g/2).
+export function plotRecord(c, log) {
+  const r = c.getBoundingClientRect(); if (!r.width) return '';
+  const dpr = Math.min(2, devicePixelRatio || 1); c.width = r.width * dpr; c.height = 150 * dpr;
+  const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, r.width, 150);
+  const W = r.width, H = 150, L = 34, B = 24;
+  g.strokeStyle = SEM.ink; g.lineWidth = 1; g.beginPath(); g.moveTo(L, 8); g.lineTo(L, H - B); g.lineTo(W - 8, H - B); g.stroke();
+  g.font = font(11, { family: 'sans' }); g.fillStyle = SEM.t; g.fillText('t² / s²', W - 44, H - 8); g.fillStyle = SEM.x; g.fillText('h / m', L + 4, 14);
+  if (!log.length) { g.fillStyle = SEM.graphite; g.fillText('记录几组数据后，这里画出 h–t² 图', L + 10, H / 2); return ''; }
+  const xs = log.map((q) => q.T * q.T), ys = log.map((q) => q.h);
+  const mx = Math.max(...xs) * 1.1, my = Math.max(...ys) * 1.1;
+  const X = (x) => L + (x / mx) * (W - L - 12), Y = (y) => H - B - (y / my) * (H - B - 12);
+  g.fillStyle = SEM.a;
+  xs.forEach((x, i) => { g.beginPath(); g.arc(X(x), Y(ys[i]), 3.5, 0, 7); g.fill(); });
+  if (log.length < 2) return '再记一组，就能拟合直线。';
+  const k = xs.reduce((a, x, i) => a + x * ys[i], 0) / xs.reduce((a, x) => a + x * x, 0);
+  g.strokeStyle = SEM.a; g.setLineDash([4, 3]); g.beginPath(); g.moveTo(X(0), Y(0)); g.lineTo(X(mx), Y(k * mx)); g.stroke(); g.setLineDash([]);
+  return `过原点拟合：h = ${k.toFixed(3)} t²　→　<b class="g">g ≈ ${(2 * k).toFixed(3)} m/s²</b>（${log.length} 组）`;
+}
+
 // Short live readouts (used by the teacher rail and screen readers)
 export function readouts(s, inst) {
   const lane = inst.derived().lanes[0];

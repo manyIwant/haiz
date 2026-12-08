@@ -135,8 +135,10 @@ export async function boot() {
     });
     $('[data-tp=scrub]', el).addEventListener('input', (e) => store.set({ playing: false, t: (e.target.value / 1000) * inst.landing() }));
   }
-  $$('.transport').forEach(transport);
+  if (inst.play) $$('.transport').forEach(transport);
+  else $$('.transport').forEach((el) => { el.hidden = true; });
   store.subscribe((s) => {
+    if (!inst.play) return;
     const T = inst.landing ? inst.landing() : 1;
     $$('[data-tp=scrub]').forEach((r) => { r.value = Math.round((s.t / T) * 1000); });
     $$('[data-tp=time]').forEach((e) => { e.textContent = `${s.t.toFixed(2)} s`; });
@@ -243,6 +245,7 @@ export async function boot() {
     </div>
     <div class="drawer ui" id="t-drawer" hidden></div>`;
   const frame = $('#frame');
+  if (!inst.play) $$('[data-k=play],[data-k=slow]', teach).forEach((b) => (b.hidden = true));
   const ink = createInk(frame, store, { keyOf: () => `teach:${store.get().step}` });
   const benchInk = createInk($('#explore'), store, { keyOf: () => 'explore' });
 
@@ -291,10 +294,10 @@ export async function boot() {
     ink.redraw();
   }
   function renderReadout() {
-    if (!mod.readouts) return;
-    $('#t-read').innerHTML = mod.readouts(store.get(), inst).map(([k, v, u]) => `<span class="ro ${k}"><i class="m">${k}</i>${v}<small>${u}</small></span>`).join('');
+    if (!mod.readouts) { $('#t-read').hidden = true; return; }
+    $('#t-read').innerHTML = mod.readouts(store.get(), inst).map(([k, v, u]) => `<span class="ro ${k}">${String(v).includes('=') ? '' : `<i class="m">${k}</i>`}${v}<small>${u}</small></span>`).join('');
   }
-  store.subscribe((s, ch) => { if (s.mode === 'teach' && (ch.includes('t') || ch.includes('h') || ch.includes('lanes'))) renderReadout(); });
+  store.subscribe((s, ch) => { if (s.mode === 'teach' && !ch.includes('ink')) renderReadout(); });
   teach.addEventListener('click', (e) => {
     const go = e.target.closest('[data-go]'); if (go) goStep(+go.dataset.go);
     const p = e.target.closest('[data-poll]');
@@ -343,10 +346,10 @@ export async function boot() {
       <aside class="panel ui">
         <h2>${ex.title}</h2>
         <div class="controls">${ex.controls.map(ctrlHTML).join('')}</div>
-        <div class="rec">
+        <div class="rec" ${ex.record ? '' : 'hidden'}>
           <div class="rec-head"><h3>记录册</h3><button data-rec="add" disabled>记录这一次</button></div>
-          <p class="small">${ex.record.note}</p>
-          <table><thead><tr><th>#</th>${ex.record.columns.map((c) => `<th>${c[1]}</th>`).join('')}<th></th></tr></thead><tbody id="rec-body"></tbody></table>
+          <p class="small">${ex.record ? ex.record.note : ''}</p>
+          <table><thead><tr><th>#</th>${(ex.record ? ex.record.columns : []).map((c) => `<th>${c[1]}</th>`).join('')}<th></th></tr></thead><tbody id="rec-body"></tbody></table>
           <canvas id="rec-plot" height="150" aria-label="记录的数据图"></canvas>
           <p class="fit" id="rec-fit"></p>
         </div>
@@ -354,6 +357,7 @@ export async function boot() {
         <div class="b-foot"><button data-b="reset">恢复初始条件</button><button data-b="back" id="b-back">回到阅读</button></div>
       </aside>
     </div>`;
+  if (inst.play) transport($('#tp-ex')); else $('#tp-ex').hidden = true;
   function ctrlHTML(c) {
     if (c.type === 'range') return `<label class="ctl"><span>${c.label} <b data-cv="${c.key}"></b> ${c.unit || ''}</span><input type="range" data-ctl="${c.key}" min="${c.min}" max="${c.max}" step="${c.step}" class="${c.color || ''}"></label>`;
     return `<div class="ctl"><span>${c.label}</span><div class="seg" data-ctl="${c.key}">${c.options.map(([v, l]) => `<button data-v="${v}">${l}</button>`).join('')}</div></div>`;
@@ -378,31 +382,17 @@ export async function boot() {
     $$('input[type=range][data-ctl]', explore).forEach((r) => { r.value = getK(r.dataset.ctl); const b = $(`[data-cv="${r.dataset.ctl}"]`); if (b) b.textContent = (+getK(r.dataset.ctl)).toFixed(r.step < 0.1 ? 2 : 1); });
     $$('.seg[data-ctl]', explore).forEach((seg) => $$('button', seg).forEach((b) => b.setAttribute('aria-pressed', String(getK(seg.dataset.ctl)) === b.dataset.v)));
     $$('.b-views [data-view]', explore).forEach((b) => b.setAttribute('aria-pressed', s.viewName === b.dataset.view));
-    $('[data-rec=add]').disabled = !s.ended;
-    $('#rec-body').innerHTML = s.log.map((r, i) => `<tr><td>${i + 1}</td>${ex.record.columns.map(([k, , d]) => `<td>${(+r[k]).toFixed(d)}</td>`).join('')}<td><button data-del="${i}" aria-label="删除第 ${i + 1} 行">×</button></td></tr>`).join('');
+    $('[data-rec=add]').disabled = mod.recordReady ? !mod.recordReady(s) : !s.ended;
+    if (!ex.record) return;
+    $('#rec-body').innerHTML = s.log.map((r, i) => `<tr><td>${i + 1}</td>${ex.record.columns.map(([k, , d]) => `<td>${typeof r[k] === 'number' ? r[k].toFixed(d) : r[k]}</td>`).join('')}<td><button data-del="${i}" aria-label="删除第 ${i + 1} 行">×</button></td></tr>`).join('');
     $$('[data-task]').forEach((c) => (c.checked = !!s.done[c.dataset.task]));
     $('#b-back').textContent = backTo === 'teach' ? '回到授课' : '回到阅读';
     plotLog(s.log);
   }
   function plotLog(log) {
-    const c = $('#rec-plot'); const r = c.getBoundingClientRect(); if (!r.width) return;
-    const dpr = Math.min(2, devicePixelRatio || 1); c.width = r.width * dpr; c.height = 150 * dpr;
-    const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, r.width, 150);
-    const W = r.width, H = 150, L = 34, B = 24;
-    g.strokeStyle = '#1d2422'; g.lineWidth = 1; g.beginPath(); g.moveTo(L, 8); g.lineTo(L, H - B); g.lineTo(W - 8, H - B); g.stroke();
-    g.font = '11px ' + getComputedStyle(document.body).getPropertyValue('--sans'); g.fillStyle = '#9a7230'; g.fillText('t² / s²', W - 44, H - 8); g.fillStyle = '#2c5f8d'; g.fillText('h / m', L + 4, 14);
-    if (!log.length) { g.fillStyle = '#5c6560'; g.fillText('记录几组数据后，这里画出 h–t² 图', L + 10, H / 2); $('#rec-fit').textContent = ''; return; }
-    const xs = log.map((r) => r.T * r.T), ys = log.map((r) => r.h);
-    const mx = Math.max(...xs) * 1.1, my = Math.max(...ys) * 1.1;
-    const X = (x) => L + (x / mx) * (W - L - 12), Y = (y) => H - B - (y / my) * (H - B - 12);
-    g.fillStyle = '#2f7a58';
-    log.forEach((r, i) => { g.beginPath(); g.arc(X(xs[i]), Y(ys[i]), 3.5, 0, 7); g.fill(); });
-    if (log.length >= 2) {
-      // least squares through the origin: h = k t²
-      const k = xs.reduce((a, x, i) => a + x * ys[i], 0) / xs.reduce((a, x) => a + x * x, 0);
-      g.strokeStyle = '#2f7a58'; g.setLineDash([4, 3]); g.beginPath(); g.moveTo(X(0), Y(0)); g.lineTo(X(mx), Y(k * mx)); g.stroke(); g.setLineDash([]);
-      $('#rec-fit').innerHTML = `过原点拟合：h = ${k.toFixed(3)} t²　→　<b class="g">g ≈ ${(2 * k).toFixed(3)} m/s²</b>（${log.length} 组）`;
-    } else $('#rec-fit').textContent = '再记一组，就能拟合直线。';
+    const c = $('#rec-plot');
+    if (!mod.plotRecord) { c.hidden = true; return; }
+    $('#rec-fit').innerHTML = mod.plotRecord(c, log) || '';
   }
   store.subscribe((s) => { if (s.mode === 'explore') renderExplore(); });
   document.body.addEventListener('landed', () => { if (store.get().mode === 'explore') renderExplore(); });
