@@ -51,7 +51,7 @@ export async function boot() {
     for (const k in patch) {
       if (liveMap[k] && !(k in initial)) Object.assign(out, liveMap[k].set(patch[k], { ...store.get(), ...out }));
       else if (k === 'place' && liveMap.place) Object.assign(out, liveMap.place.set(patch[k], store.get()));
-      else out[k] = patch[k];
+      else out[k] = patch[k] === 'tick' ? Date.now() + Math.random() : patch[k]; // 'tick' = a fresh value, re-triggers a reset
     }
     store.set(out);
   };
@@ -171,7 +171,7 @@ export async function boot() {
       store.set({ predictions: { ...store.get().predictions, [id]: +opt.dataset.opt } });
       renderPredictions();
       const n = course.nodes.find((x) => x.id === id);
-      applySet(n.figure.state); applyView(n.figure.view); playSoon();
+      applySet(n.figure.state); applyView(n.figure.view); if (inst.landing || n.figure.play) playSoon();
     }
     const nb = e.target.closest('[data-note]');
     if (nb) { const ta = $(`[data-notes="${nb.dataset.note}"]`); ta.hidden = !ta.hidden; if (!ta.hidden) ta.focus(); }
@@ -355,7 +355,7 @@ export async function boot() {
       <div class="b-stage"><div class="b-views ui" role="group" aria-label="表示方式">${ex.views.map(([v, l]) => `<button data-view="${v}">${l}</button>`).join('')}</div><div class="slot" id="slot-explore"></div><div class="transport ui" id="tp-ex"></div></div>
       <aside class="panel ui">
         <h2>${ex.title}</h2>
-        <div class="controls">${ex.controls.map(ctrlHTML).join('')}</div>
+        <div class="controls">${ex.controls.map(ctrlHTML).join('')}${(ex.actions || []).map((a, i) => `<button class="ex-act" data-act="${i}">${a.label}</button>`).join('')}</div>
         <div class="rec" ${ex.record ? '' : 'hidden'}>
           <div class="rec-head"><h3>记录册</h3><button data-rec="add" disabled>记录这一次</button></div>
           <p class="small">${ex.record ? ex.record.note : ''}</p>
@@ -378,12 +378,14 @@ export async function boot() {
   explore.addEventListener('click', (e) => {
     const sb = e.target.closest('.seg[data-ctl] button');
     if (sb) { const k = sb.parentElement.dataset.ctl; const raw = sb.dataset.v; setK(k, raw !== '' && !isNaN(+raw) ? +raw : raw); }
-    const vb = e.target.closest('.b-views [data-view]'); if (vb) { applyView(vb.dataset.view); if (store.get().t < 1e-6 && vb.dataset.view !== 'space' && vb.dataset.view !== 'tube') playSoon(); }
+    const vb = e.target.closest('.b-views [data-view]'); if (vb) { applyView(vb.dataset.view); if (inst.landing && store.get().t < 1e-6 && vb.dataset.view !== 'space' && vb.dataset.view !== 'tube') playSoon(); }
+    const ab = e.target.closest('[data-act]');
+    if (ab) { const a = ex.actions[+ab.dataset.act]; const set = {}; for (const [k, v] of Object.entries(a.set || {})) set[k] = v === 'tick' ? Date.now() : v; if (a.view) applyView(a.view); store.set(set); }
     const rb = e.target.closest('[data-rec]');
     if (rb && rb.dataset.rec === 'add' && mod.recordRow) { store.set({ log: [...store.get().log, mod.recordRow(store.get(), inst)] }); }
     const del = e.target.closest('[data-del]'); if (del) { const l = store.get().log.slice(); l.splice(+del.dataset.del, 1); store.set({ log: l }); }
     const b = e.target.closest('[data-b]');
-    if (b && b.dataset.b === 'reset') { applySet(course.initial); applyView('space'); store.set({ t: 0, playing: false }); flash('已恢复初始条件'); }
+    if (b && b.dataset.b === 'reset') { applySet(course.initial); applyView(ex.resetView || (course.views.space ? 'space' : Object.keys(course.views)[0])); store.set({ t: 0, playing: false }); flash('已恢复初始条件'); }
     if (b && b.dataset.b === 'back') setMode(backTo);
     const tk = e.target.closest('[data-task]'); if (tk) store.set({ done: { ...store.get().done, [tk.dataset.task]: tk.checked } });
   });

@@ -182,3 +182,4 @@ body { min-height: 100vh; }
   .read-grid { padding-left: 28px; }
   .node .note { position: static; width: auto; text-align: left; display: block; margin: -8px 0 10px; }
 }
+.ex-act { align-self: flex-start; background: none; border: 1px solid var(--ink); padding: 6px 12px; cursor: pointer; font-size: 12.5px; margin-top: 2px; }
