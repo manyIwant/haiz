@@ -351,12 +351,13 @@ export function mount(host, store, { interactive = true } = {}) {
       const add = (side, o, wy, text, color) => { if (!o) return; const [x, y, zz] = proj(new THREE.Vector3(o.x, wy, o.z)); if (zz < 1) side.push({ x, y, text, color }); };
       add(L, front, HEAD_Y, '亲水的头部', BC.head);
       add(L, front, HEAD_Y - 1.8, '疏水的尾部', '#8a7a55');
-      add(L, c, c ? c.leaf * (HEAD_Y - 1.4) : 0, '胆固醇（动物细胞）', BC.chol);
-      add(L, frontIn, -HEAD_Y, '亲水的头部', BC.head);
+      const few = W < 560; // phones: four labels, not eight
+      if (!few) add(L, c, c ? c.leaf * (HEAD_Y - 1.4) : 0, '胆固醇（动物细胞）', BC.chol);
+      if (!few) add(L, frontIn, -HEAD_Y, '亲水的头部', BC.head);
       add(Rr, gl, 6.6, '糖链：糖被只在外侧', BC.glycan);
-      add(Rr, pe, pe ? pe.side * (HEAD_Y + 1.3) : 0, '附着在表面的蛋白质', BC.protein);
+      if (!few) add(Rr, pe, pe ? pe.side * (HEAD_Y + 1.3) : 0, '附着在表面的蛋白质', BC.protein);
       add(Rr, ch, 2.5, '贯穿的蛋白质（通道）', BC.protein);
-      add(Rr, tm, -1.5, '嵌入的蛋白质', BC.protein);
+      if (!few) add(Rr, tm, -1.5, '嵌入的蛋白质', BC.protein);
       // columns just outside the patch silhouette; labels never overlap
       const cs = [];
       [-1, 1].forEach((sx) => [-1, 1].forEach((sz) => [-HEAD_Y - 2, HEAD_Y + 4].forEach((sy) => cs.push(proj(new THREE.Vector3(sx * HALF, sy, sz * HALF))))));
