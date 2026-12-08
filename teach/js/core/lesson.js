@@ -125,6 +125,7 @@ export async function boot() {
     el.innerHTML = `<button data-tp="play" aria-label="播放或暂停（空格）">播放</button><button data-tp="step" aria-label="前进一帧">单帧</button><button data-tp="back" aria-label="后退一帧">退帧</button>
       <label class="scrub"><span class="t" data-tp="time">0.00 s</span><input type="range" min="0" max="1000" value="0" data-tp="scrub" aria-label="时间"></label>
       <button data-tp="slow" aria-pressed="false" aria-label="慢放">慢放</button>`;
+    if (inst.scrub) $('[data-tp=slow]', el).remove();
     el.addEventListener('click', (e) => {
       const b = e.target.closest('[data-tp]'); if (!b) return;
       const k = b.dataset.tp;
@@ -133,15 +134,24 @@ export async function boot() {
       if (k === 'back') inst.stepFrame(-1);
       if (k === 'slow') { const r = store.get().rate === 1 ? 0.25 : 1; store.set({ rate: r }); }
     });
-    $('[data-tp=scrub]', el).addEventListener('input', (e) => store.set({ playing: false, t: (e.target.value / 1000) * inst.landing() }));
+    $('[data-tp=scrub]', el).addEventListener('input', (e) => {
+      const f = e.target.value / 1000;
+      if (inst.scrub) store.set({ playing: false, ...inst.scrub.set(f, store.get()) });
+      else store.set({ playing: false, t: f * inst.landing() });
+    });
   }
   if (inst.play) $$('.transport').forEach(transport);
   else $$('.transport').forEach((el) => { el.hidden = true; });
   store.subscribe((s) => {
     if (!inst.play) return;
-    const T = inst.landing ? inst.landing() : 1;
-    $$('[data-tp=scrub]').forEach((r) => { r.value = Math.round((s.t / T) * 1000); });
-    $$('[data-tp=time]').forEach((e) => { e.textContent = `${s.t.toFixed(2)} s`; });
+    if (inst.scrub) {
+      $$('[data-tp=scrub]').forEach((r) => { r.value = Math.round(inst.scrub.get(s) * 1000); });
+      $$('[data-tp=time]').forEach((e) => { e.textContent = inst.scrub.label(s); });
+    } else {
+      const T = inst.landing ? inst.landing() : 1;
+      $$('[data-tp=scrub]').forEach((r) => { r.value = Math.round((s.t / T) * 1000); });
+      $$('[data-tp=time]').forEach((e) => { e.textContent = `${s.t.toFixed(2)} s`; });
+    }
     $$('[data-tp=play]').forEach((b) => { b.textContent = s.playing ? '暂停' : s.ended ? '重放' : '播放'; });
     $$('[data-tp=slow]').forEach((b) => b.setAttribute('aria-pressed', s.rate !== 1));
   });
