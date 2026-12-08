@@ -163,7 +163,9 @@ body { min-height: 100vh; }
   .bench { grid-template-columns: 1fr; grid-template-rows: 52vh auto; overflow-y: auto; }
   .explore { overflow-y: auto; }
   .panel { border-left: 0; border-top: 1px solid var(--faint); overflow: visible; }
-  .frame { grid-template-columns: 1fr; grid-template-rows: 1fr auto auto; aspect-ratio: auto; height: 100%; width: 100%; }
+  .frame { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; aspect-ratio: auto; height: 100%; width: 100%; min-width: 0; }
+  .track { overflow: hidden; }
+  .track .tn:not(.here) span { display: none; }
   .rail { grid-column: 1; grid-row: 2; border-left: 0; border-top: 1px solid var(--faint); padding: 12px 16px; max-height: 34vh; overflow: auto; }
   .track { grid-row: 3; }
   .teach { padding: 0; }

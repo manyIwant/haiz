@@ -135,10 +135,11 @@ export function mount(host, store, { interactive = true } = {}) {
     const e = smooth(V.evidence.value);
     const pad = Math.max(16, Math.min(w, h) * 0.035);
     const tall = h > w * 1.05;
+    const narrow = !tall && w < 640; // phones: the evidence sheet slides over the map instead of squeezing it
     const tlH = clamp(h * 0.17, 74, 130);
     // evidence panel: right side when wide, below when tall
-    const panelW = tall ? 0 : lerp(0, Math.min(w * 0.42, 520), e);
-    const panelH = tall ? lerp(0, h * 0.42, e) : 0;
+    const panelW = tall || narrow ? 0 : lerp(0, Math.min(w * 0.42, 520), e);
+    const panelH = tall ? lerp(0, h * 0.5, e) : 0;
     const area = { x: pad, y: pad, w: w - pad * 2 - panelW - (panelW ? pad : 0), h: h - pad * 2 - tlH - 10 - panelH };
     const aspect = ((BOX[1] - BOX[0]) * COS) / (BOX[3] - BOX[2]);
     let mw = area.w, mh = mw / aspect;
@@ -147,7 +148,8 @@ export function mount(host, store, { interactive = true } = {}) {
     const T = { x: pad + 8, y: h - pad - tlH, w: w - pad * 2 - 16 - panelW - (panelW ? pad : 0), h: tlH };
     // the big chart used by the chrono view occupies the map area
     const C = { x: area.x + 74, y: area.y + 24, w: Math.max(80, area.w - 74 - 150), h: area.h - 40 };
-    const P = tall ? { x: pad, y: h - pad - panelH, w: w - pad * 2, h: panelH - 8 } : { x: w - pad - panelW, y: pad, w: panelW, h: h - pad * 2 };
+    const P = narrow ? { x: lerp(w, pad, e), y: pad, w: w - pad * 2, h: T.y - pad - 12 }
+      : tall ? { x: pad, y: h - pad - panelH, w: w - pad * 2, h: panelH - 8 } : { x: w - pad - panelW, y: pad, w: panelW, h: h - pad * 2 };
     return { w, h, M, T, C, P, pad, e, tall };
   }
   const geo = (L, lon, lat) => [L.M.x + ((lon - BOX[0]) / (BOX[1] - BOX[0])) * L.M.w, L.M.y + ((BOX[3] - lat) / (BOX[3] - BOX[2])) * L.M.h];
@@ -279,9 +281,10 @@ export function mount(host, store, { interactive = true } = {}) {
     const y = T.y + T.h * 0.62;
     ctx.strokeStyle = SEM.ink; ctx.lineWidth = 1; line(ctx, T.x, y, T.x + T.w, y);
     ctx.font = font(11, { family: 'sans' }); ctx.fillStyle = SEM.graphite; ctx.textAlign = 'center';
+    const every = T.w / 6.5 < 52 ? 2000 : 1000; // keep labels apart on a phone
     for (let yy = -7000; yy <= -1000; yy += 500) {
       const x = tx(T, yy); line(ctx, x, y, x, y + (yy % 1000 === 0 ? 7 : 4));
-      if (yy % 1000 === 0) ctx.fillText(`前 ${-yy}`, x, y + 20);
+      if (yy % every === 0) ctx.fillText(`前 ${-yy}`, x, y + 20);
     }
     // site spans as thin ticks above the ruler (the ruler is a miniature of the chart)
     SITES.forEach((st, i) => {
@@ -314,7 +317,7 @@ export function mount(host, store, { interactive = true } = {}) {
     ctx.fillStyle = 'rgba(250,248,241,.96)'; ctx.fillRect(P.x, P.y, P.w, P.h);
     ctx.strokeStyle = 'rgba(29,36,34,.25)'; ctx.lineWidth = 1; line(ctx, P.x, P.y, P.x, P.y + P.h);
     ctx.beginPath(); ctx.rect(P.x, P.y, P.w, P.h); ctx.clip();
-    const fs = clamp(P.w * 0.034, 12, 17);
+    const fs = clamp(Math.min(P.w * 0.034, P.h * 0.032), 11, 17);
     let y = P.y + fs * 2;
     const x = P.x + fs * 1.3, wTxt = P.w - fs * 2.6;
     ctx.textAlign = 'left';

@@ -16,9 +16,23 @@ export const SEM = {
   paper: '#f3f0e7',
 };
 
+let _soft = null;
+export function softwareGL() {
+  if (_soft !== null) return _soft;
+  try {
+    const g = document.createElement('canvas').getContext('webgl');
+    const ext = g && g.getExtension('WEBGL_debug_renderer_info');
+    const r = ext ? String(g.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
+    _soft = /swiftshader|llvmpipe|software|basic render/i.test(r);
+    g && g.getExtension('WEBGL_lose_context') && g.getExtension('WEBGL_lose_context').loseContext();
+  } catch (e) { _soft = false; }
+  return _soft;
+}
 export function quality() {
   const q = new URLSearchParams(location.search).get('q');
   if (q !== null) return Math.max(0, Math.min(2, +q));
+  // a software rasteriser (no GPU, remote desktop, locked-down classroom PC) gets the light tier
+  if (softwareGL()) return 0;
   const cores = navigator.hardwareConcurrency || 4;
   const mem = navigator.deviceMemory || 4;
   if (cores <= 2 || mem <= 2) return 0;

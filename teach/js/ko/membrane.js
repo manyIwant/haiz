@@ -28,6 +28,7 @@ export const liveMap = {
 export const recordReady = () => true;
 
 // relative lateral mobility: Arrhenius-like with a gel transition below ~15 °C (illustrative, see course notes)
+export const fmtMob = (m) => (m >= 0.1 ? m.toFixed(2) : m.toPrecision(1));
 export function mobility(temp, chol) {
   const k = Math.exp(0.055 * (temp - 37));
   const gel = 1 / (1 + Math.exp(-(temp - 15) / 1.5)); // Frye & Edidin 1970: mixing essentially stops below ~15 °C
@@ -254,12 +255,12 @@ export function mount(host, store, { interactive = true } = {}) {
   function gauss() { return Math.sqrt(-2 * Math.log(Math.max(1e-9, rnd()))) * Math.cos(6.283185 * rnd()); }
 
   // ---------------- camera
-  let W = 1, H = 1, dpr = 1;
+  let W = 1, H = 1, dpr = 1, slow = 0, scaleRes = 1;
   let yaw = 0.62, pitch = 0.36;
   function fit() {
     W = Math.max(1, wrap.clientWidth); H = Math.max(1, wrap.clientHeight);
     dpr = Math.min(window.devicePixelRatio || 1, q === 0 ? 1 : 2);
-    renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
+    renderer.setPixelRatio(dpr * scaleRes); renderer.setSize(W, H, false);
     over.width = W * dpr; over.height = H * dpr;
     camera.aspect = W / H; camera.updateProjectionMatrix();
   }
@@ -399,7 +400,7 @@ export function mount(host, store, { interactive = true } = {}) {
       if (R.z < 0.5) { g.font = font(fs * 0.85, { family: 'sans' }); g.fillStyle = SEM.graphite; g.fillText('融合细胞有两个细胞核。每个圆点代表一片被荧光抗体标记的膜蛋白。', W - 16, H - 22); }
     }
     g.font = font(fs * 0.9, { family: 'sans' }); g.fillStyle = SEM.graphite; g.textAlign = 'left';
-    if (V.fusion.value < 0.3) g.fillText(`温度 ${s.temp} °C　·　相对流动性 ${mobility(s.temp, s.chol).toFixed(2)}`, 18, 24);
+    if (V.fusion.value < 0.3) g.fillText(`温度 ${s.temp} °C　·　相对流动性 ${fmtMob(mobility(s.temp, s.chol))}`, 18, 24);
   }
   // fraction of proteins whose nearest same-colour/other-colour neighbours are mixed (0 separated … 1 mixed)
   function mixingIndex() { return markMixing(); }
@@ -421,6 +422,7 @@ export function mount(host, store, { interactive = true } = {}) {
       const s = store.get();
       if (!s.playing) { stopT = null; return false; }
       const h = dt * motion.scale;
+      govern(dt);
       diffuse(h, s); diffuseMarks(h * MIN_PER_T, s);
       store.set({ simT: s.simT + h }, 'clock');
       // the fusion experiment is read at 40 min; stop at 60 min so the scene does not run on unattended
@@ -429,6 +431,11 @@ export function mount(host, store, { interactive = true } = {}) {
     });
   }
   function pause() { store.set({ playing: false }); }
+  // frame governor: sustained slow frames lower the backing resolution (never the number of molecules)
+  function govern(dt) {
+    slow = dt > 1 / 28 ? slow + 1 : Math.max(0, slow - 1);
+    if (slow > 8 && scaleRes > 0.5) { scaleRes = Math.max(0.5, scaleRes - 0.25); slow = 0; fit(); }
+  }
   function resetPositions() {
     // fusion starts from separated halves: proteins on the left are "human", on the right "mouse"
     proteins.forEach((p) => { p.home = p.x < 0 ? 'human' : 'mouse'; });
@@ -469,5 +476,5 @@ export function recordRow(s, inst) {
   return { temp: s.temp, chol: s.chol ? '有' : '无', t: s.simT * 4, mix: inst.mixing ? inst.mixing() * 100 : 0 };
 }
 export function readouts(s, inst) {
-  return [['t', `温度 ${s.temp} °C`, ''], ['a', `相对流动性 ${mobility(s.temp, s.chol).toFixed(2)}`, ''], ...(s.view.fusion ? [['v', `混合程度 ${Math.round(inst.mixing() * 100)}%`, '']] : [])];
+  return [['t', `温度 ${s.temp} °C`, ''], ['a', `相对流动性 ${fmtMob(mobility(s.temp, s.chol))}`, ''], ...(s.view.fusion ? [['v', `混合程度 ${Math.round(inst.mixing() * 100)}%`, '']] : [])];
 }
