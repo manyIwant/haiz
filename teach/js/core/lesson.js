@@ -38,6 +38,8 @@ export async function boot() {
   stage.appendChild(koHost);
   const inst = mod.mount(koHost, store, { skin: 'plate', onEvent: (ev) => { if (ev === 'landed') document.body.dispatchEvent(new CustomEvent('landed')); } });
   window.__teach.inst = inst;
+  // canvas text is drawn once; redraw when the HAIZ type families arrive
+  if (document.fonts) { document.fonts.ready.then(() => inst.draw && inst.draw()); document.fonts.addEventListener('loadingdone', () => inst.draw && inst.draw()); }
   const liveMap = mod.liveMap || {};
 
   const applyView = (name) => {
