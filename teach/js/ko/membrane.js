@@ -111,20 +111,24 @@ export function mount(host, store, { interactive = true } = {}) {
   const cholMesh = IM(cholesterolPlate(q), mats.chol, lipChol.length);
   const cholHead = IM(hydroxyl(q), mats.head, lipChol.length);
   // proteins: one molecular surface per kind, built once and instanced
-  const shapeOf = (p) => (p.kind === 'channel' ? 'channel' : p.kind === 'peripheral' ? 'periph' : p.glycan ? 'glyco' : 'tm7');
+  // integral ("tm") proteins alternate between a single-pass glycoprotein and a seven-helix bundle;
+  // either kind carries sugar chains when the molecule has them (p.glycan), as real receptors do
+  const tmOrder = proteins.filter((p) => p.kind === 'tm');
+  const shapeOf = (p) => (p.kind === 'channel' ? 'channel' : p.kind === 'peripheral' ? 'periph' : tmOrder.indexOf(p) % 2 ? 'tm7' : 'glyco');
   const protKinds = {};
   ['channel', 'tm7', 'glyco', 'periph'].forEach((k) => {
     const list = proteins.filter((p) => shapeOf(p) === k);
+    if (!list.length) return; // nothing of this shape in this patch: do not build it
     const { geo, anchors } = proteinGeometry(k, q);
     const mesh = new THREE.InstancedMesh(geo, mats.prot, Math.max(1, list.length));
     mesh.count = list.length;
     protKinds[k] = { list, mesh, anchors };
   });
   const protRot = (p) => wrapPi(p.id * 2.39996 + 0.4);
-  const periph = protKinds.periph.list;
+  const periph = protKinds.periph ? protKinds.periph.list : [];
   // sugar chains (glycocalyx) on the outer face only: two trees per glycoprotein, one per glycolipid
   const glyProt = [];
-  protKinds.glyco.list.forEach((p) => protKinds.glyco.anchors.forEach((a, k) => glyProt.push({ p, a, k })));
+  proteins.filter((p) => p.glycan).forEach((p) => { const K = protKinds[shapeOf(p)]; (K.anchors || []).forEach((a, k) => glyProt.push({ p, a, k })); });
   const glyLip = lipLip.filter((l) => l.glycan);
   const glyMesh = IM(glycanTree('protein', q), mats.gly, glyProt.length); glyMesh.count = glyProt.length;
   const glyLipMesh = IM(glycanTree('lipid', q), mats.gly, glyLip.length); glyLipMesh.count = glyLip.length;
@@ -237,7 +241,7 @@ export function mount(host, store, { interactive = true } = {}) {
       orient(lerp(protRot(p), 0, sc), 0, 0, k === 'periph' ? p.side : 1); tmp.updateMatrix();
       K.mesh.setMatrixAt(i, gone(p.z, p.r + 0.9) ? Z0 : tmp.matrix);
       // same hue family for every protein; a slight lightness step keeps neighbours apart
-      col.set(BC.protein).offsetHSL(0, 0, k === 'periph' ? 0.05 : k === 'glyco' ? -0.03 : k === 'tm7' ? 0.02 : 0).lerp(p.home === 'human' ? human : mouse, fus);
+      col.set(BC.protein).offsetHSL(0, 0, k === 'periph' ? 0.08 : k === 'glyco' ? 0.01 : k === 'tm7' ? 0.05 : 0.03).lerp(p.home === 'human' ? human : mouse, fus);
       K.mesh.setColorAt(i, col);
     }));
     const m4 = new THREE.Matrix4(), mA = new THREE.Matrix4();

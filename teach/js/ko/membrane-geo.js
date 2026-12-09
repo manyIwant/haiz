@@ -128,7 +128,7 @@ export function lipidHead(q) {
   const prof = q === 0
     ? [[0, 0.35], [0.3, 0.27], [0.45, 0.05], [0.4, -0.17], [0.22, -0.34], [0.17, -0.46], [0.21, -0.6], [0, -0.74]]
     : [[0, 0.35], [0.22, 0.31], [0.38, 0.2], [0.455, 0.03], [0.43, -0.12], [0.33, -0.27], [0.2, -0.42], [0.22, -0.52], [0.23, -0.6], [0.15, -0.72], [0, -0.77]];
-  const segs = q === 0 ? 10 : q === 1 ? 12 : 14;
+  const segs = q === 0 ? 10 : 12;
   const rings = prof.map(([r, y]) => yRing(y, r));
   const srings = prof.map(([r, y]) => { const l = Math.hypot(r, y) || 1; return yRing((y / l) * 0.5, (r / l) * 0.5); });
   return sweep(rings, segs, srings, (i) => 0.8 + 0.2 * sstep(-0.5, -0.15, prof[i][1]));
@@ -196,13 +196,13 @@ export function cholesterolPlate(q) {
   const ax = D.c.clone().sub(hexA.c), rot = -Math.PI / 2 - Math.atan2(ax.y, ax.x);
   const R2 = (v) => new THREE.Vector2(v.x * Math.cos(rot) - v.y * Math.sin(rot), v.x * Math.sin(rot) + v.y * Math.cos(rot));
   const parts = [];
-  const depth = 0.07;
+  const depth = 0.1;
   rings.forEach((rg) => {
     const pts = rg.pts.map(R2), c = R2(rg.c);
-    const shape = new THREE.Shape(pts.map((p) => p.clone().sub(c).multiplyScalar(1.22).add(c)));
+    const shape = new THREE.Shape(pts.map((p) => p.clone().sub(c).multiplyScalar(1.3).add(c)));
     const hole = new THREE.Path(pts.map((p) => p.clone().sub(c).multiplyScalar(0.42).add(c)).reverse());
     if (q > 0) shape.holes.push(hole); // light tier: solid ring plate, no ring holes
-    const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: q > 0, bevelThickness: 0.035, bevelSize: 0.03, bevelSegments: q === 0 ? 1 : 2, curveSegments: 1 });
+    const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: q > 0, bevelThickness: 0.035, bevelSize: 0.03, bevelSegments: 1, curveSegments: 1 });
     g.translate(0, 0, -depth / 2);
     const pa = g.attributes.position.array, na = g.attributes.normal.array;
     const p = part();
@@ -377,7 +377,7 @@ function projectTo(p, f, fFor = null) {
   for (let i = 0; i < p.pos.length; i += 3) {
     v.fromArray(p.pos, i);
     if (fFor) f = fFor(v.x, v.y, v.z);
-    for (let it = 0; it < 10; it++) { const d = f(v.x, v.y, v.z); grad(v.x, v.y, v.z); const l2 = g.lengthSq() || 1; v.addScaledVector(g, -d / l2); }
+    for (let it = 0; it < 7; it++) { const d = f(v.x, v.y, v.z); grad(v.x, v.y, v.z); const l2 = g.lengthSq() || 1; v.addScaledVector(g, -d / l2); }
     grad(v.x, v.y, v.z).normalize();
     p.sp.push(v.x, v.y, v.z); p.sn.push(g.x, g.y, g.z);
   }
@@ -434,7 +434,7 @@ const SHAPES = {
     // N-terminal tail on the outside, C-terminal helix 8 lying along the inner surface
     loop(A, ends[0][0], ends[0][0].clone().add(V(0.5, -0.4, 0.6)), V(0, -0.2, 0));
     helix(A, V(0.9, -4.15, -0.6), V(-0.4, -4.35, -1.25), { seed: 60, side: 0.36 });
-    return { atoms: A, schem: (x, y, z) => roundCyl(Math.hypot(x, z), y, 1.45, 4.55, 1.05) };
+    return { atoms: A, schem: (x, y, z) => roundCyl(Math.hypot(x, z), y, 1.45, 4.55, 1.05), anchors: [V(0.55, 0, 0.55), V(-0.75, 0, -0.2)] };
   },
   // glycoprotein: a single-pass helix dimer (after glycophorin A) carrying an extracellular domain
   glyco() {
@@ -467,7 +467,7 @@ const SHAPES = {
 
 // builds one protein geometry; step sets the surface resolution (nm)
 export function proteinGeometry(kind, q) {
-  const step = q >= 2 ? 0.12 : q === 1 ? 0.145 : 0.24;
+  const step = q >= 2 ? 0.13 : q === 1 ? 0.15 : 0.24;
   const S = SHAPES[kind]();
   const m = surfaceNets(S.atoms, step);
   const p = part();
