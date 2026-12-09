@@ -58,7 +58,7 @@ export async function startBook() {
   const ko3d = $('#ko3d'), koCam = $('.cam', ko3d);
   const card = el('div', 'ko-card'); card.setAttribute('aria-label', '知识对象图版');
   const slot = el('div', 'ko-slot');
-  const lip = el('div', 'ko-lip', '<span>拖动图中的物体 · 点这里放平 / 立起</span>');
+  const lip = el('div', 'ko-lip', '<span>放平 · 立起</span>');
   card.append(slot, lip); koCam.append(card);
   const shadowProxy = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: THREE.DoubleSide }));
   shadowProxy.castShadow = true; shadowProxy.layers.set(1); shadowProxy.matrixAutoUpdate = false; shadowProxy.visible = false;
@@ -99,7 +99,11 @@ export async function startBook() {
   showCard(false);
   lip.addEventListener('click', () => setLift(P.lift.goal < 0.5));
   function setLift(on) { P.lift.goal = on ? 1 : 0; syncBar(); }
-  function setWide(on) { P.wide.goal = on ? 1 : 0; card.classList.toggle('wide', on); syncBar(); }
+  function setWide(on) {
+    P.wide.goal = on ? 1 : 0; card.classList.toggle('wide', on); syncBar();
+    // the object re-lays itself out for the bigger sheet once it has unfolded (and again when it folds back)
+    clearTimeout(setWide.t); setWide.t = setTimeout(() => { try { for (const c of $$('canvas', card)) c.dataset.zoom = on ? '1.35' : '1'; chapter?.ctx?.inst?.resize?.(); chapter?.ctx?.inst?.draw?.(); } catch (e) { /* */ } stage.dirty = true; }, 720);
+  }
 
   // pointer mapping: a 3D-transformed canvas cannot use getBoundingClientRect for local coordinates.
   // Real events on the plate are re-issued in plate pixels (ray through the book camera → plate plane).
@@ -235,17 +239,19 @@ export async function startBook() {
   function printSpread(sp, live) {
     paint(sp.pressL, sp.cvL, { scale: PRINT_SCALE, live, side: -1 });
     paint(sp.pressR, sp.cvR, { scale: PRINT_SCALE, live, side: 1 });
-    if (sp.kind === 'node') printPlate(sp);
+    if (sp.kind === 'node') printPlate(sp, live);
     sp.texL.needsUpdate = sp.texR.needsUpdate = true;
     stage.dirty = true;
   }
   /** the knowledge object, as it is this instant, printed onto the right page (multiply, like ink on paper) */
-  function printPlate(sp) {
+  // at rest the live plate lies on (or stands up from) an empty well: printing the object under it as well would
+  // show through its transparent parts as a stale double. Only a turning page carries the printed object.
+  function printPlate(sp, live = true) {
     const x = sp.cvR.getContext('2d'), S = sp.cvR.width / PAGE_W;
     x.setTransform(1, 0, 0, 1, 0, 0);
     const R = { x: PLATE.x * S, y: PLATE.y * S, w: PLATE.w * S, h: PLATE.h * S };
     x.save(); x.globalCompositeOperation = 'multiply';
-    if (activeFor(sp)) {
+    if (activeFor(sp) && live) {
       const inst = chapter.ctx.inst;
       try { inst.draw && inst.draw(); } catch (e) { /* */ }
       const host = chapter.ctx.stage, hb = { w: host.clientWidth || PLATE.w, h: host.clientHeight || PLATE.h };
@@ -290,6 +296,7 @@ export async function startBook() {
     const sp = cur;
     $('#bkTitle b').textContent = sp.course ? `${subjectOf(sp.course)[0]} ${sp.kind === 'node' ? sp.ni + 1 : ''}`.trim() : '目录';
     $('#bkTitle span').textContent = sp.kind === 'node' ? sp.node.title : sp.kind === 'opener' ? sp.course.title : sp.kind === 'coda' ? '简化与来源 · 实验记录' : '活的课本';
+    document.body.classList.toggle('on-title', !sp.course);
     $('#bkPrev').disabled = sp.i === 0; $('#bkNext').disabled = sp.i === N - 1;
     $('#bkLive').textContent = `第 ${sp.pageL}–${sp.pageR} 页 · ${$('#bkTitle span').textContent}`;
     const want = `#p${sp.i}`;
@@ -299,7 +306,7 @@ export async function startBook() {
     if (sp.kind === 'node' && activeFor(sp)) {
       bindSpread(sp);
       showCard(true); placeCard();
-      chapter.ctx.enterNode(sp.node.id);
+      chapter.ctx.enterNode(sp.node.id, true);
       setTimeout(() => { if (cur === sp && !T && P.lift.goal === 0 && liftPref) setLift(true); }, reduced ? 0 : 260);
       showHint(sp);
       if (app) { app.show(appWanted()); appDirty = true; }
@@ -415,6 +422,23 @@ export async function startBook() {
     const d = t.gx * t.nx + t.gz * t.nz - t.c;
     return d <= 0 ? 0 : d < Math.PI * t.R ? t.R * (1 - Math.cos(d / t.R)) : 2 * t.R;
   }
+  // a larger, forgiving grip than the lab's: the whole outer margin and the visible corner (including the
+  // page-block edge just past the paper) turn the page; the inner part of the page stays for reading and orbit.
+  const labZone = stage.turnZone.bind(stage), _zp = new THREE.Plane(), _zh = new THREE.Vector3();
+  stage.turnZone = (ev) => {
+    if (stacked) return labZone(ev);
+    const ray = stage.ray(ev).ray;
+    for (const side of [1, -1]) {
+      _zp.set(new THREE.Vector3(0, 1, 0), -(side > 0 ? book.hR : book.hL));
+      if (!ray.intersectPlane(_zp, _zh)) continue;
+      const s = side * _zh.x, z = _zh.z;
+      if (s < 0 || s > PW + 0.55 || Math.abs(z) > PH / 2 + 0.45) continue;
+      const sc = Math.min(s, PW), zc = Math.max(-PH / 2, Math.min(PH / 2, z));
+      const edge = s > PW * 0.86, corner = s > PW * 0.7 && Math.abs(z) > PH * 0.34;
+      return edge || corner ? { dir: side, side, s: sc, z: zc } : null;
+    }
+    return null;
+  };
   stage.on('busy', () => !!T || roomMode);
   stage.on('canTurn', canTurn);
   stage.on('turnHover', (z) => setPeek(z));
@@ -728,7 +752,11 @@ export async function startBook() {
     if (stage.dirty) {
       const t0 = performance.now();
       stage.render();
-      koCam.style.transform = stage.camEl.style.transform; ko3d.style.perspective = stage.view.style.perspective;
+      { // the plate's CSS camera (the lab skips its own CSS camera on phones; the plate needs it everywhere)
+        const c = stage.cam, fov = c.projectionMatrix.elements[5] * stage.h / 2, e = c.matrixWorldInverse.elements;
+        ko3d.style.perspective = `${fov}px`;
+        koCam.style.transform = `translateZ(${fov}px) matrix3d(${e[0]},${-e[1]},${e[2]},${e[3]},${e[4]},${-e[5]},${e[6]},${e[7]},${e[8]},${-e[9]},${e[10]},${e[11]},${e[12]},${-e[13]},${e[14]},${e[15]}) translate(${stage.w / 2}px,${stage.h / 2}px)`;
+      }
       if (!qs.has('fixed')) stage.adapt(real * 1000);
       const ms = performance.now() - t0;
       stats.frames++; if (real > 0.034) stats.long++; stats.worst = Math.max(stats.worst, real * 1000);
@@ -740,7 +768,13 @@ export async function startBook() {
   $('#gl').addEventListener('webglcontextrestored', () => location.reload());
 
   // ============================================================ start
-  window.__book = { stage, book, open, spreads, get cur() { return cur; }, get turning() { return !!T; }, get chapter() { return chapter; }, P, stats, setWide, setLift, applyShot, settled: -1 };
+  // plate pixels → screen pixels (for tests and recordings that act on the plate like a student would)
+  const plateToScreen = (px, py) => {
+    const g = cardGeom(), v = new THREE.Vector3(px - g.W / 2, g.H - py, 0).applyMatrix4(cardObj.matrixWorld).project(stage.cam);
+    const r = stage.canvas.getBoundingClientRect();
+    return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height };
+  };
+  window.__book = { plateToScreen, stage, book, open, spreads, get cur() { return cur; }, get turning() { return !!T; }, get chapter() { return chapter; }, P, stats, setWide, setLift, applyShot, settled: -1 };
   await (document.fonts?.ready || Promise.resolve());
   layout();
   const m = location.hash.match(/^#p(\d+)/);

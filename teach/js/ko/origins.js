@@ -311,6 +311,7 @@ export function mount(host, store, { interactive = true } = {}) {
     ctx.restore();
   }
 
+  let closeBox = null;
   function drawEvidence(L, st, s) {
     const P = L.P;
     ctx.save(); ctx.globalAlpha = L.e;
@@ -326,7 +327,16 @@ export function mount(host, store, { interactive = true } = {}) {
     ctx.font = font(fs * 0.85, { family: 'sans' }); ctx.fillStyle = SEM.graphite; ctx.fillText(`${st.culture} · ${st.place}`, x + nw + 12, y);
     y += fs * 1.2;
     ctx.font = font(fs * 0.9, { family: 'sans', weight: 600 }); ctx.fillStyle = HC.date; ctx.fillText(`约 ${fmtYear(st.from)} — ${fmtYear(st.to).replace('公元前 ', '前 ')}`, x, y);
+    // where the chosen year stands relative to this site: the card never pretends a site exists when it does not
+    const when = alive(st, s.yr) ? '此刻：遗址正在使用' : s.yr < st.from ? `此刻（${fmtYear(Math.round(s.yr))}）：还要约 ${Math.round(st.from - s.yr)} 年才出现` : `此刻：已衰落约 ${Math.round(s.yr - st.to)} 年`;
+    y += fs * 1.25;
+    ctx.font = font(fs * 0.82, { family: 'sans' }); ctx.fillStyle = alive(st, s.yr) ? SEM.ink : SEM.graphite; ctx.fillText(when, x, y);
     y += fs * 1.5;
+    // close (a large target: the whole top-right corner of the sheet)
+    const cs = Math.max(32, fs * 2.2);
+    closeBox = { x: P.x + P.w - cs, y: P.y, w: cs, h: cs };
+    ctx.strokeStyle = SEM.graphite; ctx.lineWidth = 1.5; const cx0 = closeBox.x + cs / 2, cy0 = closeBox.y + cs / 2, q = cs * 0.16;
+    line(ctx, cx0 - q, cy0 - q, cx0 + q, cy0 + q); line(ctx, cx0 + q, cy0 - q, cx0 - q, cy0 + q);
     const section = (title, color, items, mark, italic = false) => {
       ctx.strokeStyle = color; ctx.lineWidth = 2; line(ctx, x, y - fs * 0.35, x + 14, y - fs * 0.35);
       ctx.font = font(fs * 0.82, { family: 'sans', weight: 700 }); ctx.fillStyle = color; ctx.fillText(title, x + 20, y);
@@ -393,8 +403,10 @@ export function mount(host, store, { interactive = true } = {}) {
     canvas.addEventListener('pointerdown', (e) => {
       const [x, y] = pt(e); const L = layout();
       if (y > L.T.y - 6 && x >= L.T.x - 10 && x <= L.T.x + L.T.w + 10) { drag = 'ruler'; canvas.setPointerCapture(e.pointerId); store.set(liveMap.yr.set(ty(L.T, x))); return; }
+      const cb = closeBox && V.evidence.value > 0.5 ? closeBox : null;
+      if (cb && x >= cb.x && x <= cb.x + cb.w && y >= cb.y && y <= cb.y + cb.h) { store.set({ view: { ...store.get().view, evidence: 0 } }); return; }
       const st = hit(x, y);
-      if (st) { store.set({ sel: st.id, view: { ...store.get().view, evidence: 1 } }); return; }
+      if (st) { const v = store.get().view; store.set({ sel: st.id, view: { ...v, evidence: v.evidence && store.get().sel === st.id ? 0 : 1 } }); return; }
       if (smooth(V.chrono.value) > 0.5 && x > L.C.x && x < L.C.x + L.C.w) { drag = 'chart'; canvas.setPointerCapture(e.pointerId); store.set(liveMap.yr.set(ty(L.C, x))); }
     });
     canvas.addEventListener('pointermove', (e) => {

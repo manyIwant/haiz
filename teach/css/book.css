@@ -138,11 +138,11 @@ body.book[data-mode=read] #shell { height: 52px; }
 .ko-card.away { visibility: hidden; }
 .ko-card.away * { visibility: hidden !important; }
 /* lying on the paper it reads as print (multiply); standing, it is a stiff card with a paper edge */
-.ko-card:not(.standing) { mix-blend-mode: multiply; background: transparent; box-shadow: 0 0 0 1px rgba(29,36,34,.22); }
+.ko-card:not(.standing) { background: transparent; box-shadow: 0 0 0 1px rgba(29,36,34,.22); }
 .ko-card.standing { box-shadow: 0 0 0 1px rgba(29,36,34,.2), inset 0 -3px 0 rgba(255,255,255,.6); }
 .ko-card .ko-slot { position: absolute; inset: 0; }
 .ko-card .stage { position: absolute; inset: 0; }
-.ko-lip { position: absolute; left: 0; right: 0; bottom: -26px; height: 26px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.ko-lip { position: absolute; right: 0; top: -24px; width: 120px; height: 24px; display: flex; align-items: center; justify-content: flex-end; cursor: pointer; }
 .ko-lip span { font: 10.5px var(--sans); letter-spacing: .14em; color: var(--graphite); opacity: 0; transition: opacity .3s; }
 .ko-card:hover .ko-lip span { opacity: .9; }
 .ko-hint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(29,36,34,.86); color: #f6f2e6; font: 13px var(--sans); letter-spacing: .06em; padding: 8px 14px 8px 12px; display: flex; gap: 10px; align-items: center; opacity: 0; pointer-events: none; transition: opacity .4s; }
@@ -159,7 +159,7 @@ body.book[data-mode=read] #shell { height: 52px; }
 #bookbar button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 #bookbar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 #bookbar .sep { width: 1px; height: 22px; background: var(--hair); margin: 0 4px; }
-#bkTitle { min-width: 200px; max-width: 300px; padding: 0 10px; display: flex; gap: 8px; align-items: baseline; overflow: hidden; white-space: nowrap; }
+#bkTitle { width: 280px; flex: none; padding: 0 10px; display: flex; gap: 8px; align-items: baseline; overflow: hidden; white-space: nowrap; }
 #bkTitle b { font-size: 12px; color: var(--copper); font-weight: 600; } #bkTitle span { font: 14px var(--serif); overflow: hidden; text-overflow: ellipsis; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 #bktoc { position: fixed; inset: 0; z-index: 70; background: rgba(40,32,22,.28); display: flex; justify-content: flex-start; }
@@ -190,9 +190,13 @@ body.book.stacked #flow { display: block; position: relative; z-index: 2; backgr
 #flow .tp, #flow .op, #flow .op-r, #flow .toc-page, #flow .coda-l, #flow .rec-page { padding: 18px 20px; }
 #flow .tp-col, #flow .op-std { position: static; margin-top: 16px; }
 body.book.stacked #bookbar { bottom: 8px; max-width: calc(100vw - 16px); }
-body.book.stacked #bkTitle { min-width: 0; max-width: 34vw; }
+body.book.stacked #bkTitle { width: 34vw; }
 body.book.stacked .bar .crumb { display: none; }
 /* standing: the plate catches the window light from the upper left; its foot sits in the crease's shade */
 .ko-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: calc(var(--lift, 0) * 1);
   background: linear-gradient(170deg, rgba(255,250,236,.22), rgba(255,250,236,0) 40%), linear-gradient(0deg, rgba(60,46,28,.16), rgba(60,46,28,0) 9%); }
 .ko-card.standing::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(29,36,34,.28); }
+#bookbar button { white-space: nowrap; }
+body.book.stacked #bkSound, body.book.stacked #bkFull, body.book.stacked #bookbar .sep { display: none; }
+body.book.stacked #bookbar button { min-width: 40px; padding: 0 8px; }
+body.book.on-title .bar .crumb { visibility: hidden; }

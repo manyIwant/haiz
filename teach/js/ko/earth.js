@@ -363,7 +363,7 @@ export function mount(host, store, { interactive = true } = {}) {
       if (V.cam.value < 0.5) {
         if (e.shiftKey || Math.abs(dy) > Math.abs(dx) * 1.5) { pitch = clamp(drag.pitch + dy * 0.004, 0.08, 1.2); draw(); }
         else store.set({ day: ((drag.s.day + dx * 0.6) % 365 + 365) % 365 });
-      } else store.set({ hour: ((drag.s.hour - dx * 0.05) % 24 + 24) % 24 });
+      } else store.set({ hour: ((drag.s.hour + dx * 0.05) % 24 + 24) % 24 });
     });
     const end = () => (drag = null);
     canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);

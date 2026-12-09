@@ -22,7 +22,7 @@ export const meta = { id: 'monotonic', title: '函数的单调性', representati
 export const MC = { input: SEM.x, output: SEM.t, up: '#2f7a58', down: '#b8462b', flat: '#7d8b93' };
 
 export const FUNCS = {
-  quad: { label: 'a(x − h)² + k', f: (x, p) => p.a * (x - p.hh) * (x - p.hh) + p.k, tex: (p) => `${coef(p.a)}(x ${sgn(-p.hh)})² ${sgn(p.k)}` },
+  quad: { label: 'a(x − h)² + k', f: (x, p) => p.a * (x - p.hh) * (x - p.hh) + p.k, tex: (p) => `${coef(p.a)}${Math.abs(p.hh) < 1e-9 ? 'x²' : `(x ${sgn(-p.hh)})²`}${Math.abs(p.k) < 1e-9 ? '' : ` ${sgn(p.k)}`}` },
   inv: { label: '1 / x', f: (x) => (Math.abs(x) < 1e-9 ? NaN : 1 / x), hole: 0, tex: () => '1/x' },
   cube: { label: 'x³ / 4', f: (x) => (x * x * x) / 4, tex: () => 'x³/4' },
   abs: { label: '|x − 1|', f: (x) => Math.abs(x - 1), tex: () => '|x − 1|' },
@@ -174,7 +174,7 @@ export function mount(host, store, { skin = 'plate', interactive = true } = {}) 
       ctx.beginPath(); ctx.moveTo(sx(x), sy(0) - 9); ctx.lineTo(sx(x) + (i ? 6 : -6), sy(0)); ctx.lineTo(sx(x), sy(0) + 9); ctx.closePath(); ctx.fill(); ctx.stroke();
     });
     ctx.font = font(14, { family: 'serif', weight: 600 }); ctx.fillStyle = SEM.t; ctx.textAlign = 'center';
-    ctx.fillText(`区间 I = [${s.lo.toFixed(1)}, ${s.hi.toFixed(1)}]`, clamp((sx(s.lo) + sx(s.hi)) / 2, G.x + 70, G.x + G.w - 70), G.y + G.h - 30);
+    ctx.textAlign = 'left'; halo(`区间 I = [${s.lo.toFixed(1)}, ${s.hi.toFixed(1)}]`, G.x + 10, G.y + 20);
     ctx.restore();
   }
 
@@ -241,7 +241,7 @@ export function mount(host, store, { skin = 'plate', interactive = true } = {}) 
       ctx.strokeStyle = up ? MC.up : MC.down; ctx.fillStyle = ctx.strokeStyle; ctx.lineWidth = 2;
       arrow(ctx, sx(s.px), sy(y), sx(s.px + dx), sy(y2), 7);
       ctx.font = font(12, { family: 'sans' }); ctx.textAlign = 'left';
-      ctx.fillText(up ? '向右一步，值变大' : '向右一步，值变小', sx(s.px + dx) + 8, sy(y2) + (up ? -6 : 14));
+      halo(up ? '向右一步，值变大' : '向右一步，值变小', sx(s.px + dx) + 8, sy(y2) + (up ? -6 : 14));
     }
     ctx.fillStyle = SEM.paper; ctx.strokeStyle = SEM.ink; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(sx(s.px), sy(y), 7, 0, 7); ctx.fill(); ctx.stroke();
@@ -276,7 +276,7 @@ export function mount(host, store, { skin = 'plate', interactive = true } = {}) 
       // the verdict, in words and symbols
       ctx.font = font(15, { family: 'serif', weight: 600 }); ctx.fillStyle = col; ctx.textAlign = 'left';
       const txt = y1 < y2 ? 'f(x₁) < f(x₂)' : y1 > y2 ? 'f(x₁) > f(x₂)' : 'f(x₁) = f(x₂)';
-      ctx.fillText(`x₁ < x₂，${txt}`, L.G.x + 8, L.G.y + L.G.h - 8);
+      halo(`x₁ < x₂，${txt}`, L.G.x + 10, L.G.y + 42);
     }
     ctx.restore();
   }
@@ -345,10 +345,12 @@ export function mount(host, store, { skin = 'plate', interactive = true } = {}) 
     ctx.restore();
   }
 
+  // labels sit on a paper halo so a curve or grid line passing beneath never makes them unreadable
+  function halo(t, x, y) { ctx.save(); ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.strokeStyle = SEM.paper; ctx.strokeText(t, x, y); ctx.restore(); ctx.fillText(t, x, y); }
   function formula(L, s) {
     ctx.save();
     ctx.font = font(18, { family: 'math', italic: true, weight: 500 }); ctx.fillStyle = SEM.ink; ctx.textAlign = 'right';
-    ctx.fillText(`f(x) = ${FUNCS[s.fn].tex(s)}`, L.G.x + L.G.w, L.G.y + 14);
+    halo(`f(x) = ${FUNCS[s.fn].tex(s)}`, L.G.x + L.G.w - 8, L.G.y + 20);
     ctx.restore();
   }
 

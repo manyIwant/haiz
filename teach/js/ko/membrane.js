@@ -299,7 +299,10 @@ export function mount(host, store, { interactive = true } = {}) {
     const cutK = smooth(V.cut.value);
     const vf = 30 * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
     const fovMin = Math.min(vf, hf);
-    const dPatch = (HALF * 1.25) / Math.tan(fovMin / 2);
+    // leave room at both sides for the label columns, so labels never have to sit on the molecules
+    const Wc = renderer.domElement.clientWidth || 600, lw = Math.min(150, Wc * 0.24) * smooth(clamp(V.labels.value, 0, 1));
+    const hfL = 2 * Math.atan(Math.tan(hf / 2) * Math.max(0.4, (Wc - 2 * lw) / Wc));
+    const dPatch = (HALF * 1.45) / Math.tan(Math.min(vf, hfL) / 2);
     const dCell = (CELL_R * 1.35) / Math.tan(fovMin / 2);
     // logarithmic zoom: equal steps of the slider are equal factors of scale
     const d = Math.exp(lerp(Math.log(dCell), Math.log(dPatch), smooth(z)));

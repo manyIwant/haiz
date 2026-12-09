@@ -292,7 +292,11 @@ export async function boot(opts = {}) {
   function goStep(i, { auto = true, apply = true } = {}) {
     i = Math.max(0, Math.min(steps.length - 1, i));
     const st = steps[i];
-    if (!apply) { live = true; store.set({ step: i, node: st.node }); renderTeach(); return; }
+    if (!apply) {
+      // only say "your own state was kept" when it really differs from this step's preset (time alone does not count)
+      const pre = stepState(i).state || {}, now = store.get(), skip = new Set(['t', 'playing', 'ended', 'rate']);
+      live = Object.keys(pre).some((k) => !skip.has(k) && JSON.stringify(now[k]) !== JSON.stringify(pre[k]));
+      store.set({ step: i, node: st.node }); renderTeach(); return; }
     live = false;
     const { state, view } = stepState(i);
     store.set({ step: i, node: st.node, playing: false });
@@ -483,6 +487,9 @@ export async function boot(opts = {}) {
 
   // ================================================================ KEYS
   document.addEventListener('keydown', (e) => {
+    // a focused slider keeps its arrow keys, but the mode digits still work from it
+    const typing = e.target.closest('textarea,[contenteditable],input:not([type=range]):not([type=checkbox]):not([type=radio])');
+    if (e.target.closest('input') && !typing && ['1', '2', '3'].includes(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); return setMode({ 1: 'read', 2: 'teach', 3: 'explore' }[e.key]); }
     if (e.target.closest('input,textarea,[contenteditable]') || e.metaKey || e.ctrlKey || e.altKey) return;
     const mode = store.get().mode;
     if (reader && mode === 'read' && reader.key && reader.key(e)) return; // the book handles its own page keys
