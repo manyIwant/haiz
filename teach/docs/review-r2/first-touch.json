@@ -1,0 +1,21 @@
+{
+  "note": "模拟首次接触测试：由评审代理在 Playwright + SwiftShader 软件渲染下仅凭屏幕截图操作，不能替代真实学生测试。耗时为墙钟秒数，被软件渲染（每次翻页 15-30 s 才落定）严重拉长，只能作相对参考。所有操作在 1440x900 下完成，同一会话连续进行（未清除 localStorage）。",
+  "viewport": "1440x900",
+  "tasks": [
+    {"course":"free-fall","task":"让这个小球从更高的位置落下","success":true,"actions":4,"wrong_actions":1,"wrong_detail":"先向上拖小球，无反应（小球已在 0 刻度，无任何反馈）；后来试拖地面斜线才改变高度","hint_needed":false,"elapsed_s":92,"screens":["shots/ff_3.jpg","shots/ff_4.jpg","shots/ff_5.jpg"]},
+    {"course":"free-fall","task":"看看纸团和钢球谁先落地","success":true,"actions":3,"wrong_actions":1,"wrong_detail":"第一次点“播放”只有一个小球下落——图版初始只画了钢球，正文写的是钢球和纸团；点了正文里的“纸团”活字后第二个球才出现","hint_needed":false,"elapsed_s":35,"screens":["shots/ff_6.jpg","shots/ff_7.jpg","shots/ff_8a.jpg"]},
+    {"course":"free-fall","task":"让时间停在小球落到一半的时候","success":true,"actions":1,"wrong_actions":0,"wrong_detail":"拖动时间条到 0.44 s，读数 x=0.96 m（h=2.00 m）","hint_needed":false,"elapsed_s":16,"screens":["shots/ff_9.jpg"]},
+    {"course":"monotonic","task":"找出这个函数递减的区间","success":true,"actions":3,"wrong_actions":0,"wrong_detail":"目录→第 1 节→点正文“把上升和下降的部分标出来”，下降段着朱色；图版顶部被裁（P 点与公式右端被切掉）","hint_needed":false,"elapsed_s":77,"screens":["shots/m_2.jpg","shots/m_3.jpg"]},
+    {"course":"monotonic","task":"把两个观察点放到同一个递增区间里","success":true,"actions":4,"wrong_actions":0,"wrong_detail":"翻到第 3 节时 x1=1.6、x2=2.8 已经同在递增区间，任务落地即完成；拖动 x1 到 -1 再拖回 1.5 验证可操作","hint_needed":false,"elapsed_s":76,"screens":["shots/m_5.jpg","shots/m_6.jpg","shots/m_7.jpg"]},
+    {"course":"monotonic","task":"把区间 I 放大到包含顶点左侧","success":true,"actions":1,"wrong_actions":0,"wrong_detail":"拖正文里的活字“1.0”向左，区间变为 [-1.3, 3.5]；区间标签与曲线、x1 竖线重叠","hint_needed":false,"elapsed_s":16,"screens":["shots/m_8.jpg"]},
+    {"course":"earth-motion","task":"看看夏至时海口的日照","success":true,"actions":2,"wrong_actions":0,"wrong_detail":"第 5 节落地即为 6 月 21 日，读到海口昼长 13.21 小时；标题“6月21日 12:00”与“太阳光（平行光）”标签重叠","hint_needed":false,"elapsed_s":51,"screens":["shots/e_1.jpg"]},
+    {"course":"earth-motion","task":"把地球转到海口日出的时刻","success":"partial","actions":2,"wrong_actions":1,"wrong_detail":"拖地球可改钟点（左拖时间增加，方向与直觉相反，先拖错方向到 14:19）；拖到 05:29 时海口转到球背面看不见，画面上没有任何“日出”提示，只能靠读数和昼长推算","hint_needed":false,"elapsed_s":37,"screens":["shots/e_2.jpg","shots/e_3.jpg"]},
+    {"course":"earth-motion","task":"把日期拨到冬至","success":"partial","actions":2,"wrong_actions":1,"wrong_detail":"日期条一拖冲到 12 月 30 日；且日期文字变宽把滑条向右推，二次微调只到 12 月 18 日","hint_needed":false,"elapsed_s":21,"screens":["shots/e_4.jpg","shots/e_5crop.jpg"]},
+    {"course":"cell-membrane","task":"把温度降低，看看膜会怎样","success":"partial","actions":4,"wrong_actions":0,"wrong_detail":"拖温度条到 5 °C，读数“相对流动性 0.003”；但静帧与播放中看不出膜由流动变为凝胶（尾链仍弯曲凌乱，播放时主要是整块在转），学生说不出“膜会怎样”","hint_needed":false,"elapsed_s":78,"screens":["shots/b_1.jpg","shots/b_2.jpg","shots/b_3ab.jpg"]},
+    {"course":"cell-membrane","task":"切开膜看看侧面","success":true,"actions":3,"wrong_actions":1,"wrong_detail":"第 2 节落地时已是剖面；点正文“把膜切开”没有任何可见变化（状态已一致，无反馈），学生会怀疑没点中","hint_needed":false,"elapsed_s":58,"screens":["shots/b_5.jpg","shots/b_6.jpg"]},
+    {"course":"cell-membrane","task":"转动膜片，从另一个角度看","success":false,"actions":2,"wrong_actions":2,"wrong_detail":"在图版上竖拖、横拖均无反应；图版下方提示却写“拖动图中的物体”","hint_needed":true,"elapsed_s":25,"screens":["shots/b_7.jpg","shots/b_8.jpg"]},
+    {"course":"early-china","task":"找到良渚遗址的证据","success":true,"actions":2,"wrong_actions":0,"wrong_detail":"第 4 节落地即显示良渚证据卡（史料/年代/解释/限度四栏），但卡片几乎盖住整张地图","hint_needed":false,"elapsed_s":51,"screens":["shots/h_1.jpg"]},
+    {"course":"early-china","task":"把年代尺拖到公元前 3000 年","success":true,"actions":2,"wrong_actions":0,"wrong_detail":"落地已是前 3000 年；拖到前 5000 年再拖回，均可。拖到前 5000 年时良渚卡仍然显示（良渚始于前 3300 年）","hint_needed":false,"elapsed_s":24,"screens":["shots/h_2.jpg","shots/h_3.jpg"]},
+    {"course":"early-china","task":"关掉证据卡，在地图上看看其他遗址","success":false,"actions":2,"wrong_actions":2,"wrong_detail":"点卡片、点卡片后隐约可见的遗址名都无反应；书内没有关闭卡片的办法","hint_needed":true,"elapsed_s":20,"screens":["shots/h_4.jpg","shots/h_5.jpg"]}
+  ]
+}

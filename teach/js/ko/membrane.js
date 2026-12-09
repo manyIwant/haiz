@@ -13,6 +13,7 @@
 import * as THREE from '../../vendor/three/three.module.min.js';
 import { SEM, font, line, lerp, clamp, smooth, quality } from '../core/plate.js';
 import { spring, tick, motion } from '../core/clock.js';
+import { toGeometry, lipidHead, lipidTails, cholesterolPlate, hydroxyl, glycanTree, proteinGeometry, illusMaterial } from './membrane-geo.js';
 
 export const meta = { id: 'membrane', title: '细胞膜的结构', representations: ['cell', 'patch', 'schematic', 'cut', 'fluid', 'fusion'] };
 
@@ -54,8 +55,10 @@ export function mount(host, store, { interactive = true } = {}) {
   renderer.localClippingEnabled = true;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 6000);
-  scene.add(new THREE.HemisphereLight(0xfffaf0, 0x8a8070, 1.6));
-  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(30, 60, 40); scene.add(key);
+  // illustrative light: warm sky / umber ground and one soft key from the upper left; the gentle rim is in the
+  // material (membrane-geo.js). No glow, no fill light (one light less per pixel on software renderers).
+  scene.add(new THREE.HemisphereLight(0xfff6e6, 0x8c8272, 2.0));
+  const key = new THREE.DirectionalLight(0xfffaf2, 1.45); key.position.set(-30, 60, 45); scene.add(key);
 
   // ---------------- molecules (1 unit = 1 nm)
   const q = quality();
@@ -88,41 +91,52 @@ export function mount(host, store, { interactive = true } = {}) {
 
   const tmp = new THREE.Object3D();
   const col = new THREE.Color();
-  const std = (hex, opts = {}) => new THREE.MeshStandardMaterial({ color: hex, roughness: 0.62, metalness: 0, ...opts });
   const clip = new THREE.Plane(new THREE.Vector3(0, 0, -1), 100);
+  // one shared uniform drives the manner: 0 = molecules, 1 = textbook figure (see membrane-geo.js)
+  const schemU = { value: 0 };
+  const mat = (hex, o) => illusMaterial(hex, schemU, { clip, ...o });
   const mats = {
-    head: std(BC.head, { roughness: 0.45 }),
-    tail: std(BC.tail, { roughness: 0.8 }),
-    chol: std(BC.chol, { roughness: 0.5 }),
-    prot: std(0xffffff, { roughness: 0.55 }), // per-instance colour carries the hue (instanceColor multiplies)
-    gly: std(BC.glycan, { roughness: 0.6 }),
+    head: mat(BC.head, { rim: 0.22, ink: 0.8, cap: 0.78 }),
+    tail: mat(BC.tail, { rim: 0.16, ink: 0.55, cap: 0.85 }),
+    chol: mat(BC.chol, { rim: 0.2, ink: 0.7, cap: 0.75 }),
+    prot: mat(0xffffff, { rim: 0.26, ink: 0, cap: 0.62, sideCut: true }), // flat silhouette in the schematic // per-instance colour carries the hue (instanceColor multiplies)
+    gly: mat(BC.glycan, { rim: 0.2, ink: 0.6, cap: 0.75 }),
   };
-  Object.values(mats).forEach((m) => { m.clippingPlanes = [clip]; m.side = THREE.DoubleSide; });
   const lipLip = lipids.filter((l) => !l.chol), lipChol = lipids.filter((l) => l.chol);
-  const headMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.42, q ? 12 : 8, q ? 8 : 6), mats.head, lipLip.length);
-  const tailMesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.1, 1, 6, 1), mats.tail, lipLip.length * 2);
-  const cholMesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.2, 0.2, 1, 6, 1), mats.chol, lipChol.length);
-  const cholHead = new THREE.InstancedMesh(new THREE.SphereGeometry(0.2, 8, 6), mats.head, lipChol.length);
-  // proteins: helix bundles (cylinders) — channels leave a pore
-  const helices = [];
-  proteins.forEach((p) => {
-    if (p.kind === 'peripheral') return;
-    const n = p.kind === 'channel' ? 6 : 4, R = p.kind === 'channel' ? 1.45 : 0.75;
-    for (let i = 0; i < n; i++) helices.push({ p, a: (i / n) * Math.PI * 2, R });
+  const lipStraight = lipLip.filter((l) => !l.kink), lipKink = lipLip.filter((l) => l.kink);
+  const IM = (part, m, n) => new THREE.InstancedMesh(toGeometry(part), m, Math.max(1, n));
+  const headMesh = IM(lipidHead(q), mats.head, lipLip.length);
+  const tailMesh = IM(lipidTails(q, false), mats.tail, lipStraight.length);    // saturated pair
+  const kinkMesh = IM(lipidTails(q, true), mats.tail, lipKink.length);         // one cis-unsaturated chain
+  const cholMesh = IM(cholesterolPlate(q), mats.chol, lipChol.length);
+  const cholHead = IM(hydroxyl(q), mats.head, lipChol.length);
+  // proteins: one molecular surface per kind, built once and instanced
+  // integral ("tm") proteins alternate between a single-pass glycoprotein and a seven-helix bundle;
+  // either kind carries sugar chains when the molecule has them (p.glycan), as real receptors do
+  const tmOrder = proteins.filter((p) => p.kind === 'tm');
+  const shapeOf = (p) => (p.kind === 'channel' ? 'channel' : p.kind === 'peripheral' ? 'periph' : tmOrder.indexOf(p) % 2 ? 'tm7' : 'glyco');
+  const protKinds = {};
+  ['channel', 'tm7', 'glyco', 'periph'].forEach((k) => {
+    const list = proteins.filter((p) => shapeOf(p) === k);
+    if (!list.length) return; // nothing of this shape in this patch: do not build it
+    const { geo, anchors } = proteinGeometry(k, q);
+    const mesh = new THREE.InstancedMesh(geo, mats.prot, Math.max(1, list.length));
+    mesh.count = list.length;
+    protKinds[k] = { list, mesh, anchors };
   });
-  const helixMesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.62, 0.62, 1, 10, 1), mats.prot, helices.length);
-  const periph = proteins.filter((p) => p.kind === 'peripheral');
-  const blobGeo = new THREE.IcosahedronGeometry(1, 2);
-  const blobMesh = new THREE.InstancedMesh(blobGeo, mats.prot, periph.length * 3);
-  // sugar chains (glycocalyx) on the outer face only
-  const glyBeads = [];
-  proteins.filter((p) => p.glycan).forEach((p) => { for (let i = 0; i < 6; i++) glyBeads.push({ p, i, br: i > 2 ? (i % 2 ? 1 : -1) : 0 }); });
-  lipLip.filter((l) => l.glycan).forEach((l) => { for (let i = 0; i < 4; i++) glyBeads.push({ l, i, br: i > 1 ? (i % 2 ? 1 : -1) : 0 }); });
-  const glyMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.33, 8, 6), mats.gly, glyBeads.length);
+  const protRot = (p) => wrapPi(p.id * 2.39996 + 0.4);
+  const periph = protKinds.periph ? protKinds.periph.list : [];
+  // sugar chains (glycocalyx) on the outer face only: two trees per glycoprotein, one per glycolipid
+  const glyProt = [];
+  proteins.filter((p) => p.glycan).forEach((p) => { const K = protKinds[shapeOf(p)]; (K.anchors || []).forEach((a, k) => glyProt.push({ p, a, k })); });
+  const glyLip = lipLip.filter((l) => l.glycan);
+  const glyMesh = IM(glycanTree('protein', q), mats.gly, glyProt.length); glyMesh.count = glyProt.length;
+  const glyLipMesh = IM(glycanTree('lipid', q), mats.gly, glyLip.length); glyLipMesh.count = glyLip.length;
+  const molMeshes = [headMesh, tailMesh, kinkMesh, cholMesh, cholHead, ...Object.values(protKinds).map((k) => k.mesh), glyMesh, glyLipMesh];
   const patch = new THREE.Group();
-  patch.add(headMesh, tailMesh, cholMesh, cholHead, helixMesh, blobMesh, glyMesh);
+  patch.add(...molMeshes);
   scene.add(patch);
-  [headMesh, tailMesh, cholMesh, cholHead, helixMesh, blobMesh, glyMesh].forEach((m) => { m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; });
+  molMeshes.forEach((m) => { m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; });
 
   // cell scale: a sphere whose top touches the patch (not to scale: the cell would be ~1000× larger)
   const CELL_R = 420;
@@ -172,68 +186,83 @@ export function mount(host, store, { interactive = true } = {}) {
   ['zoom', 'schem', 'cut', 'labels', 'fusion'].forEach((k) => (V[k] = spring(store.get().view[k] ?? 0, { stiffness: 60, damping: 16, onChange: () => draw() })));
 
   // ---------------- per-frame placement (positions shared by every manner)
+  const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), qc = new THREE.Quaternion();
+  const AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0), AZ = new THREE.Vector3(0, 0, 1);
+  const human = new THREE.Color(BC.human), mouse = new THREE.Color(BC.mouse);
+  const wrapPi = (a) => { a %= Math.PI * 2; return a > Math.PI ? a - Math.PI * 2 : a < -Math.PI ? a + Math.PI * 2 : a; };
+  // orientation of a lipid: spin about the normal, a small wobble, flipped upside down in the inner leaflet
+  function orient(spin, wobX, wobZ, leaf) {
+    qa.setFromAxisAngle(AY, spin);
+    qb.setFromAxisAngle(AX, wobX); qc.setFromAxisAngle(AZ, wobZ); qb.multiply(qc);
+    tmp.quaternion.copy(qb).multiply(qa);
+    if (leaf < 0) tmp.quaternion.premultiply(qc.setFromAxisAngle(AX, Math.PI));
+  }
+  // Only the section view needs back faces (the flat cut faces) and the clip plane; elsewhere the cheaper
+  // front-face-only program runs. Molecules wholly in front of the plane are not drawn at all (zero matrix).
+  let cutMode = null;
+  const Z0 = new THREE.Matrix4().makeScale(0, 0, 0);
+  function setCutMode(on) {
+    if (on === cutMode) return;
+    cutMode = on;
+    Object.values(mats).forEach((m) => { m.side = on ? THREE.DoubleSide : THREE.FrontSide; m.clippingPlanes = on ? [clip] : null; m.needsUpdate = true; });
+  }
   function place(s) {
     const sc = smooth(V.schem.value);
-    const tailW = lerp(1, 0.45, sc), headS = lerp(1, 1.18, sc);
+    schemU.value = sc;
+    // the section plane slides in from the front
+    clip.constant = lerp(100, 0.2, smooth(V.cut.value));
+    const cz = clip.constant;
+    setCutMode(cz < 60);
+    const gone = (z, r) => z - r > cz;
     const t = s.simT;
-    let hi = 0, ti = 0;
+    let si = 0, ki = 0;
     lipLip.forEach((l, i) => {
       const yH = l.leaf * HEAD_Y;
       const wob = Math.sin(t * 3 + l.ph) * 0.06 * (1 - sc);
-      tmp.position.set(l.x, yH, l.z); tmp.rotation.set(0, 0, 0); tmp.scale.setScalar(headS); tmp.updateMatrix();
-      headMesh.setMatrixAt(i, tmp.matrix);
-      for (let k = 0; k < 2; k++) {
-        const off = (k ? 0.19 : -0.19);
-        const ox = Math.cos(l.rot) * off, oz = Math.sin(l.rot) * off;
-        const len = TAIL_L * (l.kink && k ? 0.86 : 1);
-        const tilt = (l.kink && k ? 0.22 : 0.05) * (1 - sc * 0.7) + wob;
-        tmp.position.set(l.x + ox, yH - l.leaf * (0.42 + len / 2), l.z + oz);
-        tmp.rotation.set(tilt * Math.sin(l.rot), 0, tilt * Math.cos(l.rot));
-        tmp.scale.set(tailW, len, tailW); tmp.updateMatrix();
-        tailMesh.setMatrixAt(ti++, tmp.matrix);
-      }
-      hi++;
+      // the textbook drawing shows both tails side by side: turn each lipid toward the section plane
+      const spin = lerp(wrapPi(l.rot), 0, sc);
+      tmp.position.set(l.x, yH, l.z); tmp.scale.setScalar(1);
+      orient(spin, (0.05 + wob) * Math.sin(l.rot) * (1 - sc), (0.05 + wob) * Math.cos(l.rot) * (1 - sc), l.leaf);
+      tmp.updateMatrix();
+      const M = gone(l.z, 0.9) ? Z0 : tmp.matrix;
+      headMesh.setMatrixAt(i, M);
+      if (l.kink) kinkMesh.setMatrixAt(ki++, M); else tailMesh.setMatrixAt(si++, M);
     });
     lipChol.forEach((l, i) => {
       const yH = l.leaf * (HEAD_Y - 0.5);
-      tmp.position.set(l.x, yH, l.z); tmp.rotation.set(0, 0, 0); tmp.scale.setScalar(headS); tmp.updateMatrix(); cholHead.setMatrixAt(i, tmp.matrix);
-      tmp.position.set(l.x, yH - l.leaf * 1.2, l.z); tmp.scale.set(lerp(1, 0.7, sc), 2, lerp(1, 0.7, sc)); tmp.updateMatrix(); cholMesh.setMatrixAt(i, tmp.matrix);
+      tmp.position.set(l.x, yH, l.z); tmp.scale.setScalar(1);
+      orient(lerp(wrapPi(l.rot), 0, sc), 0, 0, l.leaf); tmp.updateMatrix();
+      const M = gone(l.z, 0.7) ? Z0 : tmp.matrix;
+      cholHead.setMatrixAt(i, M); cholMesh.setMatrixAt(i, M);
     });
     const fus = smooth(V.fusion.value);
-    helices.forEach((h, i) => {
-      const x = h.p.x + Math.cos(h.a) * h.R, z = h.p.z + Math.sin(h.a) * h.R;
-      tmp.position.set(x, 0.4 * (h.p.glycan ? 1 : 0), z); tmp.rotation.set(0.08 * Math.sin(h.a), 0, 0.08 * Math.cos(h.a)); tmp.scale.set(1, 9.4, 1); tmp.updateMatrix();
-      helixMesh.setMatrixAt(i, tmp.matrix);
-      col.set(BC.protein).lerp(new THREE.Color(h.p.home === 'human' ? BC.human : BC.mouse), fus);
-      helixMesh.setColorAt(i, col);
+    Object.entries(protKinds).forEach(([k, K]) => K.list.forEach((p, i) => {
+      tmp.position.set(p.x, k === 'periph' ? p.side * (HEAD_Y + 1.1) : 0, p.z); tmp.scale.setScalar(1);
+      orient(lerp(protRot(p), 0, sc), 0, 0, k === 'periph' ? p.side : 1); tmp.updateMatrix();
+      K.mesh.setMatrixAt(i, gone(p.z, p.r + 0.9) ? Z0 : tmp.matrix);
+      // same hue family for every protein; a slight lightness step keeps neighbours apart
+      col.set(BC.protein).offsetHSL(0, 0, k === 'periph' ? 0.08 : k === 'glyco' ? 0.01 : k === 'tm7' ? 0.05 : 0.03).lerp(p.home === 'human' ? human : mouse, fus);
+      K.mesh.setColorAt(i, col);
+    }));
+    const m4 = new THREE.Matrix4(), mA = new THREE.Matrix4();
+    glyProt.forEach((b, i) => {
+      const p = b.p, sway = Math.sin(t * 1.3 + p.id + b.k * 2) * 0.12 * (1 - sc);
+      tmp.position.set(p.x, 0, p.z); tmp.scale.setScalar(1); orient(lerp(protRot(p), 0, sc), 0, 0, 1); tmp.updateMatrix();
+      mA.makeRotationFromEuler(new THREE.Euler(sway * 0.6 + (b.k ? 0.12 : -0.1), b.k * 1.9, sway + (b.k ? -0.18 : 0.15))).setPosition(b.a);
+      m4.multiplyMatrices(tmp.matrix, mA);
+      glyMesh.setMatrixAt(i, gone(p.z, p.r + 1.4) ? Z0 : m4);
     });
-    periph.forEach((p, i) => {
-      for (let k = 0; k < 3; k++) {
-        const a = k * 2.1 + p.id;
-        tmp.position.set(p.x + Math.cos(a) * 0.7, p.side * (HEAD_Y + 1.1 + (k === 2 ? 0.6 : 0)), p.z + Math.sin(a) * 0.7);
-        tmp.rotation.set(a, a * 0.5, 0); tmp.scale.setScalar(k === 2 ? 0.9 : 1.15); tmp.updateMatrix();
-        blobMesh.setMatrixAt(i * 3 + k, tmp.matrix);
-        col.set(BC.protein).lerp(new THREE.Color(p.home === 'human' ? BC.human : BC.mouse), fus);
-        blobMesh.setColorAt(i * 3 + k, col);
-      }
+    glyLip.forEach((l, i) => {
+      const sway = Math.sin(t * 1.3 + l.ph) * 0.12 * (1 - sc);
+      tmp.position.set(l.x, HEAD_Y + 0.28, l.z); tmp.scale.setScalar(1);
+      orient(lerp(wrapPi(l.rot), 0, sc), sway * 0.6, sway, 1); tmp.updateMatrix();
+      glyLipMesh.setMatrixAt(i, gone(l.z, 1.3) ? Z0 : tmp.matrix);
     });
-    glyBeads.forEach((b, i) => {
-      const base = b.p ? { x: b.p.x, z: b.p.z, y: 4.9 + 0.4 } : { x: b.l.x, z: b.l.z, y: HEAD_Y + 0.6 };
-      const step = 0.62;
-      const sway = Math.sin(t * 1.3 + (b.p ? b.p.id : b.l.ph) + b.i) * 0.12 * (1 - sc);
-      tmp.position.set(base.x + b.br * 0.45 * (b.i > 1 ? 1 : 0) + sway, base.y + Math.min(b.i, 3) * step + (b.i > 3 ? 0.2 : 0), base.z + sway * 0.6);
-      tmp.rotation.set(0, 0, 0); tmp.scale.setScalar(1); tmp.updateMatrix();
-      glyMesh.setMatrixAt(i, tmp.matrix);
-    });
-    [headMesh, tailMesh, cholMesh, cholHead, helixMesh, blobMesh, glyMesh].forEach((m) => { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; });
-    // manner: schematic flattens the lighting toward flat, printed colour
-    Object.entries(mats).forEach(([k, m]) => { m.roughness = lerp(0.6, 1, sc); m.emissive = (k === 'prot' ? new THREE.Color(BC.protein) : m.color.clone()).multiplyScalar(0.55 * sc); });
+    molMeshes.forEach((m) => { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; });
     const fz = smooth(V.fusion.value) * (1 - smooth(clamp(V.zoom.value / 0.5, 0, 1)));
     markMesh.visible = fz > 0.02;
     if (markMesh.visible) marks.forEach((m, i) => { tmp.position.copy(m.v).multiplyScalar(CELL_R * 1.004); tmp.rotation.set(0, 0, 0); tmp.scale.setScalar(CELL_R * 0.022 * fz); tmp.updateMatrix(); markMesh.setMatrixAt(i, tmp.matrix); });
     markMesh.instanceMatrix.needsUpdate = true;
-    // the section plane slides in from the front
-    clip.constant = lerp(100, 0.2, smooth(V.cut.value));
   }
 
   // ---------------- diffusion (2D random walk in each leaflet, periodic box)
@@ -270,7 +299,10 @@ export function mount(host, store, { interactive = true } = {}) {
     const cutK = smooth(V.cut.value);
     const vf = 30 * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
     const fovMin = Math.min(vf, hf);
-    const dPatch = (HALF * 1.25) / Math.tan(fovMin / 2);
+    // leave room at both sides for the label columns, so labels never have to sit on the molecules
+    const Wc = renderer.domElement.clientWidth || 600, lw = Math.min(150, Wc * 0.24) * smooth(clamp(V.labels.value, 0, 1));
+    const hfL = 2 * Math.atan(Math.tan(hf / 2) * Math.max(0.4, (Wc - 2 * lw) / Wc));
+    const dPatch = (HALF * 1.45) / Math.tan(Math.min(vf, hfL) / 2);
     const dCell = (CELL_R * 1.35) / Math.tan(fovMin / 2);
     // logarithmic zoom: equal steps of the slider are equal factors of scale
     const d = Math.exp(lerp(Math.log(dCell), Math.log(dPatch), smooth(z)));

@@ -43,8 +43,19 @@ description: Design or build a HAIZ Teach living-textbook lesson or Knowledge Ob
 - 在 `js/ko/registry.js` 登记对象和课程，在 `sw.js` 的缓存清单里加入新文件，在 `index.html` 目录中加一行。
 - 画质分级用 `quality()`。性能不够时降低分辨率或范围，不要把形状换成低多边形。
 
+## 5b. 书中的知识对象（活的课本，`teach/book.html`）
+- 书是 Gen 2 实验册的引擎（`lab/js/stage.js` `book.js` `print.js`），不要另写翻页。知识对象只写一次，由 `teach/js/book/host.js` 放进书里；对象本身不应知道自己在书中。
+- 图版尺寸固定为 476×452 逻辑像素（`pages.js` 的 `PLATE`），跨页时约 1052×628 并带 `data-zoom=1.35`。**在这两个尺寸下各截一张图**检查标签：标签放在纸色描边上（`strokeText` 4–5 px 纸色再 `fillText`），离坐标轴和图版边缘至少 8 px；三维对象要为两侧标签栏留出镜头距离。
+- 画布可以透明（放平时透出纸面的空图版位），但跨页时卡片是不透明的纸，盖住左页正文。
+- 指针坐标用 `canvas.getBoundingClientRect()` 的宽高换算；宿主会把它改写成图版自身的像素，所以不要假设它等于屏幕矩形。
+- 翻页前，宿主把对象“此刻”的画面印进纸纹理（`freeze`）：`draw()` 必须是同步的、可以随时被调用。
+- 进入一节必须套用该节状态（`enterNode(id, true)`），不能因为“上一节也是这个节点”而跳过。
+- 不要用 `mix-blend-mode` 处理放在 CSS3D 层里的图版：在独立的 3D 渲染层里它可能整张不绘制。
+- 新文件进 `sw.js`：书本专用的放在 `COURSE_ASSETS.book`，不要塞进 `SHELL`（那会加重 `lesson.html`）。
+
 ## 6. 验收（必须亲自运行）
 1. `node teach/tools/check-courses.mjs` 通过。
 2. `node teach/tools/review.cjs <course-id>`：截取桌面、手机、1920 课堂三端的阅读、授课、实验截图，**逐张亲眼看**，检查标注重叠、裁切、空帧、字体回退和对比度；同时检查控制台错误和帧率。
 3. 用鼠标和键盘真实走一遍：拖正文活词、点动作词、授课用方向键翻页、书写、存书签、插入实验、记录数据、恢复初始条件。
-4. 发现问题就返工，并把问题、做法和提交写进 `teach/docs/REVIEW.md`。自动检查通过不等于美术验收通过。
+4. 书：`node teach/tools/record-book.cjs turn plate room student classroom phone` 逐帧录制，逐段看录像；手动检查页角抓取、放平 / 立起 / 跨页时图版是否是实时状态、书↔课堂过渡时纸面有没有过期画面。
+5. 发现问题就返工，并把问题、做法和提交写进 `teach/docs/REVIEW.md`（书的部分写进 `ROUND2-REPORT.md` 第 6 节）。自动检查通过不等于美术验收通过；Agent 的无提示测试也不能代替真实学生。

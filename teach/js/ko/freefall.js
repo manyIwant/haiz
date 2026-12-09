@@ -168,7 +168,10 @@ export function mount(host, store, { skin = 'plate', interactive = true, onEvent
     const laneGap = Math.max(24, Math.min(40, w * 0.03));
     // in space view the column stands in the left third; as time unfolds it slides to become the t=0 axis
     const u = V.unfold ? V.unfold.value : 0;
-    const graphX = left + laneGap * 0.9;
+    // the graph's x axis carries its own metre labels; it moves right to leave room for them,
+    // so the cm ruler (a physical object) and the m axis (a mathematical object) never share a line
+    const axisRoom = 34 * smooth(clamp(u, 0, 1));
+    const graphX = left + laneGap * 0.9 + axisRoom;
     const colX = lerp(Math.max(graphX, w * 0.3), graphX, smooth(clamp(u * 1.4, 0, 1)));
     const plotR = right;
     const sy = (bottom - top) / s.h; // px per metre (space and x-graph share it)
@@ -316,6 +319,20 @@ export function mount(host, store, { skin = 'plate', interactive = true, onEvent
       ctx.strokeStyle = sk.ink; line(ctx, x, tAxisY - 4, x, tAxisY + 4);
       ctx.fillText(fmt(t, 2), x, tAxisY + (v.flip > 0.5 ? 18 : -9));
     }
+    // displacement ticks: the axis's own labels, in metres (the ruler beside it is in cm)
+    const xa0 = 1 - v.bars;
+    if (xa0 > 0.02) {
+      ctx.save();
+      ctx.globalAlpha = g * xa0;
+      const xStep = niceStep(s.h, 5);
+      ctx.textAlign = 'right'; ctx.fillStyle = SEM.x; ctx.strokeStyle = SEM.x;
+      for (let x = xStep; x <= s.h + 1e-9; x += xStep) {
+        const y = lerp(L.top + x * L.sy, L.bottom - x * L.sy, v.flip);
+        line(ctx, L.plotL - 4, y, L.plotL + 4, y);
+        ctx.fillText(fmt(x, xStep < 1 ? 1 : 0), L.plotL - 7, y + 4);
+      }
+      ctx.restore();
+    }
     ctx.textAlign = 'left';
     ctx.fillStyle = SEM.t;
     ctx.font = font(15, { family: 'math', italic: true, weight: 500 });
@@ -344,19 +361,25 @@ export function mount(host, store, { skin = 'plate', interactive = true, onEvent
     ctx.restore();
   }
 
+  // The ruler is a physical object standing beside the column: a strip with a face, an edge and
+  // centimetre graduations, zero at the release point. It never turns into the graph's axis: during
+  // unfold it stays a ruler (dimmed, at the left margin) and the x axis brings its own labels in m;
+  // it does not flip (a real ruler cannot), it fades out as the graph turns over.
   function ruler(sk, L, s, v) {
-    const a = (1 - v.unfold * 0.75) * (1 - v.flip);
-    const x0 = L.left - L.rulerW, x1 = L.left - 8;
+    const a = (1 - v.unfold * 0.45) * (1 - v.flip);
+    const x1 = L.left - 8;
     ctx.save();
+    ctx.font = font(12, { family: sk.numerals === 'mono' ? 'mono' : 'sans' });
+    const labelW = ctx.measureText(`${Math.round(s.h * 100)}`).width;
+    const x0 = Math.max(2, x1 - Math.max(L.rulerW - 12, labelW + 26));
     ctx.globalAlpha = a;
-    // ruler body
-    if (sk.ruler.face && sk.ruler.face !== 'rgba(255,253,246,.0)') {
-      ctx.fillStyle = sk.ruler.face;
-      ctx.fillRect(x1 - 26, L.top - 6, 26, L.bottom - L.top + 12);
-    }
-    ctx.strokeStyle = sk.ruler.edge; ctx.lineWidth = 1.2;
+    // ruler body: a face with a border, like a wooden/plastic metre stick
+    ctx.fillStyle = sk.ruler.face && sk.ruler.face !== 'rgba(255,253,246,.0)' ? sk.ruler.face : 'rgba(255,253,247,.75)';
+    ctx.strokeStyle = sk.ruler.edge; ctx.lineWidth = 1;
+    roundRect(ctx, x0, L.top - 24, x1 - x0, L.bottom - L.top + 32, 3); ctx.fill(); ctx.stroke();
+    ctx.lineWidth = 1.2;
     line(ctx, x1, L.top - 6, x1, L.bottom + 6);
-    const yOf = (m) => lerp(L.top + m * L.sy, L.bottom - m * L.sy, v.flip);
+    const yOf = (m) => L.top + m * L.sy;
     // ticks: choose resolution so ticks are ≥ 3 px apart
     const minor = L.sy * 0.01 >= 3 ? 0.01 : L.sy * 0.05 >= 3 ? 0.05 : L.sy * 0.1 >= 3 ? 0.1 : 0.5;
     const major = minor <= 0.01 ? 0.1 : minor <= 0.05 ? 0.5 : minor <= 0.1 ? 1 : 5;
@@ -372,14 +395,17 @@ export function mount(host, store, { skin = 'plate', interactive = true, onEvent
         ctx.fillStyle = sk.ink;
         ctx.font = font(12, { family: sk.numerals === 'mono' ? 'mono' : 'sans' });
         ctx.textAlign = 'right';
-        const label = s.h <= 3 ? `${Math.round(m * 100)}` : `${fmt(m, major < 1 ? 1 : 0)}`;
-        ctx.fillText(label, x1 - 19, y + 4);
+        ctx.fillText(`${Math.round(m * 100)}`, x1 - 19, y + 4); // always centimetres
       }
     }
-    ctx.textAlign = 'right';
-    ctx.font = font(11, { family: 'sans' });
+    // the unit is printed on the ruler itself
+    ctx.textAlign = 'center';
+    ctx.font = font(11, { family: 'sans', weight: 600 });
     ctx.fillStyle = sk.soft;
-    ctx.fillText(s.h <= 3 ? 'cm' : 'm', x1 - 19, L.top - 14);
+    ctx.fillText('cm', (x0 + x1) / 2, L.top - 11);
+    ctx.restore();
+    ctx.save();
+    ctx.globalAlpha = a;
     // release mark + floor
     ctx.strokeStyle = sk.ink; ctx.lineWidth = 1.5;
     if (v.unfold < 0.98) {

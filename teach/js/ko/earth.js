@@ -267,7 +267,11 @@ export function mount(host, store, { interactive = true } = {}) {
         arrow(g, ox + ux * far, oy + uy * far, ox + ux * end, oy + uy * end, 6);
       }
       g.font = font(fs, { family: 'serif', weight: 600 }); g.textAlign = 'center';
-      g.fillText('太阳光（平行光）', c[0] + ux * r * 2.4, c[1] - r * 4 * 0.42 - fs * 0.9);
+      // under the lowest ray, kept inside the plate (on a small plate the rays run off the top-left corner)
+      const sl = '太阳光（平行光）', sw = g.measureText(sl).width;
+      const lx = clamp(c[0] + ux * r * 2.2, sw / 2 + 8, W - sw / 2 - 8), ly = clamp(c[1] + r * 4 * 0.42 + fs * 1.5, fs * 4, H - fs);
+      g.save(); g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = 'rgba(243,240,231,.92)'; g.strokeText(sl, lx, ly); g.restore();
+      g.fillText(sl, lx, ly);
       g.restore();
     }
     // markers on the globe: subsolar point and Haikou (only when on the visible hemisphere)
@@ -363,7 +367,7 @@ export function mount(host, store, { interactive = true } = {}) {
       if (V.cam.value < 0.5) {
         if (e.shiftKey || Math.abs(dy) > Math.abs(dx) * 1.5) { pitch = clamp(drag.pitch + dy * 0.004, 0.08, 1.2); draw(); }
         else store.set({ day: ((drag.s.day + dx * 0.6) % 365 + 365) % 365 });
-      } else store.set({ hour: ((drag.s.hour - dx * 0.05) % 24 + 24) % 24 });
+      } else store.set({ hour: ((drag.s.hour + dx * 0.05) % 24 + 24) % 24 });
     });
     const end = () => (drag = null);
     canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);

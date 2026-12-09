@@ -6,10 +6,15 @@
 //   pair     two inputs x₁ < x₂ in an interval I and the comparison f(x₁) ? f(x₂)
 //   map      every pair at once: the triangle {x₁ < x₂} ⊂ I×I coloured by the sign of f(x₂) − f(x₁).
 //            "f is increasing on I" ⇔ the whole triangle is one colour. A counter-example is one cell.
+//            The map is drawn from finitely many samples: it is a visualisation, never a proof. Every verdict
+//            shown in words comes from judge() in monotonic-exact.js (closed-form reasoning per family).
 // Pointing at a cell of the map moves x₁, x₂ on the graph; moving x₁, x₂ moves the cell.
 
 import { SEM, makePlate, paperTexture, font, line, arrow, lerp, clamp, smooth } from '../core/plate.js';
 import { spring } from '../core/clock.js';
+import { judge as judgeExact } from './monotonic-exact.js';
+// the UI never throws on a degenerate interval (lo ≥ hi can only come from a hand-written state)
+const judge = (s) => (s.lo < s.hi ? judgeExact(s) : { verdict: '区间为空', strict: false, pieces: [], reason: '区间左端不小于右端。' });
 
 export const meta = { id: 'monotonic', title: '函数的单调性', representations: ['graph', 'trend', 'pair', 'map'] };
 
@@ -17,12 +22,12 @@ export const meta = { id: 'monotonic', title: '函数的单调性', representati
 export const MC = { input: SEM.x, output: SEM.t, up: '#2f7a58', down: '#b8462b', flat: '#7d8b93' };
 
 export const FUNCS = {
-  quad: { label: 'a(x − h)² + k', f: (x, p) => p.a * (x - p.hh) * (x - p.hh) + p.k, tex: (p) => `${coef(p.a)}(x ${sgn(-p.hh)})² ${sgn(p.k)}` },
+  quad: { label: 'a(x − h)² + k', f: (x, p) => p.a * (x - p.hh) * (x - p.hh) + p.k, tex: (p) => `${coef(p.a)}${Math.abs(p.hh) < 1e-9 ? 'x²' : `(x ${sgn(-p.hh)})²`}${Math.abs(p.k) < 1e-9 ? '' : ` ${sgn(p.k)}`}` },
   inv: { label: '1 / x', f: (x) => (Math.abs(x) < 1e-9 ? NaN : 1 / x), hole: 0, tex: () => '1/x' },
   cube: { label: 'x³ / 4', f: (x) => (x * x * x) / 4, tex: () => 'x³/4' },
   abs: { label: '|x − 1|', f: (x) => Math.abs(x - 1), tex: () => '|x − 1|' },
-  lin: { label: 'kx + 1', f: (x, p) => p.kk * x + 1, tex: (p) => `${coef(p.kk)}x + 1` },
-  wave: { label: 'x − sin 2x（选学）', f: (x) => x - Math.sin(2 * x) * 0.9, tex: () => 'x − 0.9 sin 2x' },
+  lin: { label: 'kx + 1', f: (x, p) => p.kk * x + 1, tex: (p) => (Math.abs(p.kk) < 1e-9 ? '1' : `${coef(p.kk)}x + 1`) },
+  wave: { label: 'x − 0.9 sin 2x（选学）', f: (x) => x - Math.sin(2 * x) * 0.9, tex: () => 'x − 0.9 sin 2x' },
 };
 function coef(a) { return Math.abs(a - 1) < 1e-9 ? '' : Math.abs(a + 1) < 1e-9 ? '−' : (+a.toFixed(2)).toString().replace('-', '−'); }
 function sgn(v) { v = +v.toFixed(2); return v >= 0 ? `+ ${v}` : `− ${-v}`; }
@@ -57,8 +62,9 @@ export function recordRow(s) {
   return { fn: FUNCS[s.fn].tex(s), x1: s.x1, x2: s.x2, y1, y2, cmp: !isFinite(y1) || !isFinite(y2) ? '无定义' : y1 < y2 ? 'f(x₁) < f(x₂)' : y1 > y2 ? 'f(x₁) > f(x₂)' : '相等' };
 }
 
-// Sign structure of f on [lo,hi] using value comparisons on a fine grid (no derivative).
-export function analyse(s, n = 400) {
+// Sampled sign structure of f on [lo,hi] (value comparisons on a 90-point grid). This only feeds the
+// picture; it is NOT a judgement — a finite grid can miss a short decreasing piece. Use judge().
+export function analyse(s) {
   const F = (x) => FUNCS[s.fn].f(x, s);
   let up = 0, down = 0, undef = 0, total = 0;
   const N = 90;
@@ -68,8 +74,7 @@ export function analyse(s, n = 400) {
     total++;
     if (!isFinite(d)) undef++; else if (d > 1e-9) up++; else if (d < -1e-9) down++;
   }
-  const verdict = undef > 0 && up + down === 0 ? '无定义' : down === 0 && up > 0 ? '单调递增' : up === 0 && down > 0 ? '单调递减' : '不单调';
-  return { up, down, undef, total, verdict };
+  return { up, down, undef, total, sampled: true };
 }
 
 export function mount(host, store, { skin = 'plate', interactive = true } = {}) {
@@ -133,7 +138,7 @@ export function mount(host, store, { skin = 'plate', interactive = true } = {}) 
     ctx.restore();
     if (v.map > 0.02 && L.M.s > 40) pairMap(L, s, v);
     formula(L, s);
-    canvas.setAttribute('aria-label', `f(x) = ${FUNCS[s.fn].tex(s)}，区间 [${s.lo.toFixed(1)}, ${s.hi.toFixed(1)}] 上${analyse(s).verdict}`);
+    canvas.setAttribute('aria-label', `f(x) = ${FUNCS[s.fn].tex(s)}。判定：${judge(s).reason}（数对图为取样示意，不是证明）`);
   }
   plate.redraw = draw;
 
@@ -169,7 +174,7 @@ export function mount(host, store, { skin = 'plate', interactive = true } = {}) 
       ctx.beginPath(); ctx.moveTo(sx(x), sy(0) - 9); ctx.lineTo(sx(x) + (i ? 6 : -6), sy(0)); ctx.lineTo(sx(x), sy(0) + 9); ctx.closePath(); ctx.fill(); ctx.stroke();
     });
     ctx.font = font(14, { family: 'serif', weight: 600 }); ctx.fillStyle = SEM.t; ctx.textAlign = 'center';
-    ctx.fillText(`区间 I = [${s.lo.toFixed(1)}, ${s.hi.toFixed(1)}]`, clamp((sx(s.lo) + sx(s.hi)) / 2, G.x + 70, G.x + G.w - 70), G.y + G.h - 30);
+    ctx.textAlign = 'left'; halo(`区间 I = [${s.lo.toFixed(1)}, ${s.hi.toFixed(1)}]`, G.x + 10, G.y + 20);
     ctx.restore();
   }
 
@@ -236,7 +241,7 @@ export function mount(host, store, { skin = 'plate', interactive = true } = {}) 
       ctx.strokeStyle = up ? MC.up : MC.down; ctx.fillStyle = ctx.strokeStyle; ctx.lineWidth = 2;
       arrow(ctx, sx(s.px), sy(y), sx(s.px + dx), sy(y2), 7);
       ctx.font = font(12, { family: 'sans' }); ctx.textAlign = 'left';
-      ctx.fillText(up ? '向右一步，值变大' : '向右一步，值变小', sx(s.px + dx) + 8, sy(y2) + (up ? -6 : 14));
+      halo(up ? '向右一步，值变大' : '向右一步，值变小', sx(s.px + dx) + 8, sy(y2) + (up ? -6 : 14));
     }
     ctx.fillStyle = SEM.paper; ctx.strokeStyle = SEM.ink; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(sx(s.px), sy(y), 7, 0, 7); ctx.fill(); ctx.stroke();
@@ -271,7 +276,7 @@ export function mount(host, store, { skin = 'plate', interactive = true } = {}) 
       // the verdict, in words and symbols
       ctx.font = font(15, { family: 'serif', weight: 600 }); ctx.fillStyle = col; ctx.textAlign = 'left';
       const txt = y1 < y2 ? 'f(x₁) < f(x₂)' : y1 > y2 ? 'f(x₁) > f(x₂)' : 'f(x₁) = f(x₂)';
-      ctx.fillText(`x₁ < x₂，${txt}`, L.G.x + 8, L.G.y + L.G.h - 8);
+      halo(`x₁ < x₂，${txt}`, L.G.x + 10, L.G.y + 42);
     }
     ctx.restore();
   }
@@ -312,13 +317,17 @@ export function mount(host, store, { skin = 'plate', interactive = true } = {}) 
     ctx.fillText(`${s.lo.toFixed(1)}`, M.x, M.y + M.s + 32);
     ctx.textAlign = 'right'; ctx.fillText(`${s.hi.toFixed(1)}`, M.x + M.s, M.y + M.s + 32);
     // title + verdict
-    const an = analyse(s);
+    // the verdict comes from the closed-form judgement, not from the coloured samples
+    const jd = judge(s);
     ctx.textAlign = 'left'; ctx.font = font(13, { family: 'serif', weight: 600 }); ctx.fillStyle = SEM.ink;
     ctx.fillText('区间 I 中所有满足 x₁ < x₂ 的数对', M.x, M.y - 10);
-    ctx.font = font(13, { family: 'sans', weight: 600 });
-    ctx.fillStyle = an.verdict === '单调递增' ? MC.up : an.verdict === '单调递减' ? MC.down : SEM.ink;
     ctx.textAlign = 'right';
-    ctx.fillText(an.verdict === '不单调' ? `不单调：${Math.round((an.up / an.total) * 100)}% 上升，${Math.round((an.down / an.total) * 100)}% 下降` : `整块同色 → 在 I 上${an.verdict}`, M.x + M.s, M.y + M.s - 8 + (M.s > 200 ? 0 : 0));
+    ctx.font = font(12, { family: 'sans' }); ctx.fillStyle = SEM.graphite;
+    ctx.fillText('数对图：取样示意，不是证明', M.x + M.s, M.y + M.s - 28);
+    ctx.font = font(13, { family: 'sans', weight: 600 });
+    ctx.fillStyle = jd.verdict === '严格递增' ? MC.up : jd.verdict === '严格递减' ? MC.down : SEM.ink;
+    const vt = { 区间含无定义点: 'I 含无定义点 0', 常函数: '常函数，不是严格单调', 区间为空: '区间为空' }[jd.verdict] || `在 I 上${jd.verdict}`;
+    ctx.fillText(`按表达式判定：${vt}`, M.x + M.s, M.y + M.s - 8);
     // the current pair as a cell, connected to its chord
     const cx = M.x + ((s.x1 - s.lo) / (s.hi - s.lo)) * M.s, cy = M.y + (1 - (s.x2 - s.lo) / (s.hi - s.lo)) * M.s;
     if (s.x1 >= s.lo && s.x2 <= s.hi) {
@@ -336,10 +345,12 @@ export function mount(host, store, { skin = 'plate', interactive = true } = {}) 
     ctx.restore();
   }
 
+  // labels sit on a paper halo so a curve or grid line passing beneath never makes them unreadable
+  function halo(t, x, y) { ctx.save(); ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.strokeStyle = SEM.paper; ctx.strokeText(t, x, y); ctx.restore(); ctx.fillText(t, x, y); }
   function formula(L, s) {
     ctx.save();
     ctx.font = font(18, { family: 'math', italic: true, weight: 500 }); ctx.fillStyle = SEM.ink; ctx.textAlign = 'right';
-    ctx.fillText(`f(x) = ${FUNCS[s.fn].tex(s)}`, L.G.x + L.G.w, L.G.y + 14);
+    halo(`f(x) = ${FUNCS[s.fn].tex(s)}`, L.G.x + L.G.w - 8, L.G.y + 20);
     ctx.restore();
   }
 
