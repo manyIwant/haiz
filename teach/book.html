@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b9a78d">
+<meta name="description" content="HAIZ Teach · 活的课本：一本真正可以翻的立体课本。书页上的图会立起来，可以亲手操作，能展开跨过书脊，也能直接变成课堂画布和实验台。">
+<title>活的课本 · HAIZ Teach</title>
+<link rel="stylesheet" href="css/teach.css">
+<link rel="stylesheet" href="css/lesson.css">
+<link rel="stylesheet" href="css/book.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+</head>
+<body class="book" data-mode="read">
+<div id="desk" aria-label="立体课本">
+  <canvas id="gl" aria-label="摊开的课本。点页边或拖页角翻页，方向键也可以；拖动书页上立起来的图可以直接操作。"></canvas>
+  <div id="css3d"><div class="cam"></div></div>
+  <div id="ko3d"><div class="cam"></div></div>
+</div>
+<main id="flow" aria-label="本页文字"></main>
+<div id="press" aria-hidden="true" inert></div>
+<div id="shell"></div>
+<div id="bkLive" class="sr" aria-live="polite"></div>
+
+<nav id="bookbar" aria-label="书本">
+  <button id="bkToc" type="button" title="目录（G）" aria-label="目录"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg></button>
+  <button id="bkPrev" type="button" title="上一页（←）" aria-label="上一页"><svg viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+  <div id="bkTitle"><b></b><span></span></div>
+  <button id="bkNext" type="button" title="下一页（→）" aria-label="下一页"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
+  <i class="sep"></i>
+  <button id="bkLift" type="button" title="图版立起 / 放平（L）" aria-pressed="false">立起</button>
+  <button id="bkWide" type="button" title="把图展开到整个跨页（W）" aria-pressed="false">跨页</button>
+  <button id="bkSound" type="button" title="翻页声音（默认关闭）" aria-label="翻页声音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 10v4h3l4 3V7L8 10zM16 9.5a3.5 3.5 0 0 1 0 5"/></svg></button>
+  <button id="bkFull" type="button" title="全屏（投影）" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M5 9V5h4M19 9V5h-4M5 15v4h4M19 15v4h-4"/></svg></button>
+</nav>
+
+<aside id="bktoc" hidden aria-label="目录">
+  <div class="sheet">
+    <header><h2>目录</h2><button class="close" type="button">合上 ×</button></header>
+    <div class="list"></div>
+  </div>
+</aside>
+<div id="fallback" hidden>这本书需要浏览器支持 WebGL 2。请换用较新的 Chrome、Edge 或 Safari，或打开 <a href="index.html">普通版课程</a>。</div>
+<script type="module">
+import { startBook } from './js/book/host.js';
+startBook().catch((e) => { console.error(e); const f = document.getElementById('fallback'); f.hidden = false; f.textContent = '书没有打开：' + e.message; });
+</script>
+</body>
+</html>

@@ -11,14 +11,22 @@ import { bindLive } from './live.js';
 import { createInk, PENS } from './ink.js';
 import { motion } from './clock.js';
 import { KO, COURSES } from '../ko/registry.js';
+import { watchOffline } from './offline.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); Object.entries(attrs).forEach(([k, v]) => (k === 'class' ? (e.className = v) : e.setAttribute(k, v))); if (html) e.innerHTML = html; return e; };
 
-export async function boot() {
+// opts.course   course id (default: ?c=)
+// opts.shell    element to build the lesson chrome in (default #shell)
+// opts.reader   a READ host that replaces the scrolling text (the Living Book passes its book here):
+//               { slot: Element, attach(ctx), owns?(el), leave?(toMode, ctx) → Promise, enter?(fromMode, ctx) → Promise }
+// opts.history  false: do not rewrite the URL (the book owns it)
+export async function boot(opts = {}) {
   const params = new URLSearchParams(location.search);
-  const cid = params.get('c') || 'free-fall';
+  const cid = opts.course || params.get('c') || 'free-fall';
+  const ac = new AbortController(); const sig = { signal: ac.signal };
+  const reader = opts.reader || null;
   const course = (await COURSES[cid]()).default;
   const mod = await KO[course.object]();
   document.title = `${course.title} · HAIZ Teach`;
@@ -29,7 +37,9 @@ export async function boot() {
     ...mod.defaultState(course.initial),
     mode: 'read', node: course.nodes[0].id, step: 0, ink: {}, notes: {}, predictions: {}, log: [], polls: {}, done: {},
   };
-  const store = createStore(initial, { persistKey: `haiz-teach:${course.id}`, transient: ['playing', 't', 'ended'] });
+  const store0 = createStore(initial, { persistKey: `haiz-teach:${course.id}`, transient: ['playing', 't', 'ended'] });
+  const unsub = [];
+  const store = { ...store0, subscribe: (fn) => { const u = store0.subscribe(fn); unsub.push(u); return u; } };
   window.__teach = { store, course };
 
   // ---------------------------------------------------------------- the one stage
@@ -39,7 +49,7 @@ export async function boot() {
   const inst = mod.mount(koHost, store, { skin: 'plate', onEvent: (ev) => { if (ev === 'landed') document.body.dispatchEvent(new CustomEvent('landed')); } });
   window.__teach.inst = inst;
   // canvas text is drawn once; redraw when the HAIZ type families arrive
-  if (document.fonts) { document.fonts.ready.then(() => inst.draw && inst.draw()); document.fonts.addEventListener('loadingdone', () => inst.draw && inst.draw()); }
+  if (document.fonts) { document.fonts.ready.then(() => inst.draw && inst.draw()); document.fonts.addEventListener('loadingdone', () => inst.draw && inst.draw(), sig); }
   const liveMap = mod.liveMap || {};
 
   const applyView = (name) => {
@@ -60,7 +70,7 @@ export async function boot() {
   const playSoon = () => setTimeout(() => inst.play && inst.play(), motion.reduced ? 0 : 380);
 
   // ---------------------------------------------------------------- shell
-  const shell = $('#shell');
+  const shell = opts.shell || $('#shell');
   shell.innerHTML = `
   <header class="bar">
     <a class="brand" href="./" aria-label="返回课程目录">HAIZ<span>.</span> TEACH</a>
@@ -119,7 +129,9 @@ export async function boot() {
       <div class="ans" hidden><span class="kicker">模型给出的结果</span><p>${p.explain}</p></div>
     </div>`;
   }
-  $('#slot-read').appendChild(stage);
+  if (reader) { read.innerHTML = ''; read.classList.add('book-read'); }
+  const readSlot = () => (reader ? reader.slot : $('#slot-read'));
+  readSlot().appendChild(stage);
   bindLive(read, store, { map: liveMap });
 
   // transport (shared look; one per mode)
@@ -160,6 +172,7 @@ export async function boot() {
 
   // actions written in prose
   document.addEventListener('click', (e) => {
+    if (!shell.contains(e.target) && !(reader && reader.owns && reader.owns(e.target))) return;
     const a = e.target.closest('.act');
     if (a) {
       if (a.dataset.set) applySet(JSON.parse(a.dataset.set));
@@ -177,7 +190,7 @@ export async function boot() {
     }
     const nb = e.target.closest('[data-note]');
     if (nb) { const ta = $(`[data-notes="${nb.dataset.note}"]`); ta.hidden = !ta.hidden; if (!ta.hidden) ta.focus(); }
-  });
+  }, sig);
   read.addEventListener('input', (e) => {
     const ta = e.target.closest('[data-notes]'); if (!ta) return;
     store.set({ notes: { ...store.get().notes, [ta.dataset.notes]: ta.value } });
@@ -214,12 +227,13 @@ export async function boot() {
     }
     $$('.node').forEach((s) => s.classList.toggle('here', s.dataset.node === id));
   };
-  const io = new IntersectionObserver((ents) => {
+  const io = reader ? null : new IntersectionObserver((ents) => {
     if (store.get().mode !== 'read') return;
     const vis = ents.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
     if (vis[0]) enterNode(vis[0].target.dataset.node);
   }, { rootMargin: '-38% 0px -52% 0px' });
-  $$('.node[data-node]').forEach((s) => io.observe(s));
+  ac.signal.addEventListener('abort', () => io && io.disconnect());
+  if (io) $$('.node[data-node]', read).forEach((s) => io.observe(s));
 
   // ================================================================ TEACH
   const steps = [];
@@ -230,6 +244,7 @@ export async function boot() {
       <div class="t-slot" id="slot-teach"></div>
       <aside class="rail">
         <div class="r-node"><span class="no" id="t-no"></span><span id="t-title"></span></div>
+        <p class="live-note ui" id="t-live" hidden>画面保留了刚才的操作 · <button data-k="reset">回到本步预设（R）</button></p>
         <p class="say" id="t-say"></p>
         <div class="read-out" id="t-read"></div>
         <div class="poll" id="t-poll" hidden></div>
@@ -269,9 +284,16 @@ export async function boot() {
     for (let k = i - st.si; k <= i; k++) { if (steps[k].state) Object.assign(state, steps[k].state); if (steps[k].view) view = steps[k].view; }
     return { state, view };
   }
-  function goStep(i, { auto = true } = {}) {
+  // Three different intents, never mixed (R02 review):
+  //   continue  — switching READ → TEACH keeps exactly what the class has on screen (goStep(i, { apply: false }))
+  //   preset    — the teacher steps forward/back/jumps: the step's own state is replayed (goStep(i))
+  //   initial   — "恢复初始条件" in EXPLORE resets to course.initial
+  let live = false; // true while the screen shows the students' own state rather than a preset step
+  function goStep(i, { auto = true, apply = true } = {}) {
     i = Math.max(0, Math.min(steps.length - 1, i));
     const st = steps[i];
+    if (!apply) { live = true; store.set({ step: i, node: st.node }); renderTeach(); return; }
+    live = false;
     const { state, view } = stepState(i);
     store.set({ step: i, node: st.node, playing: false });
     applySet({ ...state });
@@ -290,6 +312,7 @@ export async function boot() {
     $('#t-no').textContent = `${st.ni + 1}`;
     $('#t-title').textContent = n.title;
     $('#t-say').textContent = st.say;
+    $('#t-live').hidden = !live;
     $('#t-asks ul').innerHTML = (n.ask || []).map((q) => `<li>${q}</li>`).join('');
     const poll = $('#t-poll');
     if (st.poll && n.predict) {
@@ -413,22 +436,32 @@ export async function boot() {
 
   // ================================================================ MODES
   let backTo = 'read';
+  let switching = null;
   async function setMode(mode, { from } = {}) {
+    if (switching) await switching;
     const prev = store.get().mode;
     if (mode === 'explore') backTo = from || (prev === 'explore' ? backTo : prev);
     setPen(null);
-    const slot = { read: '#slot-read', teach: '#slot-teach', explore: '#slot-explore' }[mode];
+    let done; switching = new Promise((r) => (done = r));
+    // the book first brings the page to the room (camera descends, the plate lies down) …
+    if (reader && prev === 'read' && mode !== 'read' && reader.leave) await reader.leave(mode, ctx);
+    const slotEl = mode === 'read' ? readSlot() : $({ teach: '#slot-teach', explore: '#slot-explore' }[mode]);
     const first = stage.getBoundingClientRect();
     read.hidden = mode !== 'read'; teach.hidden = mode !== 'teach'; explore.hidden = mode !== 'explore';
     document.body.dataset.mode = mode;
-    $(slot).appendChild(stage);
+    slotEl.appendChild(stage);
     // projector: draw type and lines larger when the frame is big
-    inst.canvas.dataset.zoom = mode === 'teach' ? Math.max(1, Math.min(1.9, $(slot).getBoundingClientRect().width / 820)).toFixed(2) : mode === 'explore' ? '1' : '1';
+    inst.canvas.dataset.zoom = mode === 'teach' ? Math.max(1, Math.min(1.9, slotEl.getBoundingClientRect().width / 820)).toFixed(2) : '1';
     store.set({ mode });
     $$('[data-mode]').forEach((b) => b.setAttribute('aria-selected', b.dataset.mode === mode));
-    if (mode === 'teach') { if (prev === 'read') { const i = steps.findIndex((x) => x.node === store.get().node); goStep(i < 0 ? 0 : i, { auto: false }); } else renderTeach(); renderReadout(); }
+    if (mode === 'teach') {
+      // continuous switch: the object keeps its parameters, time, view and pause state
+      if (prev === 'read') { const i = steps.findIndex((x) => x.node === store.get().node); goStep(i < 0 ? 0 : i, { apply: false }); } else renderTeach();
+      renderReadout();
+    }
     if (mode === 'explore') renderExplore();
-    if (mode === 'read') { const el = $(`#n-${store.get().node}`); if (el && prev !== 'read') el.scrollIntoView({ block: 'start' }); currentNode = store.get().node; }
+    if (mode === 'read' && !reader) { const el = $(`#n-${store.get().node}`); if (el && prev !== 'read') el.scrollIntoView({ block: 'start' }); }
+    if (mode === 'read') currentNode = store.get().node;
     // FLIP: the object travels from where it was to where it now lives
     const last = stage.getBoundingClientRect();
     inst.resize();
@@ -441,19 +474,23 @@ export async function boot() {
       const shellIn = { teach: teach, explore: explore, read: read }[mode];
       shellIn.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
     }
-    history.replaceState(null, '', `?c=${course.id}#${mode}`);
+    if (opts.history !== false) history.replaceState(null, '', `?c=${course.id}#${mode}`);
+    // … and takes it back: the plate returns to its page, the camera rises to the spread
+    if (reader && mode === 'read' && prev !== 'read' && reader.enter) await reader.enter(prev, ctx);
+    done(); switching = null;
   }
-  $$('[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  $$('[data-mode]', shell).forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
 
   // ================================================================ KEYS
   document.addEventListener('keydown', (e) => {
     if (e.target.closest('input,textarea,[contenteditable]') || e.metaKey || e.ctrlKey || e.altKey) return;
     const mode = store.get().mode;
+    if (reader && mode === 'read' && reader.key && reader.key(e)) return; // the book handles its own page keys
     const k = e.key;
     if (k === '1') return setMode('read');
     if (k === '2') return setMode('teach');
     if (k === '3') return setMode('explore');
-    if (k === ' ' && !e.target.closest('button,.live')) { e.preventDefault(); inst.toggle(); return; }
+    if (k === ' ' && !e.target.closest('button,.live')) { e.preventDefault(); inst.toggle && inst.toggle(); return; }
     if (mode === 'teach' || mode === 'explore') {
       const map = { p: 'pen', d: 'dark', h: 'mark', e: 'erase' };
       if (map[k.toLowerCase()]) { setPen(ink.tool === map[k.toLowerCase()] ? null : map[k.toLowerCase()]); return; }
@@ -471,22 +508,29 @@ export async function boot() {
       if (k === 'ArrowRight' && !e.target.closest('.live,input')) { inst.stepFrame && inst.stepFrame(1); }
       if (k === 'ArrowLeft' && !e.target.closest('.live,input')) { inst.stepFrame && inst.stepFrame(-1); }
     }
-  });
+  }, sig);
 
   // ================================================================ OFFLINE
-  const net = $('#net');
-  const showNet = (cached) => { net.textContent = navigator.onLine ? (cached ? '已可离线' : '在线') : '离线 · 课程可继续'; net.classList.toggle('off', !navigator.onLine); };
-  window.addEventListener('online', () => showNet(true)); window.addEventListener('offline', () => showNet(true));
-  showNet(false);
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => showNet(true)).catch(() => {});
-  }
+  // the flag reads Cache Storage itself: 已可离线 only when every precache entry is really there
+  const offline = watchOffline($('#net', shell), { course: course.id });
 
   // ================================================================ START
-  const startMode = (location.hash || '').slice(1);
+  const startMode = opts.mode || (location.hash || '').slice(1);
   const s0 = store.get();
-  enterNode(s0.node, true);
-  setMode(['read', 'teach', 'explore'].includes(startMode) ? startMode : 'read');
-  if (s0.node && s0.mode === 'read') { const el = $(`#n-${s0.node}`); if (el && el !== $('.node')) el.scrollIntoView({ block: 'start' }); }
-  return { store, inst, setMode, goStep, steps, course };
+  const ctx = {
+    store, inst, mod, course, steps, stage, liveMap, applySet, applyView, playSoon, renderPredictions, transport,
+    enterNode: (id, force) => enterNode(id, force), setMode: (m, o) => setMode(m, o), goStep: (i, o) => goStep(i, o),
+    mode: () => store.get().mode, signal: ac.signal,
+  };
+  if (reader) reader.attach(ctx);
+  if (!reader) enterNode(s0.node, true);
+  await setMode(['read', 'teach', 'explore'].includes(startMode) ? startMode : 'read');
+  if (!reader && s0.node && s0.mode === 'read') { const el = $(`#n-${s0.node}`); if (el && el !== $('.node')) el.scrollIntoView({ block: 'start' }); }
+  const dispose = () => {
+    ac.abort(); unsub.forEach((u) => u());
+    try { offline && offline.dispose && offline.dispose(); } catch (e) { /* */ }
+    try { inst.dispose && inst.dispose(); } catch (e) { /* */ }
+    stage.remove();
+  };
+  return { store, inst, setMode, goStep, steps, course, ctx, dispose };
 }
