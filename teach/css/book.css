@@ -85,7 +85,17 @@ body.book[data-mode=read] #shell { height: 52px; }
 .leaf-r .ask .kicker { margin-right: 8px; }
 .bk-leaf .tp-host { height: 38px; }
 .bk-leaf .transport { padding-top: 6px; gap: 6px; flex-wrap: nowrap; }
-.bk-leaf .transport button { font: 12px var(--sans); min-height: 30px; padding: 3px 10px; background: rgba(255,253,246,.7); border: 1px solid var(--hair); cursor: pointer; }
+.bk-leaf .transport button { font: 600 12.5px var(--serif); letter-spacing: .12em; min-height: 32px; padding: 3px 8px 3px 6px; background: none; border: 0; color: var(--ink); cursor: pointer; }
+/* printed, not a web button: a small ink mark before the word, an ink underline on hover */
+.bk-leaf .transport button::before { content: ""; display: inline-block; width: 0; height: 0; margin-right: 6px; vertical-align: 1px; border-style: solid; border-color: transparent transparent transparent var(--copper); border-width: 4px 0 4px 6px; }
+.bk-leaf .transport button[data-tp=back]::before { border-width: 4px 6px 4px 0; border-color: transparent var(--copper) transparent transparent; }
+.bk-leaf .transport button[data-tp=step]::before { width: 2px; height: 8px; border: 0; background: var(--copper); box-shadow: 4px 0 0 var(--copper); }
+.bk-leaf .transport button[data-tp=slow]::before { width: 7px; height: 7px; border: 1px solid var(--copper); border-radius: 50%; }
+.bk-leaf .transport button:hover { text-decoration: underline; text-decoration-color: var(--copper); text-underline-offset: 5px; }
+.bk-leaf .transport button[aria-pressed="true"] { background: none; color: var(--copper); text-decoration: underline; text-underline-offset: 5px; }
+.bk-leaf .transport input[type=range] { -webkit-appearance: none; appearance: none; height: 18px; background: linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat; }
+.bk-leaf .transport input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; border-radius: 50%; background: var(--paper, #f6f2e7); border: 1.5px solid var(--copper); }
+.bk-leaf .transport input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--paper, #f6f2e7); border: 1.5px solid var(--copper); }
 .bk-leaf .transport .scrub { min-width: 120px; font: 12px var(--sans); }
 
 /* title, openers, coda */
@@ -137,8 +147,10 @@ body.book[data-mode=read] #shell { height: 52px; }
   background: #f6f2e6; box-shadow: 0 0 0 1px rgba(29,36,34,.18); will-change: transform; touch-action: none; }
 .ko-card.away { visibility: hidden; }
 .ko-card.away * { visibility: hidden !important; }
-/* lying on the paper it reads as print (multiply); standing, it is a stiff card with a paper edge */
+/* lying on the paper it shows the page's own empty well through its clear parts; standing, it is a stiff card with a paper edge */
 .ko-card:not(.standing) { background: transparent; box-shadow: 0 0 0 1px rgba(29,36,34,.22); }
+/* unfolded across the spread it covers the left page: it must be an opaque sheet, not a window onto the text */
+.ko-card.wide { background: #f1ede2; }
 .ko-card.standing { box-shadow: 0 0 0 1px rgba(29,36,34,.2), inset 0 -3px 0 rgba(255,255,255,.6); }
 .ko-card .ko-slot { position: absolute; inset: 0; }
 .ko-card .stage { position: absolute; inset: 0; }

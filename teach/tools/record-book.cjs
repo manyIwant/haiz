@@ -101,10 +101,26 @@ const SCENES = {
     console.log('student: t after dragging the ball =', t1.toFixed(3), 's');
     await finish();
   },
+  // the whole classroom lesson on a 1920×1080 projector: open the chapter, teach three steps, unfold the plate,
+  // go to the experiment bench, change one variable, come back to the book
+  async classroom(b, base) {
+    const { p, frames, finish } = await setup(b, 'classroom', 1920, 1080, `${base}/teach/book.html?fixed=1#p20`);
+    await frames(25);
+    await p.keyboard.press('ArrowRight'); await frames(80);
+    await p.keyboard.press('w'); await frames(50);
+    await p.keyboard.press('w'); await frames(40);
+    await p.click('[data-mode=teach]'); await frames(70);
+    for (let i = 0; i < 3; i++) { await p.keyboard.press('ArrowRight'); await frames(45); }
+    await p.click('[data-mode=explore]'); await frames(50);
+    await p.evaluate(() => { const c = window.__book.chapter.ctx; c.store.set({ day: 172 }); });
+    await frames(40);
+    await p.click('[data-b=back]').catch(() => p.keyboard.press('1')); await frames(90);
+    await finish();
+  },
   async phone(b, base) {
     const { p, frames, finish } = await setup(b, 'phone', 390, 844, `${base}/teach/book.html?fixed=1#p2`);
     await frames(30);
-    const r = await p.evaluate(() => { const c = document.getElementById('gl').getBoundingClientRect(); return { x: c.left + c.width * 0.85, y: c.top + c.height * 0.6, w: c.width }; });
+    const r = await p.evaluate(() => { const c = document.getElementById('gl').getBoundingClientRect(); return { x: c.left + c.width * 0.85, y: c.top + c.height * 0.93, w: c.width }; });
     await drag(p, frames, r, { x: r.x - r.w * 0.7, y: r.y }, 16); await frames(70);
     await finish();
   },

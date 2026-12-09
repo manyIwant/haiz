@@ -15,7 +15,7 @@
 // Precache order: this course at once, every other course after the page is idle.
 // el gets data-state = ready | caching | offline | offline-partial | online, and class 'off' when offline.
 
-export function watchOffline(el, { course = new URLSearchParams(location.search).get('c'), swUrl = 'sw.js', idleTimeout = 8000 } = {}) {
+export function watchOffline(el, { course = new URLSearchParams(location.search).get('c'), swUrl = 'sw.js', idleTimeout = 8000, also = [] } = {}) {
   let manifest = null, disposed = false, checking = null, again = false;
   const st = { status: 'online', done: 0, total: 0, courseDone: 0, courseTotal: 0 };
   const sw = 'serviceWorker' in navigator && location.protocol !== 'file:' && typeof caches !== 'undefined';
@@ -48,7 +48,7 @@ export function watchOffline(el, { course = new URLSearchParams(location.search)
     const flags = await Promise.all(manifest.entries.map(has));
     st.total = manifest.entries.length;
     st.done = flags.filter(Boolean).length;
-    const mine = new Set([...manifest.shell, ...(manifest.courses[course] || [])]);
+    const mine = new Set([...manifest.shell, ...(manifest.courses[course] || []), ...also.flatMap((g) => manifest.courses[g] || [])]);
     const idx = manifest.entries.map((u, i) => (mine.has(u) ? i : -1)).filter((i) => i >= 0);
     st.courseTotal = idx.length;
     st.courseDone = idx.filter((i) => flags[i]).length;
@@ -86,7 +86,7 @@ export function watchOffline(el, { course = new URLSearchParams(location.search)
     manifest = m;
     await refresh();
     if (!navigator.onLine) return;
-    worker.postMessage({ type: 'haiz-precache', course });
+    worker.postMessage({ type: 'haiz-precache', course, also });
     const later = () => !disposed && worker.postMessage({ type: 'haiz-precache-all' });
     const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(later, { timeout: idleTimeout }) : setTimeout(later, 2000));
     document.readyState === 'complete' ? idle() : window.addEventListener('load', idle, { once: true });

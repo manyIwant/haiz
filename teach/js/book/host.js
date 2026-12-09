@@ -71,7 +71,7 @@ export async function startBook() {
   const cardObj = new THREE.Object3D(); cardObj.matrixAutoUpdate = false;
   function cardGeom() {
     const w = P.wide.x;
-    const W = lerp(PLATE.w, 2 * PAGE_W - 64, w), H = lerp(PLATE.h, PAGE_H - 96, w);
+    const W = lerp(PLATE.w, 2 * PAGE_W - 28, w), H = lerp(PLATE.h, PAGE_H - 96, w);
     const cxPage = (PLATE.x + PLATE.w / 2) / PXU;
     const cx = lerp(cxPage, 0, w);
     const zb = -PH / 2 + lerp(PLATE.y + PLATE.h, PAGE_H - 44, w) / PXU;
@@ -92,6 +92,7 @@ export async function startBook() {
     shadowProxy.matrixWorld.copy(shadowProxy.matrix);
     shadowProxy.visible = P.shown && th > 0.02;
     card.classList.toggle('standing', th > 0.05);
+    card.classList.toggle('wide', P.wide.x > 0.01);
     card.style.setProperty('--lift', (th / LIFT).toFixed(3));
     stage.dirty = true;
   }
@@ -100,7 +101,7 @@ export async function startBook() {
   lip.addEventListener('click', () => setLift(P.lift.goal < 0.5));
   function setLift(on) { P.lift.goal = on ? 1 : 0; syncBar(); }
   function setWide(on) {
-    P.wide.goal = on ? 1 : 0; card.classList.toggle('wide', on); syncBar();
+    P.wide.goal = on ? 1 : 0; syncBar();
     // the object re-lays itself out for the bigger sheet once it has unfolded (and again when it folds back)
     clearTimeout(setWide.t); setWide.t = setTimeout(() => { try { for (const c of $$('canvas', card)) c.dataset.zoom = on ? '1.35' : '1'; chapter?.ctx?.inst?.resize?.(); chapter?.ctx?.inst?.draw?.(); } catch (e) { /* */ } stage.dirty = true; }, 720);
   }

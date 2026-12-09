@@ -7,7 +7,7 @@
 //   fetch      cache first, then stale-while-revalidate for same-origin GETs
 // After every entry the worker posts { type: 'haiz-precache-progress', done, total } to all windows;
 // the page itself checks Cache Storage with caches.match before it says 已可离线.
-const VERSION = 'haiz-teach-v2';
+const VERSION = 'haiz-teach-v3';
 const SHELL = [
   './', 'index.html', 'lesson.html',
   'css/teach.css', 'css/lesson.css',
@@ -21,7 +21,11 @@ const COURSE_ASSETS = {
   'free-fall': ['js/ko/freefall.js', 'js/ko/freefall-model.js'],
   monotonic: ['js/ko/monotonic.js', 'js/ko/monotonic-exact.js'],
   'earth-motion': ['js/ko/earth.js', 'js/ko/earth-model.js', 'vendor/three/three.module.min.js', 'assets/geo/earth-1024.jpg', 'assets/geo/earth-2048.jpg', 'assets/geo/land-1024.png'],
-  'cell-membrane': ['js/ko/membrane.js', 'vendor/three/three.module.min.js'],
+  'cell-membrane': ['js/ko/membrane.js', 'js/ko/membrane-geo.js', 'vendor/three/three.module.min.js'],
+  // the Living Book (book.html asks for this group as well as its chapter): its host plus the Gen 2 book
+  // engine it reuses from lab/ (procedural, no textures). Kept out of SHELL so lesson.html stays light.
+  book: ['book.html', 'css/book.css', 'js/book/host.js', 'js/book/pages.js', 'js/book/sound.js', 'js/book/apparatus.js',
+    '../lab/js/stage.js', '../lab/js/book.js', '../lab/js/ink.js', '../lab/js/print.js', 'vendor/three/three.module.min.js', 'js/ko/freefall-model.js'],
   'early-china': ['js/ko/origins.js', 'assets/geo/china-early.json', 'assets/geo/china-relief.jpg'],
 };
 const ALL = [...new Set([...SHELL, ...Object.values(COURSE_ASSETS).flat()])];
@@ -62,7 +66,7 @@ self.addEventListener('message', (e) => {
   if (d.type === 'haiz-manifest') {
     reply({ type: 'haiz-manifest', version: VERSION, entries: ALL.map(abs), shell: SHELL.map(abs), courses: Object.fromEntries(Object.entries(COURSE_ASSETS).map(([k, v]) => [k, v.map(abs)])) });
   } else if (d.type === 'haiz-precache') {
-    e.waitUntil(enqueue(() => cacheList([...SHELL, ...(COURSE_ASSETS[d.course] || [])], 'course')));
+    e.waitUntil(enqueue(() => cacheList([...SHELL, ...(COURSE_ASSETS[d.course] || []), ...(d.also || []).flatMap((g) => COURSE_ASSETS[g] || [])], 'course')));
   } else if (d.type === 'haiz-precache-all') {
     e.waitUntil(enqueue(() => cacheList(ALL, 'all')));
   }

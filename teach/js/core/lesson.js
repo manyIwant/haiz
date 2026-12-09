@@ -519,7 +519,7 @@ export async function boot(opts = {}) {
 
   // ================================================================ OFFLINE
   // the flag reads Cache Storage itself: 已可离线 only when every precache entry is really there
-  const offline = watchOffline($('#net', shell), { course: course.id });
+  const offline = watchOffline($('#net', shell), { course: course.id, also: reader ? ['book'] : [] });
 
   // ================================================================ START
   const startMode = opts.mode || (location.hash || '').slice(1);

@@ -46,15 +46,16 @@ let log = [];
 const server = http.createServer((q, r) => {
   let u = decodeURIComponent(new URL(q.url, 'http://x').pathname);
   if (u.endsWith('/')) u += 'index.html';
-  const f = path.join(ROOT, u);
-  if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
+  // the repository root is served (as on GitHub Pages), so the book's '../lab/js/*' entries resolve
+  const REPO = path.dirname(ROOT), f = path.join(REPO, u);
+  if (!f.startsWith(REPO) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
   const body = fs.readFileSync(f);
-  log.push({ path: u.slice(1), bytes: body.length });
+  log.push({ path: u.replace(/^\/teach\//, '').replace(/^\//, '../'), bytes: body.length });
   r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream', 'cache-control': 'no-cache' });
   r.end(body);
 });
 await new Promise((res) => server.listen(0, '127.0.0.1', res));
-const BASE = `http://127.0.0.1:${server.address().port}/`;
+const BASE = `http://127.0.0.1:${server.address().port}/teach/`;
 const browser = await chromium.launch();
 
 async function pageLoad(course) {
