@@ -132,7 +132,7 @@
 | # | 交付物 | 位置 |
 |---|---|---|
 | 1 | 实验分支 | `experiment/teach-the-living-book` |
-| 2 | 在线预览 | 见 PR 描述 |
+| 2 | 在线预览 | 本轮未发布托管预览；本地运行见文首。如需在线预览，可在负责人同意后为本分支开启 GitHub Pages（`/teach/book.html`） |
 | 3 | 融合书本引擎 | `teach/book.html`、`teach/js/book/` |
 | 4 | 5 门课 | `teach/courses/`、`teach/js/ko/` |
 | 5 | 三空间连续 | `teach/js/core/lesson.js`（reader 接口）、`host.js` 的 `toRoom / fromRoom` |
