@@ -212,3 +212,41 @@ body.book.stacked .bar .crumb { display: none; }
 body.book.stacked #bkSound, body.book.stacked #bkFull, body.book.stacked #bookbar .sep { display: none; }
 body.book.stacked #bookbar button { min-width: 40px; padding: 0 8px; }
 body.book.on-title .bar .crumb { visibility: hidden; }
+
+/* ---------------------------------------------------------------- Round 03 · native pages (HTML-in-Canvas)
+   The page element is a drawable child of the WebGL canvas: the browser paints it, the paper shows it.
+   Paper colour, tooth and the gutter's shade are CSS here (print.js drew them by hand on the compatibility path). */
+.bk-leaf.hic { position: absolute; left: 0; top: 0; pointer-events: auto; user-select: text; -webkit-user-select: text; background-color: #fbf7ec; background-size: 256px 256px, 100% 100%, 100% 100%; }
+.bk-leaf.hic * { pointer-events: auto; }
+.leaf-l.hic { background-image: var(--grain), linear-gradient(270deg, rgba(84,70,50,.42), rgba(84,70,50,.2) 2.4%, rgba(84,70,50,.05) 9%, rgba(84,70,50,0) 20%), linear-gradient(90deg, rgba(84,70,50,.07), rgba(84,70,50,0) 3%); }
+.leaf-r.hic { background-image: var(--grain), linear-gradient(90deg, rgba(84,70,50,.42), rgba(84,70,50,.2) 2.4%, rgba(84,70,50,.05) 9%, rgba(84,70,50,0) 20%), linear-gradient(270deg, rgba(84,70,50,.07), rgba(84,70,50,0) 3%); }
+.bk-leaf.hic .plate-well { background: rgba(232,226,210,.42); box-shadow: inset 0 0 0 .8px rgba(29,36,34,.28); }
+.plate-print { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bk-leaf.hic ::selection { background: rgba(44, 95, 141, .24); }
+
+/* ---------------------------------------------------------------- Round 03 · blocks written on the page */
+.bk-leaf .blocks { margin-top: 8px; display: grid; gap: 6px; }
+.bk-leaf .blk { margin: 0; font-size: 14px; line-height: 1.7; }
+.bk-leaf .blk .kicker { display: block; margin-bottom: 2px; }
+.bk-leaf input.blank { width: 4.2em; font: 600 14.5px var(--sans); color: var(--c-t); background: transparent; border: 0; border-bottom: 1.5px solid currentColor; text-align: center; padding: 0 2px; outline: none; border-radius: 0; }
+.bk-leaf input.blank.wide { width: 9em; text-align: left; font-family: var(--hand); font-weight: 400; color: var(--clay); }
+.bk-leaf input.blank:focus { background: rgba(154,114,48,.09); }
+.bk-leaf .blk.write .prompt { margin: 0 0 2px; font-size: 13.5px; color: var(--ink-2); }
+.bk-leaf .blk.write textarea { width: 100%; box-sizing: border-box; font: 15px/24px var(--hand); color: var(--clay); background: repeating-linear-gradient(transparent 0 23px, rgba(29,36,34,.2) 23px 24px); border: 0; resize: none; padding: 0 2px; outline: none; }
+.bk-leaf .blk.check .opts { display: grid; gap: 3px; }
+.bk-leaf .blk.check button { text-align: left; font: 13.5px/1.5 var(--serif); background: none; border: 1px solid rgba(29,36,34,.2); padding: 3px 8px; color: var(--ink); cursor: pointer; min-height: 30px; }
+.bk-leaf .blk.check button b { font: 600 11px var(--sans); color: var(--copper); margin-right: 8px; }
+.bk-leaf .blk.check button.chosen { border-color: var(--ink); }
+.bk-leaf .blk.check button.right { border-color: var(--glaze); color: var(--glaze); }
+.bk-leaf .blk.check button.wrong { border-color: var(--clay); color: var(--clay); text-decoration: line-through; text-decoration-color: rgba(164,88,59,.5); }
+.bk-leaf .blk.check .fb { font: 13.5px/1.6 var(--hand); color: var(--clay); margin: 3px 0 0; }
+.bk-leaf .blk.compare .cmp { font: 13.5px/1.6 var(--hand); color: var(--clay); }
+
+/* ---------------------------------------------------------------- Round 03 · flat reading (no WebGL, or chosen) */
+body.book.flat #desk { display: none; }
+body.book.flat #flow { padding-top: 60px; max-width: 1180px; margin: 0 auto; background: none; }
+body.book.flat.stacked #flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(540px, 100%), 1fr)); gap: 18px; padding: 64px 14px 110px; }
+body.book.flat #flow .bk-leaf { background: #fbf7ec; box-shadow: 0 1px 0 rgba(29,36,34,.1), 0 12px 30px -18px rgba(60,40,10,.45); }
+body.book.flat #flow .leaf-r .plate-well { display: block; position: relative !important; left: auto !important; top: auto !important; width: 100% !important; height: auto !important; aspect-ratio: 476 / 452; margin: 6px 0 10px; }
+body.book.flat #flow .leaf-r .plate-well > .ko-slot { position: absolute; inset: 0; }
+body.book.flat #flow .leaf-r .plate-well > .plate-print { display: none; }

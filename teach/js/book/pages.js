@@ -13,6 +13,8 @@ export const PAGE_W = 540, PAGE_H = 724;
 // the plate on the right page, in page pixels (top-left origin). The knowledge object lives here.
 export const PLATE = { x: 34, y: 50, w: 476, h: 452 };
 
+import { blocksHTML } from './blocks.js';
+
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const SUBJECT = {
   physics: ['物理', 'Physics', '#2c5f8d'], math: ['数学', 'Mathematics', '#a4583b'], geography: ['地理', 'Geography', '#2f7a58'],
@@ -86,6 +88,7 @@ export function leftHTML(sp, books) {
         <h2><span class="no">${sp.ni + 1}</span>${esc(n.title)}</h2>
         <div class="prose">${paras}</div>
         ${pr}
+        ${blocksHTML(n)}
       </div>${folio(sp.pageL, `${name} · ${c.title}`, -1)}`;
   }
   // coda

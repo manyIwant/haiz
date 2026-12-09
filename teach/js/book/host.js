@@ -21,6 +21,10 @@ import { COURSES } from '../ko/registry.js';
 import { buildSpreads, leftHTML, rightHTML, recordHTML, PLATE, PAGE_W, PAGE_H, subjectOf } from './pages.js';
 import { pageSound } from './sound.js';
 import { createApparatus } from './apparatus.js';
+import { chooseSurface } from '../surface/caps.js';
+import { HTMLSurface, planeMatrix } from '../surface/html-surface.js';
+import { flatStage } from './flat-stage.js';
+import { bindBlocks } from './blocks.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -31,18 +35,38 @@ const ease = (t) => t * t * (3 - 2 * t);
 const easeIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const ORDER = ['free-fall', 'monotonic', 'earth-motion', 'cell-membrane', 'early-china'];
 
+// the paper's tooth for native pages (the same tile print.js draws into its canvases)
+function grainURL() {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+  let s = 7; const r = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(${r() < 0.5 ? '96,78,48' : '255,255,255'},${r() * 0.05})`; x.fillRect(r() * 256, r() * 256, 1 + r() * 2, 1 + r()); }
+  for (let i = 0; i < 26; i++) { x.strokeStyle = `rgba(110,92,60,${0.04 + r() * 0.05})`; x.lineWidth = 0.5; const px = r() * 256, py = r() * 256, a = r() * 6.28, l = 4 + r() * 9; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + Math.cos(a) * l * 0.5 + r() * 3, py + Math.sin(a) * l * 0.5, px + Math.cos(a) * l, py + Math.sin(a) * l); x.stroke(); }
+  return `url(${c.toDataURL()})`;
+}
+
 export async function startBook() {
   const qs = new URLSearchParams(location.search);
   const coarse = matchMedia('(pointer: coarse)').matches;
   const quality = qs.has('q') ? clamp(+qs.get('q'), 0, 2) : coarse && Math.min(screen.width, screen.height) < 820 ? 1 : 2;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || qs.has('still');
+  // Round 03: how pages reach the paper. native = HTML-in-Canvas (the page IS the texture, hit-tested by the browser);
+  // print = Round 02 (print.js + CSS 3D live layer); flat = no WebGL, the book in document flow.
+  const SURF = chooseSurface(qs);
   const courses = await Promise.all(ORDER.map((id) => COURSES[id]().then((m) => m.default)));
   const spreads = buildSpreads(courses);
   const books = courses.map((course, ci) => { const first = spreads.findIndex((s) => s.kind === 'opener' && s.ci === ci); return { course, first, page: spreads[first].pageL }; });
   const N = spreads.length;
 
   let stage;
-  try { stage = new Stage($('#gl'), $('#css3d'), { quality }); } catch (e) { $('#fallback').hidden = false; throw e; }
+  if (SURF.mode !== 'flat') {
+    try { stage = new Stage($('#gl'), $('#css3d'), { quality }); }
+    catch (e) { SURF.mode = 'flat'; SURF.why = `WebGL 2 不可用（${e.message}），自动改为平面阅读`; }
+  }
+  const flatMode = SURF.mode === 'flat';
+  if (flatMode) { stage = flatStage($('#gl'), $('#css3d')); document.body.classList.add('flat'); }
+  const surface = SURF.mode === 'native' ? new HTMLSurface(stage.r) : null;
+  document.body.style.setProperty('--grain', grainURL());
+  document.body.dataset.surface = SURF.mode;
   const book = stage.book;
   const press = $('#press'), flow = $('#flow');
   const PRINT_SCALE = quality >= 2 ? 3 : 2;
@@ -52,7 +76,7 @@ export async function startBook() {
   // the real instrument beside the book (free fall): same store as the plate on the paper
   const APP_AT = { x: PW + 1.55, z: -3.6 };
   let app = null, appDirty = false;
-  const appWanted = () => chapter && chapter.ctx && courses[chapter.ci].object === 'freefall' && cur && cur.kind === 'node';
+  const appWanted = () => !flatMode && chapter && chapter.ctx && courses[chapter.ci].object === 'freefall' && cur && cur.kind === 'node';
 
   // ============================================================ the knowledge plate (CSS 3D, shares the book camera)
   const ko3d = $('#ko3d'), koCam = $('.cam', ko3d);
@@ -127,7 +151,7 @@ export async function startBook() {
   }
   for (const type of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'pointerleave', 'click', 'wheel']) {
     card.addEventListener(type, (ev) => {
-      if (!ev.isTrusted || roomMode || stacked && false) return;
+      if (!ev.isTrusted || roomMode || flatMode) return;
       const tgt = ev.target;
       if (!(tgt instanceof HTMLCanvasElement)) return;
       if (type === 'wheel') { ev.preventDefault(); return; }
@@ -164,7 +188,7 @@ export async function startBook() {
     chapter.api = await boot({ course: courses[ci].id, shell, reader, history: false, mode: 'read' });
     document.body.dataset.subject = courses[ci].subject;
     $('.brand', shell).setAttribute('href', './');
-    if (courses[ci].object === 'freefall' && !app) app = createApparatus(stage, APP_AT);
+    if (courses[ci].object === 'freefall' && !app && !flatMode) app = createApparatus(stage, APP_AT);
     chapter.api.store.subscribe(() => { appDirty = true; });
     chapter.api.store.subscribe((s, ch) => { if (ch.includes('log') || ch.includes('predictions') || ch.includes('annot')) refreshRecords(); if (ch.includes('mode')) syncBar(); });
     // live parts of every cached page of this chapter now talk to this store
@@ -199,6 +223,16 @@ export async function startBook() {
     fitPress(sp);
     sp.cvL = document.createElement('canvas'); sp.cvR = document.createElement('canvas');
     sp.texL = makeTexture(sp.cvL); sp.texR = makeTexture(sp.cvR);
+    if (surface) {
+      // the live page itself becomes the paper texture: no second copy, no re-drawing of CSS by hand
+      sp.hL = surface.add(sp.leafL, { width: PAGE_W, height: PAGE_H, scale: PRINT_SCALE });
+      sp.hR = surface.add(sp.leafR, { width: PAGE_W, height: PAGE_H, scale: PRINT_SCALE });
+      surface.setLive(sp.leafL, false); surface.setLive(sp.leafR, false);
+      const well = $('.plate-well', sp.leafR);
+      // an <img>, not a nested <canvas>: Chrome 158 clips a canvas inside a drawable subtree at the wrong offset
+      // (reproduced in isolation, see ROUND3-REPORT §4.3); an image is painted correctly
+      if (well) { sp.platePrint = el('img', 'plate-print'); sp.platePrint.alt = ''; sp.platePrint.hidden = true; well.append(sp.platePrint); }
+    }
     wireSpread(sp);
     if (activeFor(sp)) bindSpread(sp);
     printSpread(sp, true);
@@ -206,8 +240,18 @@ export async function startBook() {
     return sp;
   }
   function fitPress(sp) { fit(sp.pressL.querySelector('.main')); fit(sp.pressL.querySelector('.coda-l')); }
+  // native pages are children of the WebGL canvas: their pointer events bubble to the stage (orbit, turning).
+  // Text, words and controls keep theirs (select, type, click); blank paper and the turning margin pass through.
+  const OWN = 'input,textarea,select,button,a,label,[contenteditable],.live,.act,[data-opt],[data-goto],p,li,h1,h2,h3,blockquote,td,th,em,b,span,aside';
   function wireSpread(sp) {
     for (const leaf of [sp.leafL, sp.leafR]) {
+      const keep = (e) => {
+        if (!surface || stacked || flatMode) return;
+        if (e.type === 'pointerdown' && stage.turnZone(e)) return;
+        const t = e.target; if (t === leaf || !t.closest || !t.closest(OWN)) return;
+        e.stopPropagation();
+      };
+      leaf.addEventListener('pointerdown', keep); leaf.addEventListener('dblclick', keep);
       leaf.addEventListener('click', (e) => {
         const g = e.target.closest('[data-goto]'); if (g) { open(+g.dataset.goto); }
       });
@@ -219,6 +263,7 @@ export async function startBook() {
     if (sp.boundTo === ctx) return;
     sp.boundTo = ctx;
     for (const leaf of [sp.leafL, sp.pressL]) bindLive(leaf, ctx.store, { map: ctx.liveMap });
+    for (const leaf of [sp.leafL, sp.leafR]) bindBlocks(leaf, ctx.store, ctx, { press: leaf === sp.leafL ? sp.pressL : sp.pressR });
     const tp = $('.tp-host', sp.leafR);
     if (tp && ctx.inst.play) { tp.classList.add('transport', 'ui'); tp.innerHTML = ''; ctx.transport(tp); }
     ctx.renderPredictions();
@@ -238,6 +283,7 @@ export async function startBook() {
   }
   /** live=true: the moving parts are printed too (during a turn); false: they are live DOM on the paper */
   function printSpread(sp, live) {
+    if (surface && !stacked) { if (sp.kind === 'node') printPlateNative(sp, live); stage.dirty = true; return; }
     paint(sp.pressL, sp.cvL, { scale: PRINT_SCALE, live, side: -1 });
     paint(sp.pressR, sp.cvR, { scale: PRINT_SCALE, live, side: 1 });
     if (sp.kind === 'node') printPlate(sp, live);
@@ -268,19 +314,42 @@ export async function startBook() {
     x.restore();
     x.strokeStyle = 'rgba(29,36,34,.28)'; x.lineWidth = S * 0.8; x.strokeRect(R.x, R.y, R.w, R.h);
   }
+  /** native: the object as it is now, drawn into a canvas inside the page's plate well (part of the page's picture) */
+  const plateCv = document.createElement('canvas');
+  function printPlateNative(sp, live) {
+    const img = sp.platePrint; if (!img) return null;
+    if (!(activeFor(sp) && live)) { img.hidden = true; img.removeAttribute('src'); surface.invalidate(sp.leafR); return null; }
+    const pc = plateCv, S = 2, x = pc.getContext('2d');
+    if (pc.width !== PLATE.w * S) { pc.width = PLATE.w * S; pc.height = PLATE.h * S; }
+    x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#f3f0e7'; x.fillRect(0, 0, pc.width, pc.height);
+    {
+      const inst = chapter.ctx.inst;
+      try { inst.draw && inst.draw(); } catch (e) { /* */ }
+      const host = chapter.ctx.stage, hb = { w: host.clientWidth || PLATE.w, h: host.clientHeight || PLATE.h };
+      const k = Math.min(pc.width / hb.w, pc.height / hb.h), ox = (pc.width - hb.w * k) / 2, oy = (pc.height - hb.h * k) / 2;
+      for (const c of $$('canvas', host)) { if (!c.width) continue; try { x.drawImage(c, ox + c.offsetLeft * k, oy + c.offsetTop * k, c.clientWidth * k, c.clientHeight * k); } catch (e) { /* */ } }
+    }
+    img.src = pc.toDataURL('image/jpeg', 0.9); img.hidden = false;
+    surface.invalidate(sp.leafR);
+    return img.decode().catch(() => {}).then(() => surface.flush());
+  }
   function freeze(sp) {
     if (stacked) return;
+    if (surface) { sp.printReady = sp.kind === 'node' ? printPlateNative(sp, true) : null; return; }
     syncLive(sp.leafL, sp.pressL); syncLive(sp.leafR, sp.pressR);
     printSpread(sp, true);
   }
   function dropSpread(sp) {
+    if (surface) { surface.remove(sp.leafL); surface.remove(sp.leafR); }
     sp.leafL.remove(); sp.leafR.remove(); sp.pressL.remove(); sp.pressR.remove();
     sp.texL.dispose(); sp.texR.dispose(); cache.delete(sp.i);
   }
   function prune() { for (const sp of [...cache.values()]) if (sp !== cur && sp !== T?.next && sp !== peek?.next && Math.abs(sp.i - cur.i) > 1) dropSpread(sp); }
   function mount(sp) {
     if (stacked) { flow.append(sp.leafL, sp.leafR); sp.leafL.classList.remove('printed'); sp.leafR.classList.remove('printed'); }
-    else {
+    else if (surface) {
+      for (const lf of [sp.leafL, sp.leafR]) { if (lf.parentNode !== stage.canvas) stage.canvas.append(lf); surface.setLive(lf, true); surface.invalidate(lf); }
+    } else {
       stage.camEl.append(sp.leafL, sp.leafR);
       sp.leafL.classList.add('printed'); sp.leafR.classList.add('printed');
       stage.addLeaf(sp.leafL, -1, -PW / 2, 0); stage.addLeaf(sp.leafR, 1, PW / 2, 0);
@@ -288,8 +357,13 @@ export async function startBook() {
     sp.leafL.classList.remove('away'); sp.leafR.classList.remove('away');
     fit(sp.leafL.querySelector('.main')); fit(sp.leafL.querySelector('.coda-l'));
   }
-  function unmount(sp) { stage.removeLeaf(sp.leafL); stage.removeLeaf(sp.leafR); sp.leafL.remove(); sp.leafR.remove(); }
-  const restPrints = () => { book.setPrint('L', cur.texL); book.setPrint('R', cur.texR); };
+  function unmount(sp) {
+    if (surface && !stacked) { for (const lf of [sp.leafL, sp.leafR]) { surface.setGeometry(lf, null); surface.setLive(lf, lf === T?.next?.leafL || lf === T?.next?.leafR); } return; }
+    stage.removeLeaf(sp.leafL); stage.removeLeaf(sp.leafR); sp.leafL.remove(); sp.leafR.remove();
+  }
+  // which picture of a page goes on the paper: the live page (native) or its print
+  const TX = (sp, s) => (surface && !stacked ? sp['h' + s] : sp['tex' + s]);
+  const restPrints = () => { book.setPrint('L', TX(cur, 'L')); book.setPrint('R', TX(cur, 'R')); };
   const progressOf = (i) => (N > 1 ? i / (N - 1) : 0);
 
   /** a spread has come to rest: wake its chapter, put the object into this page's state, raise the plate */
@@ -306,6 +380,7 @@ export async function startBook() {
     if (cur !== sp) return;
     if (sp.kind === 'node' && activeFor(sp)) {
       bindSpread(sp);
+      if (flatMode) { const well = $('.plate-well', sp.leafR); if (well && slot.parentNode !== well) well.append(slot); }
       showCard(true); placeCard();
       chapter.ctx.enterNode(sp.node.id, true);
       setTimeout(() => { if (cur === sp && !T && P.lift.goal === 0 && liftPref) setLift(true); }, reduced ? 0 : 260);
@@ -316,6 +391,7 @@ export async function startBook() {
       if (app) app.show(false); showCard(false); P.lift.x = P.lift.goal = 0; setWide(false); P.wide.x = 0; }
     syncBar();
     prune();
+    syncGeometry();
     window.__book.settled = sp.i;
   }
   let liftPref = !qs.has('flat');
@@ -334,8 +410,9 @@ export async function startBook() {
   // ============================================================ turning (state machine extracted from lab/js/app.js)
   const canTurn = (dir) => !T && cur && !roomMode && cur.i + dir >= 0 && cur.i + dir < N;
   function arm(dir, next, grab) {
-    if (dir > 0) { book.setPrint('F', cur.texR); book.setPrint('B', next.texL); book.setPrint('R', next.texR); book.setPrint('L', cur.texL); }
-    else { book.setPrint('F', cur.texL); book.setPrint('B', next.texR); book.setPrint('L', next.texL); book.setPrint('R', cur.texR); }
+    if (surface && !stacked) for (const lf of [next.leafL, next.leafR]) surface.setLive(lf, true);
+    if (dir > 0) { book.setPrint('F', TX(cur, 'R')); book.setPrint('B', TX(next, 'L')); book.setPrint('R', TX(next, 'R')); book.setPrint('L', TX(cur, 'L')); }
+    else { book.setPrint('F', TX(cur, 'L')); book.setPrint('B', TX(next, 'R')); book.setPrint('L', TX(next, 'L')); book.setPrint('R', TX(cur, 'R')); }
     book.beginTurn(dir, grab);
   }
   /** the plate lies back down and becomes print before the paper moves */
@@ -352,8 +429,10 @@ export async function startBook() {
     // the next page's plate shows the same object, as it is now: no blank paper, no pop-in.
     if (next.kind === 'node') printSpread(next, true);
     freeze(cur);
-    plateToPaper();
-    if (!stacked) { cur.leafL.classList.add('away'); cur.leafR.classList.add('away'); }
+    // native: the standing plate stays until its print is part of the page's picture (a few frames), then lies down
+    const hideLater = surface && P.shown ? cur.printReady : null;
+    if (!hideLater) plateToPaper();
+    if (!stacked && !surface) { cur.leafL.classList.add('away'); cur.leafR.classList.add('away'); }
     if (document.activeElement && (cur.leafL.contains(document.activeElement) || cur.leafR.contains(document.activeElement))) document.activeElement.blur();
     const g = grab || { s: PW, z: PH / 2 * 0.94 };
     const from = peek ? { x: book.turn.tx, z: book.turn.tz } : null;
@@ -362,9 +441,11 @@ export async function startBook() {
     peek = null;
     T = { dir, next, mode, t: 0, gx, gz, x: from?.x ?? gx, z: from?.z ?? gz, sx: from?.x ?? gx, sz: from?.z ?? gz, vx: 0, vz: 0, goalX: gx, goalZ: gz, commit: mode === 'auto' ? true : null, f0: progressOf(cur.i), f1: progressOf(j), hist: [], quick };
     T.done = new Promise((res) => (T.resolve = res));
+    if (hideLater) { const mine = T; hideLater.then(() => { if (T === mine) showCard(false); }); }
     if (from) book.bend(from.x, from.z);
     sound.lift();
     stage.dirty = true;
+    syncGeometry();
     return T;
   }
   function finishTurn() {
@@ -506,7 +587,7 @@ export async function startBook() {
     let done; opening = new Promise((r) => (done = r));
     try {
       if (spreads[i].course && needsChapter(i)) await switchChapter(spreads[i].ci);
-      if (!cur || quick || reduced) { if (!cur || i !== cur.i) await swap(i); stage.resetView(); applyShot(true); return true; }
+      if (!cur || quick || reduced || flatMode) { if (!cur || i !== cur.i) await swap(i); stage.resetView(); applyShot(true); return true; }
       if (i === cur.i) return true;
       if (stage.shot === 'left' || stage.shot === 'right') applyShot();
       const dir = Math.sign(i - cur.i), far = Math.abs(i - cur.i);
@@ -574,7 +655,7 @@ export async function startBook() {
   function camTo(goal, ms) {
     const from = { yaw: stage.view3.yaw, elev: stage.view3.elev, dist: stage.view3.dist, target: stage.view3.target.clone() };
     return new Promise((res) => {
-      if (reduced || ms <= 0) { setView(goal); res(); return; }
+      if (reduced || ms <= 0 || flatMode) { setView(goal); res(); return; }
       camTween = { from, goal, t: 0, ms, res };
     });
   }
@@ -676,6 +757,9 @@ export async function startBook() {
   $('#bkLift').addEventListener('click', () => { liftPref = P.lift.goal < 0.5; setLift(liftPref); });
   $('#bkSound').addEventListener('click', () => { sound.toggle(); syncBar(); });
   $('#bkToc').addEventListener('click', () => toggleToc(true));
+  $('#bkFlat').setAttribute('aria-pressed', String(flatMode));
+  $('#bkFlat').textContent = flatMode ? '立体' : '平面';
+  $('#bkFlat').addEventListener('click', () => { const q = new URLSearchParams(location.search); if (flatMode) q.delete('surface'); else q.set('surface', 'flat'); location.search = q.toString() ? '?' + q : ''; });
   $('#bkFull').addEventListener('click', () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {}); });
   function toggleToc(on) {
     const t = $('#bktoc'); t.hidden = !on;
@@ -718,14 +802,14 @@ export async function startBook() {
 
   // ============================================================ layout
   function layout() {
-    const st = innerWidth < 860 || innerWidth / innerHeight < 1.12;
+    const st = flatMode || innerWidth < 860 || innerWidth / innerHeight < 1.12;
     const changed = st !== stacked;
     stacked = st;
     document.body.classList.toggle('stacked', stacked);
     stage.setStacked(stacked);
     stage.resize();
     if (cur && changed) { cancelPeek(true); unmount(cur); mount(cur); printSpread(cur, stacked); restPrints(); }
-    if (roomMode) return; // the classroom keeps its camera; the book reframes when it comes back
+    if (roomMode || flatMode) return; // the classroom keeps its camera; the book reframes when it comes back
     applyShot(true);
     placeCard();
   }
@@ -743,7 +827,7 @@ export async function startBook() {
   function frame(now) {
     requestAnimationFrame(frame);
     const real = (now - last) / 1000, dt = Math.min(0.05, real); last = now;
-    if (document.hidden || !cur) return;
+    if (document.hidden || !cur || flatMode) return;
     stage.tick(dt);
     updateCam(dt); updateTurn(dt); updatePeek(dt);
     const a = spring(P.lift, P.lift.goal > P.lift.x ? 9 : 16, dt, P.lift.goal > P.lift.x ? 0.72 : 1);
@@ -763,10 +847,26 @@ export async function startBook() {
       stats.frames++; if (real > 0.034) stats.long++; stats.worst = Math.max(stats.worst, real * 1000);
       stats.hist.push(Math.round(real * 1000)); if (stats.hist.length > 600) stats.hist.shift();
       stats.render = ms;
+      syncGeometry();
     }
   }
   $('#gl').addEventListener('webglcontextlost', (e) => { e.preventDefault(); $('#fallback').textContent = '图形环境被系统暂时回收，恢复后会自动重新载入这一页。'; $('#fallback').hidden = false; });
   $('#gl').addEventListener('webglcontextrestored', () => location.reload());
+
+  // ============================================================ native hit testing: where each live page is on the canvas
+  // A resting page is flat, so one projective matrix per page is exact (measured in the Surface Lab: < 0.3 page px).
+  // A turning sheet is curved and moving: it takes no pointer input until it lands.
+  const _wfl = new THREE.Matrix4();
+  function syncGeometry() {
+    if (!surface) return;
+    const on = !stacked && !T && !roomMode && cur;
+    for (const sp of cache.values()) for (const [lf, side] of [[sp.leafL, -1], [sp.leafR, 1]]) {
+      if (!on || sp !== cur) { surface.setGeometry(lf, null); continue; }
+      const h = side > 0 ? book.hR : book.hL, cx = side * PW / 2;
+      _wfl.set(1 / PXU, 0, 0, cx - PAGE_W / 2 / PXU, 0, 0, 0, h, 0, 1 / PXU, 0, -PAGE_H / 2 / PXU, 0, 0, 0, 1);
+      surface.setGeometry(lf, planeMatrix(stage.cam, _wfl, stage.canvas.clientWidth, stage.canvas.clientHeight));
+    }
+  }
 
   // ============================================================ start
   // plate pixels → screen pixels (for tests and recordings that act on the plate like a student would)
@@ -775,7 +875,20 @@ export async function startBook() {
     const r = stage.canvas.getBoundingClientRect();
     return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height };
   };
-  window.__book = { plateToScreen, stage, book, open, spreads, get cur() { return cur; }, get turning() { return !!T; }, get chapter() { return chapter; }, P, stats, setWide, setLift, applyShot, settled: -1 };
+  // page px → screen px on a resting page (side −1 left, +1 right): for tests that act like a student would
+  const leafToScreen = (side, x, y) => {
+    const h = side > 0 ? book.hR : book.hL, cx = side * PW / 2;
+    const v = new THREE.Vector3(cx + (x - PAGE_W / 2) / PXU, h, (y - PAGE_H / 2) / PXU).project(stage.cam), r = stage.canvas.getBoundingClientRect();
+    return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height };
+  };
+  const elemToScreen = (node) => {
+    const leaf = node.closest('.bk-leaf'); let x = node.offsetWidth / 2, y = node.offsetHeight / 2, n = node;
+    while (n && n !== leaf) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+    const sc = leaf.querySelector('.main'); // fit() may scale the main column
+    if (sc && sc.contains(node) && sc.style.transform) { const z = parseFloat(sc.style.transform.slice(6)) || 1; x = sc.offsetLeft + (x - sc.offsetLeft) * z; y = sc.offsetTop + (y - sc.offsetTop) * z; }
+    return leafToScreen(leaf.classList.contains('leaf-l') ? -1 : 1, x, y);
+  };
+  window.__book = { leafToScreen, elemToScreen, surfaceMode: SURF, surface, flatMode, plateToScreen, stage, book, open, spreads, get cur() { return cur; }, get turning() { return !!T; }, get chapter() { return chapter; }, P, stats, setWide, setLift, applyShot, settled: -1 };
   await (document.fonts?.ready || Promise.resolve());
   layout();
   const m = location.hash.match(/^#p(\d+)/);
