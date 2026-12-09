@@ -20,6 +20,7 @@ import { bindLive } from '../core/live.js';
 import { COURSES } from '../ko/registry.js';
 import { buildSpreads, leftHTML, rightHTML, recordHTML, PLATE, PAGE_W, PAGE_H, subjectOf } from './pages.js';
 import { pageSound } from './sound.js';
+import { createApparatus } from './apparatus.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -48,6 +49,10 @@ export async function startBook() {
   const cache = new Map();
   let cur = null, T = null, peek = null, stacked = false, roomMode = false;
   const sound = pageSound();
+  // the real instrument beside the book (free fall): same store as the plate on the paper
+  const APP_AT = { x: PW + 1.55, z: -3.6 };
+  let app = null, appDirty = false;
+  const appWanted = () => chapter && chapter.ctx && courses[chapter.ci].object === 'freefall' && cur && cur.kind === 'node';
 
   // ============================================================ the knowledge plate (CSS 3D, shares the book camera)
   const ko3d = $('#ko3d'), koCam = $('.cam', ko3d);
@@ -154,6 +159,8 @@ export async function startBook() {
     chapter.api = await boot({ course: courses[ci].id, shell, reader, history: false, mode: 'read' });
     document.body.dataset.subject = courses[ci].subject;
     $('.brand', shell).setAttribute('href', './');
+    if (courses[ci].object === 'freefall' && !app) app = createApparatus(stage, APP_AT);
+    chapter.api.store.subscribe(() => { appDirty = true; });
     chapter.api.store.subscribe((s, ch) => { if (ch.includes('log') || ch.includes('predictions') || ch.includes('annot')) refreshRecords(); if (ch.includes('mode')) syncBar(); });
     // live parts of every cached page of this chapter now talk to this store
     for (const sp of cache.values()) if (sp.course === courses[ci]) bindSpread(sp);
@@ -295,7 +302,10 @@ export async function startBook() {
       chapter.ctx.enterNode(sp.node.id);
       setTimeout(() => { if (cur === sp && !T && P.lift.goal === 0 && liftPref) setLift(true); }, reduced ? 0 : 260);
       showHint(sp);
-    } else { showCard(false); P.lift.x = P.lift.goal = 0; setWide(false); P.wide.x = 0; }
+      if (app) { app.show(appWanted()); appDirty = true; }
+      applyShot();
+    } else {
+      if (app) app.show(false); showCard(false); P.lift.x = P.lift.goal = 0; setWide(false); P.wide.x = 0; }
     syncBar();
     prune();
     window.__book.settled = sp.i;
@@ -507,6 +517,7 @@ export async function startBook() {
     } else {
       g.target.set(0, 1.0, 0.3);
       for (const x of [-PW - 0.6, PW + 0.6]) pts.push([x, 0, -PH / 2 - 0.4], [x, 0, PH / 2 + 0.4]);
+      if (appWanted()) { const [ax, ay, az] = [APP_AT.x, 8.4, APP_AT.z]; pts.push([ax + 1.5, ay, az]); }
       const cg = cardGeom(), top = cg.zb - (cg.H / PXU) * Math.cos(LIFT), yt = cg.y + (cg.H / PXU) * Math.sin(LIFT);
       pts.push([cg.cx - cg.W / PXU / 2, yt, top], [cg.cx + cg.W / PXU / 2, yt, top]);
     }
@@ -555,6 +566,15 @@ export async function startBook() {
     setView({ yaw: lerp(c.from.yaw, c.goal.yaw, u), elev: lerp(c.from.elev, c.goal.elev, ue), dist: lerp(c.from.dist, c.goal.dist, u), target: c.from.target.clone().lerp(c.goal.target, u) });
     if (c.t >= 1) { camTween = null; c.res(); }
   }
+  // the lab stage reframes itself on every resize (including its own adaptive-resolution steps):
+  // route that through the book's shots, keep the lab's close-reading shots (double-click a page)
+  const labFrame = stage.frame.bind(stage);
+  stage.frame = (snap, shotName) => {
+    if (shotName === 'left' || shotName === 'right') return labFrame(snap, shotName);
+    if (roomMode || camTween) return;
+    stage.shot = stacked ? 'page' : 'spread';
+    applyShot(snap);
+  };
   function applyShot(snap) {
     if (roomMode) return;
     const g = readingGoal();
@@ -704,6 +724,7 @@ export async function startBook() {
     const a = spring(P.lift, P.lift.goal > P.lift.x ? 9 : 16, dt, P.lift.goal > P.lift.x ? 0.72 : 1);
     const b = spring(P.wide, 8.5, dt, 0.92);
     if (a || b) placeCard();
+    if (app) { if (app.tick(dt)) stage.dirty = true; if (appDirty && chapter && chapter.ctx && appWanted()) { appDirty = false; const s = chapter.ctx.store.get(); app.update(s, s.view); stage.dirty = true; } }
     if (stage.dirty) {
       const t0 = performance.now();
       stage.render();
