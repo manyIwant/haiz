@@ -1,0 +1,26 @@
+{
+  "suite": "lab-browser",
+  "environment": "Chromium + SwiftShader (software rendering); not a real-GPU, Safari, real-phone or projector run",
+  "experiments": 45,
+  "passed": 18,
+  "results": [
+    "catalog: 45 pages across 11 subjects, each with prediction, answer flap, teacher notes and a course position; \"required student experiment\" is only used where a source is attached (2 pages)",
+    "all 45 pages open in the new book, build their model, print both pages to paper textures and fit; 369 control interactions without an error or an accidental page turn",
+    "the interactive DOM page lies on the printed paper to within 0.2 px on every side",
+    "→ folds the model into its plate, turns a bending two-sided leaf and raises the next model; the hash follows",
+    "hovering a page edge lifts its corner; a click there turns to the next page",
+    "a click on the left page edge turns back",
+    "dragging a page corner a little and letting go springs the leaf back; page, model and index are unchanged",
+    "dragging the corner across the spine and letting go completes the turn",
+    "buttons, sliders and options on the page take the pointer before the page does",
+    "contents sheet lists every page, filters by stage, kind and search text, and jumps with a page turn",
+    "changing the hash by hand turns to that page",
+    "teacher drawer shows the course position (with sources, or an honest \"to be checked\"), questions and the model’s simplifications",
+    "dragging the pendulum bob and letting go starts a swing that gets timed",
+    "pendulum: timing 10 swings records l = 0.80 m, T = 1.836 s (formula 1.795 s), g = 9.37 m/s² into the notebook; CSV export works",
+    "titration: burette 0.00 → 20.10 mL, V = 20.10 mL, c(HCl) = 0.1005 mol/L — reading, volume and result agree; overshooting gives an honestly larger result",
+    "dynasty timeline: the slider steps 公元前 2 年 → 公元前 1 年 → 公元 1 年 with no year 0",
+    "prefers-reduced-motion: deep link opens the right page; → swaps pages at once with no fold or flip",
+    "phone (390×844, quality tier 1): single-page view of the book, text and controls in normal flow below, no horizontal scroll; a leftward swipe on the page turns it"
+  ]
+}
