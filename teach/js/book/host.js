@@ -33,7 +33,8 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => t * t * (3 - 2 * t);
 const easeIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const ORDER = ['free-fall', 'monotonic', 'earth-motion', 'cell-membrane', 'early-china'];
+// Round 03: the three living sample chapters first, then the earlier chapters (kept as they were)
+const ORDER = ['free-fall', 'contour-terrain', 'cell-organelles', 'monotonic', 'earth-motion', 'cell-membrane', 'early-china'];
 
 // the paper's tooth for native pages (the same tile print.js draws into its canvases)
 function grainURL() {
@@ -735,7 +736,7 @@ export async function startBook() {
   const hintBox = el('div', 'ko-hint'); card.append(hintBox);
   function showHint(sp) {
     if (hinted || reduced || localStorage.getItem('haiz-book-hint')) return;
-    const what = { freefall: '拖动小球，或拖地面改变高度', monotonic: '拖动曲线上的点', earth: '拖动地球：沿轨道改变日期', membrane: '拖动膜片转动视角', origins: '点遗址，拖动年代尺' }[sp.course.object] || '直接拖动图中的东西';
+    const what = { terrain: '拖动 A、B 两点，或拖动立起来的地面转一转', cell: '点一个细胞器，看它的结构和功能', freefall: '拖动小球，或拖地面改变高度', monotonic: '拖动曲线上的点', earth: '拖动地球：沿轨道改变日期', membrane: '拖动膜片转动视角', origins: '点遗址，拖动年代尺' }[sp.course.object] || '直接拖动图中的东西';
     hintBox.innerHTML = `<i class="hand-ico"></i><span>${what}</span>`;
     hintBox.classList.add('on');
     setTimeout(() => hintBox.classList.remove('on'), 5200);

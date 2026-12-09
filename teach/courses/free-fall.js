@@ -204,7 +204,7 @@ export default {
         { type: 'check', id: 'half', kicker: '慢放观察', q: '小球落到<b>一半高度</b>时，用了全程时间的多少？', options: ['正好一半', '约 0.71（即 1/√2）', '约四分之一'], answer: 1, explain: '由 h/2 = ½gt₁² 得 t₁ = T/√2 ≈ 0.71T：前一半路程走得慢，用时更长。慢放时看 t 的读数可以验证。' },
       ],
       teach: [
-        { say: '先算：3.2 m 要落多久？写下来。', state: { lanes: ['steel'], h: 3.2, t: 0, air: 1 }, view: 'space', poll: true },
+        { say: '先算：3.2 m 要落多久？写下来。', state: { lanes: ['steel'], h: 3.2, t: 0, air: 1 }, view: 'space' },
         { say: '放手。', play: true },
         { say: '慢放：到一半高度时，t 是多少？', state: { t: 0 }, play: true },
       ],
@@ -226,7 +226,7 @@ export default {
       ],
       teach: [
         { say: '三条关系，一个前提：v₀ = 0，a = g。', view: 'fit', state: { air: 0 } },
-        { say: '20 m 落下，落地速度？', poll: true },
+        { say: '20 m 落下，落地速度？' },
       ],
       ask: ['h ∝ t² 和“相邻相等时间内的位移差恒定”说的是同一件事吗？'],
     },
