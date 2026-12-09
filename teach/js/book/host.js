@@ -74,7 +74,7 @@ export async function startBook() {
     return { W, H, cx, zb, y };
   }
   function placeCard() {
-    const g = cardGeom(), th = P.lift.x * (P.wide.x > 0.5 ? 0.62 : 1) * LIFT;
+    const g = cardGeom(), th = P.lift.x * (1 - P.wide.x) * LIFT; // laid across the spread, the plate lies flat like a fold-out
     const m = new THREE.Matrix4().makeTranslation(g.cx, g.y, g.zb)
       .multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2 + th))
       .multiply(new THREE.Matrix4().makeScale(1 / PXU, 1 / PXU, 1 / PXU));
@@ -598,7 +598,7 @@ export async function startBook() {
       const s = ctx.store.get(), log = s.log || [];
       if (log.length > leftLog && cur.kind === 'node') {
         const r = log[log.length - 1], cols = cur.course.explore.record ? cur.course.explore.record.columns : [];
-        const txt = cols.map(([k, label, d]) => `${label.split('/')[0].trim()} ${typeof r[k] === 'number' ? r[k].toFixed(d) : r[k]}`).join('，');
+        const txt = cols.map(([k, label, d]) => `${label.split(' / ')[0].trim()} ${typeof r[k] === 'number' ? r[k].toFixed(d) : r[k]}`).join('，');
         ctx.store.set({ annot: { ...(s.annot || {}), [cur.node.id]: `实验记录 ${log.length}：${txt}` } });
       }
     }

@@ -192,3 +192,7 @@ body.book.stacked #flow { display: block; position: relative; z-index: 2; backgr
 body.book.stacked #bookbar { bottom: 8px; max-width: calc(100vw - 16px); }
 body.book.stacked #bkTitle { min-width: 0; max-width: 34vw; }
 body.book.stacked .bar .crumb { display: none; }
+/* standing: the plate catches the window light from the upper left; its foot sits in the crease's shade */
+.ko-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: calc(var(--lift, 0) * 1);
+  background: linear-gradient(170deg, rgba(255,250,236,.22), rgba(255,250,236,0) 40%), linear-gradient(0deg, rgba(60,46,28,.16), rgba(60,46,28,0) 9%); }
+.ko-card.standing::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(29,36,34,.28); }
