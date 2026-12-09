@@ -326,7 +326,8 @@ export function mount(host, store, { skin = 'plate', interactive = true } = {}) 
     ctx.fillText('数对图：取样示意，不是证明', M.x + M.s, M.y + M.s - 28);
     ctx.font = font(13, { family: 'sans', weight: 600 });
     ctx.fillStyle = jd.verdict === '严格递增' ? MC.up : jd.verdict === '严格递减' ? MC.down : SEM.ink;
-    ctx.fillText(`按表达式判定：${jd.verdict === '区间含无定义点' ? 'I 含无定义点 0' : `在 I 上${jd.verdict}`}`, M.x + M.s, M.y + M.s - 8);
+    const vt = { 区间含无定义点: 'I 含无定义点 0', 常函数: '常函数，不是严格单调', 区间为空: '区间为空' }[jd.verdict] || `在 I 上${jd.verdict}`;
+    ctx.fillText(`按表达式判定：${vt}`, M.x + M.s, M.y + M.s - 8);
     // the current pair as a cell, connected to its chord
     const cx = M.x + ((s.x1 - s.lo) / (s.hi - s.lo)) * M.s, cy = M.y + (1 - (s.x2 - s.lo) / (s.hi - s.lo)) * M.s;
     if (s.x1 >= s.lo && s.x2 <= s.hi) {
