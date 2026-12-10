@@ -1,0 +1,69 @@
+/* HAIZ Teach · Surface Lab */
+body.slab { margin: 0; height: 100vh; height: 100dvh; overflow: hidden; display: grid; grid-template: auto 1fr / 1fr 280px; background: #b9a78d; font-family: var(--serif); }
+.slab-head { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 18px; padding: 10px 20px; background: rgba(243, 240, 231, .9); border-bottom: 1px solid var(--hair); }
+.slab-head .brand { font: 600 13px var(--sans); letter-spacing: .24em; color: var(--ink); text-decoration: none; }
+.slab-head .brand span { color: var(--copper); }
+.slab-head h1 { font-size: 17px; margin: 0; font-weight: 600; }
+.slab-head h1 em { font-style: normal; font-weight: 400; color: var(--graphite); margin-left: 8px; font-size: 14px; }
+.cap-line { margin: 0 0 0 auto; font: 12.5px var(--sans); color: var(--graphite); }
+.cap-line b { color: var(--glaze); }
+.cap-line b.no { color: var(--clay); }
+#stageWrap { position: relative; min-height: 0; }
+#lab { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.slab-ctl { background: rgba(243, 240, 231, .94); border-left: 1px solid var(--hair); padding: 12px 14px; overflow: auto; font: 13px var(--sans); }
+.slab-ctl fieldset { border: 0; border-top: 1px solid var(--hair); margin: 0 0 10px; padding: 8px 0 0; display: grid; gap: 8px; }
+.slab-ctl legend { font: 600 11px var(--sans); letter-spacing: .2em; color: var(--copper); padding-right: 6px; }
+.slab-ctl label { display: grid; gap: 4px; }
+.slab-ctl label:has(input[type=radio]) { display: flex; gap: 6px; align-items: center; }
+.slab-ctl input[type=range] { width: 100%; accent-color: var(--ink); }
+.slab-ctl button { font: 13px var(--sans); padding: 8px 10px; border: 1px solid var(--ink); background: none; color: var(--ink); cursor: pointer; min-height: 40px; }
+.slab-ctl .hint { margin: 0; color: var(--graphite); font-size: 12px; line-height: 1.5; }
+.stats { margin: 6px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font: 12px var(--mono); color: var(--ink-2); }
+.stats dt { color: var(--graphite); }
+.stats dd { margin: 0; text-align: right; }
+
+/* ---------------------------------------------------------------- the page (540 × 724 CSS px) */
+.lab-page { position: absolute; left: 0; top: 0; width: 540px; height: 724px; box-sizing: border-box; padding: 34px 40px 28px 46px; color: var(--ink); font-size: 14.5px; line-height: 1.75;
+  background-color: #fbf7ec; background-image: var(--grain, none), linear-gradient(90deg, rgba(84,70,50,.30), rgba(84,70,50,.08) 7%, rgba(84,70,50,0) 22%); background-size: 256px 256px, 100% 100%; user-select: text; }
+.lab-page .kicker { font: 600 10px/1 var(--sans); letter-spacing: .2em; color: var(--copper); margin-bottom: 10px; }
+.lab-page section { border-top: 1px solid rgba(29,36,34,.16); padding: 8px 0 6px; }
+.lab-page h2 { font-size: 15.5px; margin: 0 0 4px; font-weight: 600; }
+.lab-page h2 .no { display: inline-block; width: 22px; color: var(--copper); font-family: var(--math); font-size: 18px; }
+.lab-page p { margin: 0 0 4px; }
+.lab-page .term { font: inherit; color: var(--c-x); background: none; border: 0; border-bottom: 1px dotted currentColor; padding: 0; cursor: pointer; }
+.lab-page .term[aria-expanded="true"] { color: var(--clay); }
+.lab-page .gloss { font-family: var(--hand); color: var(--clay); font-size: 14px; line-height: 1.5; margin: 2px 0 2px 1em; }
+.lab-page .row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.lab-page input#pred { width: 64px; font: 600 15px var(--sans); color: var(--c-t); border: 0; border-bottom: 1.5px solid var(--c-t); background: transparent; padding: 0 2px; text-align: center; outline: none; }
+.lab-page input#pred:focus { background: rgba(154,114,48,.08); }
+.lab-page textarea { width: 100%; box-sizing: border-box; font: 15px/1.6 var(--hand); color: var(--clay); border: 0; background: repeating-linear-gradient(transparent 0 23px, rgba(29,36,34,.18) 23px 24px); resize: none; padding: 0 2px; outline: none; height: 50px; }
+.lab-page .bench { display: grid; grid-template-columns: 74px 1fr; gap: 12px; align-items: start; }
+.lab-page #fall { width: 70px; height: 170px; }
+.lab-page #fall .ruler, .lab-page #fall .ground { stroke: var(--ink); stroke-width: 1; }
+.lab-page #fall #ticks line { stroke: var(--ink); stroke-width: .6; }
+.lab-page #fall #ticks text { font: 6px var(--sans); fill: var(--graphite); }
+.lab-page #fall #ball { fill: #4a5250; stroke: var(--ink); stroke-width: .6; }
+.lab-page .slider { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; font-size: 14px; }
+.lab-page .slider input { accent-color: var(--c-x); }
+.lab-page .eq { font-family: var(--math); font-size: 17px; }
+.lab-page .eq b { font-family: var(--sans); font-size: 15px; color: var(--c-t); }
+.lab-page .dim { font: 11.5px var(--sans); color: var(--graphite); }
+.lab-page .pbtn { font: 600 13px var(--serif); letter-spacing: .1em; border: 0; border-bottom: 1px solid var(--copper); background: none; color: var(--ink); padding: 4px 2px; margin-right: 12px; cursor: pointer; min-height: 30px; }
+.lab-page .pbtn[aria-pressed="true"] { color: var(--copper); }
+.lab-page .readout { font: 12.5px var(--sans); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.lab-page .verdict { font: 14px var(--hand); color: var(--clay); min-height: 1.4em; }
+.lab-page .maprow { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: start; }
+.lab-page .cmap-box { flex: none; width: 150px; height: 150px; }
+.lab-page #cmap { display: block; width: 150px; height: 150px; background: #fbf7ec; }
+.lab-page #cmap path { fill: none; stroke: #5d4b33; stroke-width: .35; }
+.lab-page #cmap path.idx { stroke-width: .7; }
+.lab-page .small { font-size: 12.5px; line-height: 1.65; color: var(--ink-2); }
+.lab-page ::selection { background: rgba(44, 95, 141, .25); }
+#probe { position: absolute; inset: 0; z-index: 9; }
+
+/* without HTML-in-Canvas: the same element as plain DOM, leaning back a little (compatibility path) */
+#fallbackHost { position: absolute; inset: 0; display: grid; place-items: center; perspective: 1400px; overflow: auto; }
+#fallbackHost .lab-page { position: relative; transform: rotateX(18deg); box-shadow: 0 30px 40px -20px rgba(40,30,10,.5); }
+#fallbackHost .note { position: absolute; left: 16px; bottom: 16px; max-width: 420px; background: var(--ink); color: var(--paper); padding: 10px 14px; font: 13px var(--sans); }
+
+@media (max-width: 860px) { body.slab { grid-template: auto 1fr auto / 1fr; } .slab-ctl { max-height: 38vh; border-left: 0; border-top: 1px solid var(--hair); } }
