@@ -59,6 +59,8 @@ export async function startBook() {
   const N = spreads.length;
 
   let stage;
+  // probe on a throwaway canvas first: without WebGL 2 we go flat quietly instead of letting three.js log an error
+  if (SURF.mode !== 'flat') { let ok = false; try { const c = document.createElement('canvas'); const g = c.getContext('webgl2'); ok = !!g; g?.getExtension('WEBGL_lose_context')?.loseContext(); } catch (e) { /* */ } if (!ok) { SURF.mode = 'flat'; SURF.why = 'WebGL 2 不可用，自动改为平面阅读'; } }
   if (SURF.mode !== 'flat') {
     try { stage = new Stage($('#gl'), $('#css3d'), { quality }); }
     catch (e) { SURF.mode = 'flat'; SURF.why = `WebGL 2 不可用（${e.message}），自动改为平面阅读`; }

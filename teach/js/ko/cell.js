@@ -49,7 +49,7 @@ export const liveMap = {
   kind: { get: (s) => s.kind, set: (v) => ({ kind: v, sel: '' }) },
   sel: { get: (s) => s.sel, set: (v) => ({ sel: v }) },
 };
-export function readouts(s) { const o = ORGANELLES[s.sel]; return o ? [['t', o.name, ''], ['a', MEMNAME[o.mem], '']] : [['t', s.kind === 'plant' ? '植物细胞' : '动物细胞', '']]; }
+export function readouts(s) { const o = ORGANELLES[s.sel]; return o ? [['t', `结构 = ${o.name}`, ''], ['a', `膜 = ${MEMNAME[o.mem]}`, '']] : [['t', `细胞 = ${s.kind === 'plant' ? '植物细胞' : '动物细胞'}`, '']]; }
 export const recordReady = (s) => !!s.sel;
 export function recordRow(s) { const o = ORGANELLES[s.sel] || {}; return { kind: s.kind === 'plant' ? '植物' : '动物', name: o.name || '', mem: MEMNAME[o.mem] ?? '' }; }
 const chaseAt = (f) => { let c = CHASE[0]; for (const k of CHASE) if (f >= k.f) c = k; return c; };

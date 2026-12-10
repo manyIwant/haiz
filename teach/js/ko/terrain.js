@@ -34,7 +34,8 @@ export function recordRow(s) {
   return { L: P.at(-1).d, zA: P[0].z, zB: P.at(-1).z, zmax: Math.max(...zs), zmin: Math.min(...zs), vis: visibleAB(s) ? '看得见' : '被挡住' };
 }
 function visibleAB(s) { const P = section(s.A, s.B, 200), a = P[0].z + 1.6, b = P.at(-1).z + 1.6; return P.every((p, i) => p.z <= a + (b - a) * (i / (P.length - 1)) + 0.01); }
-export function readouts(s) { const P = section(s.A, s.B, 160); return [['x', `A–B ${P.at(-1).d.toFixed(2)} km`, ''], ['t', `A ${P[0].z.toFixed(0)} m`, ''], ['t', `B ${P.at(-1).z.toFixed(0)} m`, ''], ['a', visibleAB(s) ? 'A、B 互相看得见' : 'A、B 之间被挡住', '']]; }
+export function readouts(s) { const P = section(s.A, s.B, 160); // written as "名称 = 值": the panel then shows no physics glyph (x, t, a mean position, time, acceleration elsewhere)
+  return [['x', `剖面长 = ${P.at(-1).d.toFixed(2)} km`, ''], ['t', `A 海拔 = ${P[0].z.toFixed(0)} m`, ''], ['t', `B 海拔 = ${P.at(-1).z.toFixed(0)} m`, ''], ['a', `通视 = ${visibleAB(s) ? 'A、B 互相看得见' : 'A、B 之间被挡住'}`, '']]; }
 
 // ---------------------------------------------------------------- precomputed field on the mesh grid
 const N = 64;
@@ -241,16 +242,21 @@ export function mount(host, store, { interactive = true } = {}) {
 
   // ---------------- pointer: handles A/B, landmarks, rotating the tilted ground, reading elevation
   function local(e) { const r = canvas.getBoundingClientRect(), zf = plate.zoom || 1; return [(e.clientX - r.left) / zf, (e.clientY - r.top) / zf]; }
-  function unproject(L, x, y) {
-    // invert the projection on the ground: iterate on the elevation under the guess
-    let u = 0.5, v = 0.5;
-    for (let n = 0; n < 6; n++) {
-      const z = height(clamp(u, 0, 1), clamp(v, 0, 1));
-      const o = P(L, 0.5, 0.5, z, V.rise.value), du = P(L, 0.51, 0.5, z, V.rise.value), dv = P(L, 0.5, 0.51, z, V.rise.value);
-      const ax = (du[0] - o[0]) / 0.01, ay = (du[1] - o[1]) / 0.01, bx = (dv[0] - o[0]) / 0.01, by = (dv[1] - o[1]) / 0.01, det = ax * by - ay * bx;
-      if (Math.abs(det) < 1e-9) break;
+  function unproject(L, x, y, guess) {
+    // invert the projection on the raised ground. Where the view is tilted a screen point can meet the ground in
+    // more than one place (in front of and behind a hill); start from the point being dragged and take damped
+    // Newton steps on the full projection, so a drag follows the surface continuously instead of jumping.
+    let [u, v] = guess || [0.5, 0.5];
+    const R = V.rise.value, at = (a, b) => P(L, a, b, height(clamp(a, 0, 1), clamp(b, 0, 1)), R), e = 0.004;
+    for (let n = 0; n < 14; n++) {
+      const o = at(u, v), du = at(u + e, v), dv = at(u, v + e);
+      const ax = (du[0] - o[0]) / e, ay = (du[1] - o[1]) / e, bx = (dv[0] - o[0]) / e, by = (dv[1] - o[1]) / e, det = ax * by - ay * bx;
+      if (Math.abs(det) < 1e-6) break;
       const rx = x - o[0], ry = y - o[1];
-      u = 0.5 + (rx * by - ry * bx) / det; v = 0.5 + (ax * ry - ay * rx) / det;
+      let su = (rx * by - ry * bx) / det, sv = (ax * ry - ay * rx) / det;
+      const m = Math.hypot(su, sv); if (m > 0.08) { su *= 0.08 / m; sv *= 0.08 / m; }
+      u += su; v += sv;
+      if (Math.hypot(rx, ry) < 0.3) break;
     }
     return [u, v];
   }
@@ -276,7 +282,7 @@ export function mount(host, store, { interactive = true } = {}) {
     });
     canvas.addEventListener('pointermove', (e) => {
       if (drag) {
-        if (drag.kind === 'A' || drag.kind === 'B') { const [x, y] = local(e), [u, v] = unproject(layout(), x, y); store.set({ [drag.kind]: [clamp(u, 0.02, 0.98), clamp(v, 0.02, 0.98)] }); }
+        if (drag.kind === 'A' || drag.kind === 'B') { const [x, y] = local(e), [u, v] = unproject(layout(), x, y, store.get()[drag.kind]); store.set({ [drag.kind]: [clamp(u, 0.02, 0.98), clamp(v, 0.02, 0.98)] }); }
         else if (drag.kind === 'orbit') { const [x] = local(e); store.set({ yaw: clamp(drag.yaw + (x - drag.x) * 0.006, -1.05, 1.05) }); }
         return;
       }
@@ -315,6 +321,8 @@ export function mount(host, store, { interactive = true } = {}) {
   draw();
   return {
     canvas, draw,
+    // where a section end sits on the canvas (CSS px): lets a test press the handle as a student would
+    handle: (k) => { const s = store.get(), pt = s[k], zf = plate.zoom || 1, q = P(layout(), pt[0], pt[1], height(...pt), V.rise.value); return [q[0] * zf, q[1] * zf]; },
     resize: () => { plate.fit(); draw(); },
     dispose() { unsub(); stopPlay && stopPlay(); plate.dispose(); canvas.remove(); },
     play, pause: () => store.set({ playing: false }), toggle: () => (store.get().playing ? store.set({ playing: false }) : play()),

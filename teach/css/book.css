@@ -193,7 +193,7 @@ body.book.stacked #css3d { display: none; }
 body.book.stacked #gl { touch-action: pan-y; }
 #flow { display: none; }
 body.book.stacked #flow { display: block; position: relative; z-index: 2; background: #f7f3e8; padding: 0 0 96px; }
-#flow .bk-leaf { width: auto; height: auto; transform: none !important; }
+#flow .bk-leaf { width: auto !important; height: auto !important; transform: none !important; }
 #flow .leaf-l.k-node { display: block; padding: 16px 20px 8px; }
 #flow .leaf-l .side { padding: 0; text-align: left; }
 #flow .leaf-r { padding: 4px 20px 16px; }
@@ -209,20 +209,20 @@ body.book.stacked .bar .crumb { display: none; }
   background: linear-gradient(170deg, rgba(255,250,236,.22), rgba(255,250,236,0) 40%), linear-gradient(0deg, rgba(60,46,28,.16), rgba(60,46,28,0) 9%); }
 .ko-card.standing::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(29,36,34,.28); }
 #bookbar button { white-space: nowrap; }
-body.book.stacked #bkSound, body.book.stacked #bkFull, body.book.stacked #bookbar .sep { display: none; }
+body.book.stacked #bkSound, body.book.stacked #bkWide, body.book.stacked #bkFull, body.book.stacked #bookbar .sep { display: none; }
 body.book.stacked #bookbar button { min-width: 40px; padding: 0 8px; }
 body.book.on-title .bar .crumb { visibility: hidden; }
 
 /* ---------------------------------------------------------------- Round 03 · native pages (HTML-in-Canvas)
    The page element is a drawable child of the WebGL canvas: the browser paints it, the paper shows it.
    Paper colour, tooth and the gutter's shade are CSS here (print.js drew them by hand on the compatibility path). */
-.bk-leaf.hic { position: absolute; left: 0; top: 0; pointer-events: auto; user-select: text; -webkit-user-select: text; background-color: #fbf7ec; background-size: 256px 256px, 100% 100%, 100% 100%; }
-.bk-leaf.hic * { pointer-events: auto; }
-.leaf-l.hic { background-image: var(--grain), linear-gradient(270deg, rgba(84,70,50,.42), rgba(84,70,50,.2) 2.4%, rgba(84,70,50,.05) 9%, rgba(84,70,50,0) 20%), linear-gradient(90deg, rgba(84,70,50,.07), rgba(84,70,50,0) 3%); }
-.leaf-r.hic { background-image: var(--grain), linear-gradient(90deg, rgba(84,70,50,.42), rgba(84,70,50,.2) 2.4%, rgba(84,70,50,.05) 9%, rgba(84,70,50,0) 20%), linear-gradient(270deg, rgba(84,70,50,.07), rgba(84,70,50,0) 3%); }
-.bk-leaf.hic .plate-well { background: rgba(232,226,210,.42); box-shadow: inset 0 0 0 .8px rgba(29,36,34,.28); }
+#gl > .bk-leaf.hic { position: absolute; left: 0; top: 0; pointer-events: auto; user-select: text; -webkit-user-select: text; background-color: #fbf7ec; background-size: 256px 256px, 100% 100%, 100% 100%; }
+#gl > .bk-leaf.hic * { pointer-events: auto; }
+#gl > .leaf-l.hic { background-image: var(--grain), linear-gradient(270deg, rgba(84,70,50,.42), rgba(84,70,50,.2) 2.4%, rgba(84,70,50,.05) 9%, rgba(84,70,50,0) 20%), linear-gradient(90deg, rgba(84,70,50,.07), rgba(84,70,50,0) 3%); }
+#gl > .leaf-r.hic { background-image: var(--grain), linear-gradient(90deg, rgba(84,70,50,.42), rgba(84,70,50,.2) 2.4%, rgba(84,70,50,.05) 9%, rgba(84,70,50,0) 20%), linear-gradient(270deg, rgba(84,70,50,.07), rgba(84,70,50,0) 3%); }
+#gl > .bk-leaf.hic .plate-well { background: rgba(232,226,210,.42); box-shadow: inset 0 0 0 .8px rgba(29,36,34,.28); }
 .plate-print { position: absolute; inset: 0; width: 100%; height: 100%; }
-.bk-leaf.hic ::selection { background: rgba(44, 95, 141, .24); }
+#gl > .bk-leaf.hic ::selection { background: rgba(44, 95, 141, .24); }
 
 /* ---------------------------------------------------------------- Round 03 · blocks written on the page */
 .bk-leaf .blocks { margin-top: 8px; display: grid; gap: 6px; }
