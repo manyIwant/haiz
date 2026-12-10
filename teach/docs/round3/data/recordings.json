@@ -1,0 +1,22 @@
+{
+  "when": "2026-12-10T00:44:06.565Z",
+  "browser": "158.0.8127.88",
+  "log": [
+    {
+      "scene": "lab",
+      "frames": 262,
+      "errors": [
+        "THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The \"position\" attribute is likely to have NaN values. Es",
+        "THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The \"position\" attribute is likely to have NaN values. Es",
+        "THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The \"position\" attribute is likely to have NaN values. Es",
+        "THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The \"position\" attribute is likely to have NaN values. Es",
+        "THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The \"position\" attribute is likely to have NaN values. Es"
+      ]
+    },
+    {
+      "scene": "write",
+      "frames": 196,
+      "errors": []
+    }
+  ]
+}

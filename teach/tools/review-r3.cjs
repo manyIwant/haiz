@@ -192,7 +192,7 @@ const at = (p, sel, side) => p.evaluate(([sel, side]) => { const L = side < 0 ? 
 
   // ---------------------------------------------------------------- 6 Surface Lab: IME and selection on a CURVED page
   if (want('lab')) {
-    const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+    const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
     await p.goto(`${srv.base}/teach/surface-lab.html`); await p.waitForFunction(() => window.__lab && window.__lab.native, null, { timeout: 60000 }); await p.waitForTimeout(1200);
     await p.evaluate(() => __lab.setCurl(0.3)); await p.waitForTimeout(500);
     const pos = (id) => p.evaluate((id) => { const n = document.getElementById(id); let x = n.offsetWidth / 2, y = n.offsetHeight / 2, e = n; while (e && e.id !== 'page') { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { pt: __lab.toScreen(x, y), x, y }; }, id);
@@ -207,6 +207,8 @@ const at = (p, sel, side) => p.evaluate(([sel, side]) => { const L = side < 0 ? 
     await p.click('#turn'); await p.waitForTimeout(3500);
     check('试验场：完整翻过去再翻回来，输入内容与实验参数保留', await p.evaluate(() => document.getElementById('obs').value === '钢球越落越快' && __lab.st.h !== 1.8));
     await p.evaluate(() => __lab.setRise(1.6)); await p.waitForTimeout(600);
+    const nan = await p.evaluate(() => { let bad = 0; __lab.terrain.children.forEach((m) => { for (const v of m.geometry.attributes.position.array) if (!Number.isFinite(v)) bad++; }); return bad; });
+    check('试验场：等高线从纸面升起，几何没有无效坐标', nan === 0, `无效坐标 ${nan} 个`);
     await p.screenshot({ path: path.join(OUT, '12-lab-curl-rise.jpg'), type: 'jpeg', quality: 85 });
     check('试验场：没有页面错误', errs.length === 0, errs.join(' | '));
     await ctx.close();

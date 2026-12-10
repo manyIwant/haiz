@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-10T00:39:51.214Z",
+  "when": "2026-12-10T00:45:25.301Z",
   "browser": "158.0.8127.88",
   "renderer": "SwiftShader (software GL, no GPU)",
   "turnMs": [
@@ -230,9 +230,15 @@
       "sections": [
         "projector"
       ]
+    },
+    {
+      "when": "2026-12-10T00:45:25.301Z",
+      "sections": [
+        "lab"
+      ]
     }
   ],
-  "passed": 45,
+  "passed": 46,
   "failed": 0,
   "results": [
     {
@@ -426,6 +432,21 @@
       "detail": ""
     },
     {
+      "name": "投影尺寸：进入授课模式",
+      "ok": true,
+      "detail": "相机进入课堂用了 15.6 s（软件渲染）"
+    },
+    {
+      "name": "投影：授课 → 书页",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "投影：没有页面错误",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "试验场：弯曲纸页上的文本框，中文输入",
       "ok": true,
       "detail": "纸页翻起 0.3，文本框可见"
@@ -441,22 +462,12 @@
       "detail": ""
     },
     {
+      "name": "试验场：等高线从纸面升起，几何没有无效坐标",
+      "ok": true,
+      "detail": "无效坐标 0 个"
+    },
+    {
       "name": "试验场：没有页面错误",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "投影尺寸：进入授课模式",
-      "ok": true,
-      "detail": "相机进入课堂用了 15.6 s（软件渲染）"
-    },
-    {
-      "name": "投影：授课 → 书页",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "投影：没有页面错误",
       "ok": true,
       "detail": ""
     }

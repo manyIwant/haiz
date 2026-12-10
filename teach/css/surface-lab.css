@@ -53,7 +53,8 @@ body.slab { margin: 0; height: 100vh; height: 100dvh; overflow: hidden; display:
 .lab-page .readout { font: 12.5px var(--sans); font-variant-numeric: tabular-nums; color: var(--ink-2); }
 .lab-page .verdict { font: 14px var(--hand); color: var(--clay); min-height: 1.4em; }
 .lab-page .maprow { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: start; }
-.lab-page #cmap { width: 150px; height: 150px; background: #fbf7ec; }
+.lab-page .cmap-box { flex: none; width: 150px; height: 150px; }
+.lab-page #cmap { display: block; width: 150px; height: 150px; background: #fbf7ec; }
 .lab-page #cmap path { fill: none; stroke: #5d4b33; stroke-width: .35; }
 .lab-page #cmap path.idx { stroke-width: .7; }
 .lab-page .small { font-size: 12.5px; line-height: 1.65; color: var(--ink-2); }

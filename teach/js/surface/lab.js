@@ -172,7 +172,8 @@ const rings = LEVELS.flatMap(({ level, lines }) => lines.map((l) => {
 const zW = (z) => ((z - ZMIN) / (ZMAX - ZMIN)) * (150 * (ZMAX - ZMIN) / 10000) * EXAG / U; // world height of elevation z
 function mapLayout() {
   // the map's place on the page, from layout (not from the screen)
-  let x = 0, y = 0, n = $('#cmap');
+  // measured on the wrapping <div>: an <svg> has no offsetLeft/offsetParent, which made every lifted point NaN
+  let x = 0, y = 0, n = $('#cmapBox');
   const w = n.clientWidth, h = n.clientHeight;
   while (n && n !== page) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
   mapRect = { x, y, w, h };
@@ -304,7 +305,7 @@ resize(); aim(); mapLayout(); bend(); updateGeometry(); showStats();
 requestAnimationFrame(frame);
 // a hook for the tests and recordings: page px → screen px through the real (bent) sheet
 window.__lab = {
-  native: true, caps, surface, page, cam,
+  native: true, caps, surface, page, cam, terrain,
   setCurl(c) { anim = null; curl = c; $('#curl').value = c; bend(); aim(); },
   setRise(r) { rise = r; $('#rise').value = r; placeTerrain(); },
   setHitMode(m) { hitMode = m; updateGeometry(); },
