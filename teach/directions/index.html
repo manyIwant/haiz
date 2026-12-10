@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HAIZ Teach · 三个艺术方向</title>
+<link rel="stylesheet" href="../css/teach.css">
+<style>
+body { overflow-x: hidden; }
+.switch { position: sticky; top: 0; z-index: 20; display: flex; align-items: baseline; gap: 28px; padding: 14px clamp(16px, 4vw, 48px); background: rgba(243,240,231,.94); border-bottom: 1px solid var(--faint); backdrop-filter: blur(6px); }
+.switch .brand { font-family: var(--sans); font-weight: 700; letter-spacing: .16em; font-size: 13px; margin-right: auto; }
+.switch .brand span { color: var(--copper); }
+.switch button { background: none; border: 0; padding: 4px 0; cursor: pointer; font-family: var(--sans); font-size: 13px; letter-spacing: .06em; color: var(--graphite); border-bottom: 2px solid transparent; }
+.switch button[aria-selected="true"] { color: var(--ink); border-color: var(--ink); }
+.switch .note { font-family: var(--sans); font-size: 12px; color: var(--graphite); }
+.dir { display: none; min-height: calc(100vh - 52px); }
+.dir.on { display: block; }
+
+/* ---------------- A · The Living Book ---------------- */
+#A { background: #e4e0d4; padding: clamp(12px, 3vw, 40px); }
+.spread { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(360px, 1.25fr); max-width: 1480px; margin: 0 auto; background: var(--paper); box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 18px 40px -24px rgba(30,30,20,.35); position: relative; }
+.spread::after { content: ""; position: absolute; left: calc(100% * 1 / 2.25); top: 0; bottom: 0; width: 46px; transform: translateX(-23px); background: linear-gradient(90deg, transparent, rgba(60,50,30,.07) 45%, rgba(60,50,30,.12) 50%, rgba(60,50,30,.05) 56%, transparent); pointer-events: none; }
+.pageL { padding: clamp(28px, 4vw, 64px) clamp(24px, 3.6vw, 56px) 40px; position: relative; }
+.pageR { padding: clamp(28px, 4vw, 56px) clamp(20px, 3vw, 44px) 28px; display: flex; flex-direction: column; }
+.runhead { display: flex; justify-content: space-between; font-family: var(--sans); font-size: 11px; letter-spacing: .14em; color: var(--graphite); margin-bottom: 34px; }
+.pageL h2 { font-weight: 600; font-size: clamp(26px, 2.4vw, 34px); letter-spacing: .04em; margin: 0 0 6px; line-height: 1.35; }
+.pageL h2 small { display: block; font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: .2em; color: var(--copper); margin-bottom: 10px; }
+.pageL p { margin: 0 0 1em; max-width: calc(100% - 136px); }
+.pageL .eq, .pageL .transport { max-width: calc(100% - 136px); }
+.margin { position: absolute; right: clamp(16px, 2vw, 32px); width: 112px; font-family: var(--hand); font-size: 15px; line-height: 1.5; color: var(--clay); }
+.fig { flex: 1; min-height: 420px; position: relative; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.cap { font-family: var(--serif); font-size: 13.5px; color: var(--ink-2); margin-top: 10px; line-height: 1.7; }
+.cap b { font-family: var(--sans); font-weight: 600; letter-spacing: .08em; margin-right: .6em; }
+.folio { font-family: var(--sans); font-size: 11px; color: var(--graphite); text-align: center; margin-top: 18px; letter-spacing: .1em; }
+
+/* ---------------- B · The Scientific Instrument ---------------- */
+#B { background: #d9ddd7; padding: clamp(12px, 2.6vw, 36px); font-family: var(--sans); }
+.inst { max-width: 1480px; margin: 0 auto; display: grid; grid-template-columns: 1fr 300px; gap: 2px; background: #b9bfb8; border: 1px solid #a8afa7; }
+.inst > * { background: #e9ebe6; }
+.inst .view { position: relative; min-height: 600px; }
+.inst .side { padding: 18px 18px 22px; display: flex; flex-direction: column; gap: 18px; }
+.inst h3 { margin: 0; font-size: 11px; letter-spacing: .2em; font-weight: 600; color: #4a524e; }
+.inst .readout { font-family: var(--mono); font-size: 28px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.inst .readout small { font-size: 12px; color: #59625d; margin-left: 4px; }
+.inst label { display: block; font-size: 12px; color: #3b4440; margin-bottom: 4px; }
+.inst input[type=range] { width: 100%; accent-color: #2a302d; }
+.inst .seg { display: flex; border: 1px solid #8d948f; }
+.inst .seg button { flex: 1; background: none; border: 0; padding: 7px 2px; font-size: 12px; cursor: pointer; border-right: 1px solid #8d948f; }
+.inst .seg button:last-child { border-right: 0; }
+.inst .seg button[aria-pressed="true"] { background: #2a302d; color: #f0f0ea; }
+.inst table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
+.inst td, .inst th { border-bottom: 1px solid #c4c9c2; padding: 4px 2px; text-align: right; font-weight: 400; }
+.inst th { color: #59625d; font-family: var(--sans); font-size: 11px; }
+.inst .bar { grid-column: 1 / -1; display: flex; gap: 2px; background: #b9bfb8; }
+.inst .bar button { flex: 1; background: #e9ebe6; border: 0; padding: 12px 6px; font-size: 13px; cursor: pointer; letter-spacing: .04em; }
+.inst .bar button[aria-current="true"] { background: #2a302d; color: #f2f2ec; }
+
+/* ---------------- C · The World as Textbook ---------------- */
+#C { position: relative; background: #e9ebe4; }
+#C .view { position: absolute; inset: 0; }
+#C .story { position: absolute; right: clamp(16px, 4vw, 56px); bottom: clamp(20px, 6vh, 64px); width: min(420px, 86vw); background: rgba(243,240,231,.9); padding: 22px 26px 18px; border-top: 2px solid var(--ink); }
+#C .story h2 { margin: 0 0 8px; font-weight: 600; font-size: 24px; letter-spacing: .04em; }
+#C .story p { margin: 0 0 12px; font-size: 16px; }
+#C .chap { position: absolute; right: clamp(16px, 4vw, 56px); top: 24px; display: flex; flex-direction: column; gap: 6px; text-align: right; font-family: var(--sans); font-size: 12px; letter-spacing: .1em; }
+#C .chap button { background: none; border: 0; cursor: pointer; color: var(--graphite); padding: 2px 0; text-align: right; }
+#C .chap button[aria-current="true"] { color: var(--ink); font-weight: 650; }
+#C .chap button[aria-current="true"]::after { content: " ●"; color: var(--c-t); }
+#C .scale { position: absolute; left: clamp(16px, 4vw, 56px); top: 24px; font-family: var(--sans); font-size: 12px; color: var(--graphite); letter-spacing: .12em; }
+
+.transport { display: flex; gap: 14px; align-items: center; font-family: var(--sans); font-size: 13px; margin-top: 12px; flex-wrap: wrap; }
+.transport button { background: none; border: 1px solid var(--hair); padding: 6px 12px; cursor: pointer; }
+.transport input[type=range] { flex: 1; min-width: 140px; accent-color: var(--c-t); }
+
+@media (max-width: 900px) {
+  .spread { grid-template-columns: 1fr; }
+  .spread::after { display: none; }
+  .margin { position: static; transform: none; width: auto; margin: -6px 0 12px; }
+  .inst { grid-template-columns: 1fr; }
+  .inst .view { min-height: 62vh; }
+  #C { min-height: 92vh; }
+  #C .story { position: absolute; bottom: 12px; padding: 16px 18px 12px; }
+  #C .story p { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<nav class="switch" role="tablist" aria-label="艺术方向">
+  <span class="brand">HAIZ<span>.</span> TEACH · 方向研究</span>
+  <button role="tab" data-dir="A" aria-selected="true">A · 活的书</button>
+  <button role="tab" data-dir="B" aria-selected="false">B · 知识仪器</button>
+  <button role="tab" data-dir="C" aria-selected="false">C · 世界即教材</button>
+  <span class="note">同一个知识对象，同一份状态：切换方向不丢失时间与参数</span>
+</nav>
+
+<!-- ======================= A ======================= -->
+<section class="dir on" id="A" role="tabpanel" aria-label="方向 A 活的书">
+  <div class="spread">
+    <div class="pageL">
+      <div class="runhead"><span>物理 · 必修第一册</span><span>第二章 匀变速直线运动的研究</span></div>
+      <h2><small>2 · 4</small>自由落体运动</h2>
+      <p>从 <span class="live x" data-key="h" data-min="0.5" data-max="20" data-step="0.1" data-digits="1" data-label="下落高度"></span> 米高处，由静止释放一个 <span class="live pick" data-key="lane0" data-label="物体" data-options='[["steel","钢球"],["pingpong","乒乓球"],["paperball","纸团"],["sheet","平放的纸片"],["feather","羽毛"]]'></span>。它越落越快——但快得有没有规律？</p>
+      <p>眼睛跟不上它，照相机可以。每隔 <span class="live pick t" data-key="dt" data-label="频闪间隔" data-options='[[0.1,"0.1"],[0.05,"0.05"],[0.03333333333333333,"1/30"]]'></span> 秒闪一次光，把同一个物体在不同时刻的位置留在同一张底片上。<button class="act" data-stage="strobe">拍一张频闪照片</button></p>
+      <p>相邻两个像之间的距离 <span class="m x">Δx</span> 一段比一段长，而它们的<em>差</em>几乎不变。把照片上的每个像，按它被拍下的时刻向右挪开：<button class="act" data-stage="unfold">沿时间展开</button>。竖直的一列点，变成了一条曲线——这就是 <span class="m x">x</span>–<span class="m t">t</span> 图像。</p>
+      <p>每一段 <span class="m x">Δx</span> 除以 <span class="m t">Δt</span>，就是这一小段时间里的平均速度。<button class="act" data-stage="bars">让每一段立起来</button>，它们的顶端连成一条直线：<button class="act" data-stage="fit">量出它的斜率</button>。</p>
+      <span class="eq"><span class="m v">v</span> = <span class="m g">g</span><span class="m t">t</span>　　<span class="m x">x</span> = <span class="frac"><span>1</span><span>2</span></span><span class="m g">g</span><span class="m t">t</span><sup>2</sup></span>
+      <div class="margin" style="top: 330px">差不变 → 速度均匀地增加</div>
+      <div class="margin" style="top: 520px">斜率 = 每秒增加的速度</div>
+      <div class="transport"><button data-t="toggle">播放</button><button data-t="step">单帧</button><button data-stage="space">回到实物</button><input type="range" min="0" max="1000" value="0" data-t="scrub" aria-label="时间"></div>
+    </div>
+    <div class="pageR">
+      <div class="runhead"><span>图 2-4-1</span><span>频闪照片与位移图像</span></div>
+      <div class="fig" data-fig="A"></div>
+      <div class="cap"><b>图 2-4-1</b>按住物体上下拖，就是拨动时间；拖地面改变高度；点照片上的像，看它是第几次曝光。物体按比例绘制；直径小于 14 像素的物体放大显示，位置不受影响。</div>
+      <div class="folio">— 47 —</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= B ======================= -->
+<section class="dir" id="B" role="tabpanel" aria-label="方向 B 知识仪器">
+  <div class="inst">
+    <div class="view" data-fig="B"></div>
+    <div class="side">
+      <div><h3>读数</h3>
+        <div class="readout"><span class="t">t</span> <span data-r="t">0.000</span><small>s</small></div>
+        <div class="readout"><span class="x">x</span> <span data-r="x">0.000</span><small>m</small></div>
+        <div class="readout"><span class="v">v</span> <span data-r="v">0.000</span><small>m/s</small></div>
+      </div>
+      <div><label>下落高度 <b data-r="h"></b> m</label><input type="range" min="0.5" max="20" step="0.1" data-k="h"></div>
+      <div><label>物体</label><div class="seg" data-k="lane0">
+        <button data-v="steel">钢球</button><button data-v="pingpong">乒乓球</button><button data-v="paperball">纸团</button><button data-v="feather">羽毛</button></div></div>
+      <div><label>管内空气 <b data-r="air"></b></label><input type="range" min="0" max="1" step="0.01" data-k="air"></div>
+      <div><label>频闪间隔</label><div class="seg" data-k="dt"><button data-v="0.1">0.1 s</button><button data-v="0.05">0.05 s</button><button data-v="0.03333333333333333">1/30 s</button></div></div>
+      <div><h3>记录</h3>
+        <table><thead><tr><th>#</th><th>h/m</th><th>t/s</th><th>g/(m·s⁻²)</th></tr></thead><tbody data-r="log"></tbody></table>
+        <div class="transport"><button data-t="log">记录这一次</button></div>
+      </div>
+    </div>
+    <div class="bar">
+      <button data-t="toggle">播放 / 暂停</button><button data-t="step">单帧 Δt</button>
+      <button data-stage="space">实物</button><button data-stage="strobe">频闪</button><button data-stage="unfold">x–t</button><button data-stage="flip">换向</button><button data-stage="bars">v–t</button><button data-stage="fit">斜率</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= C ======================= -->
+<section class="dir" id="C" role="tabpanel" aria-label="方向 C 世界即教材" style="height: calc(100vh - 52px); min-height: 560px">
+  <div class="view" data-fig="C"></div>
+  <div class="scale" data-r="scale">尺度 · 校园 · 12 米</div>
+  <div class="chap">
+    <button data-stage="space">一 · 一颗椰子落下</button>
+    <button data-stage="strobe">二 · 每 0.1 秒看一眼</button>
+    <button data-stage="unfold">三 · 把时间摊开</button>
+    <button data-stage="bars">四 · 速度在长</button>
+    <button data-stage="fit">五 · 每秒快 9.8 m/s</button>
+  </div>
+  <div class="story">
+    <h2 data-r="ctitle">一颗椰子落下</h2>
+    <p data-r="ctext">府城的椰子树可以长到十几米高，比三层楼还高。熟透的椰子从树冠落下，到地面要多久？落地时有多快？</p>
+    <div class="transport"><button data-t="toggle">让它落下</button><input type="range" min="0" max="1000" value="0" data-t="scrub" aria-label="时间"></div>
+  </div>
+</section>
+
+<script type="module">
+import { createStore } from '../js/core/store.js';
+import { mount, defaultState } from '../js/ko/freefall.js';
+import { bindLive } from '../js/core/live.js';
+import { stateAt, BODIES, landingTime } from '../js/ko/freefall-model.js';
+
+const STAGES = {
+  space:  { strobe: 0, unfold: 0, flip: 0, bars: 0, fit: 0 },
+  strobe: { strobe: 1, unfold: 0, flip: 0, bars: 0, fit: 0 },
+  unfold: { strobe: 1, unfold: 1, flip: 0, bars: 0, fit: 0 },
+  flip:   { strobe: 1, unfold: 1, flip: 1, bars: 0, fit: 0 },
+  bars:   { strobe: 1, unfold: 1, flip: 1, bars: 1, fit: 0 },
+  fit:    { strobe: 1, unfold: 1, flip: 1, bars: 1, fit: 1 },
+};
+const store = createStore(defaultState({ v: 1, stage: 'space', log: [] }));
+const instances = {};
+const skins = { A: 'book', B: 'instrument', C: 'world' };
+let current = 'A';
+
+function show(dir) {
+  current = dir;
+  document.querySelectorAll('.dir').forEach((d) => d.classList.toggle('on', d.id === dir));
+  document.querySelectorAll('[role=tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.dir === dir));
+  if (!instances[dir]) {
+    const host = document.querySelector(`[data-fig="${dir}"]`);
+    if (dir === 'C' && store.get().lanes[0] !== 'coconut') { /* the world has its own object: a coconut from a palm */ }
+    instances[dir] = mount(host, store, { skin: skins[dir] });
+  }
+  if (dir === 'C') store.set({ lanes: ['coconut'], h: 12, dt: 0.1, t: 0 });
+  else if (store.get().lanes[0] === 'coconut') store.set({ lanes: ['steel'], h: 1.8, dt: 0.05, t: 0 });
+  requestAnimationFrame(() => instances[dir].resize());
+  history.replaceState(null, '', '#' + dir);
+}
+function stage(id) {
+  const s = store.get();
+  const inst = instances[current];
+  store.set({ stage: id, view: { ...s.view, ...STAGES[id] } });
+  // a representation that needs the whole motion fills in by playing it, never by jumping
+  if (id !== 'space' && s.t < 1e-6) inst.play();
+  document.querySelectorAll('[data-stage]').forEach((b) => b.setAttribute('aria-current', b.dataset.stage === id));
+}
+document.querySelectorAll('[role=tab]').forEach((b) => b.addEventListener('click', () => show(b.dataset.dir)));
+document.addEventListener('click', (e) => {
+  const st = e.target.closest('[data-stage]'); if (st) stage(st.dataset.stage);
+  const t = e.target.closest('[data-t]');
+  if (!t) return;
+  const inst = instances[current];
+  if (t.dataset.t === 'toggle') inst.toggle();
+  if (t.dataset.t === 'step') inst.stepFrame(1);
+  if (t.dataset.t === 'log') {
+    const s = store.get(); const T = inst.landing();
+    store.set({ log: [...s.log, { h: s.h, T, g: (2 * s.h) / (T * T), body: s.lanes[0] }].slice(-6) });
+  }
+});
+document.querySelectorAll('input[data-t=scrub]').forEach((r) => r.addEventListener('input', () => {
+  const inst = instances[current]; store.set({ playing: false, t: (r.value / 1000) * inst.landing() });
+}));
+// B controls
+document.querySelectorAll('#B input[data-k]').forEach((r) => r.addEventListener('input', () => store.set({ [r.dataset.k]: +r.value, t: 0, playing: false })));
+document.querySelectorAll('#B .seg').forEach((seg) => seg.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const k = seg.dataset.k;
+  if (k === 'lane0') store.set({ lanes: [b.dataset.v], t: 0, playing: false });
+  else store.set({ [k]: +b.dataset.v });
+}));
+
+const CH = {
+  space: ['一颗椰子落下', '府城的椰子树可以长到十几米高，比三层楼还高。熟透的椰子从树冠落下，到地面要多久？落地时有多快？按住椰子上下拖，时间跟着你的手走。'],
+  strobe: ['每 0.1 秒看一眼', '每隔 0.1 秒记下一次位置。下落的距离一段比一段长：它在加速。'],
+  unfold: ['把时间摊开', '把每次记下的位置按时刻向右排开。校园退去，留下的是一条抛物线——位移随时间的变化。'],
+  flip: ['换一个方向看', '习惯上让位移向上增长。同样的点，同样的曲线，只是坐标轴转了个方向。'],
+  bars: ['速度在长', '每一段距离除以 0.1 秒，就是那一段的平均速度。它们排成一条几乎笔直的斜线。'],
+  fit: ['每秒快 9.8 m/s', '斜率约等于 9.8 m/s²。椰子在这么短的距离里，空气阻力的影响还很小。'],
+};
+store.subscribe((s) => {
+  const inst = instances[current]; if (!inst) return;
+  const T = inst.landing();
+  document.querySelectorAll('input[data-t=scrub]').forEach((r) => (r.value = Math.round((s.t / T) * 1000)));
+  const b = BODIES[s.lanes[0]];
+  const p = stateAt(Math.min(s.t, T), { g: s.g, body: b, air: s.air });
+  const q = (sel, txt) => document.querySelectorAll(`[data-r="${sel}"]`).forEach((el) => (el.textContent = txt));
+  q('t', s.t.toFixed(3)); q('x', p.x.toFixed(3)); q('v', p.v.toFixed(3)); q('h', s.h.toFixed(1)); q('air', s.air >= 0.995 ? '常压' : s.air <= 0.005 ? '近真空' : `${Math.round(s.air * 100)}%`);
+  document.querySelectorAll('#B input[data-k]').forEach((r) => (r.value = s[r.dataset.k]));
+  document.querySelectorAll('#B .seg').forEach((seg) => seg.querySelectorAll('button').forEach((bt) => {
+    const val = seg.dataset.k === 'lane0' ? s.lanes[0] : String(s[seg.dataset.k]);
+    bt.setAttribute('aria-pressed', bt.dataset.v === val);
+  }));
+  const tb = document.querySelector('[data-r=log]');
+  tb.innerHTML = s.log.map((r, i) => `<tr><td>${i + 1}</td><td>${r.h.toFixed(1)}</td><td>${r.T.toFixed(3)}</td><td>${r.g.toFixed(3)}</td></tr>`).join('');
+  const ch = CH[s.stage] || CH.space;
+  q('ctitle', ch[0]); q('ctext', ch[1]);
+  q('scale', s.view.unfold > 0.5 ? '尺度 · 抽象 · 位移—时间' : `尺度 · 校园 · ${s.h.toFixed(0)} 米`);
+});
+bindLive(document.getElementById('A'), store, {
+  map: { lane0: { get: (s) => s.lanes[0], set: (v) => ({ lanes: [v], t: 0, playing: false }) },
+         h: { get: (s) => s.h, set: (v) => ({ h: v, t: 0, playing: false }) } },
+});
+show((location.hash || '#A').slice(1).replace(/[^ABC]/g, '') || 'A');
+store.set({ log: [] });
+window.__teach = { store, instances, stage, show };
+</script>
+</body>
+</html>
