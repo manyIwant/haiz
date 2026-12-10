@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Surface Lab · HTML-in-Canvas 试验场 · HAIZ Teach</title>
+<link rel="stylesheet" href="css/teach.css">
+<link rel="stylesheet" href="css/surface-lab.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+</head>
+<body class="slab">
+<header class="slab-head">
+  <a class="brand" href="book.html">HAIZ<span>.</span> TEACH</a>
+  <h1>Surface Lab <em>HTML-in-Canvas 试验场</em></h1>
+  <p id="capLine" class="cap-line">正在检测浏览器……</p>
+</header>
+
+<div id="stageWrap">
+  <canvas id="lab" aria-label="一张可以弯曲的纸页，纸上的文字、输入框和滑块都是真实网页元素">
+    <!-- the page: real HTML. With HTML-in-Canvas it is painted into the paper texture and hit-tested through the
+         canvas; without it, the same element is shown as ordinary DOM (see #fallbackHost). -->
+    <article id="page" class="lab-page" lang="zh-CN">
+      <div class="kicker">SURFACE LAB · 物理 · 自由落体运动</div>
+      <section>
+        <h2><span class="no">1</span>弯曲纸页上的正文</h2>
+        <p id="prose">物体只在<button class="term" data-note="nGravity">重力</button>作用下，从<button class="term" data-note="nRest">静止</button>开始下落的运动，叫作<b>自由落体运动</b>。用鼠标拖选这一段，按 Ctrl+C 复制；在纸弯起来的地方也可以选。</p>
+        <p id="nGravity" class="gloss" hidden>重力：地球对物体的吸引而产生的力，方向竖直向下。</p>
+        <p id="nRest" class="gloss" hidden>从静止开始：初速度为 0。向下抛出的石子不是自由落体。</p>
+      </section>
+      <section>
+        <h2><span class="no">2</span>书页上的输入</h2>
+        <p class="row">先猜：从 <b id="hEcho">1.8</b> m 高处落下，用时 <input id="pred" inputmode="decimal" autocomplete="off" placeholder="?" aria-label="预测的下落时间（秒）"> s</p>
+        <textarea id="obs" rows="2" placeholder="用中文写下你看到的……" aria-label="观察记录"></textarea>
+      </section>
+      <section>
+        <h2><span class="no">3</span>纸上的实验</h2>
+        <div class="bench">
+          <svg id="fall" viewBox="0 0 70 170" aria-hidden="true">
+            <line x1="12" y1="10" x2="12" y2="160" class="ruler"/>
+            <g id="ticks"></g>
+            <circle id="ball" cx="40" cy="12" r="5.5"/>
+            <line x1="22" y1="161" x2="62" y2="161" class="ground"/>
+          </svg>
+          <div class="bench-r">
+            <label class="slider">高度 h <input id="h" type="range" min="0.5" max="20" step="0.1" value="1.8"></label>
+            <p class="eq">t = √(2h/g) = <b id="tv">0.606</b> s　<span class="dim">(g = 9.786 m/s²，海口)</span></p>
+            <p class="row"><button id="drop" class="pbtn">放手</button><button id="slow" class="pbtn" aria-pressed="false">慢放 ¼</button><button id="reset" class="pbtn">重置</button></p>
+            <p id="readout" class="readout">t = 0.000 s　x = 0.00 m　v = 0.00 m/s</p>
+            <p id="verdict" class="verdict"></p>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2><span class="no">4</span>平面 → 立体</h2>
+        <div class="maprow">
+          <div id="cmapBox" class="cmap-box"><svg id="cmap" viewBox="0 0 100 100" aria-label="等高线地形图"></svg></div>
+          <p class="small">左边是一幅印在纸上的等高线图。拖右边的“升起”：每条等高线升到自己的海拔，再连成地面。纸上的图一直留在原处，山是从它长出来的。</p>
+        </div>
+      </section>
+      <div id="probe" hidden></div>
+    </article>
+  </canvas>
+  <div id="fallbackHost" hidden></div>
+</div>
+
+<aside class="slab-ctl" aria-label="试验场控制">
+  <fieldset>
+    <legend>纸</legend>
+    <label>翻起 <input id="curl" type="range" min="0" max="1" step="0.001" value="0"></label>
+    <button id="turn" type="button">翻过去再翻回来</button>
+    <label>光的方向 <input id="light" type="range" min="-1" max="1" step="0.01" value="-0.35"></label>
+  </fieldset>
+  <fieldset>
+    <legend>插图</legend>
+    <label>升起 <input id="rise" type="range" min="0" max="2" step="0.01" value="0"></label>
+    <p class="hint">0 → 1：等高线分层升起（分解图）· 1 → 2：连成地面</p>
+  </fieldset>
+  <fieldset>
+    <legend>命中映射</legend>
+    <label><input type="radio" name="hit" value="tangent" checked> 切平面（跟随指针）</label>
+    <label><input type="radio" name="hit" value="plane"> 整页当平面（对照）</label>
+    <label><input type="radio" name="hit" value="off"> 关闭</label>
+  </fieldset>
+  <dl id="stats" class="stats"></dl>
+</aside>
+<script type="module" src="js/surface/lab.js"></script>
+</body>
+</html>

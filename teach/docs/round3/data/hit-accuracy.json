@@ -1,0 +1,62 @@
+{
+  "when": "2026-12-09T23:16:43.734Z",
+  "browser": "158.0.8127.88",
+  "renderer": "SwiftShader (software)",
+  "note": "error in page px (page = 540×724); points the camera cannot see are skipped",
+  "results": [
+    {
+      "curl": 0,
+      "mode": "tangent",
+      "points": 88,
+      "missed": 0,
+      "median": 0.17,
+      "p95": 0.24,
+      "max": 0.24
+    },
+    {
+      "curl": 0,
+      "mode": "plane",
+      "points": 88,
+      "missed": 0,
+      "median": 0.17,
+      "p95": 0.24,
+      "max": 0.24
+    },
+    {
+      "curl": 0.25,
+      "mode": "tangent",
+      "points": 77,
+      "missed": 0,
+      "median": 0.17,
+      "p95": 0.24,
+      "max": 0.24
+    },
+    {
+      "curl": 0.25,
+      "mode": "plane",
+      "points": 77,
+      "missed": 0,
+      "median": 0.18,
+      "p95": 6.58,
+      "max": 7.79
+    },
+    {
+      "curl": 0.45,
+      "mode": "tangent",
+      "points": 55,
+      "missed": 0,
+      "median": 0.15,
+      "p95": 0.24,
+      "max": 0.24
+    },
+    {
+      "curl": 0.45,
+      "mode": "plane",
+      "points": 55,
+      "missed": 3,
+      "median": 0.21,
+      "p95": 245.14,
+      "max": 253.21
+    }
+  ]
+}

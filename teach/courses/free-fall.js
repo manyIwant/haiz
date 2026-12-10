@@ -1,4 +1,5 @@
 // HAIZ Teach course descriptor · schema haiz-teach-course/1 (see docs/COURSE-PROTOCOL.md)
+import { landingTime, BODIES } from '../js/ko/freefall-model.js';
 // Plain data: everything here could be JSON except the HTML strings' inline markup.
 // Markup available in `read` paragraphs:
 //   <span class="live" data-key data-min data-max data-step data-digits>  draggable value
@@ -188,7 +189,53 @@ export default {
       ],
       ask: ['雨滴从约 2000 m 高的云层落下，如果按自由落体计算，落地速度是多少？这合理吗？'],
     },
+    {
+      id: 'measure',
+      title: '先算，再放手',
+      figure: { view: 'space', state: { lanes: ['steel'], h: 3.2, air: 1, t: 0, dt: 0.05 } },
+      read: [
+        '现在轮到你。把释放高度调到 <span class="live x" data-key="h" data-min="0.5" data-max="20" data-step="0.1" data-digits="1"></span> m。先别放手：用 <span class="eq"><span class="m x">h</span> = <span class="frac"><span>1</span><span>2</span></span><span class="m a">g</span><span class="m t">t</span><sup>2</sup></span> 算出用时，写在下面。',
+        '再按图下的“播放”。觉得太快，就按“慢放”——<span class="m t">t</span> 的读数、小球的位置、<span class="m v">v</span> 的读数，来自同一个计算模型。',
+      ],
+      margin: ['先写下来，再看结果：写过的猜测才能被检验。'],
+      blocks: [
+        { type: 'fill', kicker: '我的计算', html: '取 g = 9.8 m/s²，我算出 t = {{t}} s，落地速度 v = {{v}} m/s。' },
+        { type: 'compare', kicker: '模型给出', id: 'cmpT', of: 't', model: 'landing', unit: 's', digits: 2 },
+        { type: 'check', id: 'half', kicker: '慢放观察', q: '小球落到<b>一半高度</b>时，用了全程时间的多少？', options: ['正好一半', '约 0.71（即 1/√2）', '约四分之一'], answer: 1, explain: '由 h/2 = ½gt₁² 得 t₁ = T/√2 ≈ 0.71T：前一半路程走得慢，用时更长。慢放时看 t 的读数可以验证。' },
+      ],
+      teach: [
+        { say: '先算：3.2 m 要落多久？写下来。', state: { lanes: ['steel'], h: 3.2, t: 0, air: 1 }, view: 'space' },
+        { say: '放手。', play: true },
+        { say: '慢放：到一半高度时，t 是多少？', state: { t: 0 }, play: true },
+      ],
+      ask: ['如果把高度变成原来的 4 倍，下落时间变成原来的几倍？'],
+    },
+    {
+      id: 'summary',
+      title: '归纳与应用',
+      figure: { view: 'fit', state: { lanes: ['steel'], h: 1.8, air: 0, dt: 0.05 } },
+      read: [
+        '这一节的三条关系，都来自“初速度为 0、加速度为 <span class="m a">g</span> 的匀加速直线运动”：<span class="eq"><span class="m v">v</span> = <span class="m a">g</span><span class="m t">t</span>　<span class="m x">h</span> = <span class="frac"><span>1</span><span>2</span></span><span class="m a">g</span><span class="m t">t</span><sup>2</sup>　<span class="m v">v</span><sup>2</sup> = 2<span class="m a">g</span><span class="m x">h</span></span>',
+        '它们成立的条件：只受重力、从静止开始。空气阻力不能忽略时，要回到右图的虚线和实线去比较。',
+      ],
+      margin: ['公式是图的另一种写法。'],
+      blocks: [
+        { type: 'write', id: 'own', kicker: '用自己的话', prompt: '自由落体运动的条件是什么？它的速度、位移怎样随时间变化？', rows: 2 },
+        { type: 'check', id: 'v20', q: '石子从 20 m 高处自由下落（g 取 10 m/s²），落地速度约为：', options: ['10 m/s', '20 m/s', '200 m/s'], answer: 1, explain: 'v² = 2gh = 400，v = 20 m/s；也可以先求 t = 2 s，再用 v = gt。' },
+        { type: 'check', id: 'ratio', q: '从静止开始，前 1 s、前 2 s、前 3 s 内下落的高度之比是：', options: ['1 ∶ 2 ∶ 3', '1 ∶ 4 ∶ 9', '1 ∶ 3 ∶ 5'], answer: 1, explain: 'h ∝ t²，所以是 1 ∶ 4 ∶ 9。第 1 s 内、第 2 s 内、第 3 s 内的高度之比才是 1 ∶ 3 ∶ 5——频闪照片上的相邻间距正是这样。' },
+      ],
+      teach: [
+        { say: '三条关系，一个前提：v₀ = 0，a = g。', view: 'fit', state: { air: 0 } },
+        { say: '20 m 落下，落地速度？' },
+      ],
+      ask: ['h ∝ t² 和“相邻相等时间内的位移差恒定”说的是同一件事吗？'],
+    },
   ],
+
+  // computed answers for the blocks on the pages (the same model the figure uses)
+  evaluate: {
+    landing: (s) => landingTime(s.h, { g: s.g, body: BODIES[(s.lanes && s.lanes[0]) || 'steel'], air: s.air }),
+  },
 
   explore: {
     title: '实验台 · 测量重力加速度',

@@ -1,0 +1,41 @@
+{
+  "when": "2026-12-10T00:52:11.356Z",
+  "browser": "158.0.8127.88",
+  "log": [
+    {
+      "scene": "lab",
+      "frames": 262,
+      "errors": []
+    },
+    {
+      "scene": "write",
+      "frames": 196,
+      "errors": []
+    },
+    {
+      "scene": "write-print",
+      "frames": 196,
+      "errors": []
+    },
+    {
+      "scene": "terrain",
+      "frames": 357,
+      "errors": []
+    },
+    {
+      "scene": "cell",
+      "frames": 345,
+      "errors": []
+    },
+    {
+      "scene": "flat",
+      "frames": 64,
+      "errors": []
+    },
+    {
+      "scene": "phone",
+      "frames": 76,
+      "errors": []
+    }
+  ]
+}
