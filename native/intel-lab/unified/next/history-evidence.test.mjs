@@ -62,3 +62,31 @@ test("explicit lack of verification keeps a literal match under review without a
   assert.equal(result.frames[0].change.state,"blocked");
   assert.deepEqual(result.frames[0].change.candidates,[]);
 });
+
+test("a named target followed by 照常 is not a cancellation target in an unpunctuated notice",() => {
+  const text="取消排风板登记 翻页杆检查报告照常提交";
+  assert.equal(historyEvidence(row(text,[event,second]),frame(text)),"conflicting");
+  const realCancel={...frame(text),change:{state:"review",candidates:[second.id]}};
+  assert.equal(historyEvidence(row(text,[event,second]),realCancel),"named");
+});
+test("explicit no-change wording blocks a review even if a neighboring item is cancelled",() => {
+  const text="翻页杆检查报告并不取消，排风板登记取消";
+  const output=realignHistory(row(text,[event,second]),{frames:[frame(text)]},true);
+  assert.equal(output.frames[0].change.state,"blocked");
+  assert.deepEqual(output.frames[0].change.candidates,[]);
+});
+test("a clipped cancel frame cannot borrow a title from a neighboring continue instruction",() => {
+  const text="取消排风板登记 翻页杆检查报告按原计划提交";
+  const cut=text.indexOf(" 翻页");
+  const original={...frame(text),span:{s:0,e:cut,text:text.slice(0,cut)}};
+  const kept={role:"task",span:{s:cut+1,e:text.length,text:text.slice(cut+1)},fields:[]};
+  const out=realignHistory(row(text,[event,second]),{frames:[original,kept]},true);
+  assert.equal(out.frames[0].change.state,"blocked");
+  assert.equal(out.frames[1],kept);
+});
+test("no-change wording about another item does not block an explicit reschedule",() => {
+  const text="翻页杆检查报告改到周五，排风板登记照常";
+  const out=realignHistory(row(text,[event,second]),{frames:[frame(text,"reschedule")]},true);
+  assert.equal(out.frames[0].change.state,"review");
+  assert.deepEqual(out.frames[0].change.candidates,[event.id]);
+});
