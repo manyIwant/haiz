@@ -198,10 +198,14 @@ function bind() {
 $('#showGold').addEventListener('change', () => doc && render());
 
 // ---------------------------------------------------------------- live photos
+// PP-OCRv6 small (Apache-2.0): best of the six engines measured on the test set at a phone-sized 31 MB (see REPORT.md).
+// ?models=local reads the same files from ./models/ (fetched by models/fetch.sh) for offline use and tests.
+const REMOTE = 'https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv6';
+const local = new URLSearchParams(location.search).get('models') === 'local';
 const MODELS = {
-  det: 'https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv5/det/ch_PP-OCRv5_det_mobile.onnx',
-  rec: 'https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv5/rec/ch_PP-OCRv5_rec_mobile.onnx',
-  dict: './models/ppocrv5_dict.txt',
+  det: local ? './models/PP-OCRv6_det_small.onnx' : `${REMOTE}/det/PP-OCRv6_det_small.onnx`,
+  rec: local ? './models/PP-OCRv6_rec_small.onnx' : `${REMOTE}/rec/PP-OCRv6_rec_small.onnx`,
+  dict: './models/ppocrv6_dict.txt',
 };
 let engine = null;
 async function cachedBytes(url) {
@@ -212,7 +216,7 @@ async function cachedBytes(url) {
 }
 async function getEngine() {
   if (engine) return engine;
-  status([['模型', '下载 PP-OCRv5 mobile（约 21 MB，只下载一次）……']]);
+  status([['模型', '下载 PP-OCRv6 small（约 31 MB，只下载一次）……']]);
   const ort = await import('https://cdn.jsdelivr.net/npm/onnxruntime-web@1.24.3/dist/ort.wasm.min.mjs');
   ort.env.wasm.numThreads = Math.min(4, navigator.hardwareConcurrency || 2);
   const t0 = performance.now();
@@ -236,7 +240,7 @@ $('#file').addEventListener('change', async (e) => {
   let n = 0;
   const res = await recognize(E.ort, E.det, E.rec, E.keys, img, { onProgress: (p) => { if (p.stage === 'det') n = p.boxes; status([['模型', `${Math.round(E.loadMs)} ms`], ['检测', `${n} 处文字`], ['识别', p.stage === 'rec' ? `${p.done}/${p.of}` : '…']]); } });
   const t0 = performance.now();
-  doc = understand(res.lines, { size: cur.size, ocr: 'PP-OCRv5 mobile (onnxruntime-web)', judge });
+  doc = understand(res.lines, { size: cur.size, ocr: 'PP-OCRv6 small (onnxruntime-web)', judge });
   status([['检测', `${Math.round(res.ms.det)} ms`], ['识别', `${res.lines.length} 行 · ${Math.round(res.ms.rec)} ms`], ['整理与核对', `${(performance.now() - t0).toFixed(1)} ms`], ['要核对', `${doc.toCheck.length} 条`], ['来源', '你的照片']]);
   render();
 });

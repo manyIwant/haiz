@@ -33,6 +33,13 @@ export function rows(ocrLines) {
   for (const s of segs) s.aside = s.x0 - left > 0.68 * span;
   // fragments: tiny pieces (≤ 3 chars, short) are kept aside for the formula pass
   for (const s of segs) s.small = s.text.replace(/\s/g, '').length <= 3 && s.h < 0.8 * H && !/[一-鿿]{2}/.test(s.text);
+  // pieces of a stacked fraction read as their own short lines ("sina" over "cosa"): short Latin-only, no '=',
+  // right above or below a line that has '=' — kept as fragments of that formula, never as knowledge points
+  for (const s of segs) {
+    if (s.small || /=/.test(s.text) || /[一-鿿]/.test(s.text) || s.text.replace(/\s/g, '').length > 6) continue;
+    const near = segs.find((o) => o !== s && /=/.test(o.text) && Math.abs(o.cy - s.cy) < 1.3 * H && Math.abs(o.cy - s.cy) > 0.3 * H && s.x0 < o.x1 + H && s.x1 > o.x0 - H);
+    if (near) s.small = true;
+  }
   const out = [];
   for (const col of [false, true]) {
     const cs = segs.filter((s) => s.aside === col && !s.small).sort((a, b) => a.cy - b.cy);
