@@ -40,7 +40,7 @@ export async function createWorld({ campus, v4, tier, asset, say = () => {} }) {
   const flora = await createFlora(geo, { url: asset('assets/toon/flora.glb'), atlasUrl: asset('assets/stroll/leaf-atlas-v2.png'), skipLanshu: true, skipRock: true });
   group.add(flora.group);
   // the painted tree uses the walk's leaf atlas
-  const atlas = await new THREE.TextureLoader().loadAsync(asset('assets/stroll/leaf-atlas-v2.png'));
+  const atlas = flora.atlas;
   atlas.colorSpace = THREE.NoColorSpace; atlas.anisotropy = 4;
   v4.paintAtlas = atlas;
   const tree = createPaintedTree(v4);
