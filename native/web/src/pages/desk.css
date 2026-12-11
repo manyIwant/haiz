@@ -1,44 +1,35 @@
-/* 案头 · a sheet of paper on the desk. Sentences, not tiles; hairlines, not boxes. */
-.desk { position: relative; margin: 2px 0 14px; padding: 16px 18px 12px; border-radius: 22px; background: var(--paper-raised); box-shadow: var(--shadow-1); display: grid; gap: 14px; overflow: hidden; }
-.desk::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: radial-gradient(120% 60% at 0% 0%, color-mix(in srgb, var(--jade) 7%, transparent), transparent 60%); }
-.desk-away { margin: 0; font-family: var(--font-serif); font-size: 15px; line-height: 1.6; color: var(--ink); }
-.desk-away b { font-family: var(--font-num); font-weight: 600; }
-.desk-new { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; text-align: left; padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--lanren) 8%, transparent); color: var(--ink); }
-.desk-new i { grid-row: span 2; width: 7px; height: 7px; border-radius: 50%; background: var(--lanren); animation: breathe calc(2.4s / var(--ts, 1)) ease-in-out infinite; }
-.desk-new span { font-size: 14px; }
-.desk-new small { font-size: 12px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.desk-block { display: grid; gap: 6px; }
-.desk-h { margin: 0; font-size: 11.5px; font-weight: 600; letter-spacing: .12em; color: var(--ink-3); }
-.desk-changes { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.desk-changes button { display: flex; gap: 10px; align-items: baseline; width: 100%; text-align: left; padding: 6px 0; font-size: 13.5px; color: var(--ink); border-bottom: 0.5px dashed var(--line-2); }
-.desk-changes b { font-weight: 600; flex: none; max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.desk-changes span { color: #8a6bb8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.desk-clash { margin: 0; font-size: 12.5px; line-height: 1.6; color: #c98a1c; }
-.desk-line { list-style: none; margin: 0; padding: 0 0 0 2px; display: grid; position: relative; }
-.desk-line::before { content: ""; position: absolute; left: 11px; top: 14px; bottom: 14px; width: 0.5px; background: var(--line-3); }
-.desk-row { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; padding: 7px 0; position: relative; }
-.desk-row > button { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; text-align: left; color: var(--ink); min-width: 0; }
-.desk-when { grid-row: span 2; font-size: 12px; color: var(--ink-2); min-width: 4.6em; padding-top: 2px; }
-.desk-row b { font-family: var(--font-serif); font-size: 15.5px; font-weight: 600; line-height: 1.35; }
-.desk-row small { font-size: 12px; color: var(--ink-3); }
-.desk-row.is-done b { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--line-3); }
-.desk-row--exam .desk-when { color: var(--lanren); }
-.desk-bring { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; color: var(--ink-2); }
-.desk-bring em { font-style: normal; padding: 3px 10px; border-radius: 999px; background: var(--plate); color: var(--ink); }
-.desk-week { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-.desk-week button { display: grid; gap: 2px; min-width: 7.5em; max-width: 11em; text-align: left; padding: 8px 10px; border-radius: 12px; background: var(--plate); color: var(--ink); }
-.desk-week span { font-size: 11px; color: var(--ink-3); }
-.desk-week b { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.desk-quiet { margin: 0; font-size: 12.5px; color: var(--ink-3); }
-.desk-calm { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--ink-3); }
-@media (prefers-reduced-motion: reduce) { .desk-new i { animation: none; } }
-
-/* 我的年轮 */
-.arch { display: grid; grid-template-columns: minmax(0, 280px) 1fr; gap: 18px; align-items: center; }
-.arch-ring { color: var(--ink); }
-.arch-ring svg { width: 100%; height: auto; display: block; }
-.arch-m { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.arch-m li { display: grid; gap: 1px; }
-.arch-m b { font-family: var(--font-serif); font-size: 14.5px; }
-.arch-m span { font-size: 12px; color: var(--ink-3); }
-@media (max-width: 560px) { .arch { grid-template-columns: 1fr; } .arch-ring { max-width: 260px; margin: 0 auto; } }
+/* Substance · 这节课 desk. Printed: hairlines and type, no cards. One accent: the lamp for what waits. */
+.desk { margin-top: 18px; }
+.desk-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.desk-k { flex-basis: 100%; font-size: 12px; color: var(--ink-3); }
+.desk-h h2 { font-size: 21px; font-weight: 650; letter-spacing: -0.01em; }
+.desk-pend { font-size: 12.5px; font-weight: 600; color: var(--lamp); }
+.desk-loop { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 0.5px solid var(--line-2); border-bottom: 0.5px solid var(--line-2); }
+.desk-loop li + li { border-left: 0.5px solid var(--line); }
+.desk-step { display: grid; gap: 3px; width: 100%; min-height: 58px; padding: 8px 6px 8px 8px; text-align: left; }
+.desk-step-l { font-size: 11.5px; color: var(--ink-3); white-space: nowrap; }
+.desk-step-l i { font-style: normal; font-size: 10px; margin-right: 3px; color: var(--ink-4); }
+.desk-step-v { font-size: 12px; line-height: 1.3; color: var(--ink-2); }
+.desk-step-v b { font-size: 18px; font-weight: 600; color: var(--ink); margin-right: 2px; }
+.desk-step.is-empty .desk-step-v { color: var(--ink-4); font-size: 11.5px; }
+.desk-step.is-due .desk-step-v b { color: var(--due); }
+.desk-step:active { opacity: 0.6; }
+.desk-ideas { list-style: none; margin: 4px 0 0; padding: 0; }
+.idea { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 0.5px solid var(--line); }
+.idea-m { flex: 1; min-width: 0; }
+.idea-m b { font-size: 15px; font-weight: 600; }
+.idea-m p { margin-top: 2px; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
+.idea-m small { display: block; margin-top: 3px; font-size: 12px; color: var(--ink-3); }
+.idea.is-guess .idea-m b { font-weight: 500; text-decoration: underline dashed var(--line-3); text-underline-offset: 4px; }
+.idea-q { font-style: normal; font-size: 11px; margin-left: 3px; color: var(--ink-3); vertical-align: 3px; }
+.idea-a { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none; font-size: 13.5px; padding-top: 1px; }
+.idea-x { color: var(--ink-3); }
+.desk-prac { margin-top: 10px; }
+.prac { padding: 10px 0; }
+.prac-k { font-size: 12px; color: var(--ink-3); }
+.prac p { margin-top: 3px; font-size: 14.5px; line-height: 1.6; }
+.prac .link { font-size: 13px; margin-top: 4px; display: inline-block; }
+.prac-a { color: var(--lit); font-weight: 600; }
+.desk-why { margin-top: 6px; font-size: 12.5px; color: var(--ink-3); }
+@media (max-width: 380px) { .desk-step-v b { font-size: 16px; } .desk-step { padding-left: 6px; } }
+.desk-cont { margin-left: auto; font-size: 13px; }

@@ -7,7 +7,10 @@ import { PageHead } from "../ui/PageHead";
 import { Section } from "../ui/Section";
 import { Button, Chip, Demo, Icon } from "../ui/controls";
 import { Pendulum, MagnetCoil, Lens } from "./labs";
-import { StudySlips } from "./Mistakes";
+import { StudySlips, useDueSlips } from "./Mistakes";
+import { StudyDesk } from "./StudyDesk";
+import { useLearning } from "../learning/store";
+import "./desk.css";
 import "./pages.css";
 
 const SUBJECTS = ["全部", "语文", "数学", "英语", "物理", "化学", "生物", "历史"];
@@ -18,6 +21,9 @@ export function Study({ phone }: { phone: boolean }) {
   const [lab, setLab] = useState<string | null>(null);
   const notes = NOTES.filter((n) => sub === "全部" || n.subject === sub);
   const n = nextCourse();
+  const due = useDueSlips();
+  // Substance: when the desk shows this lesson, "上次停在" lives in the desk (one place per topic)
+  const hasDesk = useLearning().length > 0;
   const counts = NOTES.reduce<Record<string, number>>((a, m) => ((a[m.subject] = (a[m.subject] ?? 0) + 1), a), {});
   return (
     <div className="study">
@@ -25,7 +31,7 @@ export function Study({ phone }: { phone: boolean }) {
         sub={<>{n.now ? "这节" : n.label.startsWith("明天") ? "明天第一节" : "下一节"} <b>{n.course.subject}</b>　{n.course.topic}</>}
         aside={!phone && <Button kind="pri" icon="focus" onClick={() => { startFocus(25, "预习"); go("focus"); }}>预习 25 分钟</Button>} />
 
-      <div className="study-relay" data-rv>
+      {!hasDesk && <div className="study-relay" data-rv>
         <div className="relay-l">
           <span className="relay-k">上次停在</span>
           <b className="relay-t">楞次定律 第 2 页</b>
@@ -33,7 +39,9 @@ export function Study({ phone }: { phone: boolean }) {
         </div>
         <div className="relay-bar" aria-label="进度 2/3"><i style={{ width: "62%" }} /></div>
         <Button kind="sec" icon="relay" onClick={(e) => setState({ inspector: { kind: "note", id: "m1", from: e.currentTarget.getBoundingClientRect() } })}>继续</Button>
-      </div>
+      </div>}
+
+      <StudyDesk dueSlips={due} openLab={(sim) => { const l = LABS.find((x) => x.kind === sim); if (l) { setLab(l.id); setTimeout(() => document.querySelector(".labs")?.scrollIntoView({ behavior: "smooth", block: "center" }), 60); } }} />
 
       <StudySlips />
 

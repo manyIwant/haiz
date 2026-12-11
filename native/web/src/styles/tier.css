@@ -1,0 +1,6 @@
+/* Substance · the low material tier: the glass keeps its shape, colour, rim and shadow, and drops
+   only the backdrop pass (the part a weak GPU pays for on every frame something moves under it). */
+:root[data-tier="low"] { --glaze: color-mix(in srgb, var(--glaze-solid) 96%, transparent); }
+:root[data-tier="low"] *, :root[data-tier="low"] *::before, :root[data-tier="low"] *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+:root[data-tier="low"] .gtog { background-color: var(--glaze-solid); }
+:root[data-tier="low"] .hkb, :root[data-tier="low"] .rit-sheet { background-color: var(--glaze-solid); }
