@@ -31,9 +31,10 @@ const ClassPage = lazy(() => import("../pages/Class").then((m) => ({ default: m.
 const Mistakes = lazy(() => import("../pages/Mistakes").then((m) => ({ default: m.Mistakes })));
 const Intel = lazy(() => import("../pages/Intel").then((m) => ({ default: m.Intel })));
 const Post = lazy(() => import("../pages/Post").then((m) => ({ default: m.Post })));
+const Lab = lazy(() => import("../lab/Lab").then((m) => ({ default: m.Lab })));
 const Capture = lazy(() => import("../pages/Capture").then((m) => ({ default: m.Capture })));
 
-const PARENT: Record<string, string> = { today: "today", schedule: "today", focus: "today", growth: "me", study: "study", campus: "campus", rings: "campus", tree: "campus", wander: "campus", me: "me", teacher: "me", inbox: "today", intel: "me", class: "today", post: "today", mistakes: "study" };
+const PARENT: Record<string, string> = { today: "today", schedule: "today", focus: "today", growth: "me", study: "study", campus: "campus", rings: "campus", tree: "campus", wander: "campus", me: "me", teacher: "me", inbox: "today", intel: "me", class: "today", post: "today", mistakes: "study", lab: "me" };
 
 export function App() {
   const vp = useViewport();
@@ -119,6 +120,7 @@ function PageHost({ route, phone }: { route: string; phone: boolean }) {
       case "mistakes": return <Mistakes phone={phone} />;
       case "class": return <ClassPage phone={phone} sub={sub ?? ""} />;
       case "post": return <Post phone={phone} sub={sub ?? ""} />;
+      case "lab": return <Lab />;
     }
     return <Today phone={phone} />;
   })();

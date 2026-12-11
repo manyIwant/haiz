@@ -105,6 +105,9 @@ export function Me({ phone }: { phone: boolean }) {
           <Row t="智能与资源" d="识别引擎、资源包、校园词典与诊断">
             <button type="button" className="set-btn" onClick={(e) => go("intel", e.currentTarget)}>打开</button>
           </Row>
+          {__FLAVOR__ === "afterword" && <Row t="设计实验室" d="玻璃三档、日程捏合、可抛掷面板、展开与收回">
+            <button type="button" className="set-btn" onClick={(e) => go("lab", e.currentTarget)}>打开</button>
+          </Row>}
           <Row t="版本与更新" d={__FLAVOR__ === "afterword" ? <>{ver} · 实验版，数据与正式版分开，不自动更新</> : <>{ver}</>}>
             <button type="button" className="set-btn" onClick={() => setState({ updateOpen: true })}>检查更新</button>
           </Row>
