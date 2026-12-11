@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-11T16:24:29.460Z",
+  "duration": 18.15,
+  "checks": [
+    "timeline: 18.15 s, monotonic, invertible; the elided walk is under a 0.42 s blink",
+    "the leap plays in 1.15 s, the time a real 3.7 m drop takes; the landing holds 1.7 s",
+    "a 6 s scroll, a 0.25 s flick and an instant fling play the same film: equal q at the same second after the trigger (±0.004)",
+    "scrolling on during playback (bursts, pauses, small jitter) neither changes its speed nor starts it again",
+    "a scroll back up while it plays rewinds at once, from wherever the scroll had got to",
+    "dropped frames (20 fps) and stalls (0.5 s, 3 s) never move the film more than 100 ms of film in a frame: late, never fast",
+    "scrolling back up while it plays rewinds it (1.83 s for 5.50 s of film) to 05",
+    "up then down again: the rewind turns round and plays on from where it was",
+    "from 06, scrolling up plays the film backwards to 05, and the page returns to 05",
+    "pause holds against any scroll; blur / hidden tab pause and resume; skip lands on 06; replay; back to 05",
+    "a reload at 06 or past half-way holds 06; earlier returns to 05; a jump to 06 never plays the film",
+    "prefers-reduced-motion: the descent is a cut to 06 (and back), never an animation",
+    "armed: the first 0.035 of scroll past 05 only shows the cue; nothing moves until the trigger",
+    "home.js: the scroll position (ps) and the shown p are separate; no snap stops inside the film"
+  ]
+}

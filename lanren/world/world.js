@@ -21,6 +21,7 @@ import { eyeOffset } from './skeleton.js';
 import { buildColliders, move, nearest, freeSpot } from './collide.js';
 import { createPocket } from './pocket.js';
 import { GROUND_Y } from './compose.js';
+import { createCinema, DURATION as FILM_SECONDS } from './cinema.js';
 
 const D2R = Math.PI / 180;
 const CSS = new URL('./world.css?v=1', import.meta.url).href;
@@ -108,6 +109,7 @@ export function attachWorld(ctx) {
       <button type="button" class="wd-go" data-w="go">或者，就在这里走走</button>
       <button type="button" class="wd-resume" data-w="resume" hidden>回到上次站的地方</button>
       <p class="wd-hold-dest" hidden></p>
+      <button type="button" class="wd-replay" data-w="film-replay">重新观看落地</button>
       <p class="wd-hold-h">${coarse ? '点「走进入画」进入画中的校园 · 再向上滑一次就在这里走走 · 向下滑回到第五幕' : '点「走进入画」进入画中的校园 · 再向下滚动一次（↓ / Enter）就在这里走走 · 向上滚动回到第五幕'}</p>
     </div>
     <p class="wd-rotate-chip" hidden><i aria-hidden="true"></i><span>落地了。横过手机，接下来可以自己走（可选）</span></p>
@@ -165,6 +167,14 @@ export function attachWorld(ctx) {
         <p class="wd-menu-note">模型为近似体量，室内为推演；校园地图沿用项目数据，不作实地导航。</p>
       </div>
     </div>
+    <div class="wd-veil" aria-hidden="true"></div>
+    <p class="wd-cue" hidden><i aria-hidden="true"></i><span>${coarse ? '再向上滑一次：从树枝上跃下' : '再向下一步：从树枝上跃下'}</span></p>
+    <div class="wd-film" role="group" aria-label="落地 · 影片控制" hidden>
+      <span class="wd-film-bar" aria-hidden="true"><i></i></span>
+      <button type="button" data-w="film-back" title="回到第五幕（向上滚动）">↑ 第五幕</button>
+      <button type="button" data-w="film-pause" aria-pressed="false" title="暂停 / 继续（空格）">暂停</button>
+      <button type="button" data-w="film-skip" title="跳过，直接回望（S）">跳过 <kbd>S</kbd></button>
+    </div>
     <p class="wd-live" role="status" aria-live="polite"></p>`;
   body.append(ui);
   // 入画自由共游 picks up 06's leaving (assets/js/thread.js): a dark fade, and its home mark leads back to 06
@@ -173,6 +183,55 @@ export function attachWorld(ctx) {
   });
   const $ = (q) => ui.querySelector(q), $$ = (q) => [...ui.querySelectorAll(q)];
   const say = (t) => { $('.wd-live').textContent = t; };
+
+  // ---------------------------------------------------------------- 05 → 06 plays in its own time (cinema.js)
+  // The scroll starts the film; a clock plays it. ?film=scrub keeps the old scroll-scrubbed film for review.
+  const now = () => performance.now() / 1000;
+  let landed = false;
+  const cinema = ctx.filmScrub ? null : createCinema({
+    reduce,
+    onSync: (stop) => ctx.syncScroll?.(stop),
+    onState: (st, prev) => {
+      if (st === 'playing' && prev !== 'paused') say(prev === 'rewinding' ? '继续落地。' : `落地开始，约 ${Math.round(FILM_SECONDS)} 秒。空格暂停，S 跳过，向上滚动回到第五幕。`);
+      if (st === 'paused') say('已暂停。');
+      if (st === 'rewinding') say('回到第五幕。');
+      if (st === 'done') say(cinema.skipped ? '已跳到第六幕回望。' : '第六幕 · 回望。');
+      syncFilmUi();
+    }
+  });
+  function syncFilmUi() {
+    if (!cinema) return;
+    const st = cinema.state, on = cinema.active && !WALKING.has(W.owner);
+    $('.wd-film').hidden = !on;
+    $('.wd-cue').hidden = st !== 'armed';
+    const pb = $('[data-w="film-pause"]');
+    pb.textContent = st === 'paused' ? '继续' : '暂停';
+    pb.setAttribute('aria-pressed', String(st === 'paused'));
+    pb.disabled = st === 'rewinding';
+    body.classList.toggle('wd-filming', on);
+  }
+  if (cinema) {
+    addEventListener('visibilitychange', () => cinema.visibility(!document.hidden));
+    addEventListener('blur', () => cinema.visibility(false));
+    addEventListener('focus', () => cinema.visibility(true));
+    addEventListener('keydown', (e) => {
+      if (!cinema.active || WALKING.has(W.owner)) return;
+      const t = e.target;
+      if (t instanceof Element && t.closest('input, textarea, select, a, button')) return;
+      if (e.code === 'Space') { e.preventDefault(); cinema.toggle(); }
+      else if (e.code === 'KeyS' || e.key === 'End') { e.preventDefault(); cinema.skip(now()); }
+      else if (e.key === 'Escape' || e.key === 'Home') { e.preventDefault(); cinema.back(now()); }
+    }, true);
+    ui.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-w^="film-"]');
+      if (!b) return;
+      const w = b.dataset.w;
+      if (w === 'film-pause') cinema.toggle();
+      else if (w === 'film-skip') cinema.skip(now());
+      else if (w === 'film-back') cinema.back(now());
+      else if (w === 'film-replay') { W.release('hold'); cinema.replay(now()); }
+    });
+  }
   // 05's note: with the campus standing in 05 (composition b), the far view is the campus model, not the lagoon
   if (W.compose.rise && W.compose.rise[1] <= 4) {
     const n = document.querySelector('#p-days .slab .note');
@@ -661,6 +720,17 @@ export function attachWorld(ctx) {
     // the end of the film: 06 holds; the scroll's owner becomes the hold's (and back)
     if (W.owner === 'scroll' && p >= 4.995 && map.mode !== 'map') { W.claim('hold'); holdSince = performance.now(); wheelAcc = 0; }
     else if (W.owner === 'hold' && p < 4.99) W.claim('scroll');
+    if (cinema) {
+      const st = cinema.state;
+      $('.wd-film-bar i').style.transform = `scaleX(${(cinema.t / FILM_SECONDS).toFixed(4)})`;
+      $('.wd-veil').style.opacity = cinema.veil.toFixed(3);
+      if (cinema.active && !WALKING.has(W.owner) && $('.wd-film').hidden) syncFilmUi();
+      // the ground answers the feet once, as the knees take the landing
+      const q = st === 'playing' ? cinema.q : -1;
+      if (q >= 0.47 && q < 0.5 && !landed) { landed = true; ctx.sound?.land?.(); }
+      if (q < 0.4) landed = false;
+      $('.wd-replay').hidden = st !== 'done';
+    }
     const holding = W.owner === 'hold' && !ceremonyThen;
     $('.wd-hold').hidden = !holding;
     body.classList.toggle('wd-holding', holding);
@@ -743,6 +813,7 @@ export function attachWorld(ctx) {
     get owner() { return W.owner; },
     get player() { return { ...P }; },
     film: (q) => getFilm().pose(q),
+    get cinema() { return cinema; },
     get facts() { return getFilm().facts; },
     limb, beats: BEATS,
     handoff: (o) => handoff(o || {}), back6, toChapter, restart, openPocket, closePocket, openMenu, closeMenu, toFullMap,
@@ -761,5 +832,5 @@ export function attachWorld(ctx) {
     endCeremony,
     pocket
   };
-  return { tick, camera: cameraHook, after, light, focus, rail: (p) => ((W.owner === 'scroll' || W.owner === 'hold') && p >= 4 && map.mode !== 'map' ? railOf(getFilm().pose(p - 4).cam) : null), overlay, walking: () => WALKING.has(W.owner) || map.fromWalk, walkView, api };
+  return { cinema, tick, camera: cameraHook, after, light, focus, rail: (p) => ((W.owner === 'scroll' || W.owner === 'hold') && p >= 4 && map.mode !== 'map' ? railOf(getFilm().pose(p - 4).cam) : null), overlay, walking: () => WALKING.has(W.owner) || map.fromWalk, walkView, api };
 }
