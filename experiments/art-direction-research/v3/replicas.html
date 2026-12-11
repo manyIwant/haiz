@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>复刻实验 · 原件对照</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../samples/sample.css">
+<style>
+  main { max-width: 1240px; }
+  h2 { font-size: 28px; font-weight: 650; margin: 88px 0 4px; }
+  .k { font-size: 11px; letter-spacing: .1em; color: var(--ink-3); margin-top: 88px; }
+  .k + h2 { margin-top: 6px; }
+  .cmp { display: grid; grid-template-columns: 1fr 1fr 300px; gap: 28px; margin-top: 20px; align-items: start; }
+  .cmp figure { margin: 0; }
+  .cmp img, .cmp canvas { width: 100%; height: auto; display: block; background: #e9e5dc; }
+  .cmp figcaption { font-size: 11px; color: var(--ink-3); margin-top: 8px; line-height: 1.55; }
+  .cmp figcaption a { color: var(--ink-2); }
+  .learn { font-size: 13px; line-height: 1.75; color: var(--ink-2); }
+  .learn h3 { font-size: 13px; font-weight: 640; color: var(--ink); margin: 0 0 6px; }
+  .learn ul { padding-left: 1.1em; margin: 0 0 14px; }
+  .learn .to { border-top: 1px solid var(--hair); padding-top: 10px; }
+  .ctl { display: grid; grid-template-columns: 64px 1fr 40px; gap: 6px 10px; align-items: center; font-size: 12px; color: var(--ink-2); margin: 12px 0; }
+  .ctl input { width: 100%; }
+  .tag { display: inline-block; font-size: 10.5px; letter-spacing: .06em; color: var(--ink-3); border: 1px solid var(--hair); border-radius: 10px; padding: 0 8px; margin-left: 6px; font-weight: 400; vertical-align: middle; }
+  .swatch { display: grid; grid-template-columns: 90px repeat(4, 1fr); gap: 8px; font-size: 11px; color: var(--ink-3); align-items: center; margin-top: 18px; }
+  .swatch i { display: block; height: 46px; border-radius: 2px; }
+  .zoom { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .zoom canvas { width: 100%; image-rendering: pixelated; }
+  .note { font-size: 12px; color: var(--ink-3); line-height: 1.7; }
+  .phys { background: #2f4a42; border-radius: 4px; touch-action: none; cursor: grab; }
+</style>
+</head>
+<body>
+<header><a href="./index.html">← 第三轮</a><span>复刻实验 · 原件对照</span></header>
+<main>
+  <h1>先复刻，再迁移。</h1>
+  <p>每个实验都是：一件真实的原件（史密森尼国家邮政博物馆开放获取，CC0）或一个公开的方法 → 我们自己写的高保真复刻（可以拖动参数）→ 学到了什么 → 用在未来信箱的哪里。没有授权说明的代码只学方法、不拷贝代码；明确 MIT 授权的 spectral.js 直接使用并保留许可证。</p>
+
+  <div class="k">复刻 R1 · 雕版线条</div>
+  <h2>同一张脸，我们的刻刀</h2>
+  <div class="cmp">
+    <figure><img src="refs-cc0/NPM-1999_2018_442.jpg" alt="原件"><figcaption>原件：2 美分国内税票试色样张（青）。<a href="https://postalmuseum.si.edu/object/npm_1999.2018.442" target="_blank" rel="noopener">史密森尼国家邮政博物馆</a> · CC0</figcaption></figure>
+    <figure><canvas id="r1"></canvas><figcaption>复刻：把原件模糊掉原有线条，只留明暗；再用我们的实时着色器重新雕刻（线宽 = 明暗，起伏推线，最暗处交叉线，极亮处点刻）。</figcaption></figure>
+    <div class="learn">
+      <div class="ctl"><span>线距</span><input type="range" id="r1s" min="1.6" max="4" step="0.05" value="2.2"><span id="r1sv"></span><span>角度</span><input type="range" id="r1a" min="-0.8" max="0.8" step="0.01" value="0"><span id="r1av"></span><span>起伏</span><input type="range" id="r1r" min="0" max="24" step="0.5" value="10"><span id="r1rv"></span><span>交叉</span><input type="range" id="r1c" min="0" max="0.6" step="0.01" value="0.3"><span id="r1cv"></span><span>刻刀</span><input type="range" id="r1p" min="0" max="1" step="0.005" value="1"><span id="r1pv"></span></div>
+      <h3>学到了什么</h3><ul><li>原件的脸部不是一组平行线，而是<b>沿着形体弯曲</b>的线加上暗部的点：光靠线宽不够，必须让起伏推线（Deussen 等 2020 的做法是用形体代理的明暗去扭曲抖动矩阵）。</li><li>头发和背景用的是不同方向、不同线距：雕版师会按区域换“刀法”。</li><li>最亮处（额头）不是空白，而是断开的点刻：这让高光有质感。</li></ul>
+      <div class="to"><h3>迁移到未来信箱</h3>第一辑「刻」的着色器、刻刀日历（未来半枚每天多刻一段）。下一步：按区域切换线向（版里加一个“方向”通道）。</div>
+    </div>
+  </div>
+  <div class="cmp" style="grid-template-columns: 1fr 1fr 300px">
+    <figure><img src="refs-cc0/NPM-1980_0409_47.jpg" alt=""><figcaption>渐进式模具样张（第一阶段）。<a href="https://postalmuseum.si.edu/object/npm_1980.0409.47" target="_blank" rel="noopener">NPM 1980.0409.47</a> · CC0</figcaption></figure>
+    <figure><img src="refs-cc0/NPM-1980_0409_48.jpg" alt=""><figcaption>同一枚的下一阶段。<a href="https://postalmuseum.si.edu/object/npm_1980.0409.48" target="_blank" rel="noopener">NPM 1980.0409.48</a> · CC0</figcaption></figure>
+    <div class="learn"><h3>“刻刀日历”有真实的前身</h3>雕版师在刻制过程中会印“渐进样张”，记录模具一步步完成。未来半枚在路上逐日长出线条，正是把这种样张变成时间的形状。</div>
+  </div>
+
+  <div class="k">复刻 R2 · 扭索纹</div>
+  <h2>缠绕的正弦带</h2>
+  <div class="cmp">
+    <figure><img src="refs-cc0/NPM-1993_2002_62a.jpg" alt="原件"><figcaption>原件：500 美元国内税票样张（双色扭索纹框）。<a href="https://postalmuseum.si.edu/object/npm_1993.2002.62" target="_blank" rel="noopener">NPM 1993.2002.62</a> · CC0</figcaption></figure>
+    <figure><canvas id="r2"></canvas><figcaption>复刻：两组相位错开的正弦带沿边框缠绕，第二色叠印；中心是由寄出时刻决定相位的玫瑰纹。</figcaption></figure>
+    <div class="learn">
+      <div class="ctl"><span>股数</span><input type="range" id="r2n" min="4" max="24" step="1" value="12"><span id="r2nv"></span><span>波数</span><input type="range" id="r2w" min="20" max="140" step="1" value="72"><span id="r2wv"></span><span>振幅</span><input type="range" id="r2a" min="1" max="8" step="0.1" value="3.6"><span id="r2av"></span><span>相位</span><input type="range" id="r2p" min="0" max="59" step="1" value="15"><span id="r2pv"></span></div>
+      <h3>学到了什么</h3><ul><li>原件的“网”是多股<b>同频但相位错开</b>的波，交叉点形成菱形节奏；加一个三倍频的小波，网格就有了“绳”的质感。</li><li>双色不是填色，是两层线叠印，交叉处颜色变深。</li><li>扭索纹本来是防伪：极难手工仿制，但用参数可以精确复现，正好对应“同一个种子永远得到同一枚”。</li></ul>
+      <div class="to"><h3>迁移到未来信箱</h3>古典椭圆框的外环、面值徽章、车花底纹。相位取自寄出的分钟数（实）：同一分钟寄出的信，花纹相同。</div>
+    </div>
+  </div>
+
+  <div class="k">复刻 R3 · 无色压印</div>
+  <h2>没有墨，只有光</h2>
+  <div class="cmp">
+    <figure><img src="refs-cc0/NPM-0_022044_2a.jpg" alt="原件"><figcaption>原件：1765 年印花税票，在蓝灰纸上无色压印。<a href="https://postalmuseum.si.edu/object/npm_0.22044.2" target="_blank" rel="noopener">NPM 0.22044.2</a> · CC0</figcaption></figure>
+    <figure><canvas id="r3"></canvas><figcaption>复刻：我们自己的徽（扭索环 + “下” + 环形字），用起伏图计算法线和光照。把指针移到图上，光跟着走。</figcaption></figure>
+    <div class="learn">
+      <div class="ctl"><span>深度</span><input type="range" id="r3r" min="0" max="30" step="0.5" value="16"><span id="r3rv"></span></div>
+      <h3>学到了什么</h3><ul><li>原件的可读性几乎完全来自<b>侧光</b>：正面光下它几乎看不见。所以压印邮票必须让光可以动（手机倾斜）。</li><li>纸被压实的地方略暗、边缘有一圈亮：这两点比“立体感”更重要。</li><li>无色压印天然是“克制”的：最适合放在日常界面里，作为信箱入口的小徽。</li></ul>
+      <div class="to"><h3>迁移到未来信箱</h3>第三辑「压」。回信压印（按住越久越深）、重逢后的“缝印”。</div>
+    </div>
+  </div>
+
+  <div class="k">复刻 R4 · 孔版叠色</div>
+  <h2>为什么荧光粉叠蓝是紫，不是灰</h2>
+  <div class="cmp" style="grid-template-columns: 1fr 1fr 300px">
+    <div>
+      <div class="swatch" id="sw"></div>
+      <p class="note" style="margin-top:14px">每行：两种墨各自 → RGB 正片叠底（多数数字“孔版风”的做法）→ Kubelka-Munk 混色（spectral.js，MIT）。KM 把墨当作吸收与散射光的颜料来算，结果更接近真实油墨叠印：黄叠蓝是绿而不是暗橄榄，荧光粉叠蓝是带红的紫。</p>
+    </div>
+    <figure><canvas id="r4"></canvas><figcaption>复刻：三块版各自加网（不同网角），按 KM 叠色，墨色斑驳与颗粒来自种子；拖动“错位”看套印偏差。</figcaption><div class="ctl"><span>错位</span><input type="range" id="r4m" min="0" max="6" step="0.1" value="1.6"><span id="r4mv"></span></div></figure>
+    <div class="learn"><h3>学到了什么</h3><ul><li>孔版的美感来自三个“不完美”：套印错位、墨层不匀、网点颗粒。只做其中一个会显得像滤镜。</li><li>颜色的对错比纹理更容易被察觉：叠色必须用颜料模型。</li><li>参考：p5.riso 的分版与加网思路（只学方法）；Codrops “Risograph Printing with WebGL” 的分通道思路。</li></ul><div class="to"><h3>迁移到未来信箱</h3>第二辑「孔」；工坊里每推一次滚筒印一块版，推得歪 = 错位大，“手的签名”。</div></div>
+  </div>
+
+  <div class="k">复刻 R5 · 齿孔与双联</div>
+  <h2>一孔一孔地撕开</h2>
+  <div class="cmp">
+    <figure><img src="refs-cc0/NPM-299565_1.jpg" alt="原件" style="max-width:220px"><figcaption>原件：5 美分“水牛号”气球邮票，无齿孔竖双连（上下颠倒排列，称“tête-bêche”）。<a href="https://postalmuseum.si.edu/object/npm_0.299565.1" target="_blank" rel="noopener">NPM 0.299565.1</a> · CC0。双联邮票本来就是集邮里的一种形式：两枚连在一起比分开更珍贵。</figcaption></figure>
+    <figure><canvas id="r5" class="phys" width="1000" height="760"></canvas><figcaption>复刻：Verlet 积分 + 距离约束（Jakobsen 2001 的方法，自己实现）。左边的整版固定，按住右边的邮票往外撕：受力最大的那一孔先断，每帧最多断一孔（猛撕时可以一起断），撕口留纤维。<button id="r5r" class="tag" style="cursor:pointer">重来</button></figcaption></figure>
+    <div class="learn"><h3>学到了什么</h3><ul><li>真实撕齿孔的手感来自<b>节奏</b>：一孔一孔，有轻微的阻力和“啪”的一声。把断裂限制为每帧一孔，比真实物理更像真实。</li><li>纸很硬：网格只需要 5×6，渲染时整块当平面画（仿射），性能足够在手机上跑。</li><li>撕之前齿孔之间的纤维会先被拉白：拉紧时显示纤维，是很好的“快断了”提示。</li></ul><div class="to"><h3>迁移到未来信箱</h3>工坊的“撕取”和“沿时间缝分离”（同一个物理模块，只是把直线齿孔换成时间缝）。</div></div>
+  </div>
+
+  <div class="k">对照 R6 · 同一张版，不同油墨</div>
+  <h2>试色样张</h2>
+  <div class="cmp" style="grid-template-columns: 1fr 1fr 300px">
+    <figure><img src="refs-cc0/NPM-1999_2018_436.jpg" alt=""><figcaption>同一模具的赭色试印。<a href="https://postalmuseum.si.edu/object/npm_1999.2018.436" target="_blank" rel="noopener">NPM 1999.2018.436</a> · CC0</figcaption></figure>
+    <figure><img src="refs-cc0/NPM-1999_2018_442.jpg" alt=""><figcaption>同一模具的青色试印。<a href="https://postalmuseum.si.edu/object/npm_1999.2018.442" target="_blank" rel="noopener">NPM 1999.2018.442</a> · CC0</figcaption></figure>
+    <div class="learn"><h3>“画什么”和“怎么印”本来就是分开的</h3>印钞与邮票厂会用同一块版试多种油墨。第三轮的架构正是这样：一张五层的“版” + 一种媒介 + 一套油墨 = 一枚邮票。所以同一张版可以印成雕版、孔版、压印或蓝晒。</div>
+  </div>
+</main>
+<script src="./vendor/spectral.js"></script>
+<script type="module">
+import { createMedia, W, H } from "./media.js";
+import { makeLayers, drawPlate, pack, guillocheBand, rosette, INKSETS } from "./plate.js";
+import { World, Piece, drawPiece, drawFibers } from "./paper.js";
+await document.fonts.load('800 200px "HAIZ Sans"'); await document.fonts.load('700 12px "HAIZ Sans"'); await document.fonts.ready;
+const bind = (id, fn) => { const el = document.getElementById(id), v = document.getElementById(id + "v"); const f = () => { v.textContent = (+el.value).toFixed(el.step < 1 ? 2 : 0); fn(); }; el.oninput = f; v.textContent = (+el.value).toFixed(el.step < 1 ? 2 : 0); };
+const val = (id) => +document.getElementById(id).value;
+const load = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.src = src; });
+
+// R1：原件的明暗 → 我们的雕刻
+{ const img = await load("refs-cc0/NPM-1999_2018_442.jpg"); const c = document.getElementById("r1"); const M = createMedia(c, { scale: 3 });
+  const w = W * 2, h = H * 2; const t = document.createElement("canvas"); t.width = w; t.height = h; const x = t.getContext("2d", { willReadFrequently: true });
+  const s = Math.max(w / img.width, h / img.height); x.filter = "blur(2.2px) grayscale(1)"; x.drawImage(img, (w - img.width * s) / 2, (h - img.height * s) / 2, img.width * s, img.height * s);
+  const L = x.getImageData(0, 0, w, h).data; x.filter = "blur(10px) grayscale(1)"; x.drawImage(img, (w - img.width * s) / 2, (h - img.height * s) / 2, img.width * s, img.height * s); const Hb = x.getImageData(0, 0, w, h).data;
+  let mn = 255, mx = 0; for (let i = 0; i < L.length; i += 4) { mn = Math.min(mn, L[i]); mx = Math.max(mx, L[i]); }
+  const out = new ImageData(w, h); for (let i = 0; i < L.length; i += 4) { const v = (L[i] - mn) / (mx - mn); out.data[i] = Math.pow(1 - v, 1.15) * 255; out.data[i + 1] = (1 - Hb[i] / 255) * 255; out.data[i + 2] = 0; out.data[i + 3] = 0; }
+  M.setPlate(out);
+  const draw = () => M.render({ medium: "intaglio", seed: 7, paper: "#ece9df", ink1: "#2c5e55", ink2: "#2c5e55", spot: 0, spacing: val("r1s"), angle: val("r1a"), relief: val("r1r"), cross: val("r1c"), progress: val("r1p"), perf: false });
+  ["r1s", "r1a", "r1r", "r1c", "r1p"].forEach((id) => bind(id, draw)); draw(); }
+
+// R2：扭索纹
+{ const c = document.getElementById("r2"); c.width = 600; c.height = 900; const g = c.getContext("2d");
+  const draw = () => { g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#f1ece0"; g.fillRect(0, 0, 600, 900); g.setTransform(2, 0, 0, 2, 0, 0);
+    const n = val("r2n"), waves = val("r2w"), amp = val("r2a"), ph = val("r2p") / 60 * Math.PI * 2;
+    const rect = (x, y, w, h) => (t) => { const P = 2 * (w + h); let d = t * P; if (d < w) return [x + d, y, 0, -1]; d -= w; if (d < h) return [x + w, y + d, 1, 0]; d -= h; if (d < w) return [x + w - d, y + h, 0, 1]; d -= w; return [x, y + h - d, -1, 0]; };
+    g.globalCompositeOperation = "multiply";
+    g.strokeStyle = "#b5552f"; guillocheBand(g, rect(28, 28, 244, 394), { n, amp, waves, width: 0.5, phase: ph });
+    g.strokeStyle = "#2f5f6b"; guillocheBand(g, rect(40, 40, 220, 370), { n: Math.max(4, n - 4), amp: amp * 0.8, waves: Math.round(waves * 1.3), width: 0.45, phase: -ph });
+    g.strokeStyle = "#2f5f6b"; rosette(g, 150, 225, 96, { n: n + 6, k: 18, depth: 0.22, width: 0.4, phase: ph }); rosette(g, 150, 225, 72, { n: n, k: 14, depth: 0.2, width: 0.4, phase: -ph });
+    g.strokeStyle = "#b5552f"; rosette(g, 150, 225, 112, { n: Math.max(4, n - 4), k: 26, depth: 0.08, width: 0.45, phase: ph * 2 }); rosette(g, 150, 225, 50, { n: n, k: 9, depth: 0.3, width: 0.4, phase: ph });
+    g.globalCompositeOperation = "source-over"; g.fillStyle = "#1d1d1b"; g.font = '700 30px "HAIZ Sans"'; g.textAlign = "center"; g.fillStyle = "#f1ece0"; g.beginPath(); g.arc(150, 225, 30, 0, 7); g.fill(); g.fillStyle = "#1d1d1b"; g.fillText(String(val("r2p")).padStart(2, "0"), 150, 233); g.font = '400 8px "HAIZ Sans"'; g.fillText("第 " + val("r2p") + " 分（实）", 150, 246); };
+  ["r2n", "r2w", "r2a", "r2p"].forEach((id) => bind(id, draw)); draw(); }
+
+// R3：无色压印 + 跟随指针的光
+{ const c = document.getElementById("r3"); const M = createMedia(c, { scale: 3 }); const L = makeLayers();
+  // 自己的徽：扭索环 + 下 + 环形字
+  const on = (k, v, fn) => { const g = L[k]; g.save(); g.globalAlpha = v; fn(g); g.restore(); };
+  const draw0 = (g) => { g.globalCompositeOperation = "source-over"; rosette(g, 150, 186, 118, { n: 22, k: 13, depth: 0.08, width: 1.1 }); g.lineWidth = 3; g.beginPath(); g.arc(150, 186, 96, 0, 7); g.stroke(); g.beginPath(); g.arc(150, 186, 70, 0, 7); g.stroke(); g.font = '800 92px "HAIZ Sans"'; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("下", 150, 190); const txt = "HAIZ POST · 让每一件事都有下文 · "; g.font = '700 11px "HAIZ Sans"'; for (let i = 0; i < txt.length; i++) { const a = -Math.PI / 2 + i / txt.length * Math.PI * 2; g.save(); g.translate(150 + Math.cos(a) * 83, 186 + Math.sin(a) * 83); g.rotate(a + Math.PI / 2); g.fillText(txt[i], 0, 0); g.restore(); } };
+  const tmp = document.createElement("canvas"); tmp.width = 600; tmp.height = 744; const tg = tmp.getContext("2d"); tg.scale(2, 2); tg.fillStyle = tg.strokeStyle = "#fff"; draw0(tg);
+  const hg = L.height; hg.save(); hg.setTransform(1, 0, 0, 1, 0, 0); for (const [r, a] of [[1, 0.5], [3, 0.3], [8, 0.2]]) { hg.filter = `blur(${r}px)`; hg.globalAlpha = a; hg.drawImage(tmp, 0, 0); } hg.restore();
+  M.setPlate(pack(L, "emboss")); let light = [-0.6, -0.5, 0.62];
+  const draw = () => M.render({ medium: "emboss", seed: 3, paper: "#8d9ba4", ink1: "#2b2a28", ink2: "#e9e4d8", relief: val("r3r"), light, perf: false });
+  c.onpointermove = (e) => { const r = c.getBoundingClientRect(); light = [((e.clientX - r.left) / r.width - 0.5) * 2, ((e.clientY - r.top) / r.height - 0.5) * 2, 0.55]; draw(); };
+  bind("r3r", draw); draw(); }
+
+// R4：KM vs RGB 叠印
+{ const S = globalThis.spectral; const pairs = [["#ff48b0", "#0078bf", "荧光粉 × 蓝"], ["#ffe800", "#0078bf", "黄 × 蓝"], ["#ff6c2f", "#00838a", "橙 × 青"], ["#ffe800", "#ff48b0", "黄 × 荧光粉"]];
+  const sw = document.getElementById("sw"); sw.innerHTML = `<span></span><span>墨 A</span><span>墨 B</span><span>RGB 叠底</span><span>KM 混色</span>`;
+  const hex = (r) => "#" + r.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+  for (const [a, b, n] of pairs) { const A = new S.Color(a), B = new S.Color(b); const mul = A.sRGB.map((v, i) => v * B.sRGB[i] / 255); const km = S.mix([A, 1], [B, 1]).sRGB; sw.insertAdjacentHTML("beforeend", `<span>${n}</span><i style="background:${a}"></i><i style="background:${b}"></i><i style="background:${hex(mul)}"></i><i style="background:${hex(km)}"></i>`); }
+  const c = document.getElementById("r4"); const M = createMedia(c, { scale: 2 });
+  const spec = { seed: 4402, layout: "emblem", ground: "rays", motifs: ["sun", "star"], title: "叠色", series: "复刻 R4", days: 8, send: "2026-12-05T22:15:00+08:00" };
+  M.setPlate(pack(drawPlate(spec), "riso"));
+  const draw = () => { const m = val("r4m"); M.render({ medium: "riso", seed: spec.seed, ...INKSETS.riso[0], misreg: [m, -m * 0.6] }); };
+  bind("r4m", draw); draw(); }
+
+// R5：齿孔撕裂
+{ const c = document.getElementById("r5"); const g = c.getContext("2d"); const off = document.createElement("canvas"); const M = createMedia(off, { scale: 2 });
+  const mk = (seed, motifs) => { M.setPlate(pack(drawPlate({ seed, layout: "vignette", ground: "sky", motifs, title: "气球", series: "复刻 R5", days: 5 }), "intaglio")); M.render({ medium: "intaglio", seed, ...INKSETS.intaglio[0], spacing: 2.4 }); const t = document.createElement("canvas"); t.width = off.width; t.height = off.height; t.getContext("2d").drawImage(off, 0, 0); return t; };
+  const tA = mk(501, ["moon"]), tB = mk(502, ["star"]);
+  let world, A, B; const k = 0.55;
+  const reset = () => { world = new World(); A = world.add(new Piece("a", 50, 80, W * k, H * k, 4, 5)); A.nodes.forEach((n) => (n.pin = true)); A.locked = true; B = world.add(new Piece("b", 50 + W * k, 80, W * k, H * k, 4, 5)); world.perforate(A, A.nx, B, 0, { strength: 7 }); world.bounds = { x: 0, y: 0, w: 500, h: 380 }; world.onBreak = () => { try { const a = new AudioContext(); } catch {} }; };
+  reset(); document.getElementById("r5r").onclick = reset;
+  const pos = (e) => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * 500 / r.width, (e.clientY - r.top) * 380 / r.height]; };
+  c.onpointerdown = (e) => { c.setPointerCapture(e.pointerId); world.grab(...pos(e)); }; c.onpointermove = (e) => world.move(...pos(e)); c.onpointerup = () => world.release();
+  (function loop() { world.step(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#2f4a42"; g.fillRect(0, 0, 1000, 760); g.strokeStyle = "rgba(255,255,255,.07)"; for (let x = 10; x < 1000; x += 40) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 760); g.stroke(); } drawPiece(g, A, tA, { dpr: 2 }); drawPiece(g, B, tB, { dpr: 2 }); g.setTransform(2, 0, 0, 2, 0, 0); drawFibers(g, world, "#efe9dc"); g.fillStyle = "rgba(233,228,216,.6)"; g.font = '12px "HAIZ Sans"'; g.fillText(`齿孔 ${world.perfs.length - world.remaining()} / ${world.perfs.length}`, 14, 368); requestAnimationFrame(loop); })();
+  window.__r5 = () => world; }
+window.__ready = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAIZ · 第三轮：从复刻开始，到亲手创造</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../samples/sample.css">
+<style>
+  main { max-width: 1180px; }
+  h2 { font-size: 30px; font-weight: 650; margin: 96px 0 8px; }
+  h3 { font-size: 15px; font-weight: 640; margin: 0 0 6px; }
+  .lead { font-size: 19px; line-height: 1.75; max-width: 780px; }
+  .note { font-size: 12px; color: var(--ink-3); line-height: 1.7; }
+  .links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 18px; font-size: 14px; }
+  .links a { color: var(--ink); border-bottom: 1px solid var(--lamp); text-decoration: none; padding-bottom: 2px; }
+  .big { display: grid; grid-template-columns: 420px 1fr; gap: 48px; margin-top: 26px; align-items: start; background: #e6e1d6; padding: 34px; }
+  .big iframe { width: 410px; height: 900px; border: 0; background: #d9d6ce; }
+  .big ol { padding-left: 1.2em; font-size: 13px; line-height: 1.85; color: var(--ink-2); }
+  .big ol b { color: var(--ink); font-weight: 640; }
+  .film { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 18px; }
+  .film figure { margin: 0; } .film img { width: 100%; border-radius: 10px; display: block; }
+  .film figcaption { font-size: 11px; color: var(--ink-3); margin-top: 6px; line-height: 1.45; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 24px; }
+  .three > div { border-top: 1px solid var(--hair); padding-top: 14px; font-size: 13px; line-height: 1.75; color: var(--ink-2); }
+  .four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 24px; }
+  .four > div { border-top: 1px solid var(--hair); padding-top: 14px; font-size: 13px; line-height: 1.7; color: var(--ink-2); }
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13px; }
+  th { text-align: left; font-weight: 500; font-size: 11px; letter-spacing: .06em; color: var(--ink-3); padding: 8px 12px 8px 0; border-bottom: 1px solid var(--ink); }
+  td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--hair); vertical-align: top; line-height: 1.65; }
+  .unsure { background-image: linear-gradient(90deg, var(--ink-3) 50%, transparent 0); background-size: 3px 1px; background-repeat: repeat-x; background-position: 0 100%; padding-bottom: 2px; }
+  .seal { display: inline-grid; place-items: center; width: 18px; height: 18px; font-size: 10.5px; border: 1.4px solid currentColor; border-radius: 2px; vertical-align: 2px; margin-left: 8px; }
+  .row { display: grid; grid-template-columns: 80px 1fr; gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid var(--hair); align-items: baseline; }
+  .row .t { font-size: 12px; color: var(--ink-3); }
+  .row .x { font-size: 18px; }
+  .row .q { grid-column: 2; font-size: 12.5px; color: var(--ink); background: var(--lamp-soft); padding: 6px 10px; border-left: 2px solid var(--lamp); }
+  @media (max-width: 900px) {
+    .big { grid-template-columns: 1fr; padding: 18px; } .big iframe { width: 100%; max-width: 410px; }
+    .film { grid-template-columns: repeat(3, 1fr); } .three, .four { grid-template-columns: 1fr 1fr; }
+    table { display: block; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+<header><a href="../v2/index.html">← 第二轮</a><span>HAIZ · 艺术指导 · 第三轮</span></header>
+<main>
+  <h1>从复刻开始，到亲手创造。</h1>
+  <p class="lead">第三轮做了三件事：先找真实的原件和开源方法，亲手复刻，弄懂邮票为什么好看、撕齿孔为什么好玩；再把学到的能力做成一个实时的媒介渲染器和一套可组合的制版资产；最后把它们融合进一个可以亲手操作的工坊：从写信到重逢，每一步都是你的手在做，不再是看一段预设动画。</p>
+  <div class="links"><a href="./workshop.html">邮票工坊（可操作）</a><a href="./series.html">四个系列 · 同一张版四种媒介</a><a href="./replicas.html">复刻实验 · 原件对照</a></div>
+
+  <h2>邮票工坊：亲手做一枚</h2>
+  <section class="big">
+    <iframe src="./workshop.html" title="邮票工坊" loading="lazy"></iframe>
+    <div>
+      <h3>每一步都是手感，不是动画</h3>
+      <ol>
+        <li><b>写信</b>　寄往一个日子，或一件事发生时。寄出时间取当下（实）。日常的克制页面。</li>
+        <li><b>制版 · 智能</b>　从标题里认出主题（标“候选”，可改），用真实数据（寄出时刻、月相、路上天数，标“实”），给出三个不同系列的做法。</li>
+        <li><b>制版 · 自由</b>　选系列、版式、主图、背景、油墨；打开“在版上画”，直接在邮票上画线：你的线会被雕刻、加网、压印或晒出来。</li>
+        <li><b>制版 · 随机</b>　开一包三张，翻牌发现；组合受品质规则约束，种子可复现。</li>
+        <li><b>印刷</b>　每种媒介一种手感：雕版向下拖滚筒；孔版推三次滚筒，<b>推得歪 = 套印错位大</b>；压印按住越久越深，松手后光跟着指针；蓝晒按住晒太阳，再来回擦洗，黄绿变普鲁士蓝。</li>
+        <li><b>撕取</b>　纸张物理：按住往外撕，齿孔一孔一孔断，撕口留纤维，每孔一声“啪”和一次轻震。</li>
+        <li><b>分离 · 寄出</b>　拉住未来半枚沿时间缝撕开；过去半枚进存根簿；把未来半枚拖到信封右上角，按住贴紧，上滑寄出。</li>
+        <li><b>路上</b>　回到日常：每过一天，未来半枚长出一点（雕版多刻一段、孔版多一块版、压印更深、蓝晒多晒一天）。审核用滑杆模拟日子。</li>
+        <li><b>抵达</b>　点开信封；点邮票盖抵达邮戳（日期为真实抵达日）；按住按钮把回信压进去（字重 100 → 760）。</li>
+        <li><b>重逢</b>　把存根拖过来，靠近时吸附；沿缝从上往下划，一针一针缝上，铃声；收进相册，spec 随信保存。</li>
+      </ol>
+      <p class="note">任何一步都可以“跳过这一步”立即得到结果。声音为示意合成音；震动只在支持的手机上生效。原型在桌面浏览器里用鼠标即可完整操作；我已用脚本模拟真实鼠标，把四种媒介各自从写信走到相册。</p>
+    </div>
+  </section>
+  <div class="film">
+    <figure><img src="shots/ws-intaglio-compose-smart.jpg" alt=""><figcaption>智能：三种做法</figcaption></figure>
+    <figure><img src="shots/ws-intaglio-compose-drawn.jpg" alt=""><figcaption>自由：在版上画</figcaption></figure>
+    <figure><img src="shots/ws-intaglio-print-mid.jpg" alt=""><figcaption>雕版：拖滚筒</figcaption></figure>
+    <figure><img src="shots/ws-riso-print-pass1.jpg" alt=""><figcaption>孔版：一块一块推</figcaption></figure>
+    <figure><img src="shots/ws-emboss-print-done.jpg" alt=""><figcaption>压印：按住压深</figcaption></figure>
+    <figure><img src="shots/ws-cyanotype-print-unwashed.jpg" alt=""><figcaption>蓝晒：晒完未洗</figcaption></figure>
+    <figure><img src="shots/ws-cyanotype-print-done.jpg" alt=""><figcaption>蓝晒：洗出蓝色</figcaption></figure>
+    <figure><img src="shots/ws-intaglio-tear-mid.jpg" alt=""><figcaption>撕取：一孔一孔</figcaption></figure>
+    <figure><img src="shots/ws-intaglio-split-mid.jpg" alt=""><figcaption>沿时间缝分开</figcaption></figure>
+    <figure><img src="shots/ws-intaglio-post-placed.jpg" alt=""><figcaption>贴上信封</figcaption></figure>
+    <figure><img src="shots/ws-intaglio-road-mid.jpg" alt=""><figcaption>路上：逐日长出</figcaption></figure>
+    <figure><img src="shots/ws-intaglio-reply.jpg" alt=""><figcaption>邮戳与回信压印</figcaption></figure>
+    <figure><img src="shots/ws-intaglio-stitch-mid.jpg" alt=""><figcaption>一针一针缝上</figcaption></figure>
+    <figure><img src="shots/ws-intaglio-album.jpg" alt=""><figcaption>收进相册</figcaption></figure>
+  </div>
+
+  <h2>复刻：先学会原件的本事</h2>
+  <p class="lead">原件全部来自史密森尼国家邮政博物馆的开放获取（CC0）。每个实验左边是原件，中间是可以拖参数的复刻，右边写学到了什么、用在哪里。</p>
+  <table>
+    <thead><tr><th>实验</th><th>原件 / 方法</th><th>学到的能力</th><th>用在未来信箱</th></tr></thead>
+    <tbody>
+      <tr><td>R1 雕版线条</td><td>2 美分税票试色样张（CC0）；Deussen 等 2020 “Image-based Portrait Engraving” 的抖动矩阵思路</td><td>线宽 = 明暗；起伏推线；暗部交叉线；亮部点刻</td><td>第一辑「刻」实时着色器；刻刀日历</td></tr>
+      <tr><td>R2 扭索纹</td><td>500 美元税票双色样张（CC0）</td><td>多股同频错相正弦交织；三倍频细波；双色叠印</td><td>古典椭圆框、面值徽章；相位取寄出分钟（实）</td></tr>
+      <tr><td>R3 无色压印</td><td>1765 年印花税票（CC0）</td><td>起伏图 → 法线 → 侧光；压实处略暗</td><td>第三辑「压」；回信压印</td></tr>
+      <tr><td>R4 孔版叠色</td><td>spectral.js（MIT，直接使用）；p5.riso 分版加网思路（只学方法）</td><td>Kubelka-Munk 叠色；三网角；墨层不匀；套印错位</td><td>第二辑「孔」；推滚筒的手决定错位</td></tr>
+      <tr><td>R5 齿孔撕裂</td><td>“水牛号”气球邮票双连（CC0）；Jakobsen 2001 Verlet 方法（自己实现）</td><td>每帧最多断一孔的节奏；拉紧时纤维发白；硬纸粗网格</td><td>撕取、沿时间缝分离</td></tr>
+      <tr><td>R6 试色样张</td><td>同一模具的赭色与青色试印（CC0）</td><td>“画什么”和“怎么印”分开</td><td>五层“版” × 四种媒介 × 多套油墨的架构</td></tr>
+    </tbody>
+  </table>
+  <div class="links"><a href="./replicas.html">打开复刻实验</a></div>
+
+  <h2>四个系列：不止雕版，也不止黑色舞台</h2>
+  <img src="shots/series-same.jpg" alt="同一张版四种媒介" style="width:100%;margin-top:18px">
+  <div class="four">
+    <div><h3>第一辑「刻」· 雕版</h3>钢板与滚筒，暗场。古典椭圆框、扭索纹、车花底纹、颗粒专色。</div>
+    <div><h3>第二辑「孔」· 孔版</h3>明亮的印刷间。荧光油墨三块版，KM 叠色，网点、斑驳和错位。满版图案、徽章。</div>
+    <div><h3>第三辑「压」· 压印</h3>侧光。无色压印或烫金，光随手机倾斜。字与轮廓清楚的物件。</div>
+    <div><h3>第四辑「晒」· 蓝晒</h3>阳光。物件挡光留白，未洗黄绿、水洗变蓝。未来半枚在路上每天多晒一点。</div>
+  </div>
+  <p class="note" style="margin-top:16px">可组合资产：15 个主图（日、月〔真实月相〕、叶、榕树、椰树、单摆、烧瓶、纸飞机、下课铃、干涉、台风眼、台灯、宿舍钥匙、返校车票、星）、8 种背景、6 种版式（古典椭圆框、地平线、徽章、一个字、满版图案、出血）、扭索纹 / 玫瑰纹、16 套油墨、用户手绘与任意一个字。每一层都按“版”的五个通道（主墨、起伏、套色、第三墨、线稿）绘制，所以任何组合都能交给任何媒介。雕版不是唯一风格：它只是第一个系列。</p>
+  <div class="links"><a href="./series.html">打开四个系列</a></div>
+
+  <h2>确定性：四通道 + 明确的文字</h2>
+  <p class="lead">按你的意见：四通道替代原来的字重规则；但重要的不确定信息，除了虚线和问号，必须配一行明确的文字提示，说清楚哪里不确定、你需要做什么。</p>
+  <div style="max-width:560px;margin-top:20px">
+    <div class="row"><span class="t">周五 14:00</span><span class="x" style="font-weight:230">物理实验 <span class="unsure">302 室</span>？<span class="seal">校</span></span><span class="q">地点没看清：照片里是“302”还是“308”？点一下选择。</span></div>
+    <div class="row"><span class="t"><span style="color:var(--ink-3)">- - - - -</span></span><span class="x" style="font-weight:640">家长会<span class="seal" style="border-style:solid">师</span></span><span class="q">时间未定：老师说“另行通知”。定下来后会提醒你。</span></div>
+    <div class="row"><span class="t">某天</span><span class="x" style="font-weight:230">给“高考出分那天”的我<span class="seal" style="border-radius:50%">我</span></span><span class="q">事件候选：今天的消息里像是“出分了”。是这件事吗？确认后信才会抵达。</span></div>
+  </div>
+  <table>
+    <thead><tr><th>通道</th><th>表达</th><th>什么时候必须加文字提示</th></tr></thead>
+    <tbody>
+      <tr><td>用户确认</td><td>字重：候选 230 · 普通 400 · 已确认 640</td><td>不需要：字重本身就是状态；但候选行永远带“待确认”入口</td></tr>
+      <tr><td>来源</td><td>行尾来源印：校 / 师 / 转 / 我</td><td>来源互相矛盾时（学校与家长转述不一致）：写明“两处说法不同”</td></tr>
+      <tr><td>模型置信</td><td>只在候选、只在拿不准的那一格：虚线 + 问号</td><td><b>时间、地点、要不要交、抵达条件</b>任一格不确定：必须写一句“哪里没看清，可能是什么”</td></tr>
+      <tr><td>时间确定性</td><td>雾（渐隐虚线）</td><td>“另行通知”“下周某天”：写明原话和谁会更新</td></tr>
+    </tbody>
+  </table>
+  <p class="note">工坊里已经这样做：智能制版的每条理由都标明“实”或“候选”；寄往事件的信封写“发生时由你确认（候选）”；邮戳日期标“实”。</p>
+
+  <h2>需要你审核的</h2>
+  <div class="three">
+    <div><h3>1. 工坊的手感</h3>十步里，哪些手势值得保留（推滚筒决定错位、按住压深、擦洗显影、一孔一孔撕、沿缝缝合），哪些太长需要压缩。</div>
+    <div><h3>2. 四个系列</h3>雕版、孔版、压印、蓝晒是否作为前四辑；哪些主图和版式值得请插画师或版画师做“母版”。</div>
+    <div><h3>3. 复刻路线</h3>下一批复刻候选：区域刀法（雕版按区域换线向）、凸版木刻、丝网、烫印与打孔机齿形、邮戳油墨的晕染。</div>
+  </div>
+  <p class="note" style="margin-top:24px">技术说明：媒介渲染器为 WebGL2 片元着色器，测试环境中每帧可重绘；制版为 Canvas 2D，复杂主图（月相、干涉、台风）生成一次约数十到数百毫秒，已缓存。纸张物理为 Verlet 粗网格，整块按仿射绘制。所有文件在 experiments/art-direction-research/v3/，未改动正式 App、线上网站、Signal 实验、实验 002 或 Intelligence 研究分支。第一、二轮成果保留。</p>
+</main>
+</body>
+</html>
