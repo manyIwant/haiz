@@ -14,8 +14,8 @@ from preprocess import prep, map_back  # noqa: E402
 def engine(cfg):
     from rapidocr import RapidOCR, OCRVersion, ModelType
     ver, mt = cfg.split("-")
-    v = {"v4": OCRVersion.PPOCRV4, "v5": OCRVersion.PPOCRV5}[ver]
-    m = {"mobile": ModelType.MOBILE, "server": ModelType.SERVER}[mt]
+    v = {"v4": OCRVersion.PPOCRV4, "v5": OCRVersion.PPOCRV5, "v6": OCRVersion.PPOCRV6}[ver]
+    m = ModelType(mt)
     return RapidOCR(params={"Det.ocr_version": v, "Rec.ocr_version": v, "Det.model_type": m, "Rec.model_type": m,
                             "Global.use_cls": False, "Global.log_level": "error",
                             "EngineConfig.onnxruntime.intra_op_num_threads": 4})
@@ -25,7 +25,7 @@ def model_files(cfg):
     import rapidocr
     d = os.path.join(os.path.dirname(rapidocr.__file__), "models")
     ver, mt = cfg.split("-")
-    tag = {"v4": "PP-OCRv4", "v5": "PP-OCRv5"}[ver]
+    tag = {"v4": "PP-OCRv4", "v5": "PP-OCRv5", "v6": "PP-OCRv6"}[ver]
     out = []
     for f in sorted(os.listdir(d)):
         if tag in f and mt in f and f.endswith(".onnx"):

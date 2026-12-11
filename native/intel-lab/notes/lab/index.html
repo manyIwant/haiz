@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f0e7">
+<title>笔记实验 · 海中智能</title>
+<style>
+:root{--paper:#f3f0e7;--paper2:#ebe6d8;--ink:#1d1f22;--ink2:#5b5e63;--ink3:#8c8f93;--rule:#d9d3c3;--ok:#2f7a58;--check:#b7791f;--bad:#b8462b;--sup:#3b5b8c;
+--serif:"Noto Serif SC","Songti SC","Source Han Serif SC",serif;--sans:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+header{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;padding:18px 24px 12px;border-bottom:1px solid var(--rule)}
+header h1{font:600 17px/1.2 var(--serif);margin:0;letter-spacing:.02em}header .sub{color:var(--ink3);font-size:13px}
+.src{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select,button,.btn{font:14px var(--sans);color:var(--ink);background:#fbf9f3;border:1px solid var(--rule);border-radius:8px;padding:6px 10px;cursor:pointer}
+button:hover,.btn:hover{border-color:var(--ink3)}button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,1fr);gap:0;min-height:calc(100vh - 60px)}
+@media (max-width:860px){main{grid-template-columns:1fr}}
+.photo{position:relative;padding:16px 20px;border-right:1px solid var(--rule)}
+.stage{position:relative;line-height:0;border-radius:6px;overflow:hidden;background:#ddd}
+.stage img{width:100%;height:auto;display:block}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.q{fill:transparent;stroke:var(--ink3);stroke-width:1.2;vector-effect:non-scaling-stroke;opacity:.55;cursor:pointer;transition:fill .15s,opacity .15s}
+.q.check{stroke:var(--check);opacity:.9}.q.bad{stroke:var(--bad);stroke-dasharray:5 3;opacity:.95}.q.ok{stroke:var(--ok)}
+.q.frag{stroke:var(--check);stroke-dasharray:2 2}
+.q.on{fill:rgba(255,214,90,.28);opacity:1;stroke-width:2.2}
+.status{margin-top:12px;font-size:13px;color:var(--ink2);display:grid;grid-template-columns:repeat(5,auto);gap:4px 14px;justify-content:start}
+.status span{white-space:nowrap}.status b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.status .fail{color:var(--bad)}
+.note{padding:18px 24px 60px;overflow:auto}
+.chap{font:600 24px/1.3 var(--serif);margin:0 0 2px}
+.meta{color:var(--ink3);font-size:13px;margin-bottom:14px;display:flex;gap:12px;flex-wrap:wrap}
+.meta b{color:var(--ink2);font-weight:500}
+.lvl{display:inline-flex;gap:6px;align-items:center}.lvl i{width:18px;height:4px;border-radius:2px;background:var(--rule);display:inline-block}.lvl i.on{background:var(--ink)}
+ol.kps{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.kp{display:grid;grid-template-columns:44px 1fr auto;gap:8px;padding:9px 0;border-bottom:1px solid var(--rule);align-items:baseline;cursor:pointer}
+.kp.on{background:linear-gradient(90deg,rgba(255,214,90,.18),transparent)}
+.kind{font-size:12px;color:var(--ink3);letter-spacing:.05em}
+.txt{font:16px/1.5 var(--serif);outline:none;border-radius:4px;padding:0 2px;word-break:break-all}
+.txt:focus{background:#fff;box-shadow:0 0 0 1px var(--rule)}
+.kp.aside .txt{color:var(--ink2)}
+.chip{font-size:12px;white-space:nowrap;padding:1px 7px;border-radius:10px;border:1px solid currentColor}
+.chip.verified{color:var(--ok)}.chip.consistent,.chip.definition{color:var(--ink3)}.chip.mismatch{color:var(--bad)}.chip.unreadable,.chip.low{color:var(--check)}.chip.me{color:var(--sup)}
+.why{grid-column:2/4;font-size:13px;color:var(--ink2);margin-top:-2px}.why.bad{color:var(--bad)}.why.check{color:var(--check)}
+.gold{grid-column:2/4;font-size:12px;color:var(--ink3)}
+h2{font:600 14px/1.2 var(--sans);letter-spacing:.08em;color:var(--ink2);margin:26px 0 8px}
+.sup{border-left:2px solid var(--sup);padding:4px 10px;margin:6px 0;font-size:14px}.sup small{color:var(--sup)}
+.rv{padding:7px 0;border-bottom:1px dashed var(--rule);font:15px/1.5 var(--serif)}.rv small{display:block;color:var(--ink3);font:12px var(--sans)}
+.ko{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:#fbf9f3}
+.ko b{font:600 16px var(--serif)}.ko p{margin:2px 0 0;font-size:13px;color:var(--ink2)}
+.empty{color:var(--ink3);font-size:14px}
+.banner{margin:0 0 14px;padding:8px 12px;border-radius:8px;background:var(--paper2);font-size:13px;color:var(--ink2)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink3);margin-top:8px;flex-wrap:wrap}.legend i{display:inline-block;width:14px;height:0;border-top:2px solid;vertical-align:middle;margin-right:4px}
+label.toggle{font-size:13px;color:var(--ink2);display:inline-flex;gap:4px;align-items:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>海中智能 · 笔记实验</h1><span class="sub">照片 → 文字 → 要点 → 程序核对 → 复习与课件。全部在本机完成，照片不上传。</span>
+  <div class="src">
+    <select id="pick" aria-label="测试集照片"></select>
+    <label class="btn" for="file">用自己的照片</label><input id="file" type="file" accept="image/*" capture="environment" hidden>
+    <label class="toggle"><input type="checkbox" id="showGold"> 对照金标</label>
+  </div>
+</header>
+<main>
+  <section class="photo">
+    <div class="stage" id="stage"><img id="img" alt="笔记照片"><svg id="ov" preserveAspectRatio="none"></svg></div>
+    <div class="legend"><span><i style="border-color:var(--ok)"></i>程序核对成立</span><span><i style="border-color:var(--check)"></i>要你看一眼</span><span><i style="border-color:var(--bad);border-top-style:dashed"></i>程序发现问题</span><span><i style="border-color:var(--ink3)"></i>照原文记下</span></div>
+    <div class="status" id="status"></div>
+  </section>
+  <section class="note" id="note"><p class="empty">选择一张测试集照片，或者用自己的照片。</p></section>
+</main>
+<script type="module">
+import { understand } from '../pipeline/index.mjs';
+import { checkFormula, checkEquation, checkValue } from '../pipeline/verify.mjs';
+import { personalize } from '../pipeline/course.mjs';
+import { judge } from '../../../../teach-preview/js/ko/monotonic-exact.js';
+import { recognize } from './ocr-web.mjs';
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const KIND = { definition: '定义', formula: '公式', equation: '方程', value: '数值', example: '例题', method: '方法', pitfall: '易错', question: '问题', relation: '关系', concept: '要点', text: '其他', heading: '标题' };
+const CHIP = { verified: '核对成立', consistent: '单位一致', mismatch: '有问题', unreadable: '没读清', definition: '函数', unchecked: '' };
+const TITLE = { 'free-fall': '自由落体运动', monotonic: '函数的单调性', 'earth-motion': '地球的运动', 'cell-membrane': '细胞膜的结构', 'cell-organelles': '细胞器', 'contour-terrain': '等高线地形', 'early-china': '早期中国' };
+const SUBJ = { physics: '物理', math: '数学', chemistry: '化学', biology: '生物', geography: '地理', history: '历史', chinese: '语文', english: '英语', other: '未判断' };
+const COURSE = { 'free-fall': () => import('../../../../teach-preview/courses/free-fall.js'), monotonic: () => import('../../../../teach-preview/courses/monotonic.js'),
+  'earth-motion': () => import('../../../../teach-preview/courses/earth-motion.js'), 'cell-membrane': () => import('../../../../teach-preview/courses/cell-membrane.js'),
+  'cell-organelles': () => import('../../../../teach-preview/courses/cell-organelles.js'), 'contour-terrain': () => import('../../../../teach-preview/courses/contour-terrain.js'), 'early-china': () => import('../../../../teach-preview/courses/early-china.js') };
+
+let gold = [], runs = {}, doc = null, cur = null;
+const status = (cells) => { $('#status').innerHTML = cells.map(([k, v, cls]) => `<span class="${cls || ''}">${esc(k)} <b>${esc(v)}</b></span>`).join(''); };
+
+async function loadBench() {
+  gold = await (await fetch('../results/test/gold.json')).json();
+  runs.v5 = await (await fetch('../results/test/ocr-v5-mobile.json')).json();
+  const sel = $('#pick');
+  sel.innerHTML = '<option value="">测试集照片（48 张）</option>' + gold.map((g) => `<option value="${g.image}">${g.id} · ${SUBJ[g.subject]} · ${COND[g.condition]}</option>`).join('');
+  sel.onchange = () => sel.value && showBench(sel.value);
+  const want = new URLSearchParams(location.search).get('img');
+  if (want) { sel.value = want; showBench(want); }
+}
+const COND = { clean: '平整', tilt: '倾斜', shadow: '阴影', blur: '模糊', curve: '弯曲', glare: '反光', board: '黑板', cut: '出框' };
+
+function showBench(name) {
+  const g = gold.find((x) => x.image === name);
+  const r = runs.v5.results.find((x) => x.image === name);
+  if (!g || !r) { status([['测试集', '没有这张照片：' + name, 'fail']]); return; }
+  $('#img').src = `../results/test/images/${name}`;
+  cur = { gold: g, lines: r.lines, size: g.size, ocrMs: r.ms.ocr };
+  const t0 = performance.now();
+  doc = understand(r.lines, { size: g.size, ocr: 'PP-OCRv5 mobile (RapidOCR, CPU)', judge });
+  const pm = performance.now() - t0;
+  status([['识别', `${r.lines.length} 行`], ['OCR', `${Math.round(r.ms.ocr)} ms（预先在 4 核 CPU 上跑好）`], ['整理与核对', `${pm.toFixed(1)} ms`], ['要核对', `${doc.toCheck.length} 条`], ['来源', '测试集']]);
+  render();
+}
+
+function quadsFor(k) {
+  const b = doc.blocks.find((x) => x.id === k.block);
+  return b ? [...b.rows.map((r) => r.quad), ...b.frags.map((f) => f.quad)] : [];
+}
+function stateOf(k) {
+  if (k.origin === 'me') return 'me';
+  if (['mismatch'].includes(k.check?.status)) return 'bad';
+  if (k.check?.status === 'unreadable' || k.flags.length) return 'check';
+  if (k.check?.status === 'verified') return 'ok';
+  return '';
+}
+
+function render() {
+  const W = doc.image?.w || cur.size[0], H = doc.image?.h || cur.size[1];
+  const ov = $('#ov'); ov.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const poly = (q, cls, id) => `<polygon class="q ${cls}" data-k="${id}" points="${q.map((p) => p.join(',')).join(' ')}"/>`;
+  ov.innerHTML = doc.knowledge.map((k) => { const b = doc.blocks.find((x) => x.id === k.block); return [...b.rows.map((r) => poly(r.quad, stateOf(k), k.id)), ...b.frags.map((f) => poly(f.quad, 'frag', k.id))].join(''); }).join('')
+    + (doc.chapter ? doc.blocks.filter((b) => b.kind === 'heading').map((b) => b.rows.map((r) => poly(r.quad, '', 'chap')).join('')).join('') : '');
+  const lv = doc.level;
+  const goldOn = $('#showGold').checked && cur.gold;
+  const goldFor = (k) => {
+    if (!goldOn) return '';
+    const b = doc.blocks.find((x) => x.id === k.block), q = b.rows[0].quad;
+    const cx = q.reduce((s, p) => s + p[0], 0) / 4, cy = q.reduce((s, p) => s + p[1], 0) / 4;
+    const gl = cur.gold.lines.find((l) => l.rows.some((r) => cx >= r.box[0] && cx <= r.box[2] && cy >= r.box[1] && cy <= r.box[3]));
+    return `<div class="gold">金标：${gl ? esc(gl.text) + `（${KIND[gl.kind]}）` : '无对应行'}</div>`;
+  };
+  const kp = (k) => {
+    const st = k.check?.status, s = stateOf(k);
+    const chip = k.origin === 'me' ? '<span class="chip me">我改的</span>' : k.flags.length && !['mismatch', 'unreadable'].includes(st) ? '<span class="chip low">看一眼</span>' : st && CHIP[st] ? `<span class="chip ${st}">${CHIP[st]}</span>` : '';
+    const why = [k.check && ['mismatch', 'unreadable', 'verified'].includes(st) ? k.check.reason : '', ...k.flags.map((f) => f.msg)].filter(Boolean).join('；');
+    return `<li class="kp ${doc.blocks.find((b) => b.id === k.block)?.aside ? 'aside' : ''}" data-k="${k.id}"><span class="kind">${KIND[k.kind] || k.kind}</span><span class="txt" contenteditable="true" spellcheck="false" data-k="${k.id}">${esc(k.text)}</span>${chip}${why ? `<div class="why ${s === 'bad' ? 'bad' : s === 'check' ? 'check' : ''}">${esc(why)}</div>` : ''}${goldFor(k)}</li>`;
+  };
+  const ko = doc.objects[0];
+  $('#note').innerHTML = `
+    ${cur.live ? '<p class="banner">这张照片只在本页里处理：识别模型下载到浏览器后在本机运行，照片没有上传。</p>' : ''}
+    <h1 class="chap">${doc.chapter ? esc(doc.chapter.text) : '（没有找到标题）'}</h1>
+    <div class="meta"><span>学科 <b>${SUBJ[doc.subject.value]}</b>（按用词整理）</span><span>${doc.knowledge.length} 条要点</span><span>${doc.toCheck.length} 条要你看一眼</span>
+      <span class="lvl" title="1 结构化笔记 · 2 复习内容 · 3 模板课件">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= lv ? 'on' : ''}"></i>`).join('')} Level ${lv}</span></div>
+    <ol class="kps">${doc.knowledge.map(kp).join('')}</ol>
+    ${doc.supplied.length ? `<h2>系统补充</h2>${doc.supplied.map((s) => `<div class="sup"><small>不是你写的 · ${esc(s.source)}</small><br>常见写法：${esc(s.text)}</div>`).join('')}` : ''}
+    <h2>复习</h2>${doc.review.length ? doc.review.map((q) => `<div class="rv">${esc(q.q)}<small>${q.a ? '答案来自你的笔记：' + esc(q.a) : '你自己记下的问题'}</small></div>`).join('') : '<p class="empty">没有生成复习题：只从读清楚、核对没有问题的要点出题。</p>'}
+    <h2>课件</h2>${ko ? `<div class="ko"><div><b>${esc(TITLE[ko.course] || ko.course)}</b><p>匹配依据：${esc(ko.evidence.join('、'))}。课件里的模型和推理是 HAIZ Teach 原有的；这页笔记提供第一节和可核对的参数。</p></div><button class="primary" id="openCourse">打开课件</button></div><p class="empty" id="courseNote"></p>` : '<p class="empty">没有匹配到已有的知识对象。笔记和复习照常保存，不生成课件。</p>'}
+    <h2>保存</h2><button id="save">保存到学习</button> <span class="empty" id="saved"></span>`;
+  bind();
+}
+
+function highlight(id) {
+  document.querySelectorAll('.q').forEach((q) => q.classList.toggle('on', q.dataset.k === id));
+  document.querySelectorAll('.kp').forEach((li) => li.classList.toggle('on', li.dataset.k === id));
+}
+function bind() {
+  document.querySelectorAll('.kp').forEach((li) => li.addEventListener('click', () => highlight(li.dataset.k)));
+  document.querySelectorAll('.q').forEach((q) => q.addEventListener('click', () => { highlight(q.dataset.k); document.querySelector(`.kp[data-k="${q.dataset.k}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }));
+  document.querySelectorAll('.txt').forEach((t) => t.addEventListener('blur', () => {
+    const k = doc.knowledge.find((x) => x.id === t.dataset.k);
+    const v = t.textContent.trim();
+    if (!k || v === k.text) return;
+    k.text = v; k.origin = 'me'; k.flags = [];
+    if (k.kind === 'formula') k.check = checkFormula(v, doc.subject.value);
+    else if (k.kind === 'equation') k.check = checkEquation(v);
+    else if (k.kind === 'value') k.check = checkValue(v);
+    doc.toCheck = doc.knowledge.filter((x) => ['mismatch', 'unreadable'].includes(x.check?.status) || x.flags.length).map((x) => x.id);
+    render(); highlight(k.id);
+  }));
+  $('#openCourse')?.addEventListener('click', async () => {
+    const ko = doc.objects[0];
+    const base = (await COURSE[ko.course]()).default;
+    const P = personalize(doc, base, { judge });
+    if (!P.check.ok) { $('#courseNote').textContent = '课件没有通过检查：' + P.check.errors.join('；'); return; }
+    sessionStorage.setItem('haiz-note-course', JSON.stringify(P.course));
+    $('#courseNote').textContent = P.problems.join('；');
+    window.open('teach.html', '_blank');
+  });
+  $('#save')?.addEventListener('click', () => {
+    const key = 'haiz-notes:' + (cur.gold?.image || 'live-' + Date.now());
+    localStorage.setItem(key, JSON.stringify({ ...doc, savedAt: new Date().toISOString() }));
+    $('#saved').textContent = '已存在本机（' + key + '）。学习页接入见 CONTRACT.md。';
+  });
+}
+$('#showGold').addEventListener('change', () => doc && render());
+
+// ---------------------------------------------------------------- live photos
+const MODELS = {
+  det: 'https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv5/det/ch_PP-OCRv5_det_mobile.onnx',
+  rec: 'https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv5/rec/ch_PP-OCRv5_rec_mobile.onnx',
+  dict: './models/ppocrv5_dict.txt',
+};
+let engine = null;
+async function cachedBytes(url) {
+  const c = await caches.open('haiz-notes-models-v1');
+  let r = await c.match(url);
+  if (!r) { r = await fetch(url); if (!r.ok) throw new Error('下载失败 ' + r.status); await c.put(url, r.clone()); }
+  return new Uint8Array(await r.arrayBuffer());
+}
+async function getEngine() {
+  if (engine) return engine;
+  status([['模型', '下载 PP-OCRv5 mobile（约 21 MB，只下载一次）……']]);
+  const ort = await import('https://cdn.jsdelivr.net/npm/onnxruntime-web@1.24.3/dist/ort.wasm.min.mjs');
+  ort.env.wasm.numThreads = Math.min(4, navigator.hardwareConcurrency || 2);
+  const t0 = performance.now();
+  const [d, r, k] = await Promise.all([cachedBytes(MODELS.det), cachedBytes(MODELS.rec), fetch(MODELS.dict).then((x) => x.text())]);
+  const det = await ort.InferenceSession.create(d), rec = await ort.InferenceSession.create(r);
+  engine = { ort, det, rec, keys: k.replace(/\r/g, '').split('\n'), loadMs: performance.now() - t0 };
+  return engine;
+}
+$('#file').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const url = URL.createObjectURL(f);
+  $('#img').src = url; $('#pick').value = '';
+  const bmp = await createImageBitmap(f);
+  const s = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const cv = new OffscreenCanvas(Math.round(bmp.width * s), Math.round(bmp.height * s));
+  cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+  const img = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height);
+  cur = { gold: null, size: [cv.width, cv.height], live: true };
+  let E;
+  try { E = await getEngine(); } catch (err) { status([['模型', '没有下载成功：' + err.message, 'fail']]); return; }
+  let n = 0;
+  const res = await recognize(E.ort, E.det, E.rec, E.keys, img, { onProgress: (p) => { if (p.stage === 'det') n = p.boxes; status([['模型', `${Math.round(E.loadMs)} ms`], ['检测', `${n} 处文字`], ['识别', p.stage === 'rec' ? `${p.done}/${p.of}` : '…']]); } });
+  const t0 = performance.now();
+  doc = understand(res.lines, { size: cur.size, ocr: 'PP-OCRv5 mobile (onnxruntime-web)', judge });
+  status([['检测', `${Math.round(res.ms.det)} ms`], ['识别', `${res.lines.length} 行 · ${Math.round(res.ms.rec)} ms`], ['整理与核对', `${(performance.now() - t0).toFixed(1)} ms`], ['要核对', `${doc.toCheck.length} 条`], ['来源', '你的照片']]);
+  render();
+});
+loadBench().catch((e) => status([['测试集', '没有加载：' + e.message, 'fail']]));
+</script>
+</body>
+</html>
