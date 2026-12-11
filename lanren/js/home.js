@@ -765,7 +765,7 @@ function step(dt, wallDt = dt) {
   const near = Math.round(p);
   // (05 → 06 is the walker's film: 05's words stay while the eye is still in the crown, 06's come with the turn)
   setActive(roots?.owns(p) ? -1
-    : p > 4 && p < 5 ? (p < 4.1 ? 4 : p > 4.95 ? 5 : -1)
+    : p > 4 && p < 5 ? (p < 4.1 && !cine?.active ? 4 : p > 4.95 ? 5 : -1)
     : Math.abs(p - near) < 0.3 ? near : -1);
   roots?.tick(dt);
   map?.tick(dt, wallDt);

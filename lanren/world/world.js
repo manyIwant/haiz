@@ -120,7 +120,7 @@ export function attachWorld(ctx) {
       <button type="button" class="wd-go" data-w="go">或者，就在这里走走</button>
       <button type="button" class="wd-resume" data-w="resume" hidden>回到上次站的地方</button>
       <p class="wd-hold-dest" hidden></p>
-      <button type="button" class="wd-replay" data-w="film-replay">重新观看落地</button>
+      <button type="button" class="wd-replay" data-w="film-replay" hidden>↺ 重新观看落地</button>
       <p class="wd-hold-h">${coarse ? '点「走进入画」进入画中的校园 · 再向上滑一次就在这里走走 · 向下滑回到第五幕' : '点「走进入画」进入画中的校园 · 再向下滚动一次（↓ / Enter）就在这里走走 · 向上滚动回到第五幕'}</p>
     </div>
     <p class="wd-rotate-chip" hidden><i aria-hidden="true"></i><span>落地了。横过手机，接下来可以自己走（可选）</span></p>
