@@ -19,7 +19,7 @@ test('all nine runtime derivatives exist and keep master provenance',()=>{
 test('one campus asset loader in map, living world and art lab; one animated tree source',()=>{
  assert.match(read('lanren/map/section.js'),/loadCampusV3/);
  assert.match(read('lanren/ruhua/world.js'),/loadCampusV3/);
- assert.match(read('lanren/map/campus-v3.js'),/upgradeCampusLandmarks\(entries, geo, scene, hulls\)/);
+ assert.match(read('lanren/map/campus-v3.js'),/upgradeCampusLandmarks\(entries, geo, scene, hulls(, decks)?\)/);
  assert.doesNotMatch(read('lanren/js/scene.js'),/loadAtelierTree|atelierPromise|atelierPath/);
  assert.doesNotMatch(read('lanren/roots/roots.js'),/atelierPath/);
  assert.match(read('lanren/js/scene.js'),/new Float32Array\(rosBuf\)/);
