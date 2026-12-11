@@ -151,6 +151,18 @@ const mod = (p) => import(pathToFileURL(path.join(root, p)).href);
     const E = K.createCinema(); E.update(0.5, 1 / 60, 0); E.jump(5, 0.1);
     for (let i = 0; i < 60; i++) E.update(0.5 + i * 0.075, 1 / 60, 0.1 + i / 60);
     assert.strictEqual(E.state, 'done'); assert.strictEqual(E.plays, 0);
+    // the End key at 05 on a slow renderer: 3 s frames outlive the 2.5 s guard while the scrubbed scroll creeps to 06
+    const F = K.createCinema(); F.update(4, 1 / 60, 0); F.jump(5, 1);
+    for (let i = 0; i < 12; i++) assert.strictEqual(F.update(Math.min(5, 4 + i * 0.1), 3, 1 + i * 3), 5, 'End holds 06 at frame ' + i);
+    assert.strictEqual(F.plays, 0);
+    // from 06 the scroll is moved to 03 (a link, scrollTo): the film may start to rewind, but once the
+    // scroll is below 05 it lets go, and never pulls the page back to 05
+    const s3 = []; const G = K.createCinema({ onSync: (s) => s3.push(s) }); G.update(5, 1 / 60, 0);
+    let shown3;
+    for (let i = 0; i <= 30; i++) shown3 = G.update(Math.max(2, 5 - i * 0.12), 1, 1 + i);
+    assert.strictEqual(G.state, 'idle'); assert.strictEqual(shown3, 2); assert.deepStrictEqual(s3, []);
+    const world = fs.readFileSync(path.join(root, 'lanren/world/world.js'), 'utf8');
+    assert.match(world, /e\.key === 'End' && cinema\.state !== 'done'\) cinema\.jump\(5/, 'End outside the film is a jump');
     ok('a reload at 06 or past half-way holds 06; earlier returns to 05; a jump to 06 never plays the film');
   }
 

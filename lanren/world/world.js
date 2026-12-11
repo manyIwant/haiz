@@ -226,9 +226,16 @@ export function attachWorld(ctx) {
     addEventListener('blur', () => cinema.visibility(false));
     addEventListener('focus', () => cinema.visibility(true));
     addEventListener('keydown', (e) => {
-      if (!cinema.active || WALKING.has(W.owner)) return;
+      if (WALKING.has(W.owner)) return;
       const t = e.target;
       if (t instanceof Element && t.closest('input, textarea, select, a, button')) return;
+      // End / Home outside the film are page jumps (the browser scrolls to the end or the top):
+      // a jump never plays the film, the same as a chapter link
+      if (!cinema.active) {
+        if (e.key === 'End' && cinema.state !== 'done') cinema.jump(5, now());
+        else if (e.key === 'Home' && cinema.state === 'done') cinema.jump(0, now());
+        return;
+      }
       if (e.code === 'Space') { e.preventDefault(); cinema.toggle(); }
       else if (e.code === 'KeyS' || e.key === 'End') { e.preventDefault(); cinema.skip(now()); }
       else if (e.key === 'Escape' || e.key === 'Home') { e.preventDefault(); cinema.back(now()); }

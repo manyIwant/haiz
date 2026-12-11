@@ -28,6 +28,8 @@ export const REWIND = 3;          // backwards, the film runs this much faster
 export const MAX_DT = 0.1;        // longest clock step (s): a slow device plays in real time; a stall delays, never skips
 export const BLINK = 0.42;        // the elision's blink (s), centred on the cut
 export const BACK_FROM_06 = 0.08; // scrolling up this far from 06 rewinds to 05
+/** how far below 05 the scroll must go before the film lets go of the picture */
+export const LEAVE = 0.05;
 export const BACK_IN_FILM = 0.04; // scrolling up this far (from the furthest point) while it plays rewinds
 
 // [q from, q to, seconds]. A zero-length span is a cut (q jumps, the veil covers it).
@@ -114,6 +116,9 @@ export function createCinema({ onSync = () => {}, onState = () => {}, reduce = f
     C.lastPs = ps;
     const step = Math.min(Math.max(dt, 0), MAX_DT);
     const held = guarded(ps, now);
+    // the scroll has left the film below 05 (a fling up past 05, a jump to an earlier act): the
+    // film lets go at once; the page is never pulled back to 05
+    if (!held && ps < 4 - LEAVE && C.state !== 'idle' && C.state !== 'armed') { C.t = 0; C.autoPaused = false; set('idle'); return ps; }
     switch (C.state) {
       case 'idle': case 'armed':
         if (ps <= 4) { set('idle'); return ps; }
