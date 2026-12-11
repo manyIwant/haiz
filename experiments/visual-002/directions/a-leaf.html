@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方向 A · 叶脉 — HAIZ 视觉语言 002</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dir.css">
+<style>:root{--acc:#2f5a26;--bg:#e9e7dc}</style>
+</head>
+<body>
+<header class="top"><span class="k">方向 A</span><h1>叶脉</h1><p>一切从生长里来：时间是长出来的，决定是熟出来的，历史是叶子变老。</p>
+<nav><a href="../index.html">总目录</a><a href="b-stone.html">方向 B</a><a href="c-paper.html">方向 C</a><a href="../lab/index.html#leaf">资产实验场</a></nav></header>
+
+<div class="hero">
+  <div class="text">
+    <h2>为什么是榄仁</h2>
+    <p>榄仁（Terminalia catappa）是海南校园和街道常见的树。它的枝条一层层水平伸出，像塔的层檐；叶子簇生在每层梢头，一年里会从古铜色的新叶变绿，再在旱季转黄、转红后落下。这些都是它自己的形，不是借来的符号。</p>
+    <p>这个方向把一天放在一层枝上：每节课一片叶。上完的课叶子长成，叶脉按顺序点亮；正在上的那节是一片正在展开的古铜色新叶；后面的还是芽。</p>
+    <p>需要决定的事是一颗果：按住确认，果从向阳面开始熟透；放弃，它落地并留下瘀痕。</p>
+    <p>一条记录每被改一次，就多一片叶；越早的那片越老、越红。</p>
+    <p class="mute">榄仁的形态参数（叶形、9 对侧脉、层枝、核果的龙骨脊）按公开植物学描述建模，是概念模型，不是测绘。叶色的年龄变化是推演，不对应真实物候日期。</p>
+  </div>
+  <div class="stagebox">
+    <canvas id="c" aria-label="榄仁层枝样张：一层枝是一天"></canvas>
+    <div class="readout" id="out" aria-live="polite"><b>今天 · 第 4 节</b>点一片叶看是哪节课。</div>
+    <div class="ctrls">
+      <button type="button" class="main" id="next">下一节</button>
+      <button type="button" id="hold" aria-describedby="out">按住确认：体检回执</button>
+      <button type="button" id="drop">放弃</button>
+      <label>记录改过 <input type="range" id="rev" min="1" max="4" step="1" value="3"> <output id="revv">3</output> 次</label>
+    </div>
+  </div>
+</div>
+
+<div class="grid">
+  <section><h3>视觉语法</h3>
+    <table class="gram">
+      <tr><th>形态如何生成</th><td>生长规则：叶形函数 + 9 对拱形侧脉 + 层枝分轮</td></tr>
+      <tr><th>如何变化</th><td>年龄（颜色、卷曲）与展开度，两个连续量</td></tr>
+      <tr><th>如何连接</th><td>枝 → 梢 → 叶柄 → 叶，层层从属</td></tr>
+      <tr><th>信息出现 / 消失</th><td>芽展开为叶；落叶</td></tr>
+      <tr><th>时间</th><td>一层枝 = 一天，叶序 = 节次</td></tr>
+      <tr><th>操作改变状态</th><td>按住 = 让它熟；松手 = 退回</td></tr>
+      <tr><th>尺度切换</th><td>叶 → 枝 → 树冠（未做：校园树的位置）</td></tr>
+      <tr><th>色 · 光 · 材 · 字</th><td>古铜 / 深绿 / 黄 / 红四色只来自叶龄；叶脉点亮用暖黄；Noto Serif SC</td></tr>
+    </table></section>
+  <section><h3>原创资产</h3>
+    <div class="chips"><a href="../lab/index.html#leaf">榄仁叶</a><a href="../lab/index.html#branch">层枝</a><a href="../lab/index.html#drupe">榄仁果</a></div>
+    <p class="mute" style="margin-top:12px">全部由代码生成：叶脉贴图（主脉、侧脉序号、斑驳）、叶片几何、树皮裂纹、果皮皮孔。</p></section>
+  <section><h3>它的风险</h3>
+    <p>生长是好隐喻，但只适合会变好的事。被取消的课、被拒绝的申请用「落叶」表达，读起来像死亡，语气过重。</p>
+    <p>颜色由叶龄决定，导致「红色」既可能是新叶也可能是老叶，状态需要靠形（展开 / 卷曲）来区分。</p>
+    <p>结论：保留为季节和年轮的辅助语言，不作为主方向。</p></section>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { makeStage } from "./stage.js";
+import { buildTier, setTier } from "../assets/branch.js";
+import leafAsset from "../assets/leaf.js";
+import drupeAsset from "../assets/drupe.js";
+const st = makeStage(document.getElementById("c"), { bg: "#e9e7dc" });
+if (st) {
+  const $ = (id) => document.getElementById(id), out = $("out");
+  const PERIODS = [["07:30", "早读"], ["08:00", "数学"], ["08:50", "数学"], ["09:50", "英语"], ["10:40", "语文"], ["14:30", "化学"], ["15:20", "物理实验"], ["16:40", "社团"]];
+  const T = buildTier({ periods: 8 }); T.grp.position.set(-0.55, 0.3, -0.25); st.scene.add(T.grp);
+  const S = { done: 3, unfold: 0.55 };
+  setTier(T, { done: S.done, current: S.done, unfold: S.unfold });
+  // the decision: a drupe hanging under the tier
+  const fruit = drupeAsset.build(), FP = { ripe: 0.15, bruise: 0 }; fruit.update(FP); fruit.object.position.set(-0.55, 0, 0.45); fruit.object.scale.setScalar(0.75); st.scene.add(fruit.object);
+  // history: one leaf per revision, laid on the ground, oldest on the left
+  const hist = [0, 1, 2, 3].map((i) => { const L = leafAsset.build(); L.object.rotation.set(-Math.PI / 2 + 0.05, 0, 0.25 - i * 0.12); L.object.scale.setScalar(0.32); L.object.position.set(0.35 + i * 0.3, 0.012, 0.75); st.scene.add(L.object); return L; });
+  const setHist = (n) => hist.forEach((L, i) => { L.object.visible = i < n; const age = Math.min(0.97, 0.3 + (n - 1 - i) * 0.22); L.update({ age, fill: 0, seed: i + 2 }); });
+  setHist(3);
+  st.shadows(st.scene);
+  st.frame([0.35, 0.25, 0.25], 3.4, 0.25, 0.42);
+  const anim = (ms, f, done) => { const s = performance.now(); const off = st.onTick(() => { const k = Math.min(1, (performance.now() - s) / ms); f(k); if (k >= 1) { off(); done && done(); } }); };
+  const say = (t, s) => (out.innerHTML = `<b>${t}</b>${s}`);
+  $("next").onclick = () => {
+    if (S.done >= 8) return say("今天的课上完了", "整层枝的叶子都长成、叶脉都亮了。");
+    const u0 = S.unfold;
+    anim(900, (k) => setTier(T, { done: S.done, current: S.done, unfold: u0 + (1 - u0) * k }), () => {
+      S.done++; S.unfold = 0.08; setTier(T, { done: S.done, current: S.done, unfold: S.unfold });
+      if (S.done < 8) anim(700, (k) => setTier(T, { done: S.done, current: S.done, unfold: 0.08 + 0.4 * k }), () => (S.unfold = 0.48));
+      const p = PERIODS[Math.min(S.done, 7)]; say(`现在 · ${p[1]}`, `${p[0]} 开始。上一节的叶子已长成，叶脉点亮。`);
+    });
+  };
+  // hold to ripen; let go early and it greens back
+  let holding = false, ripened = false;
+  const hold = $("hold");
+  const startHold = (e) => { e.preventDefault(); if (ripened || FP.bruise > 0) return; holding = true; say("按住…", "果从向阳面开始转黄、转红。");
+    const tick = st.onTick((t, dt) => { if (holding) FP.ripe = Math.min(1, FP.ripe + dt / 1600); else FP.ripe = Math.max(0.15, FP.ripe - dt / 600); fruit.update(FP);
+      if (FP.ripe >= 1 && !ripened) { ripened = true; holding = false; say("已确认 · 体检回执", "果已熟透，这件事算定了。"); hold.textContent = "已确认"; }
+      if (!holding && (FP.ripe <= 0.15 || ripened)) tick(); }); };
+  const endHold = () => { if (holding && !ripened) say("没按到底", "松手了，果又退回青色。没有确认。"); holding = false; };
+  hold.addEventListener("pointerdown", startHold); ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => hold.addEventListener(ev, endHold));
+  hold.addEventListener("keydown", (e) => { if ((e.key === " " || e.key === "Enter") && !holding) startHold(e); }); hold.addEventListener("keyup", endHold);
+  $("drop").onclick = () => { if (ripened) return; anim(900, (k) => { FP.bruise = k; fruit.update(FP); }); say("放弃 · 体检回执", "果落地，留下瘀痕。它不会再被提起。"); };
+  $("rev").oninput = (e) => { $("revv").textContent = e.target.value; setHist(+e.target.value); say(`改过 ${e.target.value} 次`, "最新的一片最嫩，越早的越老、越红。"); };
+  // pick a leaf on the tier
+  st.renderer.domElement.addEventListener("click", (e) => {
+    const hit = st.pick(e, T.leaves.map((L) => L.holder)); if (!hit) return;
+    let o = hit.object; const i = T.leaves.findIndex((L) => { let q = o; while (q) { if (q === L.holder) return true; q = q.parent; } return false; });
+    if (i < 0) return; const p = PERIODS[i];
+    say(`第 ${i + 1} 节 · ${p[1]}`, `${p[0]} · ${i < S.done ? "已上完" : i === S.done ? "正在上" : "还没开始"}`);
+  });
+  window.__dir = { st, T, S, FP };
+}
+</script>
+</body>
+</html>
