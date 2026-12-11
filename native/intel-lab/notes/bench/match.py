@@ -2,7 +2,7 @@
 import re, unicodedata
 from shapely.geometry import Polygon
 
-SUP = str.maketrans({"−": "-", "–": "-", "—": "-", "，": ",", "。": ".", "：": ":", "；": ";", "（": "(", "）": ")", "　": " ", "＝": "=", "ｌ": "l"})
+SUP = str.maketrans({"−": "-", "–": "-", "—": "-", "，": ",", "。": ".", "：": ":", "；": ";", "（": "(", "）": ")", "　": " ", "＝": "=", "ｌ": "l", "'": "′", "’": "′"})
 
 
 def norm(s, fold_case=False):

@@ -61,7 +61,7 @@ def score(gold, run):
         "struck_read": f"{agg['struck'][0]}/{agg['struck'][1]}",
         "insertions": agg["ins"], "insert_chars": agg["ins_chars"], "figure_lines": agg["fig"],
         "ms_p50": round(statistics.median(ms)), "ms_p95": round(ms[int(0.95 * (len(ms) - 1))]),
-        "load_ms": run["load_ms"], "peak_rss_mb": run["peak_rss_mb"],
+        "load_ms": run["load_ms"], "peak_rss_mb": run.get("peak_rss_mb"),
         "model_mb": round(sum(m["bytes"] for m in run["models"]) / 1e6, 1),
         "cer_by_condition": {k: pc(*v) for k, v in sorted(by_cond.items())},
         "images": len(run["results"]),

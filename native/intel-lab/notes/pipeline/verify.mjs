@@ -68,7 +68,7 @@ export function parse(tokens) {
     if (!t) throw new Error('end');
     if (t.t === 'num') return ['n', t.v];
     if (t.t === 'id') {
-      if (/^[fg]$/.test(t.v) && peek()?.v === '(') { next(); const a = expr(); if (next()?.v !== ')') throw new Error(')'); return ['call', t.v, a]; }
+      if (/^[fgF]$/.test(t.v) && peek()?.v === '(' && tokens[p + 1]?.v === 'x' && tokens[p + 2]?.v === ')') { next(); const a = expr(); if (next()?.v !== ')') throw new Error(')'); return ['call', t.v, a]; }
       return ['s', t.v];
     }
     if (t.t === 'fn') {

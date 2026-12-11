@@ -26,8 +26,8 @@
    "2": 14,
    "3": 17
   },
-  "pipeline_ms_p50": 0.29,
-  "pipeline_ms_max": 11.02,
+  "pipeline_ms_p50": 0.25,
+  "pipeline_ms_max": 6.52,
   "kind_confusions": {
    "pitfall→concept": 5,
    "equation→formula": 4,

@@ -30,7 +30,13 @@ export const KO_RULES = {
   origins: { subject: 'history', course: 'early-china', strong: ['新石器', '遗址'], weak: ['仰韶', '良渚', '二里头', '青铜'] },
 };
 
+// Multilingual OCR models sometimes return a traditional form for a simplified character the student wrote
+// (體 for 体, 時 for 时). Matching uses this small map; the text shown to the student is never changed.
+const T2S = Object.fromEntries([...'體体時时恆恒運运動动這这們们與与為为發发變变區区間间數数學学號号點点線线質质實实應应對对無无氣气電电陽阳極极轉转圖图傳传單单驗验積积關关係系層层從从兩两來来進进過过還还邊边題题現现錯错樣样種种會会個个說说讀读寫写聽听開开長长東东車车門门見见貝贝風风雲云'].reduce((a, c, i, arr) => (i % 2 ? a : [...a, [c, arr[i + 1]]]), []));
+export const simp = (t) => t.replace(/[^\x00-\x7f]/g, (c) => T2S[c] || c);
+
 export function guessSubject(text) {
+  text = simp(text);
   const score = {};
   for (const [s, words] of Object.entries(SUBJECTS)) score[s] = words.reduce((n, w) => n + (text.includes(w) ? 1 : 0), 0);
   const latin = (text.match(/[A-Za-z]{3,}/g) || []).join('').length / Math.max(1, text.length);
@@ -40,7 +46,7 @@ export function guessSubject(text) {
 }
 
 export function matchKO(text, subject) {
-  const flat = text.replace(/\s/g, '');
+  const flat = simp(text).replace(/\s/g, '');
   const out = [];
   for (const [ko, r] of Object.entries(KO_RULES)) {
     const strong = r.strong.filter((w) => flat.includes(w)), weak = r.weak.filter((w) => flat.includes(w));

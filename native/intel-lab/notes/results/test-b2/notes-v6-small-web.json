@@ -1,0 +1,2962 @@
+{
+ "summary": {
+  "config": "v6-small-web",
+  "pages": 48,
+  "segmentation": 94,
+  "kind_accuracy": 89.1,
+  "heading": 95.8,
+  "subject": 100,
+  "ko_match": 100,
+  "kp_recall": 96.1,
+  "kp_precision": 97.9,
+  "critical_missed": "8/111",
+  "kp_cer": 13.9,
+  "formal_items": 76,
+  "formal_wrong": 49,
+  "formal_wrong_caught": 37,
+  "formal_wrong_silent": 12,
+  "formal_false_alarm": "9/27",
+  "student_slips_caught": "6/9",
+  "edit_chars_per_page": 7.6,
+  "edits_in_flagged_kps": 50.5,
+  "review_items": 37,
+  "supplied_labelled": 6,
+  "levels": {
+   "1": 14,
+   "2": 16,
+   "3": 18
+  },
+  "pipeline_ms_p50": 0.24,
+  "pipeline_ms_max": 5.13,
+  "kind_confusions": {
+   "pitfall→concept": 5,
+   "formula→value": 4,
+   "concept→formula": 3,
+   "formula→concept": 3,
+   "definition→concept": 3,
+   "example→formula": 3,
+   "equation→formula": 3,
+   "question→concept": 3,
+   "concept→heading": 1,
+   "equation→concept": 1
+  }
+ },
+ "pages": [
+  {
+   "image": "t01-clean.jpg",
+   "kps": [
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "条件只受重力从静止开始",
+     "gold": "条件 只受重力 从静止开始",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "concept",
+     "text": "V=0a=g",
+     "gold": "v0=0 a=g",
+     "check": "unreadable",
+     "reason": "式子不完整",
+     "flags": [],
+     "d": 2
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "v=gt",
+     "gold": "v=gt",
+     "check": "verified",
+     "reason": "与标准形式 v = gt 一致",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "h=2gt²",
+     "gold": "h=1/2gt2",
+     "check": "mismatch",
+     "reason": "与常见形式 h = ½gt² 不一致",
+     "flags": [
+      "fragments",
+      "low_conf"
+     ],
+     "d": 2
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "²=2gh",
+     "gold": "v2=2gh",
+     "check": "unreadable",
+     "reason": "式子不完整",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 1
+    },
+    {
+     "kind": "value",
+     "gold_kind": "value",
+     "text": "海口g取9.79m/s²",
+     "gold": "海口g取9.79m/s2",
+     "check": "verified",
+     "reason": "地表重力加速度在常见范围内",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "example",
+     "gold_kind": "example",
+     "text": "例石子落地用时3s下落高度约44m",
+     "gold": "例 石子落地用时3s 下落高度约44m",
+     "check": "unchecked",
+     "reason": "例题里没有足够的已知量",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "越重下落越快轻重物体下落一样快",
+     "gold": " 轻重物体下落一样快",
+     "flags": [],
+     "d": 6
+    }
+   ],
+   "level": 3,
+   "ko": "freefall",
+   "subject": "physics",
+   "review": [
+    {
+     "type": "formula",
+     "q": "写出 v 的表达式",
+     "a": "v=gt",
+     "from": [
+      "k4"
+     ]
+    },
+    {
+     "type": "judge",
+     "q": "易错点：越重下落越快轻重物体下落一样快",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k9"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t01-tilt.jpg",
+   "kps": [
+    {
+     "kind": "formula",
+     "gold_kind": "concept",
+     "text": "v₀=0a=9",
+     "gold": "v0=0 a=g",
+     "check": "unreadable",
+     "reason": "式子不完整",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "v=gt",
+     "gold": "v=gt",
+     "check": "verified",
+     "reason": "与标准形式 v = gt 一致",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "=29t2",
+     "gold": "h=1/2gt2",
+     "check": "unreadable",
+     "reason": "式子不完整",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 4
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "v²=2gh",
+     "gold": "v2=2gh",
+     "check": "verified",
+     "reason": "与标准形式 v² = 2gh 一致",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 0
+    },
+    {
+     "kind": "example",
+     "gold_kind": "example",
+     "text": "例石子落地用时3s下落高度约44m 海口q取9.79m/s²",
+     "gold": "例 石子落地用时3s 下落高度约44m",
+     "check": "unchecked",
+     "reason": "例题里没有足够的已知量",
+     "flags": [],
+     "d": 12
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "越重下落越快轻重物体下落一样快",
+     "gold": " 轻重物体下落一样快",
+     "flags": [],
+     "d": 6
+    }
+   ],
+   "level": 3,
+   "ko": "freefall",
+   "subject": "physics",
+   "review": [
+    {
+     "type": "formula",
+     "q": "写出 v 的表达式",
+     "a": "v=gt",
+     "from": [
+      "k3"
+     ]
+    },
+    {
+     "type": "judge",
+     "q": "易错点：越重下落越快轻重物体下落一样快",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k7"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t01-shadow.jpg",
+   "kps": [
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "条件只受重力从静止开始",
+     "gold": "条件 只受重力 从静止开始",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "concept",
+     "text": "v₀=0a=9",
+     "gold": "v0=0 a=g",
+     "check": "unreadable",
+     "reason": "式子不完整",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "v=gt",
+     "gold": "v=gt",
+     "check": "verified",
+     "reason": "与标准形式 v = gt 一致",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "formula",
+     "text": "9t2",
+     "gold": "h=1/2gt2",
+     "flags": [],
+     "d": 6
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "²=2gh",
+     "gold": "v2=2gh",
+     "check": "unreadable",
+     "reason": "式子不完整",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 1
+    },
+    {
+     "kind": "value",
+     "gold_kind": "value",
+     "text": "海口q取9.79m/s²",
+     "gold": "海口g取9.79m/s2",
+     "check": "unchecked",
+     "reason": "数值没有可对照的常量",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "example",
+     "gold_kind": "example",
+     "text": "例石子落地用时3s下落高度约44m",
+     "gold": "例 石子落地用时3s 下落高度约44m",
+     "check": "unchecked",
+     "reason": "例题里没有足够的已知量",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "越重下落越快轻重物体下落一样快",
+     "gold": " 轻重物体下落一样快",
+     "flags": [],
+     "d": 6
+    }
+   ],
+   "level": 3,
+   "ko": "freefall",
+   "subject": "physics",
+   "review": [
+    {
+     "type": "formula",
+     "q": "写出 v 的表达式",
+     "a": "v=gt",
+     "from": [
+      "k4"
+     ]
+    },
+    {
+     "type": "judge",
+     "q": "易错点：越重下落越快轻重物体下落一样快",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k9"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t02-blur.jpg",
+   "kps": [
+    {
+     "kind": "concept",
+     "gold_kind": "definition",
+     "text": "自由落体运动是初速度为0的匀加速直线运动",
+     "gold": "自由落体运动是初速度为0的匀加速直线运动",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "h=qt",
+     "gold": "h=gt2",
+     "check": "unreadable",
+     "reason": "符号「q」在物理公式里不常见，可能没读对",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 2
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "v=gt",
+     "gold": "v=gt",
+     "check": "verified",
+     "reason": "与标准形式 v = gt 一致",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 0
+    },
+    {
+     "kind": "method",
+     "gold_kind": "method",
+     "text": "用频闪照片 测相邻间隔位移差",
+     "gold": "用频闪照片 测相邻间隔位移差",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "value",
+     "gold_kind": "formula",
+     "text": "∆x=q7°",
+     "gold": "Δx=gT2",
+     "check": "unreadable",
+     "reason": "有无法识别的符号",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 4
+    },
+    {
+     "kind": "question",
+     "gold_kind": "question",
+     "text": "为什么弱毛下",
+     "gold": "为什么羽毛下落慢",
+     "flags": [],
+     "d": 3
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "question",
+     "text": "庄慢",
+     "gold": "为什么羽毛下落慢",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 7
+    }
+   ],
+   "level": 3,
+   "ko": "freefall",
+   "subject": "physics",
+   "review": [
+    {
+     "type": "open",
+     "q": "为什么弱毛下",
+     "a": null,
+     "from": [
+      "k7"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t02-curve.jpg",
+   "kps": [
+    {
+     "kind": "concept",
+     "gold_kind": "definition",
+     "text": "自由落体运动是初速度为0的匀加速直线运动",
+     "gold": "自由落体运动是初速度为0的匀加速直线运动",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "h=gt²",
+     "gold": "h=gt2",
+     "check": "mismatch",
+     "reason": "与常见形式 h = ½gt² 不一致",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "v=gt",
+     "gold": "v=gt",
+     "check": "verified",
+     "reason": "与标准形式 v = gt 一致",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 0
+    },
+    {
+     "kind": "method",
+     "gold_kind": "method",
+     "text": "用频闪照片测相邻间隔位移差",
+     "gold": "用频闪照片 测相邻间隔位移差",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "∆x=qT}",
+     "gold": "Δx=gT2",
+     "check": "unreadable",
+     "reason": "括号或分式没有读完整",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 3
+    },
+    {
+     "kind": "question",
+     "gold_kind": "question",
+     "text": "为什么羽毛下",
+     "gold": "为什么羽毛下落慢",
+     "flags": [],
+     "d": 2
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "question",
+     "text": "落慢",
+     "gold": "为什么羽毛下落慢",
+     "flags": [],
+     "d": 6
+    }
+   ],
+   "level": 3,
+   "ko": "freefall",
+   "subject": "physics",
+   "review": [
+    {
+     "type": "open",
+     "q": "为什么羽毛下",
+     "a": null,
+     "from": [
+      "k7"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t02-glare.jpg",
+   "kps": [
+    {
+     "kind": "concept",
+     "gold_kind": "definition",
+     "text": "自由落体运动是初速度为的匀加速直线运动",
+     "gold": "自由落体运动是初速度为0的匀加速直线运动",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "h=gt²",
+     "gold": "h=gt2",
+     "check": "mismatch",
+     "reason": "与常见形式 h = ½gt² 不一致",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "v=gt",
+     "gold": "v=gt",
+     "check": "verified",
+     "reason": "与标准形式 v = gt 一致",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 0
+    },
+    {
+     "kind": "method",
+     "gold_kind": "method",
+     "text": "用频铩照片测相邻间隔位移差",
+     "gold": "用频闪照片 测相邻间隔位移差",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "∆x=g+²",
+     "gold": "Δx=gT2",
+     "check": "unreadable",
+     "reason": "有无法识别的符号",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 2
+    },
+    {
+     "kind": "question",
+     "gold_kind": "question",
+     "text": "为什么羽毛下",
+     "gold": "为什么羽毛下落慢",
+     "flags": [],
+     "d": 2
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "question",
+     "text": "落慢",
+     "gold": "为什么羽毛下落慢",
+     "flags": [],
+     "d": 6
+    }
+   ],
+   "level": 3,
+   "ko": "freefall",
+   "subject": "physics",
+   "review": [
+    {
+     "type": "open",
+     "q": "为什么羽毛下",
+     "a": null,
+     "from": [
+      "k7"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t03-board.jpg",
+   "kps": [
+    {
+     "kind": "definition",
+     "gold_kind": "definition",
+     "text": "设区间1若任意x1<x2都有6(x1)>6(x2)称6(x)在I上单调递减6(x)=-x²+9x",
+     "gold": "设区间I 若任意x1<x2 都有f(x1)>f(x2) 称f(x)在I上单调递减",
+     "flags": [],
+     "d": 15
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "递增区间(-∞,2)",
+     "gold": "递增区间(-∞,2)",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "递减区间(2,+∞)",
+     "gold": "递减区间(2,+∞)",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "取值要任意不能只取特殊值",
+     "gold": "取值要任意 不能只取特殊值",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 3,
+   "ko": "monotonic",
+   "subject": "math",
+   "review": [
+    {
+     "type": "recall",
+     "q": "用自己的话复述：设区间1若任意x……",
+     "a": "设区间1若任意x1<x2都有6(x1)>6(x2)称6(x)在I上单调递减6(x)=-x²+9x",
+     "from": [
+      "k2"
+     ]
+    },
+    {
+     "type": "judge",
+     "q": "易错点：取值要任意不能只取特殊值",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k5"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t03-cut.jpg",
+   "kps": [
+    {
+     "kind": "definition",
+     "gold_kind": "definition",
+     "text": "设区间I若任意x<x2都有F(x,)>F(x2)称F(x)在I上单调递减",
+     "gold": "设区间I 若任意x1<x2 都有f(x1)>f(x2) 称f(x)在I上单调递减",
+     "flags": [],
+     "d": 5
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "F(x)=-x²+4x",
+     "gold": "f(x)=-x2+4x",
+     "check": "definition",
+     "reason": "函数表达式",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "递增区间(-∞,2)",
+     "gold": "递增区间(-∞,2)",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "递减区间(2,+∞)",
+     "gold": "递减区间(2,+∞)",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "取值要任意不能只取特殊值",
+     "gold": "取值要任意 不能只取特殊值",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 3,
+   "ko": "monotonic",
+   "subject": "math",
+   "review": [
+    {
+     "type": "recall",
+     "q": "用自己的话复述：设区间I若任意x……",
+     "a": "设区间I若任意x<x2都有F(x,)>F(x2)称F(x)在I上单调递减",
+     "from": [
+      "k2"
+     ]
+    },
+    {
+     "type": "judge",
+     "q": "易错点：取值要任意不能只取特殊值",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k6"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t03-clean.jpg",
+   "kps": [
+    {
+     "kind": "definition",
+     "gold_kind": "definition",
+     "text": "设区间若任意x1<x2都有6(x)>6(x2)称6(x)在上单调递减6(x)=-x²+4x",
+     "gold": "设区间I 若任意x1<x2 都有f(x1)>f(x2) 称f(x)在I上单调递减",
+     "flags": [],
+     "d": 17
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "递增区间(-∞,2)",
+     "gold": "递增区间(-∞,2)",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "递减区间(2,+∞0)",
+     "gold": "递减区间(2,+∞)",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "取值要任意不能只取特殊值",
+     "gold": "取值要任意 不能只取特殊值",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 3,
+   "ko": "monotonic",
+   "subject": "math",
+   "review": [
+    {
+     "type": "recall",
+     "q": "用自己的话复述：设区间若任意x1……",
+     "a": "设区间若任意x1<x2都有6(x)>6(x2)称6(x)在上单调递减6(x)=-x²+4x",
+     "from": [
+      "k2"
+     ]
+    },
+    {
+     "type": "judge",
+     "q": "易错点：取值要任意不能只取特殊值",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k5"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t04-tilt.jpg",
+   "kps": [
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "F(x)=-",
+     "gold": "f(x)=1/x",
+     "check": "unreadable",
+     "reason": "式子不完整",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 4
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "在(0,+∞0)上单调递减",
+     "gold": "在(0,+∞)上单调递减",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "method",
+     "gold_kind": "method",
+     "text": "取值作差变形定号下结论",
+     "gold": "取值 作差 变形 定号 下结论",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "example",
+     "text": "F(x)-F(x2)=",
+     "gold": "f(x1)-f(x2)=(x2-x1)/x1x2",
+     "check": "unreadable",
+     "reason": "式子不完整",
+     "flags": [
+      "fragments",
+      "low_conf"
+     ],
+     "d": 15
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "不能说在定义域上单调递减",
+     "gold": "不能说在定义域上单调递减",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 3,
+   "ko": "monotonic",
+   "subject": "math",
+   "review": [
+    {
+     "type": "judge",
+     "q": "易错点：不能说在定义域上单调递减",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k6"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t04-shadow.jpg",
+   "kps": [
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "6(x)=",
+     "gold": "f(x)=1/x",
+     "check": "unreadable",
+     "reason": "式子不完整",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 4
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "在(0,+∞0)上单调递减",
+     "gold": "在(0,+∞)上单调递减",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "method",
+     "gold_kind": "method",
+     "text": "取值作差变形定号下结论",
+     "gold": "取值 作差 变形 定号 下结论",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "example",
+     "text": "6(x)-6(x2)=",
+     "gold": "f(x1)-f(x2)=(x2-x1)/x1x2",
+     "check": "unreadable",
+     "reason": "式子不完整",
+     "flags": [
+      "fragments",
+      "low_conf"
+     ],
+     "d": 15
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "不能说在定义域上单调递减",
+     "gold": "不能说在定义域上单调递减",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 3,
+   "ko": "monotonic",
+   "subject": "math",
+   "review": [
+    {
+     "type": "judge",
+     "q": "易错点：不能说在定义域上单调递减",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k6"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t04-blur.jpg",
+   "kps": [
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "6(x)=#",
+     "gold": "f(x)=1/x",
+     "check": "unreadable",
+     "reason": "有无法识别的符号",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 4
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "在(0,+∞)上单调递减",
+     "gold": "在(0,+∞)上单调递减",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "method",
+     "gold_kind": "method",
+     "text": "取值作差变形定号下结论",
+     "gold": "取值 作差 变形 定号 下结论",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "example",
+     "text": "6(x)-()=",
+     "gold": "f(x1)-f(x2)=(x2-x1)/x1x2",
+     "check": "unreadable",
+     "reason": "式子不完整",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 17
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "不能说在定义域上单调递减",
+     "gold": "不能说在定义域上单调递减",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 3,
+   "ko": "monotonic",
+   "subject": "math",
+   "review": [
+    {
+     "type": "judge",
+     "q": "易错点：不能说在定义域上单调递减",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k6"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t05-curve.jpg",
+   "kps": [
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "y=a(x-h)²+k",
+     "gold": "y=a(x-h)2+k",
+     "check": "definition",
+     "reason": "函数表达式",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "顶点(hk)对称轴x=h",
+     "gold": "顶点(h,k) 对称轴x=h",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "a>0开口句上a<0开口句下",
+     "gold": "a>0开口向上 a<0开口向下",
+     "flags": [],
+     "d": 2
+    },
+    {
+     "kind": "example",
+     "gold_kind": "example",
+     "text": "例 y=2(x-1)²+3 顶点(1,3)",
+     "gold": "例 y=2(x-1)2+3 顶点(1,3)",
+     "check": "unchecked",
+     "reason": "例题里没有足够的已知量",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 0
+    }
+   ],
+   "level": 1,
+   "ko": null,
+   "subject": "math",
+   "review": []
+  },
+  {
+   "image": "t05-glare.jpg",
+   "kps": [
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "y=a(x-h)²+k",
+     "gold": "y=a(x-h)2+k",
+     "check": "definition",
+     "reason": "函数表达式",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "顶点(k)对称",
+     "gold": "顶点(h,k) 对称轴x=h",
+     "flags": [],
+     "d": 6
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "a>0开口向上a<0开口向下",
+     "gold": "a>0开口向上 a<0开口向下",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "example",
+     "gold_kind": "example",
+     "text": "例 y=2(x-1)²+3顶点(1,3)",
+     "gold": "例 y=2(x-1)2+3 顶点(1,3)",
+     "check": "unchecked",
+     "reason": "例题里没有足够的已知量",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 1,
+   "ko": null,
+   "subject": "math",
+   "review": []
+  },
+  {
+   "image": "t05-board.jpg",
+   "kps": [
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "y=a(x-h)²+k",
+     "gold": "y=a(x-h)2+k",
+     "check": "definition",
+     "reason": "函数表达式",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "顶点(h,k) 对称轴x=h",
+     "gold": "顶点(h,k) 对称轴x=h",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "a>0开口向上a<0开口向下",
+     "gold": "a>0开口向上 a<0开口向下",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "example",
+     "gold_kind": "example",
+     "text": "例 y=2(x-1)²+3 顶点(1,3)",
+     "gold": "例 y=2(x-1)2+3 顶点(1,3)",
+     "check": "unchecked",
+     "reason": "例题里没有足够的已知量",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 1,
+   "ko": null,
+   "subject": "math",
+   "review": []
+  },
+  {
+   "image": "t06-cut.jpg",
+   "kps": [
+    {
+     "kind": "value",
+     "gold_kind": "formula",
+     "text": "sin²a+cos²a=1",
+     "gold": "sin2α+cos2α=1",
+     "check": "verified",
+     "reason": "恒等式：随机取值验算成立",
+     "flags": [],
+     "d": 2
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "tana=",
+     "gold": "tanα=sinα/cosα",
+     "check": "unreadable",
+     "reason": "式子不完整",
+     "flags": [
+      "fragments"
+     ],
+     "d": 10
+    },
+    {
+     "kind": "example",
+     "gold_kind": "example",
+     "text": "例 sina= a为锐角则cosa=",
+     "gold": "例 sinα=3/5 α为锐角 则cosα=4/5",
+     "check": "unchecked",
+     "reason": "例题里没有足够的已知量",
+     "flags": [
+      "fragments",
+      "low_conf"
+     ],
+     "d": 9
+    },
+    {
+     "text": "开方时注意符号由象限决定",
+     "gold": "开方时注意符号由象限决定",
+     "extra": true
+    }
+   ],
+   "level": 2,
+   "ko": null,
+   "subject": "math",
+   "review": [
+    {
+     "type": "judge",
+     "q": "易错点：开方时注意符号由象限决定",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k5"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t06-clean.jpg",
+   "kps": [
+    {
+     "kind": "value",
+     "gold_kind": "formula",
+     "text": "sin²a+cos²a=1",
+     "gold": "sin2α+cos2α=1",
+     "check": "verified",
+     "reason": "恒等式：随机取值验算成立",
+     "flags": [],
+     "d": 2
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "tand=",
+     "gold": "tanα=sinα/cosα",
+     "check": "unreadable",
+     "reason": "式子不完整",
+     "flags": [
+      "fragments",
+      "low_conf"
+     ],
+     "d": 10
+    },
+    {
+     "kind": "example",
+     "gold_kind": "example",
+     "text": "例sina= α为锐角则cosa=",
+     "gold": "例 sinα=3/5 α为锐角 则cosα=4/5",
+     "check": "unchecked",
+     "reason": "例题里没有足够的已知量",
+     "flags": [
+      "fragments",
+      "low_conf"
+     ],
+     "d": 8
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "开方时注意符号由象限决定",
+     "gold": "开方时注意符号由象限决定",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 2,
+   "ko": null,
+   "subject": "math",
+   "review": [
+    {
+     "type": "judge",
+     "q": "易错点：开方时注意符号由象限决定",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k5"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t06-tilt.jpg",
+   "kps": [
+    {
+     "kind": "value",
+     "gold_kind": "formula",
+     "text": "sin²a+cos²a=1",
+     "gold": "sin2α+cos2α=1",
+     "check": "verified",
+     "reason": "恒等式：随机取值验算成立",
+     "flags": [],
+     "d": 2
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "tana=",
+     "gold": "tanα=sinα/cosα",
+     "check": "unreadable",
+     "reason": "式子不完整",
+     "flags": [
+      "fragments"
+     ],
+     "d": 10
+    },
+    {
+     "kind": "example",
+     "gold_kind": "example",
+     "text": "例 sina= α为锐角则cosa=",
+     "gold": "例 sinα=3/5 α为锐角 则cosα=4/5",
+     "check": "unchecked",
+     "reason": "例题里没有足够的已知量",
+     "flags": [
+      "fragments",
+      "low_conf"
+     ],
+     "d": 8
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "开方时注意符号由象限决定",
+     "gold": "开方时注意符号由象限决定",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 2,
+   "ko": null,
+   "subject": "math",
+   "review": [
+    {
+     "type": "judge",
+     "q": "易错点：开方时注意符号由象限决定",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k5"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t07-shadow.jpg",
+   "kps": [
+    {
+     "kind": "equation",
+     "gold_kind": "equation",
+     "text": "2H2+O2=2H2O",
+     "gold": "2H2+O2=2H2O",
+     "check": "verified",
+     "reason": "原子守恒",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "现象淡蓝色火焰放热",
+     "gold": "现象 淡蓝色火焰 放热",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "点燃前要验纯",
+     "gold": "点燃前要验纯",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "equation",
+     "gold_kind": "equation",
+     "text": "H2+O2=H2O",
+     "gold": "H2+O2=H2O",
+     "check": "mismatch",
+     "reason": "原子不守恒：O 左 2 右 1",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 0
+    }
+   ],
+   "level": 2,
+   "ko": null,
+   "subject": "chemistry",
+   "review": [
+    {
+     "type": "judge",
+     "q": "易错点：点燃前要验纯",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k4"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t07-blur.jpg",
+   "kps": [
+    {
+     "kind": "formula",
+     "gold_kind": "equation",
+     "text": "2H₂+0₂=2H20",
+     "gold": "2H2+O2=2H2O",
+     "check": "unreadable",
+     "reason": "有无法识别的符号",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 2
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "现象淡蓝色火焰 教热",
+     "gold": "现象 淡蓝色火焰 放热",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 1
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "点燃前要验純",
+     "gold": "点燃前要验纯",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "equation",
+     "text": "H2+02=H20",
+     "gold": "H2+O2=H2O",
+     "check": "unreadable",
+     "reason": "符号「H2、H」在化学公式里不常见，可能没读对",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 2
+    }
+   ],
+   "level": 2,
+   "ko": null,
+   "subject": "chemistry",
+   "review": [
+    {
+     "type": "judge",
+     "q": "易错点：点燃前要验純",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k4"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t07-curve.jpg",
+   "kps": [
+    {
+     "kind": "equation",
+     "gold_kind": "equation",
+     "text": "2H2+O₂=2HO",
+     "gold": "2H2+O2=2H2O",
+     "check": "mismatch",
+     "reason": "原子不守恒：H 左 4 右 2",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 1
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "现象淡蓝色火焰放热",
+     "gold": "现象 淡蓝色火焰 放热",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "点燃前要验纯",
+     "gold": "点燃前要验纯",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "equation",
+     "gold_kind": "equation",
+     "text": "H2+O2=H2O",
+     "gold": "H2+O2=H2O",
+     "check": "mismatch",
+     "reason": "原子不守恒：O 左 2 右 1",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 0
+    }
+   ],
+   "level": 2,
+   "ko": null,
+   "subject": "chemistry",
+   "review": [
+    {
+     "type": "judge",
+     "q": "易错点：点燃前要验纯",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k4"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t08-glare.jpg",
+   "kps": [
+    {
+     "kind": "definition",
+     "gold_kind": "definition",
+     "text": "摩尔质量单位物质的量的物质所具有的质量",
+     "gold": "摩尔质量 单位物质的量的物质所具有的质量",
+     "flags": [
+      "fragments"
+     ],
+     "d": 0
+    },
+    {
+     "kind": "value",
+     "gold_kind": "value",
+     "text": "n₀≈6.02×10²3mol-",
+     "gold": "NA≈6.02×1023mol-1",
+     "check": "unchecked",
+     "reason": "数值没有可对照的常量",
+     "flags": [
+      "fragments",
+      "low_conf"
+     ],
+     "d": 3
+    },
+    {
+     "kind": "example",
+     "gold_kind": "example",
+     "text": "例189水n=1mol",
+     "gold": "例 18g水 n=1mol",
+     "check": "unchecked",
+     "reason": "例题里没有足够的已知量",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "pitfall",
+     "text": "摩尔质重单位是g/mol",
+     "gold": "摩尔质量单位是g/mol",
+     "flags": [],
+     "d": 1
+    }
+   ],
+   "level": 1,
+   "ko": null,
+   "subject": "chemistry",
+   "review": []
+  },
+  {
+   "image": "t08-board.jpg",
+   "kps": [
+    {
+     "kind": "definition",
+     "gold_kind": "definition",
+     "text": "摩尔质量单位物质的量的物质所具有的质量",
+     "gold": "摩尔质量 单位物质的量的物质所具有的质量",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "formula",
+     "text": "m",
+     "gold": "n=m/M",
+     "flags": [
+      "fragments",
+      "low_conf"
+     ],
+     "d": 4
+    },
+    {
+     "kind": "value",
+     "gold_kind": "value",
+     "text": "N≈6.02×1023modl-1",
+     "gold": "NA≈6.02×1023mol-1",
+     "check": "unchecked",
+     "reason": "数值没有可对照的常量",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 2
+    },
+    {
+     "kind": "example",
+     "gold_kind": "example",
+     "text": "例18g水n=1mol",
+     "gold": "例 18g水 n=1mol",
+     "check": "unchecked",
+     "reason": "例题里没有足够的已知量",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "pitfall",
+     "text": "摩尔质量单位是q/mol",
+     "gold": "摩尔质量单位是g/mol",
+     "flags": [],
+     "d": 1
+    }
+   ],
+   "level": 2,
+   "ko": null,
+   "subject": "chemistry",
+   "review": [
+    {
+     "type": "recall",
+     "q": "用自己的话复述：摩尔质量单位物质……",
+     "a": "摩尔质量单位物质的量的物质所具有的质量",
+     "from": [
+      "k2"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t08-cut.jpg",
+   "kps": [
+    {
+     "kind": "definition",
+     "gold_kind": "definition",
+     "text": "摩尔质量单位物质的量的物质所具有的质量",
+     "gold": "摩尔质量 单位物质的量的物质所具有的质量",
+     "flags": [
+      "fragments"
+     ],
+     "d": 0
+    },
+    {
+     "kind": "value",
+     "gold_kind": "value",
+     "text": "NA≈6.02×10²3mol1",
+     "gold": "NA≈6.02×1023mol-1",
+     "check": "verified",
+     "reason": "阿伏加德罗常数约 6.02×10²³ mol⁻¹",
+     "flags": [
+      "fragments",
+      "low_conf"
+     ],
+     "d": 1
+    },
+    {
+     "kind": "example",
+     "gold_kind": "example",
+     "text": "例18g水n=1mdl",
+     "gold": "例 18g水 n=1mol",
+     "check": "unchecked",
+     "reason": "例题里没有足够的已知量",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "text": "摩尔质量单位是g/mdl",
+     "gold": "摩尔质量单位是g/mol",
+     "extra": true
+    }
+   ],
+   "level": 1,
+   "ko": null,
+   "subject": "chemistry",
+   "review": []
+  },
+  {
+   "image": "t09-clean.jpg",
+   "kps": [
+    {
+     "kind": "method",
+     "gold_kind": "method",
+     "text": "写拆删查",
+     "gold": "写 拆 删 查",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "equation",
+     "gold_kind": "equation",
+     "text": "CaCO₃+2HCl=CaCl₂+H₂O+CO₂↑",
+     "gold": "CaCO3+2HCl=CaCl2+H2O+CO2↑",
+     "check": "verified",
+     "reason": "原子守恒",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "难溶物气体水不拆",
+     "gold": "难溶物 气体 水 不拆",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "检查电荷守恒和原子守恒",
+     "gold": "检查电荷守恒和原子守恒",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 2,
+   "ko": null,
+   "subject": "chemistry",
+   "review": [
+    {
+     "type": "judge",
+     "q": "易错点：检查电荷守恒和原子守恒",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k5"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t09-tilt.jpg",
+   "kps": [
+    {
+     "kind": "method",
+     "gold_kind": "method",
+     "text": "写拆删查",
+     "gold": "写 拆 删 查",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "equation",
+     "text": "cacO₃+2HCl=cacl2₂+H₂O+CO₂↑",
+     "gold": "CaCO3+2HCl=CaCl2+H2O+CO2↑",
+     "check": "unreadable",
+     "reason": "有无法识别的符号",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 5
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "难溶物气体水不拆",
+     "gold": "难溶物 气体 水 不拆",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "检查电荷守恒和原子守恒",
+     "gold": "检查电荷守恒和原子守恒",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 2,
+   "ko": null,
+   "subject": "chemistry",
+   "review": [
+    {
+     "type": "judge",
+     "q": "易错点：检查电荷守恒和原子守恒",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k5"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t09-shadow.jpg",
+   "kps": [
+    {
+     "kind": "method",
+     "gold_kind": "method",
+     "text": "写拆删查",
+     "gold": "写 拆 删 查",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "equation",
+     "gold_kind": "equation",
+     "text": "CaCO₃+2HCl=CaCl2+H2O+CO₂↑",
+     "gold": "CaCO3+2HCl=CaCl2+H2O+CO2↑",
+     "check": "verified",
+     "reason": "原子守恒",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "难溶物气体水不拆",
+     "gold": "难溶物 气体 水 不拆",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "检查电荷守恆和原子守恆",
+     "gold": "检查电荷守恒和原子守恒",
+     "flags": [],
+     "d": 2
+    }
+   ],
+   "level": 2,
+   "ko": null,
+   "subject": "chemistry",
+   "review": [
+    {
+     "type": "judge",
+     "q": "易错点：检查电荷守恆和原子守恆",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k5"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t10-blur.jpg",
+   "kps": [
+    {
+     "kind": "value",
+     "gold_kind": "value",
+     "text": "1Ω=1V/A",
+     "gold": "1Ω=1V/A",
+     "check": "unchecked",
+     "reason": "数值没有可对照的常量",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 0
+    },
+    {
+     "kind": "example",
+     "gold_kind": "example",
+     "text": "例U=6V R=3Ω 则I=2A",
+     "gold": "例 U=6V R=3Ω 则I=2A",
+     "check": "unchecked",
+     "reason": "没有可代入的公式",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 0
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "只适用于纯电阻电路",
+     "gold": "只适用于纯电阻电路",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "伏安特性曲线",
+     "gold": "伏安特性曲线是直线",
+     "flags": [],
+     "d": 3
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "是直线",
+     "gold": "伏安特性曲线是直线",
+     "flags": [],
+     "d": 6
+    }
+   ],
+   "level": 2,
+   "ko": null,
+   "subject": "physics",
+   "review": [
+    {
+     "type": "judge",
+     "q": "易错点：只适用于纯电阻电路",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k4"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t10-curve.jpg",
+   "kps": [
+    {
+     "kind": "value",
+     "gold_kind": "value",
+     "text": "1Ω=1V/A",
+     "gold": "1Ω=1V/A",
+     "check": "unchecked",
+     "reason": "数值没有可对照的常量",
+     "flags": [
+      "fragments"
+     ],
+     "d": 0
+    },
+    {
+     "kind": "example",
+     "gold_kind": "example",
+     "text": "例U=6VR=3Ω則I=2A",
+     "gold": "例 U=6V R=3Ω 则I=2A",
+     "check": "unchecked",
+     "reason": "没有可代入的公式",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "只适用于纯电阻电路",
+     "gold": "只适用于纯电阻电路",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "伏安特性曲线",
+     "gold": "伏安特性曲线是直线",
+     "flags": [],
+     "d": 3
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "是直线",
+     "gold": "伏安特性曲线是直线",
+     "flags": [],
+     "d": 6
+    }
+   ],
+   "level": 2,
+   "ko": null,
+   "subject": "physics",
+   "review": [
+    {
+     "type": "judge",
+     "q": "易错点：只适用于纯电阻电路",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k4"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t10-glare.jpg",
+   "kps": [
+    {
+     "kind": "concept",
+     "gold_kind": "formula",
+     "text": "R",
+     "gold": "I=U/R",
+     "flags": [
+      "fragments"
+     ],
+     "d": 4
+    },
+    {
+     "kind": "value",
+     "gold_kind": "value",
+     "text": "1Ω=1V/A",
+     "gold": "1Ω=1V/A",
+     "check": "unchecked",
+     "reason": "数值没有可对照的常量",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 0
+    },
+    {
+     "kind": "example",
+     "gold_kind": "example",
+     "text": "例U=6V R=3Ω则I=2A",
+     "gold": "例 U=6V R=3Ω 则I=2A",
+     "check": "unchecked",
+     "reason": "没有可代入的公式",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "只适用于純電阻電路",
+     "gold": "只适用于纯电阻电路",
+     "flags": [],
+     "d": 3
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "伏安特性曲线",
+     "gold": "伏安特性曲线是直线",
+     "flags": [],
+     "d": 3
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "是直线",
+     "gold": "伏安特性曲线是直线",
+     "flags": [],
+     "d": 6
+    }
+   ],
+   "level": 2,
+   "ko": null,
+   "subject": "physics",
+   "review": [
+    {
+     "type": "judge",
+     "q": "易错点：只适用于純電阻電路",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k5"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t11-board.jpg",
+   "kps": [
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "v=vp+at",
+     "gold": "v=v0+at",
+     "check": "mismatch",
+     "reason": "两边单位不一致",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 1
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "x=v₀t+at²",
+     "gold": "x=v0t+at2",
+     "check": "mismatch",
+     "reason": "与常见形式 x = v₀t + ½at² 不一致",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "υ²-υ.²=2ax",
+     "gold": "v2-v02=2ax",
+     "check": "unreadable",
+     "reason": "有无法识别的符号",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 3
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "加速度不变的直线运动",
+     "gold": "加速度不变的直线运动",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "question",
+     "text": "刹车问题先判断停车时间",
+     "gold": "刹车问题先判断停车时间",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 1,
+   "ko": null,
+   "subject": "physics",
+   "review": []
+  },
+  {
+   "image": "t11-cut.jpg",
+   "kps": [
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "v=v.+at",
+     "gold": "v=v0+at",
+     "check": "unreadable",
+     "reason": "有无法识别的符号",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 1
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "x=v0t+at²",
+     "gold": "x=v0t+at2",
+     "check": "mismatch",
+     "reason": "与常见形式 x = v₀t + ½at² 不一致",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 0
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "²²=2ax",
+     "gold": "v2-v02=2ax",
+     "check": "unreadable",
+     "reason": "式子不完整",
+     "flags": [],
+     "d": 4
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "加速度不变的直线运动",
+     "gold": "加速度不变的直线运动",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "question",
+     "text": "刹车问题先判断停车时间",
+     "gold": "刹车问题先判断停车时间",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 1,
+   "ko": null,
+   "subject": "physics",
+   "review": []
+  },
+  {
+   "image": "t11-clean.jpg",
+   "kps": [
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "V=v.+at",
+     "gold": "v=v0+at",
+     "check": "unreadable",
+     "reason": "有无法识别的符号",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 2
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "x=v,t+at²",
+     "gold": "x=v0t+at2",
+     "check": "unreadable",
+     "reason": "式子不完整",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 1
+    },
+    {
+     "kind": "formula",
+     "gold_kind": "formula",
+     "text": "v²-v²=2ax",
+     "gold": "v2-v02=2ax",
+     "check": "mismatch",
+     "reason": "和常见形式 v² − v₀² = 2ax 比，少了下标或系数",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 1
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "加速度不变的直线运动",
+     "gold": "加速度不变的直线运动",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "question",
+     "text": "刹车问题先判断停车时间",
+     "gold": "刹车问题先判断停车时间",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 1,
+   "ko": null,
+   "subject": "physics",
+   "review": []
+  },
+  {
+   "image": "t12-tilt.jpg",
+   "kps": [
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "场所叶绿体",
+     "gold": "场所 叶绿体",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "光反应在类囊体薄膜上",
+     "gold": "光反应在类囊体薄膜上",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "暗反应在叶绿体基质中",
+     "gold": "暗反应在叶绿体基质中",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "relation",
+     "gold_kind": "relation",
+     "text": "光反应为暗反应提供ATP和NADPH",
+     "gold": "光反应为暗反应提供ATP和NADPH",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "equation",
+     "gold_kind": "equation",
+     "text": "CO₂+H₂O→(CH2O)+O₂",
+     "gold": "CO2+H2O→(CH2O)+O2",
+     "check": "verified",
+     "reason": "原子守恒",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 1,
+   "ko": null,
+   "subject": "biology",
+   "review": []
+  },
+  {
+   "image": "t12-shadow.jpg",
+   "kps": [
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "场所叶绿体",
+     "gold": "场所 叶绿体",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "光反应在类囊体薄膜上",
+     "gold": "光反应在类囊体薄膜上",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "暗反应在叶绿体基质中",
+     "gold": "暗反应在叶绿体基质中",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "relation",
+     "gold_kind": "relation",
+     "text": "光反应为暗反应提供ATP和NADPH",
+     "gold": "光反应为暗反应提供ATP和NADPH",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "equation",
+     "text": "CO2+H2O(CH2O)+O2",
+     "gold": "CO2+H2O→(CH2O)+O2",
+     "flags": [],
+     "d": 1
+    }
+   ],
+   "level": 1,
+   "ko": null,
+   "subject": "biology",
+   "review": []
+  },
+  {
+   "image": "t12-blur.jpg",
+   "kps": [
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "场所叶绿体",
+     "gold": "场所 叶绿体",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "光反应在类囊体薄膜上",
+     "gold": "光反应在类囊体薄膜上",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "晴反应在叶绿体基质中",
+     "gold": "暗反应在叶绿体基质中",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "relation",
+     "gold_kind": "relation",
+     "text": "光反应为晴反应提供ATP和NADPH",
+     "gold": "光反应为暗反应提供ATP和NADPH",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "equation",
+     "gold_kind": "equation",
+     "text": "CO2+H2O→(CH₂0)+O2",
+     "gold": "CO2+H2O→(CH2O)+O2",
+     "check": "mismatch",
+     "reason": "原子不守恒：O 左 3 右 2，H 左 2 右 20",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 1
+    }
+   ],
+   "level": 1,
+   "ko": null,
+   "subject": "biology",
+   "review": []
+  },
+  {
+   "image": "t13-curve.jpg",
+   "kps": [
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "自由扩散不需载体不耗能",
+     "gold": "自由扩散 不需载体 不耗能",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "协助扩散需要转运蛋白不耗能",
+     "gold": "协助扩散 需要转运蛋白 不耗能",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "主动运输需要载体消耗能量",
+     "gold": "主动运输 需要载体 消耗能量",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "胞吞胞吐不属于跨膜运输",
+     "gold": "胞吞胞吐不属于跨膜运输",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "example",
+     "gold_kind": "example",
+     "text": "例葡萄糖进入红细胞是协助扩散",
+     "gold": "例 葡萄糖进入红细胞是协助扩散",
+     "check": "unchecked",
+     "reason": "例题里没有足够的已知量",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 3,
+   "ko": "membrane",
+   "subject": "biology",
+   "review": [
+    {
+     "type": "judge",
+     "q": "易错点：胞吞胞吐不属于跨膜运输",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k5"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t13-glare.jpg",
+   "kps": [
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "自由扩散不需载体不耗能",
+     "gold": "自由扩散 不需载体 不耗能",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "协助扩散需要转运蛋白不耗能",
+     "gold": "协助扩散 需要转运蛋白 不耗能",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "主动运输需要载体消耗能量",
+     "gold": "主动运输 需要载体 消耗能量",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "胞吞胞吐不属于跨膜运输",
+     "gold": "胞吞胞吐不属于跨膜运输",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "example",
+     "gold_kind": "example",
+     "text": "例葡萄糖进入红细胞是协助扩散",
+     "gold": "例 葡萄糖进入红细胞是协助扩散",
+     "check": "unchecked",
+     "reason": "例题里没有足够的已知量",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 3,
+   "ko": "membrane",
+   "subject": "biology",
+   "review": [
+    {
+     "type": "judge",
+     "q": "易错点：胞吞胞吐不属于跨膜运输",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k5"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t13-board.jpg",
+   "kps": [
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "自由扩散 不需载体 不耗能",
+     "gold": "自由扩散 不需载体 不耗能",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "协助扩散 需要转运蛋白 不耗能",
+     "gold": "协助扩散 需要转运蛋白 不耗能",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "主动运输 需要载体 消耗能量",
+     "gold": "主动运输 需要载体 消耗能量",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "pitfall",
+     "gold_kind": "pitfall",
+     "text": "胞吞胞吐不属于跨膜运输",
+     "gold": "胞吞胞吐不属于跨膜运输",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "example",
+     "gold_kind": "example",
+     "text": "例葡萄糖进入红细胞是协助扩散",
+     "gold": "例 葡萄糖进入红细胞是协助扩散",
+     "check": "unchecked",
+     "reason": "例题里没有足够的已知量",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 3,
+   "ko": "membrane",
+   "subject": "biology",
+   "review": [
+    {
+     "type": "judge",
+     "q": "易错点：胞吞胞吐不属于跨膜运输",
+     "a": "回想课上的例子，说出为什么",
+     "from": [
+      "k5"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t14-cut.jpg",
+   "kps": [
+    {
+     "kind": "value",
+     "gold_kind": "value",
+     "text": "周期1恆星年365日6时9分10秒",
+     "gold": "周期 1恒星年 365日6时9分10秒",
+     "check": "unchecked",
+     "reason": "数值没有可对照的常量",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "value",
+     "gold_kind": "value",
+     "text": "黄赤交角约23°26",
+     "gold": "黄赤交角约23°26′",
+     "check": "verified",
+     "reason": "黄赤交角约 23°26′",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "夏至日太阳直射北回归线",
+     "gold": "夏至日太阳直射北回归线",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "relation",
+     "gold_kind": "relation",
+     "text": "黄赤交角→太阳直射点移动→四季",
+     "gold": "黄赤交角→太阳直射点移动→四季",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 3,
+   "ko": "earth",
+   "subject": "geography",
+   "review": []
+  },
+  {
+   "image": "t14-clean.jpg",
+   "kps": [
+    {
+     "kind": "value",
+     "gold_kind": "value",
+     "text": "周期1恒星年365日6时9分10秒",
+     "gold": "周期 1恒星年 365日6时9分10秒",
+     "check": "unchecked",
+     "reason": "数值没有可对照的常量",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "value",
+     "gold_kind": "value",
+     "text": "黄赤交角约23°26'",
+     "gold": "黄赤交角约23°26′",
+     "check": "verified",
+     "reason": "黄赤交角约 23°26′",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "夏至日太阳直射北回归线",
+     "gold": "夏至日太阳直射北回归线",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "relation",
+     "gold_kind": "relation",
+     "text": "黄赤交角→太阳直射点移动→四季",
+     "gold": "黄赤交角→太阳直射点移动→四季",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 3,
+   "ko": "earth",
+   "subject": "geography",
+   "review": []
+  },
+  {
+   "image": "t14-tilt.jpg",
+   "kps": [
+    {
+     "kind": "value",
+     "gold_kind": "value",
+     "text": "黄赤交角约23°26′ 周期1恒星年365日6時9少10秒",
+     "gold": "周期 1恒星年 365日6时9分10秒",
+     "check": "verified",
+     "reason": "黄赤交角约 23°26′",
+     "flags": [],
+     "d": 13
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "夏至日太阳直射北回归线",
+     "gold": "夏至日太阳直射北回归线",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "relation",
+     "gold_kind": "relation",
+     "text": "黄赤交角→太阳直射点移动→四季",
+     "gold": "黄赤交角→太阳直射点移动→四季",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 3,
+   "ko": "earth",
+   "subject": "geography",
+   "review": []
+  },
+  {
+   "image": "t15-shadow.jpg",
+   "kps": [
+    {
+     "kind": "value",
+     "gold_kind": "value",
+     "text": "公元前356年开始",
+     "gold": "公元前356年开始",
+     "check": "unchecked",
+     "reason": "数值没有可对照的常量",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "废井田开阡陌",
+     "gold": "废井田 开阡陌",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "奖励耕战建立县制",
+     "gold": "奖励耕战 建立县制",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "relation",
+     "gold_kind": "relation",
+     "text": "变法→秦国富强→统一奠定基础",
+     "gold": "变法→秦国富强→统一奠定基础",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "question",
+     "gold_kind": "question",
+     "text": "为什么商鞅被车裂但新法保留",
+     "gold": "为什么商鞅被车裂但新法保留",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 2,
+   "ko": null,
+   "subject": "history",
+   "review": [
+    {
+     "type": "open",
+     "q": "为什么商鞅被车裂但新法保留",
+     "a": null,
+     "from": [
+      "k6"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t15-blur.jpg",
+   "kps": [
+    {
+     "kind": "value",
+     "gold_kind": "value",
+     "text": "公元前356年开始",
+     "gold": "公元前356年开始",
+     "check": "unchecked",
+     "reason": "数值没有可对照的常量",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "废井田开阡陌",
+     "gold": "废井田 开阡陌",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "奖励耕战建立县制",
+     "gold": "奖励耕战 建立县制",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "relation",
+     "gold_kind": "relation",
+     "text": "变法→泰国富强→统一奠定基础",
+     "gold": "变法→秦国富强→统一奠定基础",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "question",
+     "gold_kind": "question",
+     "text": "为什么商鞅被车裂但新法保留",
+     "gold": "为什么商鞅被车裂但新法保留",
+     "flags": [],
+     "d": 0
+    }
+   ],
+   "level": 2,
+   "ko": null,
+   "subject": "history",
+   "review": [
+    {
+     "type": "open",
+     "q": "为什么商鞅被车裂但新法保留",
+     "a": null,
+     "from": [
+      "k6"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t15-curve.jpg",
+   "kps": [
+    {
+     "kind": "value",
+     "gold_kind": "value",
+     "text": "2元前356年开始",
+     "gold": "公元前356年开始",
+     "check": "unchecked",
+     "reason": "数值没有可对照的常量",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "废井田开阡陌",
+     "gold": "废井田 开阡陌",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "奖励耕战建立县制",
+     "gold": "奖励耕战 建立县制",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "relation",
+     "gold_kind": "relation",
+     "text": "变法→秦国富总→统一奠定基础",
+     "gold": "变法→秦国富强→统一奠定基础",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "question",
+     "gold_kind": "question",
+     "text": "为什么高狭被车聚但新法保苗",
+     "gold": "为什么商鞅被车裂但新法保留",
+     "flags": [],
+     "d": 4
+    }
+   ],
+   "level": 2,
+   "ko": null,
+   "subject": "history",
+   "review": [
+    {
+     "type": "open",
+     "q": "为什么高狭被车聚但新法保苗",
+     "a": null,
+     "from": [
+      "k6"
+     ]
+    }
+   ]
+  },
+  {
+   "image": "t16-glare.jpg",
+   "kps": [
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "青取之于蓝而青于蓝",
+     "gold": "青 取之于蓝 而青于蓝",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "于比介词",
+     "gold": "于 比 介词",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "君子博学而日参省乎已",
+     "gold": "君子博学而日参省乎己",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "pitfall",
+     "text": "参读cān检验",
+     "gold": "参 读cān 检验",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "text": "背到第三段",
+     "gold": "背到第三段",
+     "extra": true
+    }
+   ],
+   "level": 1,
+   "ko": null,
+   "subject": "chinese",
+   "review": []
+  },
+  {
+   "image": "t16-board.jpg",
+   "kps": [
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "青 躬之于蓝 而青于蓝",
+     "gold": "青 取之于蓝 而青于蓝",
+     "flags": [
+      "low_conf"
+     ],
+     "d": 1
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "于 比 介词",
+     "gold": "于 比 介词",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "君子博学而日参省乎己",
+     "gold": "君子博学而日参省乎己",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "pitfall",
+     "text": "参 读cān 检验",
+     "gold": "参 读cān 检验",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "text": "背到第三波",
+     "gold": "背到第三段",
+     "extra": true
+    }
+   ],
+   "level": 1,
+   "ko": null,
+   "subject": "chinese",
+   "review": []
+  },
+  {
+   "image": "t16-cut.jpg",
+   "kps": [
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "青取之于蓝而青于蓝",
+     "gold": "青 取之于蓝 而青于蓝",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "于比介词",
+     "gold": "于 比 介词",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "concept",
+     "text": "君子博学而日參省乎己",
+     "gold": "君子博学而日参省乎己",
+     "flags": [],
+     "d": 1
+    },
+    {
+     "kind": "concept",
+     "gold_kind": "pitfall",
+     "text": "参读cān检验",
+     "gold": "参 读cān 检验",
+     "flags": [],
+     "d": 0
+    },
+    {
+     "text": "背到第三段",
+     "gold": "背到第三段",
+     "extra": true
+    }
+   ],
+   "level": 1,
+   "ko": null,
+   "subject": "chinese",
+   "review": []
+  }
+ ]
+}

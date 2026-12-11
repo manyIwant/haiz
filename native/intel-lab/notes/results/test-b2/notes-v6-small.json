@@ -6,7 +6,7 @@
   "kind_accuracy": 91.2,
   "heading": 95.8,
   "subject": 100,
-  "ko_match": 95.8,
+  "ko_match": 97.9,
   "kp_recall": 94.8,
   "kp_precision": 97,
   "critical_missed": "11/111",
@@ -23,11 +23,11 @@
   "supplied_labelled": 6,
   "levels": {
    "1": 15,
-   "2": 17,
-   "3": 16
+   "2": 16,
+   "3": 17
   },
-  "pipeline_ms_p50": 0.32,
-  "pipeline_ms_max": 8.59,
+  "pipeline_ms_p50": 0.22,
+  "pipeline_ms_max": 8.77,
   "kind_confusions": {
    "pitfall→concept": 5,
    "concept→formula": 3,
@@ -128,8 +128,8 @@
      "extra": true
     }
    ],
-   "level": 2,
-   "ko": null,
+   "level": 3,
+   "ko": "freefall",
    "subject": "physics",
    "review": [
     {
@@ -669,8 +669,8 @@
      "gold_kind": "formula",
      "text": "F(x)=-x²+4x",
      "gold": "f(x)=-x2+4x",
-     "check": "unchecked",
-     "reason": "没有可对照的标准形式",
+     "check": "definition",
+     "reason": "函数表达式",
      "flags": [],
      "d": 1
     },

@@ -29,8 +29,11 @@ def _group(s, i):
 
 
 def flat_latex(s):
-    s = s.replace("$", "").replace("\\left", "").replace("\\right", "").replace("\\,", "").replace("\\;", "").replace("\\!", "").replace("\\ ", "")
-    s = re.sub(r"\\(mathrm|text|mathit|operatorname|boldsymbol|mathbf)\s*", "", s)
+    s = re.sub(r"\\(left|right)(?=[()\[\]|.])", "", s.replace("$", ""))
+    s = s.replace("\\,", "").replace("\\;", "").replace("\\!", "").replace("\\ ", "")
+    s = re.sub(r"\\(begin|end)\{[^}]*\}(\{[^}]*\})?", "", s)
+    s = re.sub(r"\\(quad|qquad)", " ", s)
+    s = re.sub(r"\\(textbf|textit|mathrm|mathit|mathbf|text|operatorname|boldsymbol)\s*", "", s)
     out, i = "", 0
     while i < len(s):
         if s.startswith("\\frac", i) or s.startswith("\\dfrac", i) or s.startswith("\\tfrac", i):
@@ -94,7 +97,8 @@ def main():
     gold = json.load(open(os.path.join(img_dir, "gold.json")))
     vlm = json.load(open(sys.argv[2]))
     imgs = [r["image"] for r in vlm["results"]]
-    rows = [score_page(gold, {r["image"]: r["text"].split("\n") for r in vlm["results"]}, "PaddleOCR-VL-0.9B page")]
+    split = lambda t: [x for x in re.split(r"\n|\\\\", t)]
+    rows = [score_page(gold, {r["image"]: split(r["text"]) for r in vlm["results"]}, vlm["model"] + " page")]
     ms = sorted(r["ms"] for r in vlm["results"])
     rows[0].update({"ms_p50": ms[len(ms) // 2], "ms_max": ms[-1], "peak_rss_mb": vlm["peak_rss_mb"], "weights_mb": vlm["weights_mb"]})
     if "--ocr" in sys.argv:
@@ -116,7 +120,7 @@ def main():
         okc = sum(norm(flat_latex(r["text"])).lower() == norm(r["gold"]).lower() for r in ex)
         cer = sum(Levenshtein.distance(norm(r["gold"]), norm(flat_latex(r["text"]))) for r in ex) / max(1, sum(len(norm(r["gold"])) for r in ex))
         ms = sorted(r["ms"] for r in ex)
-        rows.append({"config": "PaddleOCR-VL-0.9B formula mode on gold crops", "items": len(ex), "formula_exact": round(100 * ok / len(ex), 1), "formula_exact_casefold": round(100 * okc / len(ex), 1), "cer_formula": round(100 * cer, 1), "ms_p50": ms[len(ms) // 2], "peak_rss_mb": f["peak_rss_mb"]})
+        rows.append({"config": f["model"] + " formula mode on gold crops", "items": len(ex), "formula_exact": round(100 * ok / len(ex), 1), "formula_exact_casefold": round(100 * okc / len(ex), 1), "cer_formula": round(100 * cer, 1), "ms_p50": ms[len(ms) // 2], "peak_rss_mb": f["peak_rss_mb"]})
     print(json.dumps(rows, ensure_ascii=False, indent=1))
 
 
