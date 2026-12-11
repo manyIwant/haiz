@@ -3,7 +3,7 @@
 import { structure } from './structure.mjs';
 import { organize } from './organize.mjs';
 
-export const PIPELINE_VERSION = 'notes-b1';
+export const PIPELINE_VERSION = 'notes-b2';
 
 export function understand(ocrLines, { size = null, ocr = 'unknown', judge = null, now = null } = {}) {
   const S = structure(ocrLines);

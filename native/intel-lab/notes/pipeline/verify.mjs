@@ -14,8 +14,9 @@ const GREEK = 'αβγδθλμπρσφωΔΩ';
 export function prepFormula(s) {
   return String(s)
     .replace(/\$/g, '').replace(/\s+/g, '')
-    .replace(/[²]/g, '^2').replace(/[³]/g, '^3').replace(/⁻¹/g, '^-1')
-    .replace(/[₀]/g, '_0').replace(/[₁]/g, '_1').replace(/[₂]/g, '_2').replace(/[ₙ]/g, '_n')
+    .replace(/⁻¹/g, '^-1')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (c) => '^' + '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))
+    .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (c) => '_' + '₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).replace(/[ₙ]/g, '_n')
     .replace(/[×·∙]/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-').replace(/（/g, '(').replace(/）/g, ')').replace(/＝/g, '=')
     .replace(/½/g, '(1/2)');
 }
@@ -237,10 +238,23 @@ export function checkFormula(text, subject) {
     const vars = new Set([...symbols(sides[0]), ...symbols(sides[1])]);
     if (subject === 'math' && [...vars].every((v) => !v.endsWith('()')) && identityHolds(sides, vars)) return { status: 'verified', reason: '恒等式：随机取值验算成立', reading: sides };
   }
+  if (!near) {
+    // same symbols once subscripts are ignored (v vs v₀): compare with the standard form, never accept it
+    const strip = (v) => v.replace(/\d+$/, '');
+    for (const sides of parsed) {
+      const orig = new Set([...symbols(sides[0]), ...symbols(sides[1])]);
+      const vars = new Set([...orig].map(strip));
+      const k = KB.find((k) => { const kv = new Set([...k.vars].map(strip)); return kv.size === vars.size && [...vars].every((v) => kv.has(v)) && ![...k.vars].every((v) => orig.has(v)); });
+      if (k) return { status: 'mismatch', reason: `和常见形式 ${k.show} 比，少了下标或系数`, supplied: { text: k.show, source: `HAIZ 公式表 ${k.id}` }, kb: k.id, reading: sides };
+    }
+  }
   if (near) return { status: 'mismatch', reason: `与常见形式 ${near.k.show} 不一致`, supplied: { text: near.k.show, source: `HAIZ 公式表 ${near.k.id}` }, kb: near.k.id, reading: near.sides };
   // 4) dimensions
   const table = DIMS[subject];
   if (table) {
+    const vars = new Set(parsed.flatMap((sd) => [...symbols(sd[0]), ...symbols(sd[1])]));
+    const odd = [...vars].filter((v) => !(v in table) && !v.endsWith('()'));
+    if (odd.length && parsed.every((sd) => [...symbols(sd[0]), ...symbols(sd[1])].some((v) => !(v in table)))) return { status: 'unreadable', reason: `符号「${odd.join('、')}」在${subject === 'physics' ? '物理' : '化学'}公式里不常见，可能没读对` };
     let any = false;
     for (const sides of parsed) {
       try { if (same(dim(sides[0], table), dim(sides[1], table))) return { status: 'consistent', reason: '两边单位一致', reading: sides }; any = true; }
