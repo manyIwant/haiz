@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11T16:24:29.460Z",
+  "date": "2026-12-11T16:46:38.175Z",
   "duration": 18.15,
   "checks": [
     "timeline: 18.15 s, monotonic, invertible; the elided walk is under a 0.42 s blink",
@@ -11,7 +11,7 @@
     "scrolling back up while it plays rewinds it (1.83 s for 5.50 s of film) to 05",
     "up then down again: the rewind turns round and plays on from where it was",
     "from 06, scrolling up plays the film backwards to 05, and the page returns to 05",
-    "pause holds against any scroll; blur / hidden tab pause and resume; skip lands on 06; replay; back to 05",
+    "pause holds while the scroll goes on; blur / hidden tab pause and resume; skip lands on 06; replay; back to 05",
     "a reload at 06 or past half-way holds 06; earlier returns to 05; a jump to 06 never plays the film",
     "prefers-reduced-motion: the descent is a cut to 06 (and back), never an animation",
     "armed: the first 0.035 of scroll past 05 only shows the cue; nothing moves until the trigger",

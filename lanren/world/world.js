@@ -22,6 +22,7 @@ import { buildColliders, move, nearest, freeSpot } from './collide.js';
 import { createPocket } from './pocket.js';
 import { GROUND_Y } from './compose.js';
 import { createCinema, DURATION as FILM_SECONDS } from './cinema.js';
+import { directFilm } from './director.js';
 
 const D2R = Math.PI / 180;
 const CSS = new URL('./world.css?v=1', import.meta.url).href;
@@ -39,8 +40,14 @@ export function attachWorld(ctx) {
   if (!document.querySelector(`link[href="${CSS}"]`)) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = CSS; document.head.append(l); }
 
   // ---------------------------------------------------------------- the walker
-  const fig = createBody();
+  // the block figure first (nothing to load); the Living Character student replaces it once loaded
+  // (rigged.js; ?walker=block keeps the block figure)
+  let fig = createBody();
   world.scene.add(fig.group);
+  if (new URLSearchParams(location.search).get('walker') !== 'block') {
+    const coarseSmall = matchMedia('(pointer: coarse) and (max-width: 760px)').matches;
+    import('./rigged.js').then((m) => m.loadWalker(fig, { lod: coarseSmall ? 'lod1' : 'lod0' })).then((f) => { const fp = fig.firstPerson; fig = f; fig.setFirstPerson(fp); }).catch((e) => console.warn(e));
+  }
   // the islet's heightfield covers 8.6 m round the tree (scene.js); beyond it the campus ground
   const filmGround = (x, z) => (Math.abs(x) < 8.5 && Math.abs(z) < 8.5 ? Math.max(world.heightAt(x, z), GROUND_Y + 0.02) : GROUND_Y + 0.02);
   const ground = (x, z) => Math.max(filmGround(x, z), map.section?.walkHeight(x, z) ?? GROUND_Y);
@@ -73,13 +80,17 @@ export function attachWorld(ctx) {
     const f = shot(5), y = f.yaw * D2R, p = f.pitch * D2R;
     return { ex: f.ex, ez: f.ez, lx: f.ex + Math.sin(y) * Math.cos(p) * f.dist, ly: f.ey + Math.sin(p) * f.dist, lz: f.ez + Math.cos(y) * Math.cos(p) * f.dist, fov: f.fov, auth: f.auth, dist: f.dist };
   }
-  let film = null, filmKey = '';
+  let film = null, filmKey = '', directed = null;
+  const eyeOnly = new URLSearchParams(location.search).get('film') === 'eye';   // review: the first-person-only film
+  /** the film as it is shown: directed (director.js) unless ?film=eye */
+  const shown = (q) => { getFilm(); return directed ? directed.pose(q) : { ...film.pose(q), third: 0 }; };
   function getFilm() {
     const k = (isPortrait() ? 'p' : 'l') + (shot(4)?.ex ?? 0);
     if (film && k === filmKey) return film;
     filmKey = k;
     const f5 = shot(4), e6 = frame6();
     film = makeFilm({ e5: { ex: f5.ex, ey: f5.ey, ez: f5.ez, yaw: f5.yaw, pitch: f5.pitch, fov: f5.fov, auth: f5.auth, dist: f5.dist }, e6, limb, land: landing(e6), ground: filmGround });
+    directed = eyeOnly ? null : directFilm(film);
     return film;
   }
 
@@ -759,12 +770,15 @@ export function attachWorld(ctx) {
   }
   function after() {
     if (filmOn()) {
-      const ps = getFilm().pose(state.p - 4);
-      // the eye is exactly in the walker's head (the look may still be easing: V4's camera turns it)
+      const ps = shown(state.p - 4);
+      // the lens is where the director put it, or exactly in the walker's head (the look may still be easing: V4's camera turns it)
       camera.position.set(ps.cam.ex, ps.cam.ey, ps.cam.ez);
       camera.updateMatrixWorld();
       cam.s.ex = ps.cam.ex; cam.s.ey = ps.cam.ey; cam.s.ez = ps.cam.ez;
-      fig.group.visible = ps.body.show && W.hud.body;
+      // first person (in the eye): the rigged student is not drawn at all once the lens has gone in after the landing
+      const inEye = ps.third < 0.5;
+      fig.group.visible = ps.body.show && W.hud.body && (!fig.rigged || !inEye || ps.q < 0.5);
+      if (fig.firstPerson !== inEye) fig.setFirstPerson(inEye);
       if (fig.group.visible) fig.set(ps.body, filmGround(ps.body.x, ps.body.z));
       return;
     }
@@ -813,7 +827,9 @@ export function attachWorld(ctx) {
     get owner() { return W.owner; },
     get player() { return { ...P }; },
     film: (q) => getFilm().pose(q),
+    shown: (q) => shown(q),
     get cinema() { return cinema; },
+    get figure() { return fig; },
     get facts() { return getFilm().facts; },
     limb, beats: BEATS,
     handoff: (o) => handoff(o || {}), back6, toChapter, restart, openPocket, closePocket, openMenu, closeMenu, toFullMap,
@@ -832,5 +848,5 @@ export function attachWorld(ctx) {
     endCeremony,
     pocket
   };
-  return { cinema, tick, camera: cameraHook, after, light, focus, rail: (p) => ((W.owner === 'scroll' || W.owner === 'hold') && p >= 4 && map.mode !== 'map' ? railOf(getFilm().pose(p - 4).cam) : null), overlay, walking: () => WALKING.has(W.owner) || map.fromWalk, walkView, api };
+  return { cinema, tick, camera: cameraHook, after, light, focus, rail: (p) => ((W.owner === 'scroll' || W.owner === 'hold') && p >= 4 && map.mode !== 'map' ? railOf(shown(p - 4).cam) : null), overlay, walking: () => WALKING.has(W.owner) || map.fromWalk, walkView, api };
 }

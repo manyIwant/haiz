@@ -247,7 +247,7 @@ export function arrivalAt(field, x, z) {
 }
 
 // ---------------------------------------------------------------- campus trees (soft canopies on the map)
-export function buildTrees(campus, frame, features) {
+export function buildTrees(campus, frame, features, clear = null) {
   const tf = campus.meta.transform;
   const blockers = features.filter((f) => f.kind === 'building' || f.kind === 'water' || f.kind === 'gate');
   const out = [];
@@ -256,6 +256,7 @@ export function buildTrees(campus, frame, features) {
     const w = frame.toWorld(c.x, c.z);
     if (Math.hypot(w.x, w.z) < 12) continue;                // the real tree stands here in 3D
     if (blockers.some((f) => featureSDF(f, w.x, w.z) < 0.9)) continue;   // same rule as the walk
+    if (clear && clear.some(([x, z, r]) => Math.hypot(w.x - x, w.z - z) < r)) continue;   // a composition's sight line (compose.js clearTrees)
     out.push({ x: w.x, z: w.z, r: t.t === 'palm' ? 2.4 * (t.s || 1) : 3.6 * (t.s || 1), kind: t.t, h: t.h || 1 });
   }
   return out;
@@ -266,7 +267,7 @@ export function buildGeo(campus, extras = null, opts = {}) {
   const frame = makeFrame(campus, opts);
   const features = buildFeatures(campus, frame);
   const places = buildPlaces(campus, frame, features, extras);
-  const trees = buildTrees(campus, frame, features);
+  const trees = buildTrees(campus, frame, features, opts.clearTrees);
   return {
     frame, features, places, trees, campus,
     notice: campus.meta.notice,

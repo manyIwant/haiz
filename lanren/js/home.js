@@ -524,7 +524,7 @@ async function start3D() {
   body.classList.add('spatial');
   // the campus data loads alongside the tree; the map attaches before the first frame
   const loadMapData = () => import('../map/map.js')
-    .then((m) => m.preload({ rotation: compose.rotation }).then((geo) => ({ m, geo })))
+    .then((m) => m.preload({ rotation: compose.rotation, clearTrees: compose.clearTrees }).then((geo) => ({ m, geo })))
     .catch((err) => { console.warn('campus map unavailable', err); return null; });
   // Preserve direct links and restored journeys. A fresh mobile opening only
   // downloads the tree first; campus modules arrive after its first rendered frame.
