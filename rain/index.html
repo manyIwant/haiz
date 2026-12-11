@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rain</title>
-<meta name="claude:search" content="Rain 是一个极简 Markdown 写作编辑器的功能原型，在你写的时候介入文字：近处重复用词会像雨滴涟漪一样回响，句末的填充词被雨冲走，刚写的字带着湿墨慢慢变干，反复修改过的句子留下水痕，卡住时刚删掉的句子会回流到光标旁。打字节奏也会变成合成雨声，删掉的字落进可以捞回的雨洼，页边画出句长雨痕，写完生成写作天气报告。界面是纸白与石墨黑、蓝色光标，像 iA Writer 一类的专注写作软件。">
+<meta name="claude:search" content="Rain 是一个极简 Markdown 写作编辑器的功能原型，在你写的时候介入文字：近处重复用词会像雨滴涟漪一样回响，句末的填充词被雨冲走，刚写的字带着湿墨慢慢变干，反复修改过的句子留下水痕，卡住时刚删掉的句子会回流到光标旁。还可以把整页纸拆开成 3D 的切纸等高线模型：写的时候改得越多的字升得越高，最费力的句子堆成小山并插上旗子，下面是装着删掉文字的雨洼，上面是回声连线和带雨的玻璃，可以拖动旋转、滚轮拉开，点一句就回到那一句。打字节奏也会变成合成雨声，删掉的字落进可以捞回的雨洼，页边画出句长雨痕，写完生成写作天气报告。界面是纸白与石墨黑、蓝色光标，像 iA Writer 一类的专注写作软件。">
 <style>
 /* VOICE  hushed, a writing tool that steps back; nothing louder than the caret
    IDEA   a window on a rainy night: your pace is the weather, deletions fall into a puddle
@@ -145,6 +145,56 @@ kbd{font:11.5px var(--ui);border:1px solid var(--rule);border-radius:4px;padding
 #rHard{margin:-8px 0 22px;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--rain) 8%,transparent);font-size:13.5px;color:var(--sub)}
 #rHard q{display:block;font:16px/1.7 var(--ed);color:var(--ink);quotes:"「" "」";margin-bottom:4px}
 #rHard:empty{display:none}
+/* ---------- 拆开：这页纸的地形 (exploded view) ---------- */
+:root{--table:light-dark(#E4E3DC,#111214);--pe:light-dark(#DCDBD4,#141518);
+--k1:light-dark(#E6F4FC,#1E2D36);--k2:light-dark(#C8E8FA,#1F3D53);--k3:light-dark(#A0D9F7,#1D5679);
+--ke1:light-dark(#CFE4F0,#151F26);--ke2:light-dark(#A9D4EC,#152B3B);--ke3:light-dark(#7CC2E8,#143D57)}
+#xv{position:fixed;inset:0;z-index:10;display:none;overflow:hidden;perspective:2600px;perspective-origin:50% 42%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#xv.on{display:block}#xv.drag{cursor:grabbing}
+body.xopen #scroller{visibility:hidden}
+#xbg{position:absolute;inset:0;opacity:0;background:radial-gradient(circle,color-mix(in srgb,var(--ink) 11%,transparent) 1px,transparent 1.4px) 0 0/28px 28px,radial-gradient(ellipse at 45% 50%,color-mix(in srgb,var(--table) 70%,var(--bg)),var(--table) 70%)}
+#xm{position:absolute;left:0;top:0;transform-style:preserve-3d;transform-origin:50% 50%;pointer-events:none}
+.pl{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.tx{position:absolute;left:0;top:0;width:100%;margin:0;padding:0;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;tab-size:4;color:transparent;pointer-events:none}
+.paper{position:absolute;left:-52px;right:-52px;top:-60px;bottom:-60px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--rule)}
+.paper.sl{background:var(--pe);box-shadow:none}
+.paper.base{box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 6px 14px -6px rgba(0,0,0,.25)}
+.pp .tx{color:var(--ink)}.pp .tx span{pointer-events:auto;cursor:pointer}
+.cut .on{background:var(--k);box-shadow:0 0 0 7px var(--k);border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ink .on{color:var(--ink);pointer-events:auto;cursor:pointer;transition:color .15s}
+#xv .hot{color:var(--rain)!important}
+.pool{position:absolute;left:-6%;width:128%;top:52%;height:82%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--rain) 30%,transparent),color-mix(in srgb,var(--rain) 12%,transparent) 62%,transparent)}
+.pool::after{content:"";position:absolute;inset:18% 14%;border-radius:50%;border:1px solid color-mix(in srgb,var(--rain) 35%,transparent)}
+.frag{position:absolute;font:15px/1.5 var(--ed);color:var(--rain);white-space:nowrap;transform-origin:0 50%}
+.glass{position:absolute;left:-84px;right:-84px;top:-96px;bottom:-96px;border-radius:18px;border:1px solid color-mix(in srgb,var(--rain) 32%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--rain) 8%,transparent),transparent 45%,color-mix(in srgb,var(--rain) 6%,transparent))}
+.dr{position:absolute;border-radius:50%;background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.95) 0 14%,color-mix(in srgb,var(--rain) 30%,transparent) 38%,color-mix(in srgb,var(--rain) 10%,transparent) 66%,transparent 70%)}
+.eco{position:absolute;left:0;top:0;overflow:visible}
+.eco path{fill:none;stroke:var(--rain);stroke-width:1.6;stroke-dasharray:5 4;stroke-linecap:round}
+.eco rect{fill:color-mix(in srgb,var(--rain) 14%,transparent);stroke:var(--rain);stroke-width:1}
+.eco circle{fill:var(--rain)}
+.xpin{position:absolute;transform-origin:0 0;pointer-events:auto;cursor:pointer;padding-bottom:12px;white-space:nowrap}
+.xpin span{display:flex;align-items:baseline;gap:7px;padding:4px 9px 5px;border-radius:7px;background:var(--panel);box-shadow:0 0 0 1px var(--rule),0 4px 10px -4px rgba(0,0,0,.25)}
+.xpin em{font:15px/1.2 var(--ed);font-style:normal;color:var(--ink)}
+.xpin small{font-size:11.5px;color:var(--rain)}
+.xpin::after{content:"";position:absolute;left:50%;bottom:7px;width:9px;height:9px;margin-left:-4.5px;background:var(--panel);transform:rotate(45deg);box-shadow:1px 1px 0 0 var(--rule)}
+.xpin:hover span,.xpin.hot span{background:var(--rain)}.xpin:hover em,.xpin:hover small,.xpin.hot em,.xpin.hot small{color:#fff}.xpin:hover::after,.xpin.hot::after{background:var(--rain)}
+.mkr{position:absolute;width:1px;height:1px}
+#xlab{position:absolute;inset:0;pointer-events:none;opacity:0}
+#xlab svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#xlab line{stroke:color-mix(in srgb,var(--ink) 35%,transparent);stroke-width:1}
+#xlab circle{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+.cl{position:absolute;font-size:12px;line-height:1.35;color:var(--sub);white-space:nowrap;transform:translateY(-50%)}
+.cl b{display:block;font-size:13px;font-weight:600;color:var(--ink)}
+#xhd{position:absolute;left:max(18px,env(safe-area-inset-left));top:16px;opacity:0}
+#xhd b{display:block;font:600 22px/1.15 var(--ui);letter-spacing:-.01em}
+#xhd span{color:var(--sub);font-size:13px}
+#xbar{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:16px;opacity:0;flex-wrap:wrap;padding:0 12px}
+#xbar label{display:inline-flex;align-items:center;gap:8px;color:var(--sub);font-size:12.5px}
+#xbar .sb{height:36px;padding:0 18px;border-radius:18px}
+#xhint{color:var(--sub);font-size:12.5px}
+#xtag{position:fixed;z-index:11;max-width:300px;padding:7px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--rule);font-size:12.5px;line-height:1.5;color:var(--sub);pointer-events:none;opacity:0;transition:opacity .12s;box-shadow:0 6px 20px rgba(0,0,0,.1)}
+#xtag b{color:var(--rain);font-weight:600}#xtag q{display:block;font:14.5px/1.6 var(--ed);color:var(--ink);quotes:"「" "」"}
+@media(max-width:720px){#xlab{display:none}#xhint{display:none}#xhd b{font-size:19px}}
 @media(max-width:820px){.col{width:auto;margin:0 64px 0 22px}#strip{left:calc(100% + 12px);width:36px}}
 @media(max-width:600px){.lbl,#title{display:none}#rhythm.live{display:block;position:fixed;left:12px;right:12px;bottom:36px;text-align:center}#bot{gap:10px;padding-inline:12px}#rhythm{display:none}#stats .more{display:none}#pud{position:static;transform:none}#mirror,#ed{font-size:17px}.col{padding-top:76px}#mirror{top:76px}#report h2{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.sheet,.bar,.fade{transition:none}#pud .rip{animation:none;opacity:0}}
@@ -163,6 +213,7 @@ kbd{font:11.5px var(--ui);border:1px solid var(--rule);border-radius:4px;padding
   <button class="ib fade" id="focusBtn" title="聚焦模式 (⌘D)" aria-pressed="false"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="2.4"/></svg></button>
   <button class="ib fade" id="themeBtn" title="切换浅色/深色主题 (⌘⇧D)"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 0 0 14z" fill="currentColor"/></svg></button>
   <button class="ib fade" id="stainBtn" title="水痕：哪些句子写的时候反复改过" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M4 13.5c0-2.6 2.2-4.2 4.4-4.2 1.4 0 2.2-1.6 3.6-1.6 2.4 0 4 2 4 4.4 0 2.9-2.6 4.4-6 4.4s-6-.6-6-3z"/><path d="M8.5 3.2c-.9 1.3-1.4 2.1-1.4 2.8a1.4 1.4 0 0 0 2.8 0c0-.7-.5-1.5-1.4-2.8z"/></svg><span class="lbl">水痕</span></button>
+  <button class="ib fade" id="xBtn" title="拆开：看这页纸的地形，越高处写得越费力 (⌘E)"><svg viewBox="0 0 20 20"><path d="M10 2.8 17 6l-7 3.2L3 6z"/><path d="M3 10l7 3.2 7-3.2"/><path d="M3 14l7 3.2 7-3.2"/></svg><span class="lbl">拆开</span></button>
   <div id="title" class="fade">雨夜.md</div>
   <div class="grow"></div>
   <button class="ib fade" id="listenBtn" title="听雨：把这一段读成雨声 (⌘J)"><svg viewBox="0 0 20 20"><path d="M7 3.5c-1.6 2.2-2.6 3.7-2.6 5a2.6 2.6 0 0 0 5.2 0c0-1.3-1-2.8-2.6-5z"/><path d="M12 7.5a4 4 0 0 1 0 5M14.5 5.5a7 7 0 0 1 0 9"/><path d="M4 15.5h6"/></svg><span class="lbl">听雨</span></button>
@@ -209,8 +260,16 @@ kbd{font:11.5px var(--ui);border:1px solid var(--rule);border-radius:4px;padding
   <div class="ax"><span id="ax0"></span><span>每分钟雨量（字）</span><span id="ax1"></span></div>
   <div class="key"><span style="--c:var(--c1)">小雨</span><span style="--c:var(--c2)">中雨</span><span style="--c:var(--c3)">大雨</span><span style="--c:var(--c4)">暴雨</span></div>
   <div class="figs" id="figs"></div>
-  <div class="acts"><button class="sb pri" id="copyRep">复制这份天气</button><button class="sb" data-close>继续写</button><small id="rNote"></small></div>
+  <div class="acts"><button class="sb pri" id="copyRep">复制这份天气</button><button class="sb" id="xRep">拆开这页</button><button class="sb" data-close>继续写</button><small id="rNote"></small></div>
 </section>
+<div id="xv" aria-hidden="true">
+  <div id="xbg"></div>
+  <div id="xm"></div>
+  <div id="xlab"><svg></svg></div>
+  <div id="xhd"><b>这页纸的地形</b><span>每一层只留下写的时候改过的字。越高的地方，越费力。</span></div>
+  <div id="xbar"><button class="sb pri" id="xClose">合上 <kbd style="border-color:rgba(255,255,255,.4);color:#fff">Esc</kbd></button><label for="xA">拉开<input type="range" id="xA" min="0" max="100" value="72"></label><span id="xhint">拖动旋转 · 滚轮拉开 · 点一句话回到那里</span></div>
+</div>
+<div id="xtag"></div>
 <div id="tip"></div>
 <div id="ghost" role="status"></div>
 <div id="toast">雨停了 · 看看这次写作的天气</div>
@@ -459,7 +518,7 @@ function fall(now){
 }
 function ripple(){const g=$('rips'),e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');const rx=+$('pe').getAttribute('rx');
   e.setAttribute('rx',rx);e.setAttribute('ry',3.2);e.setAttribute('class','rip');e.style.transformOrigin='0 0';g.appendChild(e);setTimeout(()=>e.remove(),1100)}
-function loop(now){const dt=Math.min(.1,(now-(loop.t||now))/1000);loop.t=now;weather(now);glass(dt);fall(now);drawEchoes(now);requestAnimationFrame(loop)}
+function loop(now){const dt=Math.min(.1,(now-(loop.t||now))/1000);loop.t=now;weather(now);glass(dt);fall(now);drawEchoes(now);if(X.on)xFrame(dt);requestAnimationFrame(loop)}
 
 /* ---------- puddle: 雨洼 ---------- */
 let pend=null,pendT=0;
@@ -661,6 +720,131 @@ function acceptGhost(){if(!ghost)return;const text=ghost.text;hideGhost();ed.foc
   if(pend&&pend.text===text){clearTimeout(pendT);pend=null}
   const i=S.frags.findIndex(f=>f.text===text);if(i>=0){S.frags.splice(i,1);save()}
   requestAnimationFrame(()=>fallChars(text,at,true));say('接回来了',2000)}
+/* ---------- 拆开：这页纸的地形 ----------
+   The page comes apart into stacked sheets, like a cut-paper relief map.
+   Bottom to top: the puddle under the page, the paper, three sheets that keep only the
+   characters fought over (改过 ≥1, ≥3, ≥6), the echo threads, the glass with the rain on it. */
+const xv=$('xv'),xm=$('xm'),xtag=$('xtag');
+const X={on:false,p:0,dir:0,T:56,S:-24,A:.72,drag:null,G:null,was:0};
+const SHEETS=[[1,'改过的字','写下以后又动过'],[3,'反复改','删了又写，写了又删'],[6,'最费力','停顿、反复、推倒重来']];
+const XGAP=118,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,sm=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
+const sTick=i=>{if(!A.ctx)return;const t=A.ctx.currentTime+.004,f=1400*Math.pow(1.115,i)*(.99+Math.random()*.02);splash(t,.16,f,.03);splash(t,.035,f*.36,.05)};
+function sSettle(){if(!A.ctx)return;const c=A.ctx,t=c.currentTime+.01,o=c.createOscillator(),g=c.createGain();
+  o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(52,t+.14);g.gain.setValueAtTime(1e-4,t);g.gain.exponentialRampToValueAtTime(.3,t+.006);g.gain.exponentialRampToValueAtTime(1e-4,t+.3);
+  o.connect(g).connect(A.out);o.start(t);o.stop(t+.35);splash(t,.05,700,.08);splash(t+.07,.012,2400,.03);splash(t+.13,.007,2600,.025)}
+function xRange(){const t=ed.value,vh=innerHeight;if(mirror.offsetHeight<vh*1.5)return [0,t.length];
+  let s0=null,e0=t.length;for(const P of M.paras){const r=rectAt(P.s);if(s0==null&&r.bottom>vh*.04)s0=P.s;if(r.top>vh*.98){e0=Math.max(s0||0,P.s-1);break}}
+  return [s0||0,e0]}
+function xHTML(s0,e0,on){const t=ed.value;let h='',run='',st=null,si=-1;
+  const flush=()=>{if(run)h+=st?`<span class="on" data-s="${si}">${esc(run)}</span>`:esc(run);run=''};
+  M.segs.forEach((g,i)=>{if(g.e<=s0||g.s>=e0)return;for(let p=Math.max(g.s,s0);p<Math.min(g.e,e0);p++){const o=g.k!=='nl'&&on(p);if(o!==st||(o&&i!==si)){flush();st=o;si=i}run+=t[p]}});
+  flush();return h+'​'}
+function xEchoes(s0,e0){const t=ed.value,out=[],seen=new Set();
+  for(let p=s0+2;p<=e0&&out.length<9;p++)for(let n=4;n>=2;n--){const ws=p-n;if(ws<s0)continue;const w=t.slice(ws,p);
+    if(!/^[㐀-鿿]+$/.test(w)||seen.has(w)||STOP.has(w)||[...w].filter(c=>FUNC.includes(c)).length>(n>2?1:0))continue;
+    const k=t.lastIndexOf(w,ws-1);if(k>=s0&&ws-k<=420&&k+n<=ws){for(let a=0;a<n;a++)for(let b=a+2;b<=n;b++)seen.add(w.slice(a,b));out.push({w,a:k,b:ws,n});p+=n-1;break}}
+  return out}
+function xBuild(){
+  const [s0,e0]=xRange(),cs=getComputedStyle(ed),w=mirror.clientWidth,font=`font:${cs.fontSize}/${cs.lineHeight} ${cs.fontFamily.replace(/"/g,"'")}`;
+  const K=p=>MK[p]||0,txt=(cls,on,st='')=>`<div class="tx ${cls}" style="${font};${st}">${xHTML(s0,e0,on)}</div>`;
+  let h='<div class="pl" data-z="-1" data-k="pud"><div class="pool"></div>'+S.frags.slice(0,9).map((f,i)=>{const col=i%3,row=Math.floor(i/3);
+      return `<span class="frag" style="left:${(4+col*34+(row%2)*9).toFixed(1)}%;top:calc(100% + ${(26+row*30+col*8)}px);opacity:${(.75-i*.05).toFixed(2)};transform:rotate(${((i%5)-2)*4}deg)">${esc(f.text.length>16?f.text.slice(0,16)+'…':f.text)}</span>`}).join('')+'<i class="mkr" data-for="pud" style="left:120%;top:calc(100% + 30px)"></i></div>';
+  h+='<div class="pl pp" data-z="0" data-k="paper">'+[3,2,1].map(k=>`<div class="paper sl" style="transform:translateZ(${-k*2.2}px)"></div>`).join('')+'<div class="paper base"></div>'+txt('ptx',()=>true)+'<i class="mkr" data-for="paper" style="left:calc(100% + 52px);top:18%"></i></div>';
+  SHEETS.forEach(([th],i)=>{const on=p=>K(p)>=th,v=`--k:var(--k${i+1})`,ve=`--k:var(--ke${i+1})`;
+    h+=`<div class="pl sh" data-z="${i+1}" data-k="s${i}">`+[3,2,1].map(k=>txt('cut',on,`${ve};transform:translateZ(${-k*1.7}px)`)).join('')+txt('cut',on,v)+txt('ink',on)+`<i class="mkr" data-for="s${i}"></i></div>`});
+  h+='<div class="pl" data-z="4" data-k="eco"><svg class="eco"></svg><i class="mkr" data-for="eco"></i></div>';
+  const nd=Math.round(26+R*70);let dr='';for(let i=0;i<nd;i++){const r=3+((i*53)%9)+R*5;dr+=`<i class="dr" style="left:${((i*61.8)%100).toFixed(1)}%;top:${((i*37.3+i*i*.7)%100).toFixed(1)}%;width:${r.toFixed(1)}px;height:${(r*1.08).toFixed(1)}px"></i>`}
+  h+=`<div class="pl" data-z="5" data-k="glass"><div class="glass">${dr}</div><i class="mkr" data-for="glass" style="left:calc(100% + 84px);top:-96px"></i></div>`;
+  xm.style.cssText=`width:${w}px;transform:none`;xm.innerHTML=h;
+  const paperTx=xm.querySelector('.ptx'),H=paperTx.offsetHeight;xm.style.height=H+'px';
+  const box=xm.getBoundingClientRect();
+  const mr=(a,b)=>{const W=document.createTreeWalker(paperTx,NodeFilter.SHOW_TEXT);let n,acc=0,ra=null,rb=null;const ta=a-s0,tb=b-s0;
+    while(n=W.nextNode()){const Ln=n.nodeValue.length;if(!ra&&ta<=acc+Ln)ra=[n,ta-acc];if(!rb&&tb<=acc+Ln){rb=[n,tb-acc];break}acc+=Ln}
+    if(!ra||!rb)return [];const r=document.createRange();r.setStart(...ra);r.setEnd(...rb);return [...r.getClientRects()].filter(x=>x.width>1).map(x=>({l:x.left-box.left,t:x.top-box.top,r:x.right-box.left,b:x.bottom-box.top}))};
+  // where the page really is right now, so the model starts exactly on top of it
+  const real=rectAt(s0),here=mr(s0,Math.min(e0,s0+1))[0]||{l:0,t:0};
+  const start={cx:real.left-here.l+w/2,cy:real.top-here.t+H/2};
+  // markers for the callouts, at the first run on each sheet
+  // one column of markers, one per layer, so the leaders never cross: anchored on the highest sheet's right-most run
+  let best=null;for(let i=SHEETS.length-1;i>=0&&!best;i--)xm.querySelectorAll(`.sh[data-k="s${i}"] .ink .on`).forEach(n=>{for(const r of n.getClientRects())if(r.width>1&&(!best||r.right>best.right+1))best=r});
+  const ax=best?best.right-box.left+10:w*.9,ay=best?(best.top+best.bottom)/2-box.top:H*.25;
+  for(const k of ['s0','s1','s2','eco','paper'])xm.querySelector(`[data-for="${k}"]`).style.cssText=`left:${k==='paper'?w+52:ax}px;top:${ay}px`;
+  xm.querySelector('[data-for="glass"]').style.cssText=`left:${w+84}px;top:${ay}px`;
+  // echo threads
+  const ecos=xEchoes(s0,e0),svg=xm.querySelector('.eco');svg.setAttribute('width',w);svg.setAttribute('height',H);let es='';
+  for(const E of ecos){const a=mr(E.a,E.a+E.n)[0],b=mr(E.b,E.b+E.n)[0];if(!a||!b)continue;
+    const x1=(a.l+a.r)/2,y1=a.t,x2=(b.l+b.r)/2,y2=b.t,d=Math.hypot(x2-x1,y2-y1),mx=(x1+x2)/2,my=Math.min(y1,y2)-Math.min(90,22+d*.22);
+    es+=`<rect x="${a.l-3}" y="${a.t+1}" width="${a.r-a.l+6}" height="${a.b-a.t-2}" rx="4"/><rect x="${b.l-3}" y="${b.t+1}" width="${b.r-b.l+6}" height="${b.b-b.t-2}" rx="4"/><path d="M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}"/><circle cx="${x1}" cy="${y1}" r="2.6"/><circle cx="${x2}" cy="${y2}" r="2.6"/>`;}
+  svg.innerHTML=es;
+  // pins on the hardest sentences
+  const hard=M.segs.map((g,i)=>({g,i,v:g.k==='s'&&g.e>s0&&g.s<e0?struggle(g.s,g.e):0})).filter(x=>x.v>=8).sort((a,b)=>b.v-a.v).slice(0,3);
+  for(const x of hard){let mk=0;for(let p=x.g.s;p<x.g.e;p++)mk=Math.max(mk,K(p));const lv=mk>=6?3:mk>=3?2:1,r=mr(Math.max(x.g.s,s0),Math.min(x.g.e,e0)).find(Boolean);if(!r)continue;
+    const t=ed.value.slice(x.g.s,x.g.e).trim(),pl=xm.querySelector(`[data-z="${lv}"]`),pin=document.createElement('button');
+    pin.className='xpin';pin.dataset.s=x.i;pin.style.left=(r.l+Math.min(60,(r.r-r.l)/2))+'px';pin.style.top=(r.t+2)+'px';
+    pin.innerHTML=`<span><em>${esc(t.length>9?t.slice(0,9)+'…':t)}</em><small>水痕 ${x.v}</small></span>`;pl.appendChild(pin)}
+  // counts for the callouts
+  let pu=0;const cnt=[0,0,0];const t=ed.value;for(let p=s0;p<e0;p++){const c=t[p];if(!c.trim())continue;pu++;SHEETS.forEach(([th],i)=>{if(K(p)>=th)cnt[i]++})}
+  const LBL={glass:['窗上的雨',`此刻${level(R)} · 写得越顺越密`],eco:['回声',ecos.length?`${ecos.length} 处近距离重复`:'没有近处重复'],
+    s2:[SHEETS[2][1],cnt[2]?`${cnt[2]} 字 · ${SHEETS[2][2]}`:'这里还没有'],s1:[SHEETS[1][1],cnt[1]?`${cnt[1]} 字 · ${SHEETS[1][2]}`:'这里还没有'],s0:[SHEETS[0][1],cnt[0]?`${cnt[0]} 字 · ${SHEETS[0][2]}`:'这里还没有'],
+    paper:['成稿',`${pu.toLocaleString('zh-CN')} 字${s0>0||e0<t.length?' · 这一屏前后':''}`],pud:['雨洼',`落下 ${vol().toLocaleString('zh-CN')} 字 · 在纸的下面`]};
+  const lab=$('xlab');lab.innerHTML='<svg></svg>'+Object.keys(LBL).map(k=>`<div class="cl" data-for="${k}"><b>${LBL[k][0]}</b>${LBL[k][1]}</div>`).join('');
+  const vw=innerWidth,vh=innerHeight,narrow=vw<720,Wd=w+180,Hd=H+200;
+  const s=clamp(Math.min(vw*(narrow?.98:.54)/(Wd*.98),vh*.88/(Hd*.56+Wd*.32+XGAP*5*.83)),.1,1.15);
+  X.G={s0,e0,w,H,start,fit:{cx:narrow?vw/2:vw*.43,cy:vh*(narrow?.48:.5),s},pl:[...xm.querySelectorAll('.pl')].map(el=>({el,z:+el.dataset.z,ticked:false})),
+    mk:[...xm.querySelectorAll('.mkr')],cl:[...lab.querySelectorAll('.cl')],pins:[...xm.querySelectorAll('.xpin')],ptx:paperTx,fade:[...xm.querySelectorAll('.sh,[data-k="eco"],[data-k="glass"],[data-k="pud"]')]};
+}
+const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+function xFrame(dt){
+  const G=X.G;if(!G)return;
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(X.dir){X.p=clamp(X.p+X.dir*dt/(calm?.01:X.dir>0?1.05:.75),0,1);if(X.p===1&&X.dir>0)X.dir=0;if(X.p===0&&X.dir<0){xDone();return}}
+  const e=ease(X.p),T=X.T*e,Sp=X.S*e,Am=X.A*e,s=lerp(1,G.fit.s,e),cx=lerp(G.start.cx,G.fit.cx,e),cy=lerp(G.start.cy,G.fit.cy+XGAP*1.5*G.fit.s*Math.sin(T*Math.PI/180)*sm(Am*1.4),e);
+  xm.style.transform=`translate3d(${(cx-G.w/2).toFixed(2)}px,${(cy-G.H/2).toFixed(2)}px,0) scale(${s.toFixed(4)}) rotateX(${T.toFixed(2)}deg) rotateZ(${Sp.toFixed(2)}deg)`;
+  for(const P of G.pl){let z;if(P.z<0)z=-XGAP*1.25*Am;else if(P.z===0)z=0;else{const d=(P.z-1)*.06;z=P.z*XGAP*sm((Am-d)/(1-d))}
+    P.el.style.transform=`translateZ(${z.toFixed(2)}px)`;
+    if(P.z!==0){const up=Math.abs(z)>1;if(up&&!P.ticked&&X.dir>=0)sTick(P.z+1);P.ticked=up}}
+  const fa=sm(Am*5);for(const el of G.fade)el.style.opacity=fa.toFixed(3);G.ptx.style.opacity=(1-.5*sm(Am*2.2)).toFixed(3);
+  $('xbg').style.opacity=sm(e*1.5).toFixed(3);const ui=sm((e-.55)/.45);for(const id of ['xhd','xbar'])$(id).style.opacity=ui.toFixed(3);
+  for(const pin of G.pins)pin.style.transform=`rotateZ(${(-Sp).toFixed(2)}deg) rotateX(${(-T).toFixed(2)}deg) translate(-50%,-100%)`;
+  if(Am>.15)X.was=1;else if(X.was&&Am<.02){X.was=0;sSettle()}
+  // callouts: a leader from each layer to a label in the right margin
+  const lab=$('xlab');lab.style.opacity=(ui*sm((Am-.25)/.3)).toFixed(3);
+  if(+lab.style.opacity>0&&innerWidth>=720){const pts=G.mk.map(m=>{const r=m.getBoundingClientRect();return {k:m.dataset.for,x:r.left,y:r.top}});
+    const right=Math.min(innerWidth-200,Math.max(...pts.map(p=>p.x))+44),ORD=['glass','eco','s2','s1','s0','paper','pud'];pts.sort((a,b)=>ORD.indexOf(a.k)-ORD.indexOf(b.k));let y=-1e9,ln='';
+    for(const p of pts){y=Math.max(p.y,y+40);const c=G.cl.find(c=>c.dataset.for===p.k);if(!c)continue;c.style.left=(right+10)+'px';c.style.top=y+'px';
+      ln+=`<line x1="${p.x}" y1="${p.y}" x2="${right}" y2="${y}"/><circle cx="${p.x}" cy="${p.y}" r="2.6"/>`}
+    lab.firstChild.innerHTML=ln}
+}
+function xOpen(){if(X.on)return;close();hideGhost();stopListen();audio().catch(()=>{});X.on=true;X.dir=1;X.p=0;X.was=0;
+  xv.classList.add('on');xBuild();document.body.classList.add('xopen');xv.setAttribute('aria-hidden','false');$('xBtn').classList.add('on');$('xA').value=Math.round(X.A*100);xFrame(0);$('xClose').focus({preventScroll:true})}
+function xClose(){if(!X.on||X.dir<0)return;X.dir=-1;xtag.style.opacity=0;unhot()}
+function xDone(){X.on=false;X.dir=0;X.G=null;xv.classList.remove('on');xv.setAttribute('aria-hidden','true');document.body.classList.remove('xopen');$('xBtn').classList.remove('on');xm.innerHTML='';
+  ed.focus({preventScroll:true});if(X.jump!=null){const i=X.jump;X.jump=null;spans[i]&&spans[i].classList.add('hl');setTimeout(()=>spans[i]&&!(L.on&&L.cur===i)&&spans[i].classList.remove('hl'),1600)}}
+function xJump(si){const g=M.segs[si];if(!g)return;const before=rectAt(X.G.s0).top;ed.setSelectionRange(g.e,g.e);lastSel=g.e;
+  const r=rectAt(g.s);scroller.scrollTop+=r.top-innerHeight*.36;X.G.start.cy+=rectAt(X.G.s0).top-before;X.jump=si;markCaret();xClose()}
+function unhot(){xv.querySelectorAll('.hot').forEach(n=>n.classList.remove('hot'))}
+function xHover(e){const el=document.elementFromPoint(e.clientX,e.clientY),n=el&&el.closest&&el.closest('#xm [data-s]');unhot();
+  if(!n||X.dir){xtag.style.opacity=0;return}const si=+n.dataset.s,g=M.segs[si];if(!g){xtag.style.opacity=0;return}
+  xv.querySelectorAll(`[data-s="${si}"]`).forEach(x=>x.classList.add('hot'));
+  const t=ed.value.slice(g.s,g.e).trim(),v=g.k==='s'?struggle(g.s,g.e):0;let mk=0;for(let p=g.s;p<g.e;p++)mk=Math.max(mk,MK[p]||0);
+  const where=mk>=6?'升到最高一层':mk>=3?'升到第二层':mk>=1?'离开了纸面':'平铺在纸上';
+  xtag.innerHTML=`<q>${esc(t.length>48?t.slice(0,48)+'…':t)}</q>${v?`<b>水痕 ${v}</b> · ${where}`:where} · 点按回到这一句`;
+  xtag.style.left=Math.min(innerWidth-310,e.clientX+14)+'px';xtag.style.top=Math.min(innerHeight-90,e.clientY+16)+'px';xtag.style.opacity=1}
+xv.addEventListener('pointerdown',e=>{if(e.target.closest('#xbar'))return;X.drag={x:e.clientX,y:e.clientY,T:X.T,S:X.S,moved:false};xv.setPointerCapture(e.pointerId)});
+xv.addEventListener('pointermove',e=>{const d=X.drag;if(!d){xHover(e);return}const dx=e.clientX-d.x,dy=e.clientY-d.y;
+  if(!d.moved&&Math.hypot(dx,dy)>4){d.moved=true;xv.classList.add('drag');xtag.style.opacity=0;unhot()}
+  if(d.moved){X.S=d.S+dx*.32;X.T=clamp(d.T-dy*.28,0,84)}});
+xv.addEventListener('pointerup',e=>{const d=X.drag;X.drag=null;xv.classList.remove('drag');if(!d||d.moved)return;
+  const el=document.elementFromPoint(e.clientX,e.clientY),n=el&&el.closest&&el.closest('#xm [data-s]');if(n)xJump(+n.dataset.s)});
+xv.addEventListener('pointercancel',()=>{X.drag=null;xv.classList.remove('drag')});
+xv.addEventListener('wheel',e=>{e.preventDefault();if(X.dir<0)return;X.A=clamp(X.A+e.deltaY*.0016,0,1);$('xA').value=Math.round(X.A*100)},{passive:false});
+$('xA').oninput=()=>{X.A=$('xA').value/100};
+$('xClose').onclick=xClose;$('xBtn').onclick=()=>X.on?xClose():xOpen();$('xRep').onclick=xOpen;
+function xKey(e){const k=e.key,mod=e.metaKey||e.ctrlKey;
+  if(k==='Escape'||(mod&&k.toLowerCase()==='e')){e.preventDefault();xClose();return}
+  if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();X.S+=k==='ArrowLeft'?-8:8}
+  else if(k==='ArrowUp'||k==='ArrowDown'){e.preventDefault();X.T=clamp(X.T+(k==='ArrowUp'?6:-6),0,84)}
+  else if(k==='+'||k==='='||k==='-'){X.A=clamp(X.A+(k==='-'?-.1:.1),0,1);$('xA').value=Math.round(X.A*100)}}
 /* ---------- editor events ---------- */
 let prev='',composing=false,lastSel=0,saveT=0;
 function diff(type){const a=prev,b=ed.value;if(a===b)return;let i=0;const m=Math.min(a.length,b.length);while(i<m&&a[i]===b[i])i++;let j=0;while(j<m-i&&a[a.length-1-j]===b[b.length-1-j])j++;
@@ -679,11 +863,13 @@ let mx=0,my=0;addEventListener('mousemove',e=>{if(Math.abs(e.clientX-mx)+Math.ab
 function keepCaret(){const r=rectAt(ed.selectionStart);if(r.bottom>innerHeight-110)scroller.scrollBy({top:r.bottom-innerHeight+160,behavior:'smooth'})}
 scroller.addEventListener('scroll',()=>{tip.style.opacity=0;hideGhost()});
 addEventListener('keydown',e=>{const mod=e.metaKey||e.ctrlKey,k=e.key.toLowerCase();
+  if(X.on){xKey(e);return}
+  if(mod&&k==='e'){e.preventDefault();xOpen();return}
   if(e.key==='Escape'){if(washes.length){const w=washes.map(x=>'「'+esc(x.w)+'」').join('');washes.length=0;paint();say(`留下了${w}，这次不冲`,3000);return}if(ghost){hideGhost();return}if(L.on)stopListen();close();return}
   if(mod&&k==='j'){e.preventDefault();e.shiftKey?tg('puddle'):listen()}
   else if(mod&&k==='d'&&!e.shiftKey){e.preventDefault();$('focusBtn').click()}
   else if(mod&&k==='d'&&e.shiftKey){e.preventDefault();$('themeBtn').click()}});
-addEventListener('resize',size);
+addEventListener('resize',()=>{size();if(X.on&&!X.dir){const a=X.A;xBuild();X.A=a;xFrame(0)}});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',colors);
 new MutationObserver(colors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 const ro=new ResizeObserver(()=>{ed.style.height='auto';ed.style.height=ed.scrollHeight+'px';queueStrip()});ro.observe(col);
