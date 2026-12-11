@@ -336,11 +336,19 @@ function Bells({ t }: { t: Date }) {
   const home = (c: (typeof list)[number]) => c.building === "一号教学楼" && c.room === "302";
   const left = list.filter((c) => mins(c.end) > n).length;
   const last = list[list.length - 1];
+  const [open, setOpen] = useState(false);
+  // a half-day that is over folds to one quiet line, so the evening's work moves up
+  const over = (row: typeof list) => !open && row.every((c) => mins(c.end) <= n);
   return (
     <div className="bells" aria-label={`今天 ${list.length} 节课，还剩 ${left} 节，${last.end} 放学`}>
       {[true, false].map((am) => {
         const row = half(am);
         if (!row.length) return null;
+        if (over(row)) return (
+          <button key={String(am)} type="button" className="bells-done" onClick={() => setOpen(true)} aria-label={`${am ? "上午" : "下午"}的课已上完，展开`}>
+            <span className="bells-k">{am ? "上午" : "下午"}</span><span>{row.map((c) => c.subject).join(" ")}</span><small>上完了</small>
+          </button>
+        );
         return (
           <div key={String(am)} className="bells-row" style={{ ["--n" as string]: row.length }}>
             <span className="bells-k">{am ? "上午" : "下午"}</span>
