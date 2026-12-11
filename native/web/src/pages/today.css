@@ -161,3 +161,4 @@
 .app--phone .env-tx b { font-size: 15.5px; }
 .app--phone .exc { border-top: 0; }
 .app--phone .exc li { border-bottom: 0; }
+.bell b.is-long { font-size: 12px; letter-spacing: -0.02em; }

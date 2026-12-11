@@ -24,6 +24,12 @@ export const VARIANTS = {
   "no-prail-shadow": ".prail-sheet{box-shadow:none!important}",
   "no-peek-blur": ".rail-peek{filter:none!important}",
   "no-shadows": "*{box-shadow:none!important;text-shadow:none!important}",
+  // Substance · candidate cheaper glass, measured before any of them is adopted
+  "dock-blur-8": ".dock-glass{-webkit-backdrop-filter:blur(8px) saturate(1.7)!important;backdrop-filter:blur(8px) saturate(1.7)!important}",
+  "dock-no-sat": ".dock-glass{-webkit-backdrop-filter:blur(var(--glaze-blur))!important;backdrop-filter:blur(var(--glaze-blur))!important}",
+  "ptop-edge": ".ptop.is-scrolled{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
+  "ptop-only-glass": ".dock-glass,.gtog,.gtog *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
+  "dock-only-glass": ".ptop.is-scrolled,.gtog,.gtog *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
 };
 const names = only ? only.split(",") : Object.keys(VARIANTS);
 const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--enable-gpu-rasterization", "--ignore-gpu-blocklist"] });

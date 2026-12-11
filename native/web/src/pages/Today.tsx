@@ -349,7 +349,7 @@ function Bells({ t }: { t: Date }) {
               return (
                 <button key={c.n} type="button" data-unit="lesson" style={cur ? { ["--p" as string]: ((n - mins(c.start)) / (mins(c.end) - mins(c.start))).toFixed(3) } : undefined} className={"bell" + (past ? " is-past" : "") + (cur ? " is-now" : "") + (next ? " is-next" : "")} onClick={(e) => openCourse(c.n, e.currentTarget)} aria-label={`第 ${c.n} 节 ${c.start} ${c.subject} ${c.building}${c.room}`}>
                   <span className="bell-t t-num">{c.start}</span>
-                  <b>{c.subject}</b>
+                  <b className={c.subject.length > 3 ? "is-long" : undefined}>{c.subject}</b>
                   {!home(c) && <small>{c.room}</small>}
                 </button>
               );

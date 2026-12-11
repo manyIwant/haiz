@@ -234,3 +234,16 @@
 
 /* 006 · theme sweep: the old page holds still, the new one opens over it as a circle (store.ts) */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* Substance · scroll edge, not a blurred bar.
+   The phone top bar used to blur the page under it on every scroll frame (16 px at DPR 3, full width):
+   measured at 32 of the compositor's 93 ms/s while scrolling Today (perf/gpu-ab.mjs, SwiftShader).
+   Apple's own answer for a bar over scrolling text is a scroll-edge effect: the content dissolves into
+   the paper as it passes under the bar. A gradient does that with no backdrop pass. The old bar stays
+   behind ?mat=ptop-glass for device A/B. */
+:root:not([data-mat~="ptop-glass"]) .ptop.is-scrolled { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root:not([data-mat~="ptop-glass"]) .ptop::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; bottom: -26px; pointer-events: none; opacity: 0;
+  background: linear-gradient(to bottom, var(--paper) 0, var(--paper) calc(100% - 26px), color-mix(in srgb, var(--paper) 70%, transparent) calc(100% - 14px), color-mix(in srgb, var(--paper) 0%, transparent) 100%);
+  transition: opacity calc(0.24s / var(--ts, 1)); }
+:root:not([data-mat~="ptop-glass"]) .ptop.is-scrolled::before { opacity: 1; }
+:root:not([data-mat~="ptop-glass"]) .ptop.is-scrolled::after { opacity: 0; }
