@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rain</title>
-<meta name="claude:search" content="Rain 是一个极简 Markdown 写作编辑器里的写作氛围功能原型：打字的节奏会变成实时合成的雨声和窗上的雨滴，删掉的文字落进可以捞回的雨洼，每段的句长画成页边雨痕，还能把一段文字当作雨声来听，写完后生成一份带雨量图的写作天气报告。界面是纸白与石墨黑、蓝色光标，像 iA Writer 一类的专注写作软件。">
+<meta name="claude:search" content="Rain 是一个极简 Markdown 写作编辑器的功能原型，在你写的时候介入文字：近处重复用词会像雨滴涟漪一样回响，句末的填充词被雨冲走，刚写的字带着湿墨慢慢变干，反复修改过的句子留下水痕，卡住时刚删掉的句子会回流到光标旁。打字节奏也会变成合成雨声，删掉的字落进可以捞回的雨洼，页边画出句长雨痕，写完生成写作天气报告。界面是纸白与石墨黑、蓝色光标，像 iA Writer 一类的专注写作软件。">
 <style>
 /* VOICE  hushed, a writing tool that steps back; nothing louder than the caret
    IDEA   a window on a rainy night: your pace is the weather, deletions fall into a puddle
@@ -91,7 +91,7 @@ body.typing #pud{opacity:.75}
 .sb.pri:hover{color:#fff;filter:brightness(1.06)}
 .empty{padding:28px 20px 34px;color:var(--sub);text-align:center;font-size:13.5px}
 .foot{padding:10px 20px 14px;border-top:1px solid var(--rule);color:var(--sub);font-size:12px}
-#menu{top:52px;left:auto;right:12px;transform:translateY(-8px);width:280px;padding:8px}
+#menu{top:52px;left:auto;right:12px;transform:translateY(-8px);width:300px;padding:8px;max-height:calc(100% - 64px);overflow-y:auto}
 #menu.open{transform:translateY(0)}
 .row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;min-height:44px}
 .row label{flex:1;cursor:pointer}
@@ -128,8 +128,25 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 #veil.open{opacity:1;pointer-events:auto}
 #toast{position:fixed;z-index:8;bottom:46px;left:50%;transform:translate(-50%,10px);opacity:0;pointer-events:none;transition:.3s;background:var(--panel);border:1px solid var(--rule);border-radius:20px;padding:8px 16px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
 #toast.open{opacity:1;transform:translate(-50%,0);pointer-events:auto;cursor:pointer}
+.w4{color:color-mix(in srgb,var(--rain) 58%,var(--ink))}.w3{color:color-mix(in srgb,var(--rain) 38%,var(--ink))}.w2{color:color-mix(in srgb,var(--rain) 22%,var(--ink))}.w1{color:color-mix(in srgb,var(--rain) 9%,var(--ink))}
+.k1,.k2,.k3{border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.k1{background:color-mix(in srgb,var(--rain) 10%,transparent)}.k2{background:color-mix(in srgb,var(--rain) 20%,transparent)}.k3{background:color-mix(in srgb,var(--rain) 34%,transparent)}
+.soak{color:var(--rain);text-decoration:underline wavy color-mix(in srgb,var(--rain) 65%,transparent);text-underline-offset:5px;text-decoration-thickness:1px}
+.wash{color:var(--rain);text-decoration:line-through;animation:washp .45s ease-in-out infinite alternate}
+@keyframes washp{from{opacity:.55}to{opacity:.18}}
+#mirror.focus .s:not(.on) span{color:inherit}
+body.typing .bar #rhythm.live{opacity:1;pointer-events:auto}
+#rhythm.live{color:var(--ink)}
+#ghost{position:fixed;z-index:6;max-width:min(520px,calc(100% - 24px));padding:9px 12px 8px;border-radius:10px;background:var(--panel);border:1px solid color-mix(in srgb,var(--rain) 45%,var(--rule));box-shadow:0 10px 28px rgba(0,0,0,.10);font-size:12.5px;color:var(--sub);opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s;pointer-events:none}
+#ghost.open{opacity:1;transform:none;pointer-events:auto}
+#ghost .gt{display:block;font:15.5px/1.6 var(--ed);color:var(--ink);margin:2px 0 6px;overflow-wrap:anywhere}
+#ghost button{height:28px;padding:0 10px;border-radius:6px;background:var(--rain);color:#fff;font-size:12.5px;margin-right:8px}
+kbd{font:11.5px var(--ui);border:1px solid var(--rule);border-radius:4px;padding:0 4px;color:var(--ink)}
+#rHard{margin:-8px 0 22px;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--rain) 8%,transparent);font-size:13.5px;color:var(--sub)}
+#rHard q{display:block;font:16px/1.7 var(--ed);color:var(--ink);quotes:"「" "」";margin-bottom:4px}
+#rHard:empty{display:none}
 @media(max-width:820px){.col{width:auto;margin:0 64px 0 22px}#strip{left:calc(100% + 12px);width:36px}}
-@media(max-width:600px){.lbl,#title{display:none}#bot{gap:10px;padding-inline:12px}#rhythm{display:none}#stats .more{display:none}#pud{position:static;transform:none}#mirror,#ed{font-size:17px}.col{padding-top:76px}#mirror{top:76px}#report h2{font-size:32px}}
+@media(max-width:600px){.lbl,#title{display:none}#rhythm.live{display:block;position:fixed;left:12px;right:12px;bottom:36px;text-align:center}#bot{gap:10px;padding-inline:12px}#rhythm{display:none}#stats .more{display:none}#pud{position:static;transform:none}#mirror,#ed{font-size:17px}.col{padding-top:76px}#mirror{top:76px}#report h2{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.sheet,.bar,.fade{transition:none}#pud .rip{animation:none;opacity:0}}
 </style>
 </head>
@@ -145,6 +162,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 <header class="bar" id="top">
   <button class="ib fade" id="focusBtn" title="聚焦模式 (⌘D)" aria-pressed="false"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="2.4"/></svg></button>
   <button class="ib fade" id="themeBtn" title="切换浅色/深色主题 (⌘⇧D)"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 0 0 14z" fill="currentColor"/></svg></button>
+  <button class="ib fade" id="stainBtn" title="水痕：哪些句子写的时候反复改过" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M4 13.5c0-2.6 2.2-4.2 4.4-4.2 1.4 0 2.2-1.6 3.6-1.6 2.4 0 4 2 4 4.4 0 2.9-2.6 4.4-6 4.4s-6-.6-6-3z"/><path d="M8.5 3.2c-.9 1.3-1.4 2.1-1.4 2.8a1.4 1.4 0 0 0 2.8 0c0-.7-.5-1.5-1.4-2.8z"/></svg><span class="lbl">水痕</span></button>
   <div id="title" class="fade">雨夜.md</div>
   <div class="grow"></div>
   <button class="ib fade" id="listenBtn" title="听雨：把这一段读成雨声 (⌘J)"><svg viewBox="0 0 20 20"><path d="M7 3.5c-1.6 2.2-2.6 3.7-2.6 5a2.6 2.6 0 0 0 5.2 0c0-1.3-1-2.8-2.6-5z"/><path d="M12 7.5a4 4 0 0 1 0 5M14.5 5.5a7 7 0 0 1 0 9"/><path d="M4 15.5h6"/></svg><span class="lbl">听雨</span></button>
@@ -171,6 +189,11 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 <section class="sheet" id="menu" aria-label="Rain 设置">
   <div class="row"><label for="vol">雨声音量<small>跟着打字的快慢变大变小</small></label><input type="range" id="vol" min="0" max="100" value="60"></div>
   <div class="sep"></div>
+  <div class="row"><label for="oEcho">回声<small>近处用过的词再出现，会泛起一圈涟漪</small></label><input type="checkbox" class="sw" id="oEcho" checked></div>
+  <div class="row"><label for="oWash">冲刷<small>句子写完，句里的填充词被雨冲走（Esc 留下，⌘Z 撤回）</small></label><input type="checkbox" class="sw" id="oWash" checked></div>
+  <div class="row"><label for="oWet">湿墨<small>刚写的字是湿的，十几秒后才干</small></label><input type="checkbox" class="sw" id="oWet" checked></div>
+  <div class="row"><label for="oBack">回流<small>卡住时，刚删掉的那句会浮回光标旁</small></label><input type="checkbox" class="sw" id="oBack" checked></div>
+  <div class="sep"></div>
   <div class="row"><label for="oGlass">窗上雨<small>写得越顺，玻璃上的雨越密</small></label><input type="checkbox" class="sw" id="oGlass" checked></div>
   <div class="row"><label for="oStrip">雨痕<small>页边每一道雨痕是一句话的长度</small></label><input type="checkbox" class="sw" id="oStrip" checked></div>
   <div class="row"><label for="oFall">删字落雨<small>删掉的字落进底部的雨洼</small></label><input type="checkbox" class="sw" id="oFall" checked></div>
@@ -181,6 +204,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 <section class="sheet" id="report" aria-label="雨后" role="dialog">
   <div style="display:flex;align-items:flex-start"><div><h2>雨后</h2><p id="rTime"></p></div><button class="ib x" data-close title="关闭 (Esc)"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
   <p id="rLine"></p>
+  <div id="rHard"></div>
   <div class="hy" id="hy"></div>
   <div class="ax"><span id="ax0"></span><span>每分钟雨量（字）</span><span id="ax1"></span></div>
   <div class="key"><span style="--c:var(--c1)">小雨</span><span style="--c:var(--c2)">中雨</span><span style="--c:var(--c3)">大雨</span><span style="--c:var(--c4)">暴雨</span></div>
@@ -188,6 +212,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
   <div class="acts"><button class="sb pri" id="copyRep">复制这份天气</button><button class="sb" data-close>继续写</button><small id="rNote"></small></div>
 </section>
 <div id="tip"></div>
+<div id="ghost" role="status"></div>
 <div id="toast">雨停了 · 看看这次写作的天气</div>
 
 <script>
@@ -212,7 +237,7 @@ const SAMPLE=`# 雨夜
 const SAMPLE_FRAGS=[[12,'也许这就是所谓的灵感，但我不确定它会不会再来。'],[19,'像一盏被遗忘在走廊尽头的灯'],[27,'其实我一直不太会写开头，每次都要绕很远的路才能走回来。'],[33,'雨水顺着窗框流下去']];
 let S={};
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
-S={text:SAMPLE,frags:SAMPLE_FRAGS.map(([m,t],i)=>({id:'s'+i,text:t,t:NOW-m*6e4,sample:1})),vol:60,glass:true,strip:true,fall:true,thunder:true,...S};
+S={text:SAMPLE,frags:SAMPLE_FRAGS.map(([m,t],i)=>({id:'s'+i,text:t,t:NOW-m*6e4,sample:1})),vol:60,glass:true,strip:true,fall:true,thunder:true,echo:true,wash:true,wet:true,back:true,...S};
 S.frags=S.frags.filter(f=>NOW-f.t<7*DAY);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
@@ -241,21 +266,42 @@ function segment(t){
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let M={segs:[],paras:[]},spans=[];
 function renderMirror(){
-  const t=ed.value;M=segment(t);
+  M=segment(ed.value);paint();
+  ed.style.height='auto';ed.style.height=ed.scrollHeight+'px';
+  queueStrip();stats();
+}
+/* per-character memory: MT = when it was written (wet ink), MK = how much it was fought over (water stains) */
+let MT=[],MK=[],stainMode=false,anyWet=false;
+const wrapRun=(r,c)=>!r?'':c?`<span class="${c.trim()}">${esc(r)}</span>`:esc(r);
+function paint(){
+  const t=ed.value,now=Date.now();let T=MT,K=MK;
+  if(T.length!==t.length){let i=0;const a=prev,m=Math.min(a.length,t.length);while(i<m&&a[i]===t[i])i++;const d=t.length-a.length;
+    T=MT.slice(0,i).concat(new Array(Math.max(0,d)).fill(now),MT.slice(i+Math.max(0,-d)));K=MK.slice(0,i).concat(new Array(Math.max(0,d)).fill(0),MK.slice(i+Math.max(0,-d)))}
+  const mk=[];
+  if(S.wash){const g=M.segs[segAt(ed.selectionStart)];if(g&&g.k==='s')for(const f of fillersIn(g.s,g.e,T))for(let x=f.s;x<f.s+f.w.length;x++)mk[x]=' soak'}
+  for(const W of washes)for(let x=W.s;x<W.s+W.w.length;x++)mk[x]=' wash';
+  anyWet=false;
   mirror.innerHTML=M.segs.map((g,i)=>{const x=t.slice(g.s,g.e);
     if(g.k==='nl')return '\n';
     if(g.k==='h'){const m=x.match(/^(#{1,6}\s)(.*)$/);return `<span class="h" data-i="${i}"><i class="mk">${esc(m[1])}</i>${esc(m[2])}</span>`}
-    return `<span class="${g.k==='cd'?'cd':'s'}" data-i="${i}">${esc(x)}</span>`}).join('')+'​';
+    if(g.k!=='s')return `<span class="cd" data-i="${i}">${esc(x)}</span>`;
+    let h='',run='',rc='';
+    for(let p=g.s;p<g.e;p++){let c='';const tt=T[p];
+      if(S.wet&&tt){const age=now-tt;if(age<15000){anyWet=true;c=age<2000?' w4':age<5000?' w3':age<9000?' w2':' w1'}}
+      if(stainMode&&K[p])c+=K[p]>=6?' k3':K[p]>=3?' k2':' k1';
+      if(mk[p])c+=mk[p];
+      if(c!==rc){h+=wrapRun(run,rc);run='';rc=c}run+=t[p]}
+    return `<span class="s" data-i="${i}">${h+wrapRun(run,rc)}</span>`}).join('')+'\u200b';
   spans=[];mirror.querySelectorAll('[data-i]').forEach(n=>spans[+n.dataset.i]=n);
-  ed.style.height='auto';ed.style.height=ed.scrollHeight+'px';
-  markCaret();queueStrip();stats();
+  markCaret();if(L.on&&L.cur!=null&&spans[L.cur])spans[L.cur].classList.add('hl');
 }
+function locate(off){const w=document.createTreeWalker(mirror,NodeFilter.SHOW_TEXT);let n,acc=0,last=null;
+  while(n=w.nextNode()){last=n;const Ln=n.nodeValue.length;if(off<=acc+Ln)return [n,off-acc];acc+=Ln}return last?[last,last.nodeValue.length]:null}
 function rectAt(off){
-  const w=document.createTreeWalker(mirror,NodeFilter.SHOW_TEXT);let n,acc=0;
-  while(n=w.nextNode()){const L=n.nodeValue.length;if(off<=acc+L){const r=document.createRange();const o=off-acc;r.setStart(n,o);r.setEnd(n,o);
-    let rc=r.getClientRects()[0];if(!rc||!rc.height){r.setEnd(n,Math.min(L,o+1));rc=r.getClientRects()[0]||r.getBoundingClientRect()}return rc}acc+=L}
-  return mirror.getBoundingClientRect();
+  const a=locate(off);if(!a)return mirror.getBoundingClientRect();const [n,o]=a,r=document.createRange();r.setStart(n,o);r.setEnd(n,o);
+  let rc=r.getClientRects()[0];if(!rc||!rc.height){r.setEnd(n,Math.min(n.nodeValue.length,o+1));rc=r.getClientRects()[0]||r.getBoundingClientRect()}return rc
 }
+function rectsOf(s,e){const a=locate(s),b=locate(e);if(!a||!b)return [];const r=document.createRange();r.setStart(a[0],a[1]);r.setEnd(b[0],b[1]);return [...r.getClientRects()].filter(x=>x.width>1)}
 const segAt=off=>M.segs.findIndex(g=>g.k!=='nl'&&off>=g.s&&off<=g.e);
 let curPara=-1;
 function markCaret(){
@@ -268,7 +314,11 @@ function markCaret(){
 const cv=a=>{if(a.length<2)return 0;const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/a.length)/(m||1)};
 function rhythmOf(P){const u=P.u.filter(x=>x>0);if(u.length<3)return null;const c=cv(u),avg=Math.round(u.reduce((a,b)=>a+b,0)/u.length);
   return c<.22?{w:'绵绵细雨',d:'句长太整齐，试一个很短或很长的句子',avg,n:u.length}:c<.7?{w:'疏密有致',d:'长短句交替，读起来有呼吸',avg,n:u.length}:{w:'忽骤忽疏',d:'长短悬殊，留意最长的那一句',avg,n:u.length}}
-function rhythmLabel(){const P=M.paras[curPara];const r=P&&P.k==='p'&&rhythmOf(P);
+let sayUntil=0;
+function say(html,ms){sayUntil=Date.now()+ms;const r=$('rhythm');r.innerHTML=html;r.classList.add('live');clearTimeout(say.t);say.t=setTimeout(()=>{r.classList.remove('live');rhythmLabel()},ms)}
+function rhythmLabel(){if(Date.now()<sayUntil)return;
+  if(stainMode){$('rhythm').innerHTML=`水痕 · 底色越深，写的时候改得越多${S.inkSample?'（示例文稿的水痕是演示数据）':''}`;return}
+  const P=M.paras[curPara];const r=P&&P.k==='p'&&rhythmOf(P);
   $('rhythm').innerHTML=r?`此段雨痕 <b>${r.w}</b> · ${esc(r.d)}`:'';}
 let stripQ=0;const queueStrip=()=>{if(!stripQ)stripQ=requestAnimationFrame(drawStrip)};
 function drawStrip(){
@@ -288,7 +338,7 @@ function drawStrip(){
 const tip=$('tip');
 strip.addEventListener('pointerover',e=>{const si=e.target.dataset&&e.target.dataset.s;if(si==null)return;const g=M.segs[si],P=M.paras[g.p];
   const k=P.sents.indexOf(+si),txt=ed.value.slice(g.s,g.e),r=rhythmOf(P);spans[si]&&spans[si].classList.add('hl');
-  tip.innerHTML=`<b>${P.u[k]} 字</b> <span>· 第 ${k+1}/${P.sents.length} 句${r?' · '+r.w:''}</span><br>${esc(txt.length>40?txt.slice(0,40)+'…':txt)}<br><span>点按，从这一句开始听雨</span>`;
+  const st=struggle(g.s,g.e);tip.innerHTML=`<b>${P.u[k]} 字</b> <span>· 第 ${k+1}/${P.sents.length} 句${r?' · '+r.w:''}${st>=4?' · 反复改过':''}</span><br>${esc(txt.length>40?txt.slice(0,40)+'…':txt)}<br><span>点按，从这一句开始听雨</span>`;
   const b=e.target.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-270,b.left-250))+'px';tip.style.top=(b.top)+'px';tip.style.opacity=1});
 strip.addEventListener('pointerout',e=>{const si=e.target.dataset&&e.target.dataset.s;if(si!=null&&!(L.on&&L.cur==si))spans[si]&&spans[si].classList.remove('hl');tip.style.opacity=0});
 strip.addEventListener('click',e=>{const si=e.target.dataset&&e.target.dataset.s;if(si==null)return;tip.style.opacity=0;listen(M.segs[si].p,+si)});
@@ -329,6 +379,9 @@ const panX=()=>{try{const r=rectAt(ed.selectionStart);return Math.max(-.7,Math.m
 const sKey=()=>{if(!rainOn||!A.ctx)return;const t=A.ctx.currentTime;bubble(t,700+Math.random()*700,.05+R*.02,.09,panX(),.25,1.8)};
 const sEnd=()=>{if(!rainOn||!A.ctx)return;const t=A.ctx.currentTime+.02;bubble(t,380+Math.random()*140,.09,.28,panX(),.45,1.6);splash(t,.03)};
 const sPara=()=>{if(!rainOn||!A.ctx)return;const t=A.ctx.currentTime+.05;bubble(t,250,.08,.55,0,.8,1.35);bubble(t+.42,240,.05,.5,0,.8,1.35)};
+const sEcho=()=>{if(!rainOn||!A.ctx)return;const t=A.ctx.currentTime;bubble(t,1500,.04,.1,panX(),.3,1.5);bubble(t+.19,1500,.016,.1,-panX(),.5,1.5);bubble(t+.38,1500,.007,.1,0,.6,1.5)};
+const sDrip=()=>{if(!rainOn||!A.ctx)return;bubble(A.ctx.currentTime,1100+Math.random()*200,.02,.08,0,.3,1.6)};
+const sGhost=()=>{if(!A.ctx)return;bubble(A.ctx.currentTime,520,.035,.4,0,.6,2.2)};
 const sLand=()=>{if(!A.ctx||!(rainOn||L.on))return;bubble(A.ctx.currentTime,950+Math.random()*300,.035,.12,0,.3,1.5)};
 
 /* ---------- the weather model ---------- */
@@ -339,9 +392,10 @@ const B=SEED.map((c,i)=>({c,d:Math.round(c*(.08+((i*37)%11)/80)),sample:1}));
 const bucket=()=>{const i=Math.floor((Date.now()-T0)/6e4);while(B.length<=i)B.push({c:0,d:0});return B[i]};
 const LV=[[.04,'无雨'],[.3,'小雨'],[.6,'中雨'],[.85,'大雨'],[2,'暴雨']];
 const level=r=>LV.find(([x])=>r<x)[1];
-function onInsert(txt,type){
+function onInsert(txt,type,at){
   const typed=/^insert(Text|CompositionText|LineBreak|Paragraph|ReplacementText)?$/.test(type);
-  if(!typed||lifting){lifting=false;return}const n=[...txt.replace(/\s/g,'')].length;const now=Date.now();
+  if(!typed||lifting){lifting=false;return}
+  echoCheck(at+txt.length);scheduleWash(txt,at);const n=[...txt.replace(/\s/g,'')].length;const now=Date.now();
   keyLog.push([now,Math.max(n,txt.includes('\n')?1:0)]);lastKey=now;typedThis+=n;bucket().c+=n;
   if(/[。！？!?…]/.test(txt)||/\.\s?$/.test(txt))sEnd();else if(txt.includes('\n'))sPara();else sKey();
   for(let k=0;k<Math.min(3,n);k++)bead(true);
@@ -355,7 +409,9 @@ function weather(now){
   if(A.ctx&&rainOn){const c=A.ctx.currentTime;A.bed.gain.setTargetAtTime(.012+Math.pow(R,1.4)*.2,c,.3);A.body.gain.setTargetAtTime(R*R*.16,c,.5);A.lp.frequency.setTargetAtTime(1300+R*5200,c,.5);
     if(S.thunder&&R>.82&&t-lastThunder>75000&&Math.random()<dt*.06){lastThunder=t;thunder()}}
   if(t-(weather.u||0)>400){weather.u=t;const l=level(R);$('lt').textContent=l;$('dl').setAttribute('y',14-14*Math.min(1,R*1.05));$('lv').textContent=rainOn?l:'未下';
-    if(typedThis>200&&t-lastKey>240000&&!weather.toasted){weather.toasted=1;toast()}}
+    if(typedThis>200&&t-lastKey>240000&&!weather.toasted){weather.toasted=1;toast()}
+    if(anyWet||washes.length)paint();stuckCheck(t)}
+  runWashes(t)
 }
 
 /* ---------- glass + falling ---------- */
@@ -403,14 +459,14 @@ function fall(now){
 }
 function ripple(){const g=$('rips'),e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');const rx=+$('pe').getAttribute('rx');
   e.setAttribute('rx',rx);e.setAttribute('ry',3.2);e.setAttribute('class','rip');e.style.transformOrigin='0 0';g.appendChild(e);setTimeout(()=>e.remove(),1100)}
-function loop(now){const dt=Math.min(.1,(now-(loop.t||now))/1000);loop.t=now;weather(now);glass(dt);fall(now);requestAnimationFrame(loop)}
+function loop(now){const dt=Math.min(.1,(now-(loop.t||now))/1000);loop.t=now;weather(now);glass(dt);fall(now);drawEchoes(now);requestAnimationFrame(loop)}
 
 /* ---------- puddle: 雨洼 ---------- */
 let pend=null,pendT=0;
 const vol=()=>B.reduce((a,b)=>a+b.d,0);
-function commit(){clearTimeout(pendT);if(pend&&pend.text.trim().length>=2){S.frags.unshift({id:'f'+Date.now(),text:pend.text,t:Date.now()});S.frags=S.frags.slice(0,300);save();if($('puddle').classList.contains('open'))renderFrags()}pend=null}
+function commit(){clearTimeout(pendT);if(pend&&pend.text.trim().length>=2){recent.unshift({text:pend.text,pos:pend.s,t:pend.t});recent.length=Math.min(recent.length,20);S.frags.unshift({id:'f'+Date.now(),text:pend.text,t:Date.now()});S.frags=S.frags.slice(0,300);save();if($('puddle').classList.contains('open'))renderFrags()}pend=null}
 function onDelete(txt,at,type){
-  if(type==='historyUndo')return;const n=[...txt.replace(/\s/g,'')].length;bucket().d+=n;const now=Date.now();
+  if(type==='historyUndo')return;if(washing){washN++;fallChars(txt,at,false);return}const n=[...txt.replace(/\s/g,'')].length;bucket().d+=n;const now=Date.now();
   if(pend&&now-pend.t<2500&&at+txt.length===pend.s){pend.text=txt+pend.text;pend.s=at;pend.t=now}
   else if(pend&&now-pend.t<2500&&at===pend.s){pend.text+=txt;pend.t=now}
   else{commit();pend={text:txt,s:at,t:now}}
@@ -472,8 +528,10 @@ function report(){
     `<span class="pk" style="left:${Math.min(88,Math.max(12,(pk+.5)/n*100))}%">${KN[kOf(cs[pk])]} ${hm(T0+pk*6e4)} · ${cs[pk]} 字</span>`;
   $('ax0').textContent=hm(T0);$('ax1').textContent=hm(Date.now());
   const ps=M.paras.filter(P=>P.k==='p').map(rhythmOf).filter(Boolean),mono=ps.filter(r=>r.w==='绵绵细雨').length;
-  $('figs').innerHTML=[[rain+' 分钟','降雨时长'],[tot.toLocaleString('zh-CN')+' 字','雨量'],[cs[pk]+' 字/分','最大雨势'],[del.toLocaleString('zh-CN')+' 字','落进雨洼'],[ps.length?`${ps.length-mono}/${ps.length}`:'—','段落疏密有致']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
-  $('rNote').textContent=B.some(b=>b.sample)?'前 38 分钟是示例数据':'';
+  let hard=null,hs=0;M.segs.forEach(g=>{if(g.k!=='s')return;const v=struggle(g.s,g.e);if(v>hs){hs=v;hard=g}});
+  $('rHard').innerHTML=hard&&hs>=8?`<q>${esc(ed.value.slice(hard.s,hard.e).trim())}</q>最费力的一句：写它的时候反复删改、停顿。回头最值得再读一遍的，往往就是这种句子。`:'';
+  $('figs').innerHTML=[[rain+' 分钟','降雨时长'],[tot.toLocaleString('zh-CN')+' 字','雨量'],[cs[pk]+' 字/分','最大雨势'],[del.toLocaleString('zh-CN')+' 字','落进雨洼'],[echoN+' 次','回声 · 近处重复'],[washN+' 处','被雨冲走的填充词'],[ps.length?`${ps.length-mono}/${ps.length}`:'—','段落疏密有致']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+  $('rNote').textContent=B.some(b=>b.sample)?'前 38 分钟与示例文稿的水痕是演示数据':'';
   open('report');
 }
 $('copyRep').onclick=e=>{const txt=`雨后 · ${$('rTime').textContent}\n${$('rLine').textContent}\n`+[...$('figs').children].map(d=>d.lastChild.textContent+'：'+d.firstChild.textContent).join('　');
@@ -492,27 +550,136 @@ $('rainBtn').onclick=()=>{setRain(!rainOn);ed.focus()};
 $('focusBtn').onclick=()=>{const on=mirror.classList.toggle('focus');$('focusBtn').classList.toggle('on',on);$('focusBtn').setAttribute('aria-pressed',on);ed.focus()};
 $('themeBtn').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'light':'dark';S.theme=r.dataset.theme;save();colors();ed.focus()};
 const volEl=$('vol');volEl.value=S.vol;volEl.style.setProperty('--p',S.vol+'%');volEl.oninput=()=>{S.vol=+volEl.value;volEl.style.setProperty('--p',S.vol+'%');if(A.out)A.out.gain.value=S.vol/100;save()};
-[['oGlass','glass'],['oStrip','strip'],['oFall','fall'],['oThunder','thunder']].forEach(([id,k])=>{$(id).checked=S[k];$(id).onchange=()=>{S[k]=$(id).checked;save();queueStrip()}});
+[['oGlass','glass'],['oStrip','strip'],['oFall','fall'],['oThunder','thunder'],['oEcho','echo'],['oWash','wash'],['oWet','wet'],['oBack','back']].forEach(([id,k])=>{$(id).checked=S[k];$(id).onchange=()=>{S[k]=$(id).checked;if(k==='wash'&&!S.wash)washes.length=0;save();queueStrip();paint()}});
+$('stainBtn').onclick=()=>{stainMode=!stainMode;$('stainBtn').classList.toggle('on',stainMode);$('stainBtn').setAttribute('aria-pressed',stainMode);sayUntil=0;paint();ed.focus()};
 function toast(){const t=$('toast');t.classList.add('open');t.onclick=()=>{t.classList.remove('open');report()};setTimeout(()=>t.classList.remove('open'),12000)}
 function stats(){const t=ed.value.replace(/^#{1,6}\s/gm,''),u=units(t),s=M.segs.filter(g=>g.k==='s'&&units(ed.value.slice(g.s,g.e))).length;
   $('stats').innerHTML=`${u.toLocaleString('zh-CN')} 字<span class="more"> · ${s} 句 · 阅读 ${Math.max(1,Math.round(u/400))} 分钟</span>`}
 
+/* ---------- 写的时候：湿墨、水痕、回声、冲刷、回流 ---------- */
+let washing=false,scar=null,lastEdit=0,echoN=0,washN=0,ghost=null;
+const washes=[],recent=[],echoes=[],offered=new Set();
+function initMeta(){const n=ed.value.length,ok=S.k&&S.k.length===n;MT=new Array(n).fill(0);MK=ok?[...S.k].map(Number):new Array(n).fill(0);
+  if(!ok&&ed.value===SAMPLE){const mark=(str,lo,hi)=>{const i=ed.value.indexOf(str);if(i<0)return;for(let j=0;j<str.length;j++)MK[i+j]=lo+((j*7+i)%(hi-lo+1))};
+    mark('我知道今晚要写的东西不长，可是每一句都很难。',1,3);mark('删掉的句子去了哪里？',3,5);mark('那天我写得很慢。我写得很认真。我写得很小心。',4,7);mark('我写得很累。我写得很不像自己。',2,4);mark('后来它下定了决心。',1,2);S.inkSample=1}}
+const struggle=(s,e)=>{let v=0;for(let p=s;p<e;p++)v+=MK[p]||0;return v};
+const spliceArr=(arr,i,del,n,v)=>arr.slice(0,i).concat(new Array(n).fill(v),arr.slice(i+del));
+function metaChange(i,rem,ins,type,now){
+  const undo=/^history/.test(type);
+  if(rem&&!undo&&!washing){if(scar&&now-scar.t<30000&&Math.abs(i-scar.pos)<=1){scar.n+=rem.length;scar.pos=i;scar.t=now;scar.budget=Math.max(scar.budget,rem.length+4)}else scar={pos:i,n:rem.length,t:now,budget:rem.length+4}}
+  let k0=0;
+  if(ins&&!undo&&!lifting&&scar&&now-scar.t<30000&&Math.abs(i-scar.pos)<=1&&scar.budget>0){k0=Math.min(9,1+Math.floor(scar.n/3));scar.budget-=ins.length;scar.pos=i+ins.length;scar.t=now}
+  MT=spliceArr(MT,i,rem.length,ins.length,undo?0:now);MK=spliceArr(MK,i,rem.length,ins.length,k0);
+  const t=ed.value;
+  if(ins&&!undo&&!lifting&&lastKey&&now-lastKey>4000&&now-lastKey<6e5&&!/[。！？!?…\n]/.test(t[i-1]||'\n'))MK[i]=Math.min(9,MK[i]+2);
+  if(rem&&!undo&&!washing){const ls=t.lastIndexOf('\n',i-1)+1;let le=t.indexOf('\n',i);if(le<0)le=t.length;
+    for(let p=Math.max(ls,i-6);p<Math.min(le,i+ins.length+6);p++)if(p<i||p>=i+ins.length)MK[p]=Math.min(9,(MK[p]||0)+1)}
+}
+function shiftTracked(i,rl,il){const d=il-rl;
+  for(const W of washes){if(W.e<=i)continue;if(W.s>=i+rl){W.s+=d;W.e+=d}else W.dead=1}
+  for(let k=washes.length-1;k>=0;k--)if(washes[k].dead)washes.splice(k,1);
+  for(const r of recent){if(r.pos>=i+rl)r.pos+=d;else if(r.pos>i)r.pos=i}
+}
+/* 回声：近处用过的词再次出现 */
+const STOP=new Set('我们 你们 他们 她们 它们 自己 一个 一些 这个 那个 这些 那些 这样 那样 什么 怎么 没有 不是 就是 还是 只是 已经 因为 所以 但是 可是 如果 虽然 时候 现在 然后 可以 知道 觉得 一样 一下 起来 出来 下来 的话 that this with have from were they there what which would about into than then them your their been will just'.split(' '));
+const FUNC='的了是在我你他她它这那就也都和与很不有着过们个一上下来去说到要会能把被让给对而又还吗呢吧啊得地';
+function echoCheck(pos){
+  if(!S.echo)return;const t=ed.value;let best=null;
+  const lw=t.slice(Math.max(0,pos-30),pos).match(/[A-Za-z][A-Za-z'’]*$/);
+  if(lw){const w=lw[0],ws=pos-w.length;
+    if(w.length>=4&&!STOP.has(w.toLowerCase())&&!/[A-Za-z]/.test(t[pos]||'')){let k=t.lastIndexOf(w,ws-1);
+      while(k>=0&&(/[A-Za-z]/.test(t[k-1]||'')||/[A-Za-z]/.test(t[k+w.length]||'')))k=t.lastIndexOf(w,k-1);
+      if(k>=0&&ws-k<=600)best={w,ns:ws,k}}}
+  else for(let n=4;n>=2;n--){const ws=pos-n;if(ws<0)continue;const w=t.slice(ws,pos);if(!/^[㐀-鿿]+$/.test(w))continue;
+    if(n===2&&(STOP.has(w)||FUNC.includes(w[0])||FUNC.includes(w[1])))continue;
+    if([...w].every(c=>FUNC.includes(c)))continue;
+    const k=t.lastIndexOf(w,ws-1);if(k>=0&&ws-k<=420&&k+n<=ws){best={w,ns:ws,k};break}}
+  if(!best)return;
+  const {w,ns,k}=best,E={s:k,e:k+w.length,ns,ne:pos,t0:performance.now()},last=echoes[echoes.length-1];
+  const nP=(t.slice(k,ns).match(/\n+/g)||[]).length,msg=`回声 · 「<b>${esc(w)}</b>」${nP?nP+' 段前':'这一段里'}刚用过`;
+  if(last&&ns>=last.ns-4&&ns<=last.ne&&E.t0-last.t0<3000){Object.assign(last,{s:E.s,e:E.e,ns,ne:pos});say(msg,4200);return}
+  echoN++;echoes.push(E);say(msg,4200);sEcho();
+}
+function drawEchoes(now){
+  const blue='#19B5FE';
+  for(let i=echoes.length-1;i>=0;i--){const E=echoes[i],p=(now-E.t0)/2600;if(p>=1){echoes.splice(i,1);continue}
+    const A=rectsOf(E.s,E.e),Bn=rectsOf(E.ns,E.ne);if(!A.length||!Bn.length)continue;
+    const bx=Bn[0].left+Bn[0].width/2,by=Bn[0].top+Bn[0].height/2,ax=A[0].left+A[0].width/2,ay=A[0].top+A[0].height/2,d=Math.hypot(ax-bx,ay-by);
+    f2.save();f2.strokeStyle=blue;
+    const r=Math.min(1,p/.45)*d;f2.globalAlpha=.55*(1-Math.min(1,p/.5));f2.lineWidth=1.2;f2.beginPath();f2.arc(bx,by,Math.max(2,r),0,7);f2.stroke();
+    f2.globalAlpha=.35*(1-p);f2.beginPath();f2.arc(bx,by,8+p*26,0,7);f2.stroke();
+    if(p>.4){const q=(p-.4)/.6;f2.globalAlpha=(1-q)*.9;
+      for(const x of A){f2.fillStyle='rgba(25,181,254,.16)';f2.beginPath();f2.roundRect?f2.roundRect(x.left-3,x.top+1,x.width+6,x.height-2,4):f2.rect(x.left-3,x.top+1,x.width+6,x.height-2);f2.fill();f2.stroke()}
+      f2.globalAlpha=(1-q)*.5;f2.beginPath();f2.arc(ax,ay,6+q*30,0,7);f2.stroke()}
+    f2.restore()}
+  for(const W of washes){const R=rectsOf(W.s,W.s+W.w.length)[0];if(!R)continue;const ph=((now-W.t0)/650)%1;
+    f2.save();f2.fillStyle='#19B5FE';f2.globalAlpha=.8*(1-ph);const x=R.left+R.width*(.3+.4*((Math.floor((now-W.t0)/650)%2))),y=R.bottom-2+ph*16,s=2.2;
+    f2.beginPath();f2.moveTo(x,y-s*1.9);f2.bezierCurveTo(x+s*.9,y-s*.6,x+s,y+s*.2,x,y+s);f2.bezierCurveTo(x-s,y+s*.2,x-s*.9,y-s*.6,x,y-s*1.9);f2.fill();f2.restore()}
+}
+/* 冲刷：句子写完，刚写进去的填充词被雨冲走 */
+const FILL=/总而言之言而总之|总而言之|众所周知|不得不说|显而易见的是|显而易见|毫无疑问|说实话|事实上来说|事实上|换句话来说|换句话说|某种程度上来说|某种程度上|一定程度上|基本上|其实|非常非常|真的真的|\b(?:basically|literally|actually|really)\b/gi;
+function fillersIn(s,e,T=MT){const out=[],t=ed.value,now=Date.now();FILL.lastIndex=0;const x=t.slice(s,e);let m;
+  while(m=FILL.exec(x)){const a=s+m.index,b=a+m[0].length;if(!(T[a]&&now-T[a]<90000))continue;let bb=b;
+    if(/[，,]/.test(t[b]||'')&&(a===s||/[\n。！？!?…，,；;：:\s]/.test(t[a-1]||'\n')))bb=b+1;
+    if(/[A-Za-z]/.test(m[0])&&t[bb]===' ')bb++;out.push({s:a,e:bb,w:t.slice(a,bb)})}return out}
+function scheduleWash(txt,at){
+  if(!S.wash)return;const m=txt.search(/[。！？!?…]/);if(m<0)return;const p=at+m;
+  const g=M.segs.find(x=>x.k==='s'&&p>=x.s&&p<x.e);if(!g)return;const now=Date.now();
+  const fs=fillersIn(g.s,g.e).filter(f=>!washes.some(W=>W.s===f.s));if(!fs.length)return;
+  for(const f of fs)washes.push({...f,t0:now,due:now+1800});
+  paint();say(`雨会冲走${fs.map(f=>'「'+esc(f.w.replace(/[，,\s]$/,''))+'」').join('')} · <kbd>Esc</kbd> 留下`,1900);sDrip();
+}
+function runWashes(t){
+  if(!washes.length||composing)return;const due=washes.filter(W=>t>=W.due).sort((a,b)=>b.s-a.s);if(!due.length)return;
+  const gone=[];
+  for(const W of due){washes.splice(washes.indexOf(W),1);const v=ed.value;if(v.slice(W.s,W.e)!==W.w)continue;
+    const a=ed.selectionStart,b=ed.selectionEnd,len=W.e-W.s,adj=x=>x>=W.e?x-len:x>W.s?W.s:x;
+    washing=true;let ok=false;
+    if(document.activeElement===ed){ed.setSelectionRange(W.s,W.e);try{ok=document.execCommand('delete')}catch(e){}}
+    if(!ok){ed.setRangeText('',W.s,W.e,'preserve');diff('wash')}
+    washing=false;ed.setSelectionRange(adj(a),adj(b));gone.push(W.w.replace(/[，,\s]$/,''))}
+  if(gone.length)say(`雨冲走了${gone.map(w=>'「'+esc(w)+'」').join('')} · 落进雨洼 · <kbd>⌘Z</kbd> 撤回`,4200);
+  paint();
+}
+/* 回流：卡住时，刚删掉的那句浮回来 */
+function stuckCheck(t){
+  if(!S.back||ghost||composing||document.activeElement!==ed||ed.selectionStart!==ed.selectionEnd||!lastEdit)return;
+  const idle=t-lastEdit;if(idle<6500||idle>60000)return;
+  const v=ed.value,c=ed.selectionStart,ls=v.lastIndexOf('\n',c-1)+1;let le=v.indexOf('\n',c);if(le<0)le=v.length;const line=v.slice(ls,le);
+  const cands=[pend&&{text:pend.text,pos:pend.s,t:pend.t},...recent].filter(r=>r&&!offered.has(r.text)&&t-r.t<180000&&r.pos>=ls&&r.pos<=le&&[...r.text.replace(/\s/g,'')].length>=2&&!line.includes(r.text.trim()));
+  if(!cands.length)return;const r=cands.sort((a,b)=>b.t-a.t)[0];offered.add(r.text);
+  const rc=rectAt(c),gh=$('ghost');ghost={text:r.text};
+  gh.innerHTML=`刚才删掉的<span class="gt">${esc(r.text.trim())}</span><button id="gAcc">接回</button><kbd>Tab</kbd> 接回 · 继续写就当没看见`;
+  gh.style.left=Math.max(12,Math.min(innerWidth-gh.offsetWidth-12,rc.left-12))+'px';
+  const below=rc.bottom+10;gh.style.top=(below+120>innerHeight?rc.top-gh.offsetHeight-12:below)+'px';
+  gh.classList.add('open');$('gAcc').onclick=acceptGhost;sGhost();
+}
+function hideGhost(){if(!ghost)return;ghost=null;$('ghost').classList.remove('open')}
+function acceptGhost(){if(!ghost)return;const text=ghost.text;hideGhost();ed.focus();const at=ed.selectionStart;
+  lifting=true;let ok=false;try{ok=document.execCommand('insertText',false,text)}catch(e){}
+  if(!ok){lifting=false;ed.setRangeText(text,at,at,'end');diff('insertFromPuddle')}
+  if(pend&&pend.text===text){clearTimeout(pendT);pend=null}
+  const i=S.frags.findIndex(f=>f.text===text);if(i>=0){S.frags.splice(i,1);save()}
+  requestAnimationFrame(()=>fallChars(text,at,true));say('接回来了',2000)}
 /* ---------- editor events ---------- */
 let prev='',composing=false,lastSel=0,saveT=0;
 function diff(type){const a=prev,b=ed.value;if(a===b)return;let i=0;const m=Math.min(a.length,b.length);while(i<m&&a[i]===b[i])i++;let j=0;while(j<m-i&&a[a.length-1-j]===b[b.length-1-j])j++;
-  const rem=a.slice(i,a.length-j),ins=b.slice(i,b.length-j);prev=b;renderMirror();
-  if(rem)onDelete(rem,i,type);if(ins){if(type==='historyUndo')onUndoInsert(ins);else onInsert(ins,type)}
-  clearTimeout(saveT);saveT=setTimeout(()=>{S.text=ed.value;save()},400);keepCaret()}
-ed.addEventListener('compositionstart',()=>composing=true);
+  const rem=a.slice(i,a.length-j),ins=b.slice(i,b.length-j),now=Date.now();prev=b;
+  shiftTracked(i,rem.length,ins.length);metaChange(i,rem,ins,type,now);if(!washing&&!lifting)lastEdit=now;hideGhost();
+  renderMirror();
+  if(rem)onDelete(rem,i,type);if(ins){if(type==='historyUndo')onUndoInsert(ins);else onInsert(ins,type,i)}
+  clearTimeout(saveT);saveT=setTimeout(()=>{S.text=ed.value;S.k=MK.map(k=>Math.min(9,k|0)).join('');save()},400);keepCaret()}
+ed.addEventListener('compositionstart',()=>{composing=true;hideGhost()});
+ed.addEventListener('keydown',e=>{if(!ghost)return;if(e.key==='Tab'){e.preventDefault();acceptGhost()}else if(!['Shift','Meta','Control','Alt','CapsLock'].includes(e.key))hideGhost()});
 ed.addEventListener('compositionend',()=>{composing=false;setTimeout(()=>diff('insertText'),0)});
 ed.addEventListener('input',e=>{if(composing||e.isComposing){renderMirror();return}diff(e.inputType||'insertText')});
 document.addEventListener('selectionchange',()=>{if(document.activeElement===ed){lastSel=ed.selectionStart;markCaret()}});
 ed.addEventListener('keydown',e=>{if(!e.metaKey&&!e.ctrlKey&&e.key.length===1||['Enter','Backspace','Process'].includes(e.key)||e.isComposing)document.body.classList.add('typing')});
 let mx=0,my=0;addEventListener('mousemove',e=>{if(Math.abs(e.clientX-mx)+Math.abs(e.clientY-my)>4)document.body.classList.remove('typing');mx=e.clientX;my=e.clientY});
 function keepCaret(){const r=rectAt(ed.selectionStart);if(r.bottom>innerHeight-110)scroller.scrollBy({top:r.bottom-innerHeight+160,behavior:'smooth'})}
-scroller.addEventListener('scroll',()=>{tip.style.opacity=0});
+scroller.addEventListener('scroll',()=>{tip.style.opacity=0;hideGhost()});
 addEventListener('keydown',e=>{const mod=e.metaKey||e.ctrlKey,k=e.key.toLowerCase();
-  if(e.key==='Escape'){if(L.on)stopListen();close();return}
+  if(e.key==='Escape'){if(washes.length){const w=washes.map(x=>'「'+esc(x.w)+'」').join('');washes.length=0;paint();say(`留下了${w}，这次不冲`,3000);return}if(ghost){hideGhost();return}if(L.on)stopListen();close();return}
   if(mod&&k==='j'){e.preventDefault();e.shiftKey?tg('puddle'):listen()}
   else if(mod&&k==='d'&&!e.shiftKey){e.preventDefault();$('focusBtn').click()}
   else if(mod&&k==='d'&&e.shiftKey){e.preventDefault();$('themeBtn').click()}});
@@ -523,7 +690,7 @@ const ro=new ResizeObserver(()=>{ed.style.height='auto';ed.style.height=ed.scrol
 
 /* ---------- boot ---------- */
 if(S.theme)document.documentElement.dataset.theme=S.theme;
-ed.value=S.text;prev=ed.value;
+ed.value=S.text;prev=ed.value;initMeta();
 const boot=()=>{size();renderMirror();pudUI();const end=ed.value.length;ed.setSelectionRange(end,end);lastSel=end;markCaret();ed.focus({preventScroll:true});
   for(let k=0;k<40;k++)bead(false);requestAnimationFrame(loop)};
 document.fonts&&document.fonts.ready?document.fonts.ready.then(boot):boot();
