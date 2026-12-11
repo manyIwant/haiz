@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rain</title>
+<meta name="claude:search" content="Rain 是一个极简 Markdown 写作编辑器里的写作氛围功能原型：打字的节奏会变成实时合成的雨声和窗上的雨滴，删掉的文字落进可以捞回的雨洼，每段的句长画成页边雨痕，还能把一段文字当作雨声来听，写完后生成一份带雨量图的写作天气报告。界面是纸白与石墨黑、蓝色光标，像 iA Writer 一类的专注写作软件。">
+<style>
+/* VOICE  hushed, a writing tool that steps back; nothing louder than the caret
+   IDEA   a window on a rainy night: your pace is the weather, deletions fall into a puddle
+   PICTURE the editor itself, with rain beading on the glass behind the text and streaks in the margin
+   COLOUR paper white / graphite, ink, the app's caret blue #19B5FE as the only rain colour
+   TYPE   iA Writer Duo for the page, Quattro for the chrome, PingFang/Noto for CJK
+   LAYOUT one centred column, fading top and bottom bars, rhythm strip in the right margin; narrow: column shifts left */
+@font-face{font-family:"iA Writer Duo";src:url("fonts/iAWriterDuo.ttf") format("truetype");font-weight:100 900}
+@font-face{font-family:"iA Writer Quattro";src:url("fonts/iAWriterQuattro.ttf") format("truetype");font-weight:100 900}
+:root{color-scheme:light dark;
+--bg:light-dark(#F7F7F4,#1B1C1E);--ink:light-dark(#2B2B2A,#D5D5D1);--sub:light-dark(#9B9B96,#7B7B7F);--dim:light-dark(#CDCDC7,#45464A);
+--rule:light-dark(#E5E5E0,#2C2D31);--panel:light-dark(#FFFFFF,#232428);--caret:#19B5FE;--rain:#19B5FE;
+--sel:light-dark(rgba(25,181,254,.20),rgba(25,181,254,.28));--hl:light-dark(rgba(25,181,254,.16),rgba(25,181,254,.22));
+--c1:light-dark(#B9E4F9,#2B5A73);--c2:light-dark(#6CCAF8,#2F86B4);--c3:#19A2E6;--c4:light-dark(#0B6EA6,#7FD3FF);
+--ed:"iA Writer Duo","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",ui-monospace,monospace;
+--ui:"iA Writer Quattro","PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--ui);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--rain);outline-offset:2px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#glass{z-index:0}#fall{z-index:6}
+.bar{position:fixed;left:0;right:0;z-index:5;display:flex;align-items:center;gap:4px;padding:0 max(10px,env(safe-area-inset-left));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);transition:opacity .6s}
+#top{top:0;height:46px}
+#bot{bottom:0;height:32px;font-size:12.5px;color:var(--sub);gap:14px;padding-inline:16px}
+body.typing .bar .fade{opacity:0;pointer-events:none}
+.fade{transition:opacity .6s}
+.ib{height:36px;min-width:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:7px;color:var(--sub);padding:0 8px}
+.ib:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.ib.on{color:var(--rain)}
+.ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.grow{flex:1}
+#title{position:absolute;left:50%;transform:translateX(-50%);font-size:13px;color:var(--sub);white-space:nowrap;pointer-events:none}
+#rainBtn{border:1px solid var(--rule);padding:0 12px 0 10px;font-weight:600;letter-spacing:.01em}
+#rainBtn.on{border-color:color-mix(in srgb,var(--rain) 50%,transparent);background:color-mix(in srgb,var(--rain) 9%,transparent)}
+#rainBtn .lv{font-weight:400;font-size:12px;color:var(--sub)}
+#scroller{position:absolute;inset:0;overflow-y:auto;z-index:1;scrollbar-width:thin}
+.col{position:relative;width:min(680px,calc(100% - 160px));margin:0 auto;padding:96px 0 45vh}
+#mirror,#ed{font:18px/1.78 var(--ed);letter-spacing:0;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;margin:0;padding:0;border:0;width:100%;tab-size:4}
+#mirror{position:absolute;left:0;right:0;top:96px;color:var(--ink);pointer-events:none}
+#ed{position:relative;display:block;background:transparent;color:transparent;caret-color:var(--caret);resize:none;outline:none;overflow:hidden;min-height:60vh}
+#ed::selection{background:var(--sel);color:transparent}
+.mk{font-style:normal;color:var(--sub)}
+.cd{color:var(--sub)}
+.s{border-radius:3px;transition:color .25s,background .25s}
+.s.hl{background:var(--hl)}
+#mirror.focus .s,#mirror.focus .h,#mirror.focus .cd{color:var(--dim)}
+#mirror.focus .s.on{color:var(--ink)}
+#strip{position:absolute;top:0;left:calc(100% + 22px);width:44px;height:100%;overflow:visible}
+#strip .hit{cursor:pointer}
+#tip{position:fixed;z-index:9;max-width:260px;padding:8px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--rule);font-size:12.5px;line-height:1.5;color:var(--ink);pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+#tip b{font-weight:600;color:var(--rain)}
+#tip span{color:var(--sub)}
+#pud{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 6px;border-radius:6px;color:var(--sub);position:absolute;left:50%;transform:translateX(-50%)}
+#pud:hover{color:var(--ink)}
+#pud svg{overflow:visible}
+#pud ellipse{fill:color-mix(in srgb,var(--rain) 22%,transparent);stroke:color-mix(in srgb,var(--rain) 55%,transparent);stroke-width:1}
+#pud .rip{fill:none;stroke:var(--rain);animation:rip 1s ease-out forwards}
+@keyframes rip{from{opacity:.9;transform:scale(.4)}to{opacity:0;transform:scale(1.6)}}
+body.typing #pud{opacity:.75}
+#lvl{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#lvl svg{width:10px;height:14px}
+#rhythm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rhythm b{font-weight:600;color:var(--ink)}
+.sheet{position:fixed;z-index:8;left:50%;transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s;background:var(--panel);border:1px solid var(--rule);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.12)}
+.sheet.open{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#puddle{bottom:44px;width:min(560px,calc(100% - 24px));max-height:62vh;display:flex;flex-direction:column}
+.sh{display:flex;align-items:baseline;gap:12px;padding:18px 20px 10px}
+.sh h2{margin:0;font:600 22px/1.1 var(--ui);letter-spacing:-.01em}
+.sh p{margin:0;color:var(--sub);font-size:13px}
+.x{margin-left:auto;align-self:center}
+#frags{overflow-y:auto;padding:0 8px 8px;margin:0;list-style:none}
+#frags li{padding:12px 12px 10px;border-top:1px solid var(--rule)}
+#frags li:first-child{border-top:0}
+.ft{font:15.5px/1.7 var(--ed);color:var(--ink);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fm{display:flex;align-items:center;gap:6px;margin-top:6px;color:var(--sub);font-size:12px;flex-wrap:wrap}
+.fm .tag{border:1px solid var(--rule);border-radius:4px;padding:0 5px}
+.fm .grow{min-width:8px}
+.sb{height:30px;padding:0 10px;border-radius:6px;border:1px solid var(--rule);font-size:12.5px;color:var(--ink)}
+.sb:hover{border-color:var(--rain);color:var(--rain)}
+.sb.pri{background:var(--rain);border-color:var(--rain);color:#fff}
+.sb.pri:hover{color:#fff;filter:brightness(1.06)}
+.empty{padding:28px 20px 34px;color:var(--sub);text-align:center;font-size:13.5px}
+.foot{padding:10px 20px 14px;border-top:1px solid var(--rule);color:var(--sub);font-size:12px}
+#menu{top:52px;left:auto;right:12px;transform:translateY(-8px);width:280px;padding:8px}
+#menu.open{transform:translateY(0)}
+.row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;min-height:44px}
+.row label{flex:1;cursor:pointer}
+.row small{display:block;color:var(--sub);font-size:12px}
+.sw{appearance:none;width:34px;height:20px;border-radius:10px;background:var(--dim);position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw:checked{background:var(--rain)}.sw:checked::after{transform:translateX(14px)}
+input[type=range]{appearance:none;width:110px;height:20px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--rain) var(--p,60%),var(--dim) var(--p,60%))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:var(--panel);border:1.5px solid var(--rain);margin-top:-5.5px}
+input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:var(--dim)}
+input[type=range]::-moz-range-progress{height:3px;background:var(--rain)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--panel);border:1.5px solid var(--rain)}
+.sep{height:1px;background:var(--rule);margin:4px 10px}
+#report{top:50%;transform:translate(-50%,-46%);width:min(680px,calc(100% - 24px));max-height:calc(100% - 40px);overflow-y:auto;padding:26px clamp(18px,4vw,34px) 22px}
+#report.open{transform:translate(-50%,-50%)}
+#report h2{margin:0;font:600 40px/1.05 var(--ui);letter-spacing:-.02em}
+#rTime{color:var(--sub);margin:6px 0 0;font-size:13px}
+#rLine{font:17px/1.8 var(--ed);margin:18px 0 22px;text-wrap:pretty}
+.hy{position:relative;height:150px;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--rule);padding-top:26px}
+.hy i{flex:1;border-radius:2px 2px 0 0;min-height:1px;background:var(--c1)}
+.hy i.k2{background:var(--c2)}.hy i.k3{background:var(--c3)}.hy i.k4{background:var(--c4)}.hy i.k0{background:var(--dim)}
+.hy .pk{position:absolute;top:0;font-size:12px;color:var(--ink);white-space:nowrap;transform:translateX(-50%)}
+.ax{display:flex;justify-content:space-between;color:var(--sub);font-size:12px;margin-top:6px}
+.key{display:flex;gap:14px;flex-wrap:wrap;color:var(--sub);font-size:12px;margin-top:10px}
+.key span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.6em,1fr));gap:14px 18px;margin:22px 0 18px}
+.figs div{border-top:1px solid var(--rule);padding-top:10px}
+.figs b{display:block;font:600 24px/1.1 var(--ui);letter-spacing:-.01em;white-space:nowrap}
+.figs span{color:var(--sub);font-size:12.5px}
+.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.acts small{color:var(--sub);margin-left:auto;font-size:12px}
+#veil{position:fixed;inset:0;z-index:7;background:rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .25s}
+#veil.open{opacity:1;pointer-events:auto}
+#toast{position:fixed;z-index:8;bottom:46px;left:50%;transform:translate(-50%,10px);opacity:0;pointer-events:none;transition:.3s;background:var(--panel);border:1px solid var(--rule);border-radius:20px;padding:8px 16px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+#toast.open{opacity:1;transform:translate(-50%,0);pointer-events:auto;cursor:pointer}
+@media(max-width:820px){.col{width:auto;margin:0 64px 0 22px}#strip{left:calc(100% + 12px);width:36px}}
+@media(max-width:600px){.lbl,#title{display:none}#bot{gap:10px;padding-inline:12px}#rhythm{display:none}#stats .more{display:none}#pud{position:static;transform:none}#mirror,#ed{font-size:17px}.col{padding-top:76px}#mirror{top:76px}#report h2{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.sheet,.bar,.fade{transition:none}#pud .rip{animation:none;opacity:0}}
+</style>
+</head>
+<body>
+<canvas id="glass"></canvas>
+<div id="scroller"><div class="col" id="col">
+  <div id="mirror" aria-hidden="true"></div>
+  <textarea id="ed" spellcheck="false" autocapitalize="off" aria-label="文稿"></textarea>
+  <svg id="strip" aria-label="雨痕：每段的句长"></svg>
+</div></div>
+<canvas id="fall"></canvas>
+
+<header class="bar" id="top">
+  <button class="ib fade" id="focusBtn" title="聚焦模式 (⌘D)" aria-pressed="false"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="2.4"/></svg></button>
+  <button class="ib fade" id="themeBtn" title="切换浅色/深色主题 (⌘⇧D)"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 0 0 14z" fill="currentColor"/></svg></button>
+  <div id="title" class="fade">雨夜.md</div>
+  <div class="grow"></div>
+  <button class="ib fade" id="listenBtn" title="听雨：把这一段读成雨声 (⌘J)"><svg viewBox="0 0 20 20"><path d="M7 3.5c-1.6 2.2-2.6 3.7-2.6 5a2.6 2.6 0 0 0 5.2 0c0-1.3-1-2.8-2.6-5z"/><path d="M12 7.5a4 4 0 0 1 0 5M14.5 5.5a7 7 0 0 1 0 9"/><path d="M4 15.5h6"/></svg><span class="lbl">听雨</span></button>
+  <button class="ib fade" id="pudBtn" title="雨洼：删掉的文字 (⌘⇧J)"><svg viewBox="0 0 20 20"><path d="M10 2.5c-1.4 2-2.2 3.2-2.2 4.3a2.2 2.2 0 0 0 4.4 0c0-1.1-.8-2.3-2.2-4.3z"/><ellipse cx="10" cy="15" rx="7.5" ry="2.4"/></svg><span class="lbl">雨洼</span></button>
+  <button class="ib fade" id="repBtn" title="雨后：这次写作的天气"><svg viewBox="0 0 20 20"><path d="M3 3.5h14"/><path d="M5.5 3.5v5M8.5 3.5v9M11.5 3.5v12M14.5 3.5v7"/></svg><span class="lbl">雨后</span></button>
+  <button class="ib fade" id="rainBtn" title="开始下雨：打字的节奏会变成雨声" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M6 12.5h8a3.4 3.4 0 0 0 .4-6.8A4.6 4.6 0 0 0 5.6 6.6 3 3 0 0 0 6 12.5z"/><path d="M7 15l-.8 2M10.5 15l-.8 2M14 15l-.8 2"/></svg>Rain <span class="lv" id="lv">未下</span></button>
+  <button class="ib fade" id="menuBtn" title="Rain 设置" aria-expanded="false"><svg viewBox="0 0 20 20"><path d="M4 6h7M14 6h2M4 14h2M9 14h7"/><circle cx="12.5" cy="6" r="1.6"/><circle cx="7.5" cy="14" r="1.6"/></svg></button>
+</header>
+
+<footer class="bar" id="bot">
+  <span class="fade" id="stats">0 字</span>
+  <span class="fade" id="rhythm"></span>
+  <button id="pud" title="雨洼：删掉的文字会落在这里"><svg width="56" height="14" viewBox="-28 -7 56 14"><ellipse id="pe" rx="10" ry="3.2"/><g id="rips"></g></svg><span id="pv">0 字</span></button>
+  <div class="grow"></div>
+  <span class="fade" id="lvl"><svg viewBox="0 0 10 14"><defs><clipPath id="dc"><path d="M5 .8C3 3.7 1.2 6 1.2 8.6a3.8 3.8 0 0 0 7.6 0C8.8 6 7 3.7 5 .8z"/></clipPath></defs><path d="M5 .8C3 3.7 1.2 6 1.2 8.6a3.8 3.8 0 0 0 7.6 0C8.8 6 7 3.7 5 .8z" fill="none" stroke="currentColor"/><rect id="dl" x="0" y="14" width="10" height="14" fill="var(--rain)" clip-path="url(#dc)"/></svg><span id="lt">无雨</span></span>
+</footer>
+
+<section class="sheet" id="puddle" aria-label="雨洼">
+  <div class="sh"><h2>雨洼</h2><p id="pSum"></p><button class="ib x" data-close title="关闭 (Esc)"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+  <ul id="frags"></ul>
+  <div class="foot">删掉的句子不会消失，它们落在这里。单个错字会直接渗走；七天没捞起的，会慢慢蒸发。</div>
+</section>
+
+<section class="sheet" id="menu" aria-label="Rain 设置">
+  <div class="row"><label for="vol">雨声音量<small>跟着打字的快慢变大变小</small></label><input type="range" id="vol" min="0" max="100" value="60"></div>
+  <div class="sep"></div>
+  <div class="row"><label for="oGlass">窗上雨<small>写得越顺，玻璃上的雨越密</small></label><input type="checkbox" class="sw" id="oGlass" checked></div>
+  <div class="row"><label for="oStrip">雨痕<small>页边每一道雨痕是一句话的长度</small></label><input type="checkbox" class="sw" id="oStrip" checked></div>
+  <div class="row"><label for="oFall">删字落雨<small>删掉的字落进底部的雨洼</small></label><input type="checkbox" class="sw" id="oFall" checked></div>
+  <div class="row"><label for="oThunder">远雷<small>心流持续时，偶尔传来一声远雷</small></label><input type="checkbox" class="sw" id="oThunder" checked></div>
+</section>
+
+<div id="veil"></div>
+<section class="sheet" id="report" aria-label="雨后" role="dialog">
+  <div style="display:flex;align-items:flex-start"><div><h2>雨后</h2><p id="rTime"></p></div><button class="ib x" data-close title="关闭 (Esc)"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+  <p id="rLine"></p>
+  <div class="hy" id="hy"></div>
+  <div class="ax"><span id="ax0"></span><span>每分钟雨量（字）</span><span id="ax1"></span></div>
+  <div class="key"><span style="--c:var(--c1)">小雨</span><span style="--c:var(--c2)">中雨</span><span style="--c:var(--c3)">大雨</span><span style="--c:var(--c4)">暴雨</span></div>
+  <div class="figs" id="figs"></div>
+  <div class="acts"><button class="sb pri" id="copyRep">复制这份天气</button><button class="sb" data-close>继续写</button><small id="rNote"></small></div>
+</section>
+<div id="tip"></div>
+<div id="toast">雨停了 · 看看这次写作的天气</div>
+
+<script>
+"use strict";
+{
+const $=id=>document.getElementById(id);
+const ed=$('ed'),mirror=$('mirror'),col=$('col'),scroller=$('scroller'),strip=$('strip');
+const KEY='rain.v1',DAY=864e5,NOW=Date.now();
+const SAMPLE=`# 雨夜
+
+雨是从十点钟开始下的。起初只是几滴，敲在空调外机上，像有人在门外犹豫要不要进来。后来它下定了决心。
+
+我把台灯拧到最暗，打开一个空白文档。光标在那里一闪一闪，蓝得像一颗还没落地的雨滴。我知道今晚要写的东西不长，可是每一句都很难。
+
+写作的人都懂这种感觉。你删掉一句，再写一句，又删掉。删掉的句子去了哪里？它们是不是也像雨一样，落进了某个看不见的水洼？
+
+那天我写得很慢。我写得很认真。我写得很小心。我写得很累。我写得很不像自己。
+
+后来雨大了。我不再回头看，只是往下写，一行接一行，手指和雨声渐渐合上了拍子，屋檐的水一串串地落进楼下的铁皮桶里，咚，咚，咚。等我抬起头，窗玻璃上全是水痕，文档里多了两千字。
+
+雨停了。`;
+const SAMPLE_FRAGS=[[12,'也许这就是所谓的灵感，但我不确定它会不会再来。'],[19,'像一盏被遗忘在走廊尽头的灯'],[27,'其实我一直不太会写开头，每次都要绕很远的路才能走回来。'],[33,'雨水顺着窗框流下去']];
+let S={};
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S={text:SAMPLE,frags:SAMPLE_FRAGS.map(([m,t],i)=>({id:'s'+i,text:t,t:NOW-m*6e4,sample:1})),vol:60,glass:true,strip:true,fall:true,thunder:true,...S};
+S.frags=S.frags.filter(f=>NOW-f.t<7*DAY);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- text model ---------- */
+const CJK=/[㐀-鿿豈-﫿぀-ヿ가-힯]/g,WORD=/[A-Za-z0-9]+(?:['’][A-Za-z]+)?/g;
+const units=s=>(s.match(CJK)||[]).length+(s.match(WORD)||[]).length;
+const END='。！？!?…',CLOSE='”’」』）)"\'】》';
+function segment(t){
+  const segs=[],paras=[];let pos=0,fence=false;const lines=t.split('\n');
+  lines.forEach((ln,li)=>{
+    const s0=pos,e0=pos+ln.length;let k;
+    if(/^\s*```/.test(ln)){fence=!fence;k='cd'}else if(fence)k='cd';else if(/^#{1,6}\s/.test(ln))k='h';else if(!ln.trim())k='b';else k='p';
+    const P={s:s0,e:e0,k,sents:[]};paras.push(P);
+    if(k==='p'){
+      let a=0;for(let j=0;j<ln.length;j++){const c=ln[j];
+        if(END.includes(c)||(c==='.'&&(j+1===ln.length||/\s/.test(ln[j+1])))){
+          while(j+1<ln.length&&(END.includes(ln[j+1])||CLOSE.includes(ln[j+1])||ln[j+1]==='.'))j++;
+          P.sents.push(segs.length);segs.push({s:s0+a,e:s0+j+1,k:'s',p:paras.length-1});a=j+1}}
+      if(a<ln.length){P.sents.push(segs.length);segs.push({s:s0+a,e:e0,k:'s',p:paras.length-1})}
+    }else if(ln.length)segs.push({s:s0,e:e0,k,p:paras.length-1});
+    if(li<lines.length-1)segs.push({s:e0,e:e0+1,k:'nl',p:paras.length-1});
+    pos=e0+1});
+  for(const P of paras)P.u=P.sents.map(i=>units(t.slice(segs[i].s,segs[i].e)));
+  return {segs,paras};
+}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let M={segs:[],paras:[]},spans=[];
+function renderMirror(){
+  const t=ed.value;M=segment(t);
+  mirror.innerHTML=M.segs.map((g,i)=>{const x=t.slice(g.s,g.e);
+    if(g.k==='nl')return '\n';
+    if(g.k==='h'){const m=x.match(/^(#{1,6}\s)(.*)$/);return `<span class="h" data-i="${i}"><i class="mk">${esc(m[1])}</i>${esc(m[2])}</span>`}
+    return `<span class="${g.k==='cd'?'cd':'s'}" data-i="${i}">${esc(x)}</span>`}).join('')+'​';
+  spans=[];mirror.querySelectorAll('[data-i]').forEach(n=>spans[+n.dataset.i]=n);
+  ed.style.height='auto';ed.style.height=ed.scrollHeight+'px';
+  markCaret();queueStrip();stats();
+}
+function rectAt(off){
+  const w=document.createTreeWalker(mirror,NodeFilter.SHOW_TEXT);let n,acc=0;
+  while(n=w.nextNode()){const L=n.nodeValue.length;if(off<=acc+L){const r=document.createRange();const o=off-acc;r.setStart(n,o);r.setEnd(n,o);
+    let rc=r.getClientRects()[0];if(!rc||!rc.height){r.setEnd(n,Math.min(L,o+1));rc=r.getClientRects()[0]||r.getBoundingClientRect()}return rc}acc+=L}
+  return mirror.getBoundingClientRect();
+}
+const segAt=off=>M.segs.findIndex(g=>g.k!=='nl'&&off>=g.s&&off<=g.e);
+let curPara=-1;
+function markCaret(){
+  const i=segAt(ed.selectionStart);mirror.querySelectorAll('.s.on').forEach(n=>n.classList.remove('on'));
+  if(i>=0&&spans[i])spans[i].classList.add('on');
+  const p=i>=0?M.segs[i].p:-1;if(p!==curPara){curPara=p;queueStrip()}rhythmLabel();
+}
+
+/* ---------- cadence: 雨痕 ---------- */
+const cv=a=>{if(a.length<2)return 0;const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/a.length)/(m||1)};
+function rhythmOf(P){const u=P.u.filter(x=>x>0);if(u.length<3)return null;const c=cv(u),avg=Math.round(u.reduce((a,b)=>a+b,0)/u.length);
+  return c<.22?{w:'绵绵细雨',d:'句长太整齐，试一个很短或很长的句子',avg,n:u.length}:c<.7?{w:'疏密有致',d:'长短句交替，读起来有呼吸',avg,n:u.length}:{w:'忽骤忽疏',d:'长短悬殊，留意最长的那一句',avg,n:u.length}}
+function rhythmLabel(){const P=M.paras[curPara];const r=P&&P.k==='p'&&rhythmOf(P);
+  $('rhythm').innerHTML=r?`此段雨痕 <b>${r.w}</b> · ${esc(r.d)}`:'';}
+let stripQ=0;const queueStrip=()=>{if(!stripQ)stripQ=requestAnimationFrame(drawStrip)};
+function drawStrip(){
+  stripQ=0;if(!S.strip){strip.innerHTML='';return}
+  const cr=col.getBoundingClientRect(),W=strip.clientWidth||44;
+  let out='<defs>'+[['gR','--rain'],['gS','--sub'],['gD','--dim']].map(([id,v])=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(${v})" stop-opacity="1"/><stop offset="1" style="stop-color:var(${v})" stop-opacity=".1"/></linearGradient>`).join('')+'</defs>';
+  M.paras.forEach((P,pi)=>{
+    if(P.k!=='p'||!P.sents.length)return;const sp=spans[P.sents[0]];if(!sp)return;const r0=sp.getClientRects()[0];if(!r0)return;
+    const y=r0.top-cr.top+6,n=P.sents.length,gap=Math.min(7,(W-4)/Math.max(n,1)),on=pi===curPara;
+    const mono=(rhythmOf(P)||{}).w==='绵绵细雨';
+    const fill=on?'gR':mono?'gS':'gD',w=on?2.4:2;
+    P.sents.forEach((si,k)=>{const L=Math.max(4,Math.min(130,P.u[k]*2.1)),x=2+k*gap;
+      out+=`<rect class="sk" x="${x-w/2}" y="${y}" width="${w}" height="${L}" rx="${w/2}" fill="url(#${fill})"/><rect class="hit" x="${x-4}" y="${y-2}" width="8" height="${L+4}" fill="transparent" data-s="${si}"/>`});
+  });
+  strip.innerHTML=out;
+}
+const tip=$('tip');
+strip.addEventListener('pointerover',e=>{const si=e.target.dataset&&e.target.dataset.s;if(si==null)return;const g=M.segs[si],P=M.paras[g.p];
+  const k=P.sents.indexOf(+si),txt=ed.value.slice(g.s,g.e),r=rhythmOf(P);spans[si]&&spans[si].classList.add('hl');
+  tip.innerHTML=`<b>${P.u[k]} 字</b> <span>· 第 ${k+1}/${P.sents.length} 句${r?' · '+r.w:''}</span><br>${esc(txt.length>40?txt.slice(0,40)+'…':txt)}<br><span>点按，从这一句开始听雨</span>`;
+  const b=e.target.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-270,b.left-250))+'px';tip.style.top=(b.top)+'px';tip.style.opacity=1});
+strip.addEventListener('pointerout',e=>{const si=e.target.dataset&&e.target.dataset.s;if(si!=null&&!(L.on&&L.cur==si))spans[si]&&spans[si].classList.remove('hl');tip.style.opacity=0});
+strip.addEventListener('click',e=>{const si=e.target.dataset&&e.target.dataset.s;if(si==null)return;tip.style.opacity=0;listen(M.segs[si].p,+si)});
+
+/* ---------- audio: synthesized rain ---------- */
+const A={ctx:null};
+function audio(){
+  if(A.ctx)return A.ctx.state==='suspended'?A.ctx.resume().then(()=>A.ctx):Promise.resolve(A.ctx);
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return Promise.reject();const c=new C();A.ctx=c;
+  A.out=c.createGain();A.out.gain.value=S.vol/100;const comp=c.createDynamicsCompressor();A.out.connect(comp).connect(c.destination);
+  const nb=c.createBuffer(2,c.sampleRate*3,c.sampleRate);for(let ch=0;ch<2;ch++){const d=nb.getChannelData(ch);let b=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;b=.97*b+.03*w;d[i]=w*.6+b*2}}A.noise=nb;
+  const ir=c.createBuffer(2,c.sampleRate*2.4,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3.2)}
+  A.verb=c.createConvolver();A.verb.buffer=ir;A.wet=c.createGain();A.wet.gain.value=.5;A.verb.connect(A.wet).connect(A.out);
+  const src=c.createBufferSource();src.buffer=nb;src.loop=true;
+  const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=450;A.lp=c.createBiquadFilter();A.lp.type='lowpass';A.lp.frequency.value=1500;
+  A.bed=c.createGain();A.bed.gain.value=0;src.connect(hp).connect(A.lp).connect(A.bed).connect(A.out);
+  const lo=c.createBiquadFilter();lo.type='lowpass';lo.frequency.value=320;A.body=c.createGain();A.body.gain.value=0;src.connect(lo).connect(A.body).connect(A.out);
+  src.start();A.next=0;setInterval(patter,40);return Promise.resolve(c);
+}
+function bubble(t,f,g,dec,pan=0,send=.15,rise=1.5){
+  const c=A.ctx,o=c.createOscillator(),gn=c.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*rise,t+dec*.55);
+  gn.gain.setValueAtTime(1e-4,t);gn.gain.exponentialRampToValueAtTime(g,t+.004);gn.gain.exponentialRampToValueAtTime(1e-4,t+dec);
+  let node=o.connect(gn);if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=pan;node=node.connect(p)}
+  node.connect(A.out);if(send){const s=c.createGain();s.gain.value=send;node.connect(s).connect(A.verb)}
+  o.start(t);o.stop(t+dec+.05);
+}
+function splash(t,g,f=1800,dec=.06){const c=A.ctx,s=c.createBufferSource(),bp=c.createBiquadFilter(),gn=c.createGain();s.buffer=A.noise;bp.type='bandpass';bp.frequency.value=f;bp.Q.value=1.2;
+  gn.gain.setValueAtTime(g,t);gn.gain.exponentialRampToValueAtTime(1e-4,t+dec);s.connect(bp).connect(gn).connect(A.out);s.start(t,Math.random()*2,dec+.05)}
+function thunder(){if(!A.ctx)return;const c=A.ctx,t=c.currentTime,s=c.createBufferSource(),lp=c.createBiquadFilter(),g=c.createGain();s.buffer=A.noise;s.playbackRate.value=.45;s.loop=true;
+  lp.type='lowpass';lp.frequency.value=150;g.gain.setValueAtTime(1e-4,t);
+  [[.9,.22],[1.6,.12],[2.3,.26],[3.4,.1]].forEach(([d,v])=>g.gain.exponentialRampToValueAtTime(v,t+d));g.gain.exponentialRampToValueAtTime(1e-4,t+8);
+  s.connect(lp).connect(g).connect(A.out);const sd=c.createGain();sd.gain.value=.6;g.connect(sd).connect(A.verb);s.start(t);s.stop(t+8.2)}
+function patter(){
+  if(!A.ctx||!rainOn)return;const c=A.ctx,now=c.currentTime,lam=3+R*85;if(A.next<now)A.next=now;
+  while(A.next<now+.1){bubble(A.next,2200+Math.random()*3800,.004+Math.random()*.018*(.4+R),.02+Math.random()*.03,Math.random()*1.6-.8,.08,1.3);A.next+=-Math.log(1-Math.random())/lam}
+}
+const panX=()=>{try{const r=rectAt(ed.selectionStart);return Math.max(-.7,Math.min(.7,(r.left/innerWidth)*1.4-.7))}catch(e){return 0}};
+const sKey=()=>{if(!rainOn||!A.ctx)return;const t=A.ctx.currentTime;bubble(t,700+Math.random()*700,.05+R*.02,.09,panX(),.25,1.8)};
+const sEnd=()=>{if(!rainOn||!A.ctx)return;const t=A.ctx.currentTime+.02;bubble(t,380+Math.random()*140,.09,.28,panX(),.45,1.6);splash(t,.03)};
+const sPara=()=>{if(!rainOn||!A.ctx)return;const t=A.ctx.currentTime+.05;bubble(t,250,.08,.55,0,.8,1.35);bubble(t+.42,240,.05,.5,0,.8,1.35)};
+const sLand=()=>{if(!A.ctx||!(rainOn||L.on))return;bubble(A.ctx.currentTime,950+Math.random()*300,.035,.12,0,.3,1.5)};
+
+/* ---------- the weather model ---------- */
+let lifting=false,R=0,rainOn=false,lastKey=0,lastThunder=0,typedThis=0;const keyLog=[];
+const T0=Math.floor((NOW-38*6e4)/6e4)*6e4;
+const SEED=[0,3,10,18,26,35,44,50,58,55,66,78,90,84,98,112,126,120,138,156,172,188,170,146,118,92,58,22,8,0,6,28,52,80,108,134,158,176];
+const B=SEED.map((c,i)=>({c,d:Math.round(c*(.08+((i*37)%11)/80)),sample:1}));
+const bucket=()=>{const i=Math.floor((Date.now()-T0)/6e4);while(B.length<=i)B.push({c:0,d:0});return B[i]};
+const LV=[[.04,'无雨'],[.3,'小雨'],[.6,'中雨'],[.85,'大雨'],[2,'暴雨']];
+const level=r=>LV.find(([x])=>r<x)[1];
+function onInsert(txt,type){
+  const typed=/^insert(Text|CompositionText|LineBreak|Paragraph|ReplacementText)?$/.test(type);
+  if(!typed||lifting){lifting=false;return}const n=[...txt.replace(/\s/g,'')].length;const now=Date.now();
+  keyLog.push([now,Math.max(n,txt.includes('\n')?1:0)]);lastKey=now;typedThis+=n;bucket().c+=n;
+  if(/[。！？!?…]/.test(txt)||/\.\s?$/.test(txt))sEnd();else if(txt.includes('\n'))sPara();else sKey();
+  for(let k=0;k<Math.min(3,n);k++)bead(true);
+}
+let lastT=performance.now();
+function weather(now){
+  const dt=Math.min(.1,(now-lastT)/1000);lastT=now;const t=Date.now();
+  while(keyLog.length&&t-keyLog[0][0]>5000)keyLog.shift();
+  const rate=keyLog.reduce((a,b)=>a+b[1],0)/5;let target=Math.min(1,rate/3);if(t-lastKey>15000)target=0;
+  R+=(target-R)*(1-Math.exp(-dt/(target>R?4:9)));
+  if(A.ctx&&rainOn){const c=A.ctx.currentTime;A.bed.gain.setTargetAtTime(.012+Math.pow(R,1.4)*.2,c,.3);A.body.gain.setTargetAtTime(R*R*.16,c,.5);A.lp.frequency.setTargetAtTime(1300+R*5200,c,.5);
+    if(S.thunder&&R>.82&&t-lastThunder>75000&&Math.random()<dt*.06){lastThunder=t;thunder()}}
+  if(t-(weather.u||0)>400){weather.u=t;const l=level(R);$('lt').textContent=l;$('dl').setAttribute('y',14-14*Math.min(1,R*1.05));$('lv').textContent=rainOn?l:'未下';
+    if(typedThis>200&&t-lastKey>240000&&!weather.toasted){weather.toasted=1;toast()}}
+}
+
+/* ---------- glass + falling ---------- */
+const gc=$('glass'),fc=$('fall'),g2=gc.getContext('2d'),f2=fc.getContext('2d');let DPR=1,VW=0,VH=0,ink='#000',sub='#999',dark=false;
+function size(){DPR=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;for(const c of [gc,fc]){c.width=VW*DPR;c.height=VH*DPR}g2.setTransform(DPR,0,0,DPR,0,0);f2.setTransform(DPR,0,0,DPR,0,0);colors();queueStrip()}
+function colors(){const cs=getComputedStyle(document.body);ink=cs.color;sub=getComputedStyle($('stats')).color;dark=matchMedia('(prefers-color-scheme: dark)').matches;const th=document.documentElement.dataset.theme;if(th)dark=th==='dark'}
+const drops=[],trails=[];
+function bead(near){if(!S.glass||drops.length>260)return;let x=Math.random()*VW;
+  if(near){try{const r=rectAt(ed.selectionStart);x=r.left+(Math.random()-.5)*260}catch(e){}}
+  drops.push({x,y:Math.random()*VH*.95,r:.8+Math.random()*2.2,vy:0,life:1,sl:false,w:Math.random()*6})}
+function glass(dt){
+  g2.clearRect(0,0,VW,VH);if(!S.glass){drops.length=trails.length=0;return}
+  if(Math.random()<dt*(R*38+(rainOn?.6:0)))bead(false);
+  const cr=col.getBoundingClientRect(),fill=dark?'rgba(205,225,255,':'rgba(40,70,100,',hi=dark?'rgba(255,255,255,':'rgba(255,255,255,';
+  for(let i=trails.length-1;i>=0;i--){const d=trails[i];d.life-=dt/5;if(d.life<=0){trails.splice(i,1);continue}dot(d,fill,hi,cr)}
+  for(let i=drops.length-1;i>=0;i--){const d=drops[i];
+    if(!d.sl){d.r+=dt*R*.35;d.life-=dt*(R<.1?.05:.006);if(d.r>3.3&&Math.random()<dt*2)d.sl=true}
+    else{d.vy=Math.min(160,d.vy+dt*90);d.y+=d.vy*dt;d.x+=Math.sin((d.y+d.w*40)/22)*.25;d.r-=dt*.12;if(Math.random()<dt*8)trails.push({x:d.x,y:d.y-d.r,r:d.r*.35,life:1})}
+    if(d.life<=0||d.y>VH+10||d.r<.5){drops.splice(i,1);continue}dot(d,fill,hi,cr)}
+}
+function dot(d,fill,hi,cr){const inCol=d.x>cr.left-8&&d.x<cr.right+8,a=Math.min(1,d.life)*(inCol?.32:1),r=d.r;
+  g2.beginPath();if(d.sl){g2.ellipse(d.x,d.y,r*.85,r*1.25,0,0,7)}else g2.arc(d.x,d.y,r,0,7);g2.fillStyle=fill+(.13*a)+')';g2.fill();
+  g2.beginPath();g2.arc(d.x,d.y+r*.25,r*.95,.15*Math.PI,.85*Math.PI);g2.strokeStyle=fill+(.18*a)+')';g2.lineWidth=.8;g2.stroke();
+  g2.beginPath();g2.arc(d.x-r*.35,d.y-r*.35,r*.32,0,7);g2.fillStyle=hi+((dark?.25:.85)*a)+')';g2.fill()}
+const falls=[];
+function pudXY(){const r=$('pe').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
+function fallChars(txt,off,up){
+  if(!S.fall)return;const ch=[...txt].filter(c=>c.trim());let rc;try{rc=rectAt(off)}catch(e){return}
+  const [px,py]=pudXY(),fs=parseFloat(getComputedStyle(ed).fontSize),n=Math.min(14,ch.length),t=performance.now();
+  for(let k=0;k<n;k++){const c=ch[Math.floor(k*ch.length/n)],cw=/[　-￿]/.test(c)?fs:fs*.6;
+    const sx=rc.left+(up?k*cw:-(n-k)*cw*.6),sy=rc.top+rc.height*.55;
+    falls.push({c,x0:up?px:sx,y0:up?py:sy,x1:up?sx:px+(Math.random()-.5)*14,y1:up?sy:py,t0:t+k*(up?40:55),dur:up?700:900+Math.random()*350,rot:(Math.random()-.5)*1.2,up,fs})}
+  if(!n&&!up)falls.push({c:'',x0:rc.left,y0:rc.top+rc.height/2,x1:px,y1:py,t0:t,dur:800,rot:0,fs})
+}
+function fall(now){
+  f2.clearRect(0,0,VW,VH);
+  for(let i=falls.length-1;i>=0;i--){const f=falls[i];let p=(now-f.t0)/f.dur;if(p<0)continue;
+    if(p>=1){falls.splice(i,1);if(!f.up){ripple();sLand()}continue}
+    const e=f.up?1-(1-p)**3:p*p,x=f.x0+(f.x1-f.x0)*(f.up?e:p<.5?2*p*p:1-(-2*p+2)**2/2),y=f.y0+(f.y1-f.y0)*e;
+    const ph=f.up?1-p:p,asChar=f.c&&ph<.55;
+    f2.save();f2.translate(x,y);
+    if(asChar){f2.rotate(f.rot*ph);f2.globalAlpha=f.up?Math.min(1,p*1.6):1-ph*.5;f2.fillStyle=sub;f2.font=`${f.fs}px ${getComputedStyle(ed).fontFamily}`;f2.textAlign='center';f2.textBaseline='middle';f2.fillText(f.c,0,0)}
+    else{const s=f.up?2+p*2:Math.max(1.6,4-(ph-.55)*5);f2.globalAlpha=.85;f2.fillStyle='#19B5FE';f2.beginPath();f2.moveTo(0,-s*1.9);f2.bezierCurveTo(s*.9,-s*.6,s,s*.2,0,s);f2.bezierCurveTo(-s,s*.2,-s*.9,-s*.6,0,-s*1.9);f2.fill()}
+    f2.restore()}
+}
+function ripple(){const g=$('rips'),e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');const rx=+$('pe').getAttribute('rx');
+  e.setAttribute('rx',rx);e.setAttribute('ry',3.2);e.setAttribute('class','rip');e.style.transformOrigin='0 0';g.appendChild(e);setTimeout(()=>e.remove(),1100)}
+function loop(now){const dt=Math.min(.1,(now-(loop.t||now))/1000);loop.t=now;weather(now);glass(dt);fall(now);requestAnimationFrame(loop)}
+
+/* ---------- puddle: 雨洼 ---------- */
+let pend=null,pendT=0;
+const vol=()=>B.reduce((a,b)=>a+b.d,0);
+function commit(){clearTimeout(pendT);if(pend&&pend.text.trim().length>=2){S.frags.unshift({id:'f'+Date.now(),text:pend.text,t:Date.now()});S.frags=S.frags.slice(0,300);save();if($('puddle').classList.contains('open'))renderFrags()}pend=null}
+function onDelete(txt,at,type){
+  if(type==='historyUndo')return;const n=[...txt.replace(/\s/g,'')].length;bucket().d+=n;const now=Date.now();
+  if(pend&&now-pend.t<2500&&at+txt.length===pend.s){pend.text=txt+pend.text;pend.s=at;pend.t=now}
+  else if(pend&&now-pend.t<2500&&at===pend.s){pend.text+=txt;pend.t=now}
+  else{commit();pend={text:txt,s:at,t:now}}
+  clearTimeout(pendT);pendT=setTimeout(commit,2500);fallChars(txt,at,false);pudUI();
+}
+function onUndoInsert(txt){const f=S.frags[0];if(f&&!f.sample&&Date.now()-f.t<90000&&f.text===txt){S.frags.shift();save();renderFrags()}}
+function pudUI(){const v=vol();$('pv').textContent=v.toLocaleString('zh-CN')+' 字';$('pe').setAttribute('rx',(9+Math.min(19,Math.log2(1+v)*1.8)).toFixed(1))}
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'刚刚':m<60?m+' 分钟前':m<1440?Math.round(m/60)+' 小时前':Math.round(m/1440)+' 天前'};
+function renderFrags(){
+  $('pSum').textContent=`这次落下 ${vol().toLocaleString('zh-CN')} 字 · 留下 ${S.frags.length} 段`;
+  $('frags').innerHTML=S.frags.length?S.frags.map(f=>{const age=(Date.now()-f.t)/(7*DAY);
+    return `<li style="opacity:${(1-age*.7).toFixed(2)}" data-id="${esc(f.id)}"><div class="ft">${esc(f.text)}</div><div class="fm">${ago(f.t)} · ${units(f.text)} 字${f.sample?' <span class="tag">示例</span>':''}<span class="grow"></span><button class="sb pri" data-a="lift">捞起</button><button class="sb" data-a="copy">复制</button><button class="sb" data-a="dry">蒸发</button></div></li>`}).join('')
+    :`<li class="empty">还没有落雨。删掉的句子会落在这里，随时可以捞回来。</li>`;
+}
+$('frags').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const li=b.closest('li'),i=S.frags.findIndex(f=>f.id===li.dataset.id);if(i<0)return;const f=S.frags[i];
+  if(b.dataset.a==='copy'){navigator.clipboard&&navigator.clipboard.writeText(f.text).then(()=>{b.textContent='已复制'},()=>{b.textContent='无法复制'});return}
+  S.frags.splice(i,1);save();
+  if(b.dataset.a==='lift'){close();ed.focus();const at=lastSel;ed.setSelectionRange(at,at);let ok=false;lifting=true;try{ok=document.execCommand('insertText',false,f.text)}catch(x){}
+    if(!ok){lifting=false;ed.setRangeText(f.text,at,at,'end');prev=ed.value;renderMirror();save()}requestAnimationFrame(()=>fallChars(f.text,at,true))}
+  renderFrags()});
+
+/* ---------- 听雨: hear the paragraph's rhythm ---------- */
+const L={on:false,timers:[],cur:null};
+function stopListen(){L.timers.forEach(clearTimeout);L.timers=[];L.on=false;if(L.cur!=null&&spans[L.cur])spans[L.cur].classList.remove('hl');L.cur=null;$('listenBtn').classList.remove('on');rhythmLabel()}
+function listen(pi,fromSeg){
+  if(L.on){stopListen();if(pi==null)return}
+  if(pi==null){const i=segAt(ed.selectionStart);pi=i>=0?M.segs[i].p:-1;
+    if(pi<0||M.paras[pi].k!=='p')pi=M.paras.findIndex(P=>P.k==='p'&&P.sents.length)}
+  const P=M.paras[pi];if(!P||P.k!=='p'||!P.sents.length)return;
+  audio().then(c=>{L.on=true;$('listenBtn').classList.add('on');const t0=c.currentTime+.15,t=ed.value;let tt=0;
+    const list=P.sents.filter(si=>fromSeg==null||si>=fromSeg);
+    list.forEach((si,k)=>{const g=M.segs[si],x=t.slice(g.s,g.e),u=units(x),start=tt;
+      L.timers.push(setTimeout(()=>{if(L.cur!=null&&spans[L.cur])spans[L.cur].classList.remove('hl');L.cur=si;spans[si]&&spans[si].classList.add('hl');
+        $('rhythm').innerHTML=`听雨 · 第 <b>${P.sents.indexOf(si)+1}/${P.sents.length}</b> 句 · ${u} 字`},start*1000+150));
+      for(let j=0;j<x.length;j++){const ch=x[j];
+        if(/[㐀-鿿]/.test(ch)){bubble(t0+tt,1300+Math.random()*500,.03,.05,(Math.random()-.5)*.6,.15,1.4);tt+=.125}
+        else if(/[A-Za-z0-9]/.test(ch)){if(!/[A-Za-z0-9]/.test(x[j-1]||'')){bubble(t0+tt,1200+Math.random()*400,.03,.05,0,.15,1.4);tt+=.21}}
+        else if(/[，、；：,;:—]/.test(ch)){bubble(t0+tt,700,.015,.08,0,.3,1.2);tt+=.26}}
+      const f=900-Math.min(60,Math.max(3,u))/60*620;bubble(t0+tt,f,.09,.32+u/120,0,.5,1.55);splash(t0+tt,.02);tt+=.55;
+      void k});
+    L.timers.push(setTimeout(stopListen,tt*1000+600))}).catch(()=>{});
+}
+
+/* ---------- 雨后: the session's weather report ---------- */
+const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const CN=['零','一','两','三','四','五','六','七','八','九','十'];
+const kOf=c=>c<6?0:c<54?1:c<108?2:c<153?3:4,KN=['无雨','小雨','中雨','大雨','暴雨'];
+function report(){
+  bucket();const n=B.length,cs=B.map(b=>b.c),max=Math.max(1,...cs),pk=cs.indexOf(Math.max(...cs));
+  const rain=B.filter(b=>b.c>=6).length,tot=cs.reduce((a,b)=>a+b,0),del=vol();
+  const first=cs.findIndex(c=>c>=6),last=cs.length-1-[...cs].reverse().findIndex(c=>c>=6);
+  const cnt=[0,0,0,0,0];B.forEach(b=>cnt[kOf(b.c)]++);const mode=[1,2,3,4].reduce((a,k)=>cnt[k]>cnt[a]?k:a,1);
+  let storms=0;for(let i=0;i<n;i++)if(kOf(cs[i])===4&&(i===0||kOf(cs[i-1])!==4))storms++;
+  const still=Date.now()-(T0+(last+1)*6e4)<2*6e4;
+  $('rTime').textContent=`${new Date(T0).getMonth()+1}月${new Date(T0).getDate()}日 ${hm(T0)} – ${hm(Date.now())}`;
+  $('rLine').textContent=first<0?'今天还没有下雨。写下第一句，云就会聚起来。':
+    `${hm(T0+first*6e4)} 落雨，以${KN[mode]}为主${storms?`，间有${CN[Math.min(10,storms)]}阵暴雨`:''}。${still?'雨还在下':hm(T0+(last+1)*6e4)+' 雨歇'}。纸上多了 ${tot.toLocaleString('zh-CN')} 字，雨洼里落着 ${del.toLocaleString('zh-CN')} 字。`;
+  $('hy').innerHTML=cs.map(c=>`<i class="k${kOf(c)}" style="height:${(c/max*100).toFixed(1)}%" title="${c} 字"></i>`).join('')+
+    `<span class="pk" style="left:${Math.min(88,Math.max(12,(pk+.5)/n*100))}%">${KN[kOf(cs[pk])]} ${hm(T0+pk*6e4)} · ${cs[pk]} 字</span>`;
+  $('ax0').textContent=hm(T0);$('ax1').textContent=hm(Date.now());
+  const ps=M.paras.filter(P=>P.k==='p').map(rhythmOf).filter(Boolean),mono=ps.filter(r=>r.w==='绵绵细雨').length;
+  $('figs').innerHTML=[[rain+' 分钟','降雨时长'],[tot.toLocaleString('zh-CN')+' 字','雨量'],[cs[pk]+' 字/分','最大雨势'],[del.toLocaleString('zh-CN')+' 字','落进雨洼'],[ps.length?`${ps.length-mono}/${ps.length}`:'—','段落疏密有致']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+  $('rNote').textContent=B.some(b=>b.sample)?'前 38 分钟是示例数据':'';
+  open('report');
+}
+$('copyRep').onclick=e=>{const txt=`雨后 · ${$('rTime').textContent}\n${$('rLine').textContent}\n`+[...$('figs').children].map(d=>d.lastChild.textContent+'：'+d.firstChild.textContent).join('　');
+  navigator.clipboard?navigator.clipboard.writeText(txt).then(()=>e.target.textContent='已复制',()=>e.target.textContent='无法复制'):0};
+
+/* ---------- chrome ---------- */
+let openId=null;
+function open(id){close();openId=id;$(id).classList.add('open');if(id==='report')$('veil').classList.add('open');if(id==='puddle')renderFrags();if(id==='menu')$('menuBtn').setAttribute('aria-expanded','true')}
+function close(){if(!openId)return;$(openId).classList.remove('open');$('veil').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false');openId=null}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);$('veil').onclick=close;
+const tg=id=>openId===id?close():open(id);
+$('pudBtn').onclick=$('pud').onclick=()=>tg('puddle');$('menuBtn').onclick=()=>tg('menu');$('repBtn').onclick=report;$('listenBtn').onclick=()=>listen();
+function setRain(on){rainOn=on;$('rainBtn').classList.toggle('on',on);$('rainBtn').setAttribute('aria-pressed',on);
+  if(on)audio().catch(()=>{rainOn=false});else if(A.ctx){A.bed.gain.setTargetAtTime(0,A.ctx.currentTime,.6);A.body.gain.setTargetAtTime(0,A.ctx.currentTime,.6)}}
+$('rainBtn').onclick=()=>{setRain(!rainOn);ed.focus()};
+$('focusBtn').onclick=()=>{const on=mirror.classList.toggle('focus');$('focusBtn').classList.toggle('on',on);$('focusBtn').setAttribute('aria-pressed',on);ed.focus()};
+$('themeBtn').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'light':'dark';S.theme=r.dataset.theme;save();colors();ed.focus()};
+const volEl=$('vol');volEl.value=S.vol;volEl.style.setProperty('--p',S.vol+'%');volEl.oninput=()=>{S.vol=+volEl.value;volEl.style.setProperty('--p',S.vol+'%');if(A.out)A.out.gain.value=S.vol/100;save()};
+[['oGlass','glass'],['oStrip','strip'],['oFall','fall'],['oThunder','thunder']].forEach(([id,k])=>{$(id).checked=S[k];$(id).onchange=()=>{S[k]=$(id).checked;save();queueStrip()}});
+function toast(){const t=$('toast');t.classList.add('open');t.onclick=()=>{t.classList.remove('open');report()};setTimeout(()=>t.classList.remove('open'),12000)}
+function stats(){const t=ed.value.replace(/^#{1,6}\s/gm,''),u=units(t),s=M.segs.filter(g=>g.k==='s'&&units(ed.value.slice(g.s,g.e))).length;
+  $('stats').innerHTML=`${u.toLocaleString('zh-CN')} 字<span class="more"> · ${s} 句 · 阅读 ${Math.max(1,Math.round(u/400))} 分钟</span>`}
+
+/* ---------- editor events ---------- */
+let prev='',composing=false,lastSel=0,saveT=0;
+function diff(type){const a=prev,b=ed.value;if(a===b)return;let i=0;const m=Math.min(a.length,b.length);while(i<m&&a[i]===b[i])i++;let j=0;while(j<m-i&&a[a.length-1-j]===b[b.length-1-j])j++;
+  const rem=a.slice(i,a.length-j),ins=b.slice(i,b.length-j);prev=b;renderMirror();
+  if(rem)onDelete(rem,i,type);if(ins){if(type==='historyUndo')onUndoInsert(ins);else onInsert(ins,type)}
+  clearTimeout(saveT);saveT=setTimeout(()=>{S.text=ed.value;save()},400);keepCaret()}
+ed.addEventListener('compositionstart',()=>composing=true);
+ed.addEventListener('compositionend',()=>{composing=false;setTimeout(()=>diff('insertText'),0)});
+ed.addEventListener('input',e=>{if(composing||e.isComposing){renderMirror();return}diff(e.inputType||'insertText')});
+document.addEventListener('selectionchange',()=>{if(document.activeElement===ed){lastSel=ed.selectionStart;markCaret()}});
+ed.addEventListener('keydown',e=>{if(!e.metaKey&&!e.ctrlKey&&e.key.length===1||['Enter','Backspace','Process'].includes(e.key)||e.isComposing)document.body.classList.add('typing')});
+let mx=0,my=0;addEventListener('mousemove',e=>{if(Math.abs(e.clientX-mx)+Math.abs(e.clientY-my)>4)document.body.classList.remove('typing');mx=e.clientX;my=e.clientY});
+function keepCaret(){const r=rectAt(ed.selectionStart);if(r.bottom>innerHeight-110)scroller.scrollBy({top:r.bottom-innerHeight+160,behavior:'smooth'})}
+scroller.addEventListener('scroll',()=>{tip.style.opacity=0});
+addEventListener('keydown',e=>{const mod=e.metaKey||e.ctrlKey,k=e.key.toLowerCase();
+  if(e.key==='Escape'){if(L.on)stopListen();close();return}
+  if(mod&&k==='j'){e.preventDefault();e.shiftKey?tg('puddle'):listen()}
+  else if(mod&&k==='d'&&!e.shiftKey){e.preventDefault();$('focusBtn').click()}
+  else if(mod&&k==='d'&&e.shiftKey){e.preventDefault();$('themeBtn').click()}});
+addEventListener('resize',size);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',colors);
+new MutationObserver(colors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const ro=new ResizeObserver(()=>{ed.style.height='auto';ed.style.height=ed.scrollHeight+'px';queueStrip()});ro.observe(col);
+
+/* ---------- boot ---------- */
+if(S.theme)document.documentElement.dataset.theme=S.theme;
+ed.value=S.text;prev=ed.value;
+const boot=()=>{size();renderMirror();pudUI();const end=ed.value.length;ed.setSelectionRange(end,end);lastSel=end;markCaret();ed.focus({preventScroll:true});
+  for(let k=0;k<40;k++)bead(false);requestAnimationFrame(loop)};
+document.fonts&&document.fonts.ready?document.fonts.ready.then(boot):boot();
+}
+</script>
+</body>
+</html>
