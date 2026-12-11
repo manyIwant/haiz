@@ -76,6 +76,9 @@ export function SlipView({ s, level, reveal, className, style }: { s: Slip; leve
 }
 
 /* ------------------------------------------------------------ 学习 · the section */
+/** Substance · how many slips are due now (the 学习 desk's 复习 step) */
+export function useDueSlips(): number { const all = useSlips(); const t = useMinute(); return shelve(all, t).due.length; }
+
 export function StudySlips() {
   const all = useSlips();
   const t = useMinute();
