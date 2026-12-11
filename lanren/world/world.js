@@ -21,6 +21,8 @@ import { eyeOffset } from './skeleton.js';
 import { buildColliders, move, nearest, freeSpot } from './collide.js';
 import { createPocket } from './pocket.js';
 import { GROUND_Y } from './compose.js';
+import { createCinema, DURATION as FILM_SECONDS } from './cinema.js';
+import { directFilm } from './director.js';
 
 const D2R = Math.PI / 180;
 const CSS = new URL('./world.css?v=1', import.meta.url).href;
@@ -38,8 +40,14 @@ export function attachWorld(ctx) {
   if (!document.querySelector(`link[href="${CSS}"]`)) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = CSS; document.head.append(l); }
 
   // ---------------------------------------------------------------- the walker
-  const fig = createBody();
+  // the block figure first (nothing to load); the Living Character student replaces it once loaded
+  // (rigged.js; ?walker=block keeps the block figure)
+  let fig = createBody();
   world.scene.add(fig.group);
+  if (new URLSearchParams(location.search).get('walker') !== 'block') {
+    const coarseSmall = matchMedia('(pointer: coarse) and (max-width: 760px)').matches;
+    import('./rigged.js').then((m) => m.loadWalker(fig, { lod: coarseSmall ? 'lod1' : 'lod0' })).then((f) => { const fp = fig.firstPerson; fig = f; fig.setFirstPerson(fp); }).catch((e) => console.warn(e));
+  }
   // the islet's heightfield covers 8.6 m round the tree (scene.js); beyond it the campus ground
   const filmGround = (x, z) => (Math.abs(x) < 8.5 && Math.abs(z) < 8.5 ? Math.max(world.heightAt(x, z), GROUND_Y + 0.02) : GROUND_Y + 0.02);
   const ground = (x, z) => Math.max(filmGround(x, z), map.section?.walkHeight(x, z) ?? GROUND_Y);
@@ -72,13 +80,17 @@ export function attachWorld(ctx) {
     const f = shot(5), y = f.yaw * D2R, p = f.pitch * D2R;
     return { ex: f.ex, ez: f.ez, lx: f.ex + Math.sin(y) * Math.cos(p) * f.dist, ly: f.ey + Math.sin(p) * f.dist, lz: f.ez + Math.cos(y) * Math.cos(p) * f.dist, fov: f.fov, auth: f.auth, dist: f.dist };
   }
-  let film = null, filmKey = '';
+  let film = null, filmKey = '', directed = null;
+  const eyeOnly = new URLSearchParams(location.search).get('film') === 'eye';   // review: the first-person-only film
+  /** the film as it is shown: directed (director.js) unless ?film=eye */
+  const shown = (q) => { getFilm(); return directed ? directed.pose(q) : { ...film.pose(q), third: 0 }; };
   function getFilm() {
     const k = (isPortrait() ? 'p' : 'l') + (shot(4)?.ex ?? 0);
     if (film && k === filmKey) return film;
     filmKey = k;
     const f5 = shot(4), e6 = frame6();
     film = makeFilm({ e5: { ex: f5.ex, ey: f5.ey, ez: f5.ez, yaw: f5.yaw, pitch: f5.pitch, fov: f5.fov, auth: f5.auth, dist: f5.dist }, e6, limb, land: landing(e6), ground: filmGround });
+    directed = eyeOnly ? null : directFilm(film);
     return film;
   }
 
@@ -108,6 +120,7 @@ export function attachWorld(ctx) {
       <button type="button" class="wd-go" data-w="go">或者，就在这里走走</button>
       <button type="button" class="wd-resume" data-w="resume" hidden>回到上次站的地方</button>
       <p class="wd-hold-dest" hidden></p>
+      <button type="button" class="wd-replay" data-w="film-replay" hidden>↺ 重新观看落地</button>
       <p class="wd-hold-h">${coarse ? '点「走进入画」进入画中的校园 · 再向上滑一次就在这里走走 · 向下滑回到第五幕' : '点「走进入画」进入画中的校园 · 再向下滚动一次（↓ / Enter）就在这里走走 · 向上滚动回到第五幕'}</p>
     </div>
     <p class="wd-rotate-chip" hidden><i aria-hidden="true"></i><span>落地了。横过手机，接下来可以自己走（可选）</span></p>
@@ -165,6 +178,14 @@ export function attachWorld(ctx) {
         <p class="wd-menu-note">模型为近似体量，室内为推演；校园地图沿用项目数据，不作实地导航。</p>
       </div>
     </div>
+    <div class="wd-veil" aria-hidden="true"></div>
+    <p class="wd-cue" hidden><i aria-hidden="true"></i><span>${coarse ? '再向上滑一次：从树枝上跃下' : '再向下一步：从树枝上跃下'}</span></p>
+    <div class="wd-film" role="group" aria-label="落地 · 影片控制" hidden>
+      <span class="wd-film-bar" aria-hidden="true"><i></i></span>
+      <button type="button" data-w="film-back" title="回到第五幕（向上滚动）">↑ 第五幕</button>
+      <button type="button" data-w="film-pause" aria-pressed="false" title="暂停 / 继续（空格）">暂停</button>
+      <button type="button" data-w="film-skip" title="跳过，直接回望（S）">跳过 <kbd>S</kbd></button>
+    </div>
     <p class="wd-live" role="status" aria-live="polite"></p>`;
   body.append(ui);
   // 入画自由共游 picks up 06's leaving (assets/js/thread.js): a dark fade, and its home mark leads back to 06
@@ -173,6 +194,62 @@ export function attachWorld(ctx) {
   });
   const $ = (q) => ui.querySelector(q), $$ = (q) => [...ui.querySelectorAll(q)];
   const say = (t) => { $('.wd-live').textContent = t; };
+
+  // ---------------------------------------------------------------- 05 → 06 plays in its own time (cinema.js)
+  // The scroll starts the film; a clock plays it. ?film=scrub keeps the old scroll-scrubbed film for review.
+  const now = () => performance.now() / 1000;
+  let landed = false;
+  const cinema = ctx.filmScrub ? null : createCinema({
+    reduce,
+    onSync: (stop) => ctx.syncScroll?.(stop),
+    onState: (st, prev) => {
+      if (st === 'playing' && prev !== 'paused') say(prev === 'rewinding' ? '继续落地。' : `落地开始，约 ${Math.round(FILM_SECONDS)} 秒。空格暂停，S 跳过，向上滚动回到第五幕。`);
+      if (st === 'paused') say('已暂停。');
+      if (st === 'rewinding') say('回到第五幕。');
+      if (st === 'done') say(cinema.skipped ? '已跳到第六幕回望。' : '第六幕 · 回望。');
+      syncFilmUi();
+    }
+  });
+  function syncFilmUi() {
+    if (!cinema) return;
+    const st = cinema.state, on = cinema.active && !WALKING.has(W.owner);
+    $('.wd-film').hidden = !on;
+    $('.wd-cue').hidden = st !== 'armed';
+    const pb = $('[data-w="film-pause"]');
+    pb.textContent = st === 'paused' ? '继续' : '暂停';
+    pb.setAttribute('aria-pressed', String(st === 'paused'));
+    pb.disabled = st === 'rewinding';
+    body.classList.toggle('wd-filming', on);
+  }
+  if (cinema) {
+    addEventListener('visibilitychange', () => cinema.visibility(!document.hidden));
+    addEventListener('blur', () => cinema.visibility(false));
+    addEventListener('focus', () => cinema.visibility(true));
+    addEventListener('keydown', (e) => {
+      if (WALKING.has(W.owner)) return;
+      const t = e.target;
+      if (t instanceof Element && t.closest('input, textarea, select, a, button')) return;
+      // End / Home outside the film are page jumps (the browser scrolls to the end or the top):
+      // a jump never plays the film, the same as a chapter link
+      if (!cinema.active) {
+        if (e.key === 'End' && cinema.state !== 'done') cinema.jump(5, now());
+        else if (e.key === 'Home' && cinema.state === 'done') cinema.jump(0, now());
+        return;
+      }
+      if (e.code === 'Space') { e.preventDefault(); cinema.toggle(); }
+      else if (e.code === 'KeyS' || e.key === 'End') { e.preventDefault(); cinema.skip(now()); }
+      else if (e.key === 'Escape' || e.key === 'Home') { e.preventDefault(); cinema.back(now()); }
+    }, true);
+    ui.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-w^="film-"]');
+      if (!b) return;
+      const w = b.dataset.w;
+      if (w === 'film-pause') cinema.toggle();
+      else if (w === 'film-skip') cinema.skip(now());
+      else if (w === 'film-back') cinema.back(now());
+      else if (w === 'film-replay') { W.release('hold'); cinema.replay(now()); }
+    });
+  }
   // 05's note: with the campus standing in 05 (composition b), the far view is the campus model, not the lagoon
   if (W.compose.rise && W.compose.rise[1] <= 4) {
     const n = document.querySelector('#p-days .slab .note');
@@ -661,6 +738,17 @@ export function attachWorld(ctx) {
     // the end of the film: 06 holds; the scroll's owner becomes the hold's (and back)
     if (W.owner === 'scroll' && p >= 4.995 && map.mode !== 'map') { W.claim('hold'); holdSince = performance.now(); wheelAcc = 0; }
     else if (W.owner === 'hold' && p < 4.99) W.claim('scroll');
+    if (cinema) {
+      const st = cinema.state;
+      $('.wd-film-bar i').style.transform = `scaleX(${(cinema.t / FILM_SECONDS).toFixed(4)})`;
+      $('.wd-veil').style.opacity = cinema.veil.toFixed(3);
+      if (cinema.active && !WALKING.has(W.owner) && $('.wd-film').hidden) syncFilmUi();
+      // the ground answers the feet once, as the knees take the landing
+      const q = st === 'playing' ? cinema.q : -1;
+      if (q >= 0.47 && q < 0.5 && !landed) { landed = true; ctx.sound?.land?.(); }
+      if (q < 0.4) landed = false;
+      $('.wd-replay').hidden = st !== 'done';
+    }
     const holding = W.owner === 'hold' && !ceremonyThen;
     $('.wd-hold').hidden = !holding;
     body.classList.toggle('wd-holding', holding);
@@ -689,12 +777,15 @@ export function attachWorld(ctx) {
   }
   function after() {
     if (filmOn()) {
-      const ps = getFilm().pose(state.p - 4);
-      // the eye is exactly in the walker's head (the look may still be easing: V4's camera turns it)
+      const ps = shown(state.p - 4);
+      // the lens is where the director put it, or exactly in the walker's head (the look may still be easing: V4's camera turns it)
       camera.position.set(ps.cam.ex, ps.cam.ey, ps.cam.ez);
       camera.updateMatrixWorld();
       cam.s.ex = ps.cam.ex; cam.s.ey = ps.cam.ey; cam.s.ez = ps.cam.ez;
-      fig.group.visible = ps.body.show && W.hud.body;
+      // first person (in the eye): the rigged student is not drawn at all once the lens has gone in after the landing
+      const inEye = ps.third < 0.5;
+      fig.group.visible = ps.body.show && W.hud.body && (!fig.rigged || !inEye || ps.q < 0.5);
+      if (fig.firstPerson !== inEye) fig.setFirstPerson(inEye);
       if (fig.group.visible) fig.set(ps.body, filmGround(ps.body.x, ps.body.z));
       return;
     }
@@ -743,6 +834,9 @@ export function attachWorld(ctx) {
     get owner() { return W.owner; },
     get player() { return { ...P }; },
     film: (q) => getFilm().pose(q),
+    shown: (q) => shown(q),
+    get cinema() { return cinema; },
+    get figure() { return fig; },
     get facts() { return getFilm().facts; },
     limb, beats: BEATS,
     handoff: (o) => handoff(o || {}), back6, toChapter, restart, openPocket, closePocket, openMenu, closeMenu, toFullMap,
@@ -761,5 +855,5 @@ export function attachWorld(ctx) {
     endCeremony,
     pocket
   };
-  return { tick, camera: cameraHook, after, light, focus, rail: (p) => ((W.owner === 'scroll' || W.owner === 'hold') && p >= 4 && map.mode !== 'map' ? railOf(getFilm().pose(p - 4).cam) : null), overlay, walking: () => WALKING.has(W.owner) || map.fromWalk, walkView, api };
+  return { cinema, tick, camera: cameraHook, after, light, focus, rail: (p) => ((W.owner === 'scroll' || W.owner === 'hold') && p >= 4 && map.mode !== 'map' ? railOf(shown(p - 4).cam) : null), overlay, walking: () => WALKING.has(W.owner) || map.fromWalk, walkView, api };
 }

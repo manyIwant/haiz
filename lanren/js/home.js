@@ -33,7 +33,8 @@ const N = CHAPTERS.length;
 const body = document.body;
 const panels = $$('.panel');
 const stops = $$('.stop');
-const state = { p: 0 };
+const state = { p: 0, ps: 0 };   // p: what is shown; ps: where the scroll is (they differ while 05 → 06 plays in its own time)
+const filmScrub = params.has('film') && params.get('film') === 'scrub';   // review: the old scroll-scrubbed film
 let world = null, cam = null, active = -1;
 let map = null;   // chapter 04's campus beneath the water (lanren/map), when it has loaded
 // how 05 and 06 meet the campus (?compose=a|b|c, lanren/world/compose.js) and the world they share
@@ -92,14 +93,35 @@ function snapDirectional(pts) {
 function snapPoints() {
   const ps = new Set(CHAPTERS.map((_, i) => i));
   for (const p of roots?.stations() || []) ps.add(p);
-  for (const q of FILM_BEATS) ps.add(4 + q);
+  if (filmScrub) for (const q of FILM_BEATS) ps.add(4 + q);   // the timed film has no stops inside it
   return [...ps].sort((a, b) => a - b).map(uFromP);
 }
 function goTo(i, instant = false) {
   i = Math.max(0, Math.min(N - 1, i));
   const y = scrollForStop(i);
-  if (instant || reduceMotion) { scrollTo(0, y); state.p = i; landWalk(); return; }
+  life?.cinema?.jump(i, performance.now() / 1000);   // a chosen chapter is a jump, never a film
+  if (instant || reduceMotion) { scrollTo(0, y); state.ps = state.p = i; landWalk(); return; }
   scrollTo({ top: y, behavior: 'smooth' });
+}
+/** the scroll moved to p: shown directly, except across 05 → 06, where the film's clock decides (lanren/world/cinema.js) */
+function showScroll(p) {
+  state.ps = p;
+  const c = life?.cinema;
+  if (!c) state.p = p;
+  else if (c.state === 'idle') state.p = Math.min(p, 4);
+}
+/** while the timed film plays (or holds 06) the scroll between 05 and 06 settles where the film is going */
+function filmSnap(v) {
+  const c = life?.cinema;
+  if (!c || c.state === 'idle' || c.state === 'armed') return null;
+  const u4 = uFromP(4), u5 = uFromP(5);
+  if (v <= u4 || v >= u5) return null;
+  return c.state === 'rewinding' ? u4 : u5;
+}
+/** the film asks the page to agree with the picture again: move the scroll to a stop, at once */
+function syncScroll(i) {
+  scrollTo(0, scrollForStop(i));
+  landWalk();
 }
 // One scroll mapping for both the lengthened 02 history and the 05→06 film.
 const FILM_BEATS = [0.2, 0.55, 0.82];
@@ -123,8 +145,9 @@ function wireScroll() {
       const calm = ctx.conditions.calm;
       const walk = { u: 0 };
       const settle = () => {
-        const p = pFromU(walk.u), nearest = Math.round(p);
-        state.p = Math.abs(p - nearest) < 1e-5 ? nearest : p;
+        const p0 = pFromU(walk.u), nearest = Math.round(p0);
+        const p = Math.abs(p0 - nearest) < 1e-5 ? nearest : p0;
+        showScroll(p);
       };
       let points = snapPoints();
       let snapper = snapDirectional(points);
@@ -157,7 +180,7 @@ function wireScroll() {
           // station, never force a tiny swipe forward to the next chapter.
           // Desktop keeps its existing cinematic delay and directional snap.
           scrub: calm ? true : mobileTouch ? 0.22 : 1.15,
-          snap: { snapTo: (v, self) => (W && !W.policy().scroll ? v : mobileTouch ? nearestSnap(v, points) : snapper(v, self?.direction || 1)),
+          snap: { snapTo: (v, self) => (W && !W.policy().scroll ? v : filmSnap(v) ?? (mobileTouch ? nearestSnap(v, points) : snapper(v, self?.direction || 1))),
             inertia: false, duration: calm ? 0 : mobileTouch ? { min: 0.20, max: 0.46 } : { min: 0.55, max: 1.5 },
             delay: mobileTouch ? 0.20 : 0.1, ease: 'power2.inOut' }
         }
@@ -173,7 +196,7 @@ function wireScroll() {
     addEventListener('scroll', () => { target = pFromU((scrollY - track.offsetTop) / trackRange()); }, { passive: true });
     addEventListener('resize', measureKnots);
     if (window.ResizeObserver) new ResizeObserver(() => measureKnots()).observe(track);
-    (function follow() { state.p += (target - state.p) * 0.12; requestAnimationFrame(follow); })();
+    (function follow() { showScroll(state.ps + (target - state.ps) * 0.12); requestAnimationFrame(follow); })();
   }
 }
 for (const a of $$('[data-go]')) a.addEventListener('click', (e) => { if (!body.classList.contains('spatial')) return; e.preventDefault(); goTo(+a.dataset.go); });
@@ -501,7 +524,7 @@ async function start3D() {
   body.classList.add('spatial');
   // the campus data loads alongside the tree; the map attaches before the first frame
   const loadMapData = () => import('../map/map.js')
-    .then((m) => m.preload({ rotation: compose.rotation }).then((geo) => ({ m, geo })))
+    .then((m) => m.preload({ rotation: compose.rotation, clearTrees: compose.clearTrees }).then((geo) => ({ m, geo })))
     .catch((err) => { console.warn('campus map unavailable', err); return null; });
   // Preserve direct links and restored journeys. A fresh mobile opening only
   // downloads the tree first; campus modules arrive after its first rendered frame.
@@ -545,7 +568,7 @@ async function start3D() {
     // the film, the walker, the pocket map and the menu share the map's campus (same frame, same model)
     if (map && !life) {
       import('../world/world.js').then((m) => {
-        life = m.attachWorld({ world, cam, state, poseAt, goTo, DwellCamera, reduceMotion, W, map: map.api, geo: md.geo, chapters: CHAPTERS, setActive: (i) => setActive(i), entry, params });
+        life = m.attachWorld({ world, cam, state, poseAt, goTo, syncScroll, filmScrub, sound, DwellCamera, reduceMotion, W, map: map.api, geo: md.geo, chapters: CHAPTERS, setActive: (i) => setActive(i), entry, params });
       }).catch((err) => console.warn('walk unavailable', err));
     }
   };
@@ -736,11 +759,13 @@ const C = (a) => new THREE.Color(a[0], a[1], a[2]);
 function step(dt, wallDt = dt) {
   UNIFORMS.uTime.value += dt;
   const t = UNIFORMS.uTime.value;
+  const cine = life?.cinema;
+  if (cine) { const shown = cine.update(state.ps, wallDt, performance.now() / 1000); if (cine.state !== 'idle' || state.ps > 4) state.p = shown; }
   const p = state.p;
   const near = Math.round(p);
   // (05 → 06 is the walker's film: 05's words stay while the eye is still in the crown, 06's come with the turn)
   setActive(roots?.owns(p) ? -1
-    : p > 4 && p < 5 ? (p < 4.1 ? 4 : p > 4.95 ? 5 : -1)
+    : p > 4 && p < 5 ? (p < 4.1 && !cine?.active ? 4 : p > 4.95 ? 5 : -1)
     : Math.abs(p - near) < 0.3 ? near : -1);
   roots?.tick(dt);
   map?.tick(dt, wallDt);
@@ -815,7 +840,7 @@ function adapt(dt) {
 window.__haizHome = {
   get world() { return world; }, get map() { return map?.api; }, get life() { return life?.api; }, get roots() { return roots?.api; }, get canopy() { return canopy?.api; }, get rings() { return rings?.api; }, openRings, get W() { return W; }, compose, chapters: CHAPTERS, state, goTo, pOfProgress, progressOfP,
   go: (i) => { override = null; goTo(i, true); state.p = i; cam?.snap(); setActive(i); if (world) world.litter.falling.length = 0; },
-  seek: (p) => { override = null; state.p = p; cam?.snap(); if (world) world.litter.falling.length = 0; },
+  seek: (p) => { override = null; state.ps = state.p = p; life?.cinema?.[p > 4 && p < 5 ? 'seek' : 'jump'](p > 4 && p < 5 ? p - 4 : p); cam?.snap(); if (world) world.litter.falling.length = 0; },
   /** review and tests: stop (or resume) the scroll's hold on p, so seek(p) stays where it is put */
   freeze: (on = true) => { const ST = window.ScrollTrigger; if (ST) for (const st of ST.getAll()) { if (on) st.disable(false); else st.enable(false); } },
   still: (seconds = 1, fps = 30) => { paused = true; for (let i = 0; i < Math.round(seconds * fps); i++) step(1 / fps); },
