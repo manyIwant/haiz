@@ -1,16 +1,16 @@
+import tailwind from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
-import { readFileSync } from "node:fs";
 
-// 下文 · HAIZ_FLAVOR=afterword builds the separately installed experimental app (its own version file)
-const flavor = process.env.HAIZ_FLAVOR === "afterword" ? "afterword" : "main";
-const release = JSON.parse(readFileSync(resolve(__dirname, flavor === "afterword" ? "../release-afterword.json" : "../release.json"), "utf8"));
+// Isolated experiment. The native updater is disabled in this flavor.
+const flavor = "refraction";
+const release = {versionName:"Refraction 0.1",versionCode:1};
 
 // HAIZ Native: the built app lands in native/www, which Capacitor copies into the APK.
 export default defineConfig({
   base: "./",
-  plugins: [react()],
+  plugins: [react(),tailwind()], resolve:{alias:{"@":resolve(__dirname,"src")}},
   define: { __APP_VERSION__: JSON.stringify(`${release.versionName}（${release.versionCode}）`), __FLAVOR__: JSON.stringify(flavor) },
   worker: { format: "es" },
   build: {
@@ -22,7 +22,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: resolve(__dirname, "index.html"),
-        bench: resolve(__dirname, "bench.html"),
+        glass: resolve(__dirname,"glass.html"), bench: resolve(__dirname, "bench.html"),
       },
     },
   },

@@ -1,3 +1,4 @@
+import {GlassButton} from '@/components/liquid-glass'
 /**
  * 校园身份 · managing identities in 我: every identity as a lamp, the current one lit; edit it,
  * switch (the lamp wall), back everything up to a file, import a backup, delete one. All local.
@@ -89,9 +90,9 @@ export function IdentityPanel() {
         </div>
       )}
       <div className="idp-foot">
-        <button type="button" className="set-btn" onClick={() => setState({ wallOpen: true })}>切换或新建身份</button>
-        <button type="button" className="set-btn" onClick={() => void backup()}>导出备份</button>
-        <button type="button" className="set-btn" onClick={() => void restore()}>导入备份</button>
+        <GlassButton size="sm" onClick={() => setState({ wallOpen: true })}>切换或新建身份</GlassButton>
+        <GlassButton size="sm" onClick={() => void backup()}>导出备份</GlassButton>
+        <GlassButton size="sm" onClick={() => void restore()}>导入备份</GlassButton>
       </div>
       <p className="idp-note">身份和它的数据只存在这台设备上，不上传；卸载前请先导出备份</p>
     </div>

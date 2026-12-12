@@ -10,6 +10,11 @@ export function allCommands(): Cmd[] {
   const s = getState();
   const pages: Cmd[] = [
     ["today", "今日", "today", "jinri today 课程 待办"],
+    ["post","信箱","notice","写信 邮票 相册 xinxiang"],
+    ["mistakes","错题本","notes","复习 cuoti"],
+    ["class","班级","teacher","banji"],
+    ["intel","智能与资源","me","模型 资源包"],
+    ["inbox","收件","bell","通知 粘贴"],
     ["schedule", "日程", "schedule", "richeng 课表 周 schedule"],
     ["focus", "专注", "focus", "zhuanzhu 番茄 计时 focus"],
     ["study", "学习", "study", "xuexi 笔记 实验 study"],

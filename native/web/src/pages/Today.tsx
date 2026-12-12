@@ -1,3 +1,6 @@
+import {GlassDialog,GlassDialogTrigger,GlassDialogContent,GlassDialogTitle,GlassDialogClose,GlassDialogFooter} from '@/components/liquid-glass/glass-dialog'
+import {GlassDateReel} from '@/components/liquid-glass/glass-date-reel'
+import {Plan} from '../refraction/Plan'
 /**
  * 今日 · 下文 II. One line of time.
  *
@@ -133,6 +136,9 @@ export function Today({ phone }: { phone: boolean }) {
   // only clashes still ahead, within the week; each says its own day so it is not read as today
   const clash = useMemo(() => { const n = clockNow().getTime(); return conflicts(items, contextNow().schedule).filter((c) => { const a = new Date(c.a.when!.start!).getTime(); return a > n && a - n < 7 * DAY; }).slice(0, 2); }, [items, t]);
   const dl = dateLine(t);
+  const [chosen,choose]=useState<string|null>(null)
+  const iso=(v:Date)=>[v.getFullYear(),pad(v.getMonth()+1),pad(v.getDate())].join("-")
+  const selected=chosen||iso(t)
   const sd = schoolDay();
   const mine = useMemo(() => items.filter((i) => (i.status === "active" || i.status === "done") && i.appliesToMe !== false && i.when?.start && i.when.precision !== "vague"), [items]);
   const today0 = day0(t).getTime();
@@ -144,17 +150,21 @@ export function Today({ phone }: { phone: boolean }) {
 
   return (
     <div className="td">
-      <div className="td-date" data-rv>{dl.md} {dl.wd}<span>第 {teachingWeek(t)} 周</span><time className="td-clock t-num">{hm(t)}</time></div>
+      <div className="td-date" data-rv><GlassDialog><GlassDialogTrigger size="sm">{dl.md} {dl.wd}</GlassDialogTrigger>
+<GlassDialogContent tint={0.86}><GlassDialogTitle>按日期查看待办</GlassDialogTitle>
+<GlassDateReel mode="date" locale="zh-CN" value={selected} onValueChange={choose} aria-label="查看日期"/>
+<div className="min-h-0 overflow-y-auto">{mine.filter(i=>iso(new Date(dueOf(i)))===selected).sort((a,b)=>dueOf(a)-dueOf(b)).map(i=><div className="rf-day" key={i.id}><GlassDialogClose onClick={e=>open(i.id,e.currentTarget)}>{i.status==="done"?"✓ ":""}{i.title}</GlassDialogClose></div>)}{!mine.some(i=>iso(new Date(dueOf(i)))===selected)&&<p>这一天没有待办</p>}</div>
+<GlassDialogFooter><GlassDialogClose>回到今日</GlassDialogClose><GlassDialogClose variant="solid" onClick={()=>go('schedule')}>本周课表</GlassDialogClose></GlassDialogFooter></GlassDialogContent></GlassDialog><small>第 {teachingWeek(t)} 周</small><time className="td-clock t-num">{hm(t)}</time></div>
 
       <div className="td-grid">
         <div className="td-main">
         <NowBlock nw={nw} t={t} />
-        <Exceptions review={d.review} changes={d.changes} clash={clash} unread={unread} t={t} />
+        <Plan/><Exceptions review={d.review} changes={d.changes} clash={clash} unread={unread} t={t} />
         <Letter />
         <section className="td-sec" data-rv aria-label={sd.preview ? "周一" : "今天"}>
           <h2 className="td-h">{sd.preview ? "周一的课" : "今天"}{!sd.preview && <button type="button" className="link td-h-a" onClick={(e) => go("schedule", e.currentTarget)}>本周课表</button>}</h2>
           {sd.preview ? <Folded /> : <><Bells t={t} /><Line items={todays} t={t} /></>}
-          <QuickAdd />
+
           {d.bring.length > 0 && (
             <p className="td-bring"><span>{sd.preview && profile.boarding ? "返校记得带" : "明天带上"}</span>{[...new Set(d.bring.flatMap((b) => b.things))].slice(0, 8).map((x) => <em key={x}>{x}</em>)}</p>
           )}
@@ -422,22 +432,6 @@ function Later({ list, t }: { list: CampusItem[]; t: Date }) {
       ))}
       {list.length > 7 && <button type="button" className="td-more" onClick={() => setAll((v) => !v)}>{all ? "收起" : `另外 ${list.length - 7} 项`}</button>}
     </>
-  );
-}
-
-function QuickAdd() {
-  const [v, setV] = useState("");
-  const input = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    const f = () => { input.current?.focus(); input.current?.scrollIntoView({ block: "center", behavior: "smooth" }); };
-    window.addEventListener("haiz:quickadd", f);
-    return () => window.removeEventListener("haiz:quickadd", f);
-  }, []);
-  return (
-    <label className="td-add">
-      <Icon kind="plus" size={16} />
-      <input ref={input} value={v} placeholder="记一件事…" aria-label="添加待办" enterKeyHint="done" onChange={(e) => setV(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && v.trim()) { addTask(v.trim()); setV(""); toast("已加入"); } }} />
-    </label>
   );
 }
 

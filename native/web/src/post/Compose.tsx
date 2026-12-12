@@ -1,3 +1,9 @@
+import {GlassSelect} from '@/components/liquid-glass/glass-select'
+import {GlassTabs,GlassSlideToConfirm,GlassActionButton} from '@/components/liquid-glass'
+import {GlassDateReel} from '@/components/liquid-glass/glass-date-reel'
+import {GlassInput} from '@/components/liquid-glass/glass-input'
+import {GlassDialog,GlassDialogTrigger,GlassDialogContent,GlassDialogTitle,GlassDialogDescription,GlassDialogClose,GlassDialogFooter} from '@/components/liquid-glass/glass-dialog'
+import {sweepPage} from '@/components/liquid-glass/glass-sweep'
 /**
  * 写信. Two paths from one sheet:
  *   寄出      — HAIZ composes the stamp from the letter (the first smart candidate, or 换一枚 for a
@@ -7,7 +13,7 @@
  * A letter goes to a date, to an item already in the schedule, or to an event described in words.
  * The last two never arrive on their own: HAIZ proposes, the student confirms.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useStore, toast } from "../app/store";
 import { now as clockNow } from "../app/time";
@@ -44,7 +50,7 @@ export function Compose({ onClose, onWorkshop, presetItem }: { onClose(): void; 
   const ok = !!trigger && (title.trim() || body.trim());
 
   useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape" && !document.querySelector('[role="dialog"][data-open],dialog[open]')) onClose(); };
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [onClose]);
@@ -54,12 +60,15 @@ export function Compose({ onClose, onWorkshop, presetItem }: { onClose(): void; 
     return () => clearTimeout(id);
   }, [sent, onClose]);
 
+  const sending=useRef(false)
   const send = () => {
-    if (!ok || !trigger) return;
+    if (!ok || !trigger || sending.current) return;
     const l = postLetter({ ...draft, trigger }, spec, AUTO_PRINT);
+    sending.current=true;
     three();
     toast(kind === "date" ? "信寄出了" : "信寄出了，那件事发生时会先问你", { tone: "lit" });
-    setSent(l);
+    const change=()=>setSent(l)
+    if(!sweepPage({at:{x:innerWidth/2,y:innerHeight/2},work:Promise.resolve(l),change})) change()
   };
 
   const quick = (days: number) => { const d = new Date(t); d.setDate(d.getDate() + days); setDate(ymd(d)); };
@@ -81,28 +90,22 @@ export function Compose({ onClose, onWorkshop, presetItem }: { onClose(): void; 
 
           <div className="cmp-sec">
             <span className="cmp-l">寄到</span>
-            <div className="seg3" role="radiogroup" aria-label="什么时候抵达">
-              {([["date", "某一天"], ["item", "日程里的事"], ["event", "一件事发生时"]] as const).map(([id, n]) => (
-                <button key={id} role="radio" aria-checked={kind === id} className={kind === id ? "on" : ""} onClick={() => setKind(id)}>{n}</button>
-              ))}
-            </div>
+            <GlassTabs className="rf-tabs" aria-label="什么时候抵达" value={kind} onValueChange={setKind} options={[{value:'date',label:'日期'},{value:'item',label:'日程'},{value:'event',label:'事件'}]}/>
             {kind === "date" && (
               <div className="cmp-date">
-                <input type="date" value={date} min={ymd(new Date(t.getTime() + 864e5))} onChange={(e) => setDate(e.target.value)} aria-label="抵达日期" />
+                <GlassDateReel mode="date" locale="zh-CN" aria-label="抵达日期" min={ymd(new Date(t.getTime()+864e5))} value={date} onValueChange={x=>x&&setDate(x)}/>
                 <div className="cmp-quick">{([[7, "一周后"], [30, "一个月后"], [100, "一百天后"], [365, "一年后"]] as const).map(([d, n]) => <button key={d} type="button" onClick={() => quick(d)}>{n}</button>)}</div>
               </div>
             )}
             {kind === "item" && (later.length ? (
-              <select className="cmp-sel" value={itemId} onChange={(e) => setItemId(e.target.value)} aria-label="日程里的事">
-                {later.map((i) => { const d = new Date(i.when!.start!); return <option key={i.id} value={i.id}>{d.getMonth() + 1}/{d.getDate()} · {i.title}</option>; })}
-              </select>
+              <GlassSelect label="日程里的事" value={itemId} onValueChange={v=>v&&setItemId(v)} options={later.map(i=>({value:i.id,label:i.when!.start!.slice(5,10)+" · "+i.title}))}/>
             ) : <p className="cmp-note">日程里还没有以后的事</p>)}
-            {kind === "event" && <input className="cmp-in" value={event} onChange={(e) => setEvent(e.target.value)} placeholder="比如：期中考试考完" maxLength={30} aria-label="哪件事" />}
+            {kind === "event" && <GlassInput value={event} onValueChange={setEvent} placeholder="比如：期中考试考完" maxLength={30} aria-label="哪件事" />}
             {kind !== "date" && <p className="cmp-note">信不会自己抵达。到时 HAIZ 会问你这件事是不是已经发生，你确认后才送到；事情改期，信跟着改寄</p>}
           </div>
 
           <div className="cmp-sec">
-            <input className="cmp-in cmp-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="标题" maxLength={24} aria-label="标题" />
+            <GlassInput value={title} onValueChange={setTitle} placeholder="标题" maxLength={24} aria-label="标题" />
             <textarea className="cmp-body" value={body} onChange={(e) => setBody(e.target.value)} placeholder="想对那时的自己说的话" rows={6} maxLength={2000} aria-label="正文" />
           </div>
 
@@ -112,8 +115,13 @@ export function Compose({ onClose, onWorkshop, presetItem }: { onClose(): void; 
               <small>换一枚</small>
             </button>
             <div className="cmp-acts">
-              <button type="button" className="btn-lamp" disabled={!ok} onClick={send}>寄出</button>
-              <button type="button" className="btn-sec" disabled={!ok} onClick={() => trigger && onWorkshop({ ...draft, trigger }, spec)}>去工坊亲手印</button>
+              <GlassDialog><GlassDialogTrigger disabled={!ok}>寄出</GlassDialogTrigger><GlassDialogContent>
+<GlassDialogTitle>{title.trim()||"给未来的我"}</GlassDialogTitle>
+<GlassDialogDescription>{kind==="date"?date+" 早上 7 点抵达":kind==="item"?later.find(i=>i.id===itemId)?.title:event}</GlassDialogDescription>
+<GlassSlideToConfirm onConfirm={send} pendingLabel="投递中" successLabel="已寄出" errorLabel="请重试">滑动寄出</GlassSlideToConfirm>
+<GlassDialogFooter><GlassDialogClose>继续编辑</GlassDialogClose></GlassDialogFooter>
+</GlassDialogContent></GlassDialog>
+              <GlassActionButton disabled={!ok} pendingLabel="准备邮票" successLabel="已备好" onAction={() => trigger && onWorkshop({ ...draft, trigger }, spec)}>去工坊亲手印</GlassActionButton>
             </div>
           </div>
         </div>

@@ -12,23 +12,27 @@
   },
   "license": "SEE LICENSE IN ../../../LICENSING.md",
   "devDependencies": {
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "^4.3.4",
-    "typescript": "^5.6.3",
-    "vite": "^5.4.11"
+    "typescript": "5.9.3",
+    "vite": "5.4.21"
   },
   "dependencies": {
     "@fontsource/noto-sans-sc": "^5.1.1",
     "@fontsource/noto-serif-sc": "^5.1.1",
+    "@tailwindcss/vite": "4.3.5",
     "@types/d3-contour": "^3.0.6",
     "@types/three": "^0.170.0",
+    "@ui-sdk/core": "0.1.0-beta.13",
+    "@ui-sdk/react": "0.1.0-beta.13",
     "d3-contour": "^4.0.2",
     "jsh_rime": "^2.0.2",
     "onnxruntime-web": "^1.24.3",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "sql.js": "^1.13.0",
+    "tailwindcss": "4.3.5",
     "three": "^0.170.0"
   },
   "private": true,

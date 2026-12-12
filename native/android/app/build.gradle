@@ -4,13 +4,13 @@ android {
     namespace "space.haiz.app.preview"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "space.haiz.app.preview"
+        applicationId "space.haiz.app.refraction"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // HAIZ keeps one package id and one signing key forever so every build updates in place.
         // versionCode must only grow: 2105 = 1.5.5 (Flutter), 2106 = 006 preview, 2107 = Native 001, 2108 = Native 002, 2109 = Native 002.1, 2110 = Native 003, 2111 = Native 003.1.
-        versionCode Integer.parseInt(System.getenv("HAIZ_VERSION_CODE") ?: "2111")
-        versionName System.getenv("HAIZ_VERSION_NAME") ?: "1.8.1-native.003.1"
+        versionCode Integer.parseInt(System.getenv("HAIZ_VERSION_CODE") ?: "1")
+        versionName System.getenv("HAIZ_VERSION_NAME") ?: "0.1-refraction"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         // Native 004: ONNX Runtime ships native code. Phones only (64- and 32-bit ARM); emulators use an ARM image.
         ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }

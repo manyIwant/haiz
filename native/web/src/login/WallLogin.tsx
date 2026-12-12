@@ -1,3 +1,6 @@
+import {GlassInput} from '@/components/liquid-glass/glass-input'
+import {GlassButton,GlassTabs} from '@/components/liquid-glass'
+import {Checkbox} from '@/components/liquid-glass/controls/Checkbox'
 /**
  * 灯墙 · the wall-light login and the identity wall (HAIZ Native 003).
  *
@@ -70,7 +73,7 @@ export function WallLogin({ mode, onDone, onCancel }: { mode: "first" | "switch"
     panel.current.classList.remove("shake"); void panel.current.offsetWidth; panel.current.classList.add("shake");
   };
   const deny = (text: string) => { latched.current = true; setPhase("error"); setMsg({ text, error: true }); shake(); };
-  const edit = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => { latched.current = false; setMsg(null); setF({ ...f, [k]: e.target.value }); };
+  const edit = (k: keyof typeof f) => (value:string) => { latched.current = false; setMsg(null); setF({ ...f, [k]: value }); };
 
   async function submit(e?: React.FormEvent) {
     e?.preventDefault();
@@ -236,20 +239,18 @@ export function WallLogin({ mode, onDone, onCancel }: { mode: "first" | "switch"
         <h1 id="lw-title">{form ? (ids.length ? "新的校园身份" : "点亮你的灯") : "选择一盏灯"}</h1>
 
         {form ? (
-          <form onSubmit={submit} noValidate>
+          <form data-theme="dark" onSubmit={submit} noValidate>
             <label className="lw-label" htmlFor="lw-school">学校</label>
-            <div className="lw-field"><input id="lw-school" value={f.school} placeholder="你的学校" autoComplete="organization" enterKeyHint="next" onFocus={() => setFocus("school")} onBlur={() => setFocus(null)} onChange={edit("school")} /><span className="lw-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9.5 12 5l9 4.5-9 4.5z" /><path d="M7 11.6V16c1.4 1.3 3 2 5 2s3.6-.7 5-2v-4.4" /></svg></span></div>
+            <div className="rf-login"><GlassInput clearLabel="清空" id="lw-school" value={f.school} placeholder="你的学校" autoComplete="organization" enterKeyHint="next" onFocus={() => setFocus("school")} onBlur={() => setFocus(null)} onValueChange={edit("school")} /></div>
             <label className="lw-label" htmlFor="lw-name">姓名</label>
-            <div className="lw-field"><input id="lw-name" value={f.name} placeholder="写下你的名字" autoComplete="name" enterKeyHint="next" onFocus={() => setFocus("name")} onBlur={() => setFocus(null)} onChange={edit("name")} /><span className="lw-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.3" /><path d="M4.5 20c.5-4.1 3.4-6.1 7.5-6.1s7 2 7.5 6.1" /></svg></span></div>
+            <div className="rf-login"><GlassInput clearLabel="清空" id="lw-name" value={f.name} placeholder="写下你的名字" autoComplete="name" enterKeyHint="next" onFocus={() => setFocus("name")} onBlur={() => setFocus(null)} onValueChange={edit("name")} /></div>
             <div className="lw-row">
-              <div><label className="lw-label" htmlFor="lw-cls">班级</label><div className="lw-field"><input id="lw-cls" value={f.cls} placeholder="高二（3）班" enterKeyHint="next" onFocus={() => setFocus("cls")} onBlur={() => setFocus(null)} onChange={edit("cls")} /></div></div>
-              <div><label className="lw-label" htmlFor="lw-no">学号</label><div className="lw-field"><input id="lw-no" value={f.no} placeholder="选填" inputMode="numeric" enterKeyHint="done" onFocus={() => setFocus("no")} onBlur={() => setFocus(null)} onChange={edit("no")} /></div></div>
+              <div><label className="lw-label" htmlFor="lw-cls">班级</label><div className="rf-login"><GlassInput clearLabel="清空" id="lw-cls" value={f.cls} placeholder="高二（3）班" enterKeyHint="next" onFocus={() => setFocus("cls")} onBlur={() => setFocus(null)} onValueChange={edit("cls")} /></div></div>
+              <div><label className="lw-label" htmlFor="lw-no">学号</label><div className="rf-login"><GlassInput clearLabel="清空" id="lw-no" value={f.no} placeholder="选填" inputMode="numeric" enterKeyHint="done" onFocus={() => setFocus("no")} onBlur={() => setFocus(null)} onValueChange={edit("no")} /></div></div>
             </div>
             <div className="lw-meta">
-              <label className="lw-check"><input type="checkbox" checked={f.start === "sample"} onChange={(e) => setF({ ...f, start: e.target.checked ? "sample" : "blank" })} /> 带示例课表与任务</label>
-              <div className="lw-seg" role="radiogroup" aria-label="身份">
-                {(["student", "teacher"] as const).map((r) => <button key={r} type="button" role="radio" aria-checked={f.role === r} className={f.role === r ? "is-on" : ""} onClick={() => setF({ ...f, role: r })}>{r === "student" ? "学生" : "教师"}</button>)}
-              </div>
+              <Checkbox checked={f.start==="sample"} size="sm" label="带示例课表与任务" onChange={v=>setF({...f,start:v?"sample":"blank"})}/>
+<GlassTabs aria-label="身份" size="sm" value={f.role} options={[{value:"student",label:"学生"},{value:"teacher",label:"教师"}]} onValueChange={role=>setF({...f,role})}/>
             </div>
             <div className="lw-meta lw-meta--tones">
               <span>灯色</span>
@@ -257,9 +258,9 @@ export function WallLogin({ mode, onDone, onCancel }: { mode: "first" | "switch"
                 {(Object.keys(TONE_NAMES) as LampTone[]).map((t) => <button key={t} type="button" role="radio" aria-checked={f.lamp === t} aria-label={TONE_NAMES[t]} title={TONE_NAMES[t]} className={f.lamp === t ? "is-on" : ""} style={{ ["--c" as any]: TONE_CSS[t] }} onClick={() => setF({ ...f, lamp: t })} />)}
               </div>
             </div>
-            <button className="lw-action" type="submit" disabled={busy}>
+            <GlassButton material="tinted" className="w-full bg-white text-neutral-900" size="lg" type="submit" disabled={busy}>
               {phase === "checking" ? <span className="lw-busy" aria-label="正在点灯" /> : <span>{phase === "success" ? "欢迎" : "点 亮"}</span>}
-            </button>
+            </GlassButton>
           </form>
         ) : (
           <div className="lw-list">

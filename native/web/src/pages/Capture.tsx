@@ -101,7 +101,7 @@ function marks(text: string, r: RawMessage["result"]): { s: number; e: number; c
 }
 function Marked({ raw }: { raw: RawMessage }) {
   const ms = marks(raw.text, raw.result);
-  const parts: JSX.Element[] = [];
+  const parts: React.JSX.Element[] = [];
   let k = 0;
   for (const m of ms) { if (m.s > k) parts.push(<span key={k} data-o={k}>{raw.text.slice(k, m.s)}</span>); parts.push(<mark key={"m" + m.s} data-o={m.s} className={m.cls} title={m.tip}>{raw.text.slice(m.s, m.e)}</mark>); k = m.e; }
   if (k < raw.text.length) parts.push(<span key={k} data-o={k}>{raw.text.slice(k)}</span>);

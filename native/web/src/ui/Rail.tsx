@@ -384,12 +384,12 @@ export function Rail({ compact, drawer }: { compact: boolean; drawer?: RailDrawe
       {drawer ? (
         <button type="button" className="rail-brand rail-who" onClick={() => { drawer.onClose(); setState({ wallOpen: true }); }}>
           <span className="rail-seal">海</span>
-          <span className="rail-bt"><b>{who?.name ?? "HAIZ"}</b><small>{[who?.school, who?.cls].filter(Boolean).join(" · ") || (__FLAVOR__ === "afterword" ? "下文实验版" : "非官方 · 演示原型")} · 切换身份</small></span>
+          <span className="rail-bt"><b>{who?.name ?? "HAIZ"}</b><small>{[who?.school, who?.cls].filter(Boolean).join(" · ") || (__FLAVOR__ === "refraction" ? "折光实验版" : "非官方 · 演示原型")} · 切换身份</small></span>
         </button>
       ) : (
         <a className="rail-brand" href="#/today" onClick={(e) => { e.preventDefault(); go("today"); }}>
           <span className="rail-seal">海</span>
-          <span className="rail-bt"><b>HAIZ</b><small>{__FLAVOR__ === "afterword" ? "下文实验版" : "非官方 · 演示原型"}</small></span>
+          <span className="rail-bt"><b>HAIZ</b><small>{__FLAVOR__ === "refraction" ? "折光实验版" : "非官方 · 演示原型"}</small></span>
         </a>
       )}
       <div className="rail-scroll">

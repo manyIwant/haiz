@@ -10,7 +10,7 @@ let total = 0;
 for (const f of files) { const s = statSync(f).size; total += s; const k = f.slice(out.length + 1).split("/")[0]; by[k] = (by[k] || 0) + s; }
 console.log(`preview: ${files.length} files, ${(total / 1048576).toFixed(1)} MB`);
 for (const [k, v] of Object.entries(by).sort((a, b) => b[1] - a[1])) console.log(`  ${k.padEnd(16)} ${(v / 1024).toFixed(0)} KB`);
-for (const page of ["index.html", "bench.html"]) {
+for (const page of ["index.html", "bench.html","glass.html"]) {
   const html = readFileSync(join(out, page), "utf8");
   if (/src="\/src\/|href="\/src\//.test(html)) { console.error(`${page} still references /src — build is broken`); process.exit(1); }
 }

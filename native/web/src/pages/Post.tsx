@@ -1,3 +1,4 @@
+import {GlassButton,GlassBadge} from '@/components/liquid-glass'
 /**
  * 信箱 · 未来信箱. The page leads with the one letter that needs you (arrived, or waiting for you to
  * confirm its event); otherwise with the next arrival and the days left, rolled. Below, quietly:
@@ -40,7 +41,7 @@ export function Post({ phone, sub }: { phone: boolean; sub: string }) {
 
   const counts = [road.length + asking.length && `${road.length + asking.length} 封在路上`, album.length && `${album.length} 封已重逢`].filter(Boolean).join(" · ");
   // one jade button per screen: 写信 leads only when no letter is waiting for you
-  const write = <button type="button" className={"btn " + (arrived.length || asking.length ? "btn--line" : "btn--pri")} onClick={() => setWriting(true)}>写信</button>;
+  const write = <GlassButton material="tinted" className="bg-[#146552] text-white" onClick={()=>setWriting(true)}>写信</GlassButton>;
 
   if (sub === "album") {
     return (
@@ -98,7 +99,7 @@ function Lead({ arrived, asking, next, now, items, onOpen, onWrite }: { arrived:
         {arrived.map((l) => (
           <button key={l.id} type="button" className="env env--big" data-env={l.id} onClick={(e) => onOpen(l.id, e.currentTarget.getBoundingClientRect())}>
             <span className="env-stamp"><LetterStamp letter={l} f={1} /></span>
-            <span className="env-tx"><b className="t-voice">{l.title}</b><small>{md(l.sentAt)}寄出 · 走了 <span className="t-num">{daysOnRoad(l, now)}</span> 天{l.trigger.kind === "date" ? "" : ` · ${triggerText(l.trigger, items)}`}</small><em>拆开</em></span>
+            <span className="env-tx"><b className="t-voice">{l.title}</b><small>{md(l.sentAt)}寄出 · 走了 <span className="t-num">{daysOnRoad(l, now)}</span> 天{l.trigger.kind === "date" ? "" : ` · ${triggerText(l.trigger, items)}`}</small><GlassBadge>拆开</GlassBadge></span>
           </button>
         ))}
       </section>
@@ -110,7 +111,7 @@ function Lead({ arrived, asking, next, now, items, onOpen, onWrite }: { arrived:
     <section className="post-lead post-lead--empty" data-rv>
       <h2 className="post-lead-t">没有在路上的信</h2>
       <p className="post-lead-s">写给某一天，或者某件事发生的时候</p>
-      <button type="button" className="btn btn--pri" onClick={onWrite}>写信</button>
+      <GlassButton onClick={onWrite}>写信</GlassButton>
     </section>
   );
 }

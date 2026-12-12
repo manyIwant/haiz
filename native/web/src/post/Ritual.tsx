@@ -49,7 +49,7 @@ function useStage(mode: "make" | "arrive", opts: Record<string, unknown>) {
 const clipOf = (r: DOMRect) => `inset(${Math.max(0, r.top).toFixed(1)}px ${Math.max(0, innerWidth - r.right).toFixed(1)}px ${Math.max(0, innerHeight - r.bottom).toFixed(1)}px ${Math.max(0, r.left).toFixed(1)}px round 3px)`;
 const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function Shell({ snap, onClose, cv, st, children, label, from, shut }: { snap: Snap | null; onClose(): void; cv: React.RefObject<HTMLCanvasElement>; st: React.MutableRefObject<any>; children?: React.ReactNode; label: string; from?: { rect: DOMRect; sel?: string }; shut?: React.MutableRefObject<() => void> }) {
+function Shell({ snap, onClose, cv, st, children, label, from, shut }: { snap: Snap | null; onClose(): void; cv: React.RefObject<HTMLCanvasElement | null>; st: React.MutableRefObject<any>; children?: React.ReactNode; label: string; from?: { rect: DOMRect; sel?: string }; shut?: React.MutableRefObject<() => void> }) {
   const root = useRef<HTMLDivElement>(null);
   const closing = useRef(false);
   const close = () => {

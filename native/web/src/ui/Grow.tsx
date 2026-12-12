@@ -16,7 +16,7 @@ import { Skin } from "./skin";
 
 export type GrowProps = {
   open: boolean;
-  anchor: RefObject<HTMLElement>;
+  anchor: RefObject<HTMLElement | null>;
   /** the stage's size */
   w: number;
   h: number;

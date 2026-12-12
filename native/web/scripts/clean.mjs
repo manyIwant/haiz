@@ -4,7 +4,7 @@ import { rmSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 const out = resolve(dirname(fileURLToPath(import.meta.url)), "../../www");
-for (const p of ["assets", "index.html", "bench.html"]) {
+for (const p of ["assets", "index.html", "bench.html","glass.html"]) {
   const f = resolve(out, p);
   if (existsSync(f)) { rmSync(f, { recursive: true, force: true }); console.log("clean", p); }
 }

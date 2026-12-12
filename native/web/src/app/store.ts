@@ -144,9 +144,9 @@ export function useStore<T>(sel: (s: State) => T): T {
 /* ---------------- theme & motion ---------------- */
 export function applyTheme() {
   const r = document.documentElement;
-  if (state.theme === "system") r.removeAttribute("data-theme");
-  else r.setAttribute("data-theme", state.theme);
+
   const dark = state.theme === "dark" || (state.theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+  r.dataset.theme=dark?"dark":"light";
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0f1210" : "#f4f2ec");
   applyDaylight();
 }
@@ -198,8 +198,8 @@ export function toggleTask(id: string) {
   if (it) { setState((s) => ({ items: s.items.map((i) => (i.id === id ? complete(i, i.status !== "done") : i)) })); return; }
   setState((s) => ({ tasks: s.tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t)) }));
 }
-export function addTask(title: string, subject = "日常") {
-  if (state.identity) { const it = manual(title, { subject }); setState((s) => ({ items: [it, ...s.items] })); return; }
+export function addTask(title: string, subject = "日常", when?: CampusItem["when"]) {
+  if (state.identity) { const it = manual(title, { subject, when }); setState((s) => ({ items: [it, ...s.items] })); return; }
   const t: Task = { id: "u" + Date.now(), title, subject, due: "今天", note: "", done: false, mine: true };
   setState((s) => ({ tasks: [t, ...s.tasks] }));
 }
