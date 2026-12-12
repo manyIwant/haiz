@@ -1,3 +1,4 @@
+import {GlassButton} from '@/components/liquid-glass'
 /** 导入课表 / 日历: choose or paste → preview → confirm → undo. Nothing changes before 确认. */
 import { useRef, useState } from "react";
 import { toast } from "../app/store";
@@ -22,8 +23,8 @@ export function ScheduleImport() {
       <textarea className="klass-ta" rows={4} value={txt} placeholder={"节次,周一,周二,周三,周四,周五\n1,语文,数学,英语,物理,化学"} onChange={(e) => read(e.target.value)} />
       <div className="ib-acts">
         <input ref={file} type="file" hidden accept=".csv,.tsv,.txt,.ics,text/csv,text/calendar" onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) read(await f.text(), f.name.toLowerCase()); }} />
-        <button type="button" className="ib-act" onClick={() => file.current?.click()}>选择文件</button>
-        {canUndo() && <button type="button" className="ib-act ib-act--ghost" onClick={async () => { toast(await undoLast()); force((x) => x + 1); }}>撤销上次导入</button>}
+        <GlassButton onClick={() => file.current?.click()}>选择文件</GlassButton>
+        {canUndo() && <GlassButton onClick={async () => { toast(await undoLast()); force((x) => x + 1); }}>撤销上次导入</GlassButton>}
       </div>
       {week && (
         <div className="imp-prev">
@@ -33,14 +34,14 @@ export function ScheduleImport() {
             <span />{WEEKDAYS.slice(0, 5).map((w) => <b key={w}>{w}</b>)}
             {PERIODS.map((p, r) => [<small key={"p" + r}>{p.n}</small>, ...week.week.map((d, i) => <span key={i + "-" + r} className={d[r]?.subject ? "" : "is-empty"}>{d[r]?.subject || "—"}</span>)])}
           </div>
-          <div className="ib-acts"><button type="button" className="ib-act ib-act--pri" disabled={!week.filled} onClick={async () => { await applyWeek(week.week); setWeekP(null); setTxt(""); toast("课表已更新，可以撤销"); }}>确认替换课表</button></div>
+          <div className="ib-acts"><GlassButton disabled={!week.filled} onClick={async () => { await applyWeek(week.week); setWeekP(null); setTxt(""); toast("课表已更新，可以撤销"); }}>确认替换课表</GlassButton></div>
         </div>
       )}
       {ics && (
         <div className="imp-prev">
           {ics.warnings.map((w, i) => <p key={i} className="pk-meta">{w}</p>)}
           <ul className="klass-feed">{ics.events.slice(0, 20).map((e, i) => <li key={i}><b>{e.title}</b><small>{e.start.replace("T", " ")}{e.place ? ` · ${e.place}` : ""}</small></li>)}</ul>
-          <div className="ib-acts"><button type="button" className="ib-act ib-act--pri" disabled={!ics.events.length} onClick={() => { applyItems(icsToItems(ics.events)); setIcs(null); setTxt(""); toast(`已导入 ${ics.events.length} 项，可以撤销`); }}>确认导入 {ics.events.length} 项</button></div>
+          <div className="ib-acts"><GlassButton disabled={!ics.events.length} onClick={() => { applyItems(icsToItems(ics.events)); setIcs(null); setTxt(""); toast(`已导入 ${ics.events.length} 项，可以撤销`); }}>确认导入 {ics.events.length} 项</GlassButton></div>
         </div>
       )}
     </details>

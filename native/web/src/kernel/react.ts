@@ -66,7 +66,7 @@ export function velocityTracker() {
 }
 
 /** Whether an element is on screen (live loops pause when it is not — Hairline rule 07). */
-export function useVisible(ref: React.RefObject<Element>) {
+export function useVisible(ref: React.RefObject<Element | null>) {
   const vis = useRef(false);
   useEffect(() => {
     const el = ref.current;

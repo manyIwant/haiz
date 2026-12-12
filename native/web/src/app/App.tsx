@@ -2,10 +2,14 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, lazy, Suspense, 
 import { useViewport } from "../kernel/react";
 import { useRoute, go, takeOrigin, TITLES, PRIMARY } from "./router";
 import { useStore, setState, applyTheme, applyMotionVars, pauseFocus, stopFocus, fmtClock } from "./store";
-import { search } from "./commands";
+
 import { Rail } from "../ui/Rail";
 import { Toolbar } from "../ui/Toolbar";
 import { Dock } from "../ui/dock/Dock";
+import { search } from "./commands";
+import { PageFeather } from "../refraction/PageFeather";
+import {Toasts} from "../refraction/Navigation";
+import {GlassButton} from "@/components/liquid-glass";
 import type { DockItem } from "../ui/dock/engine";
 import { Detail } from "../ui/Detail";
 import { Icon } from "../ui/controls";
@@ -58,7 +62,7 @@ export function App() {
   // the inspector belongs to a page: leaving the page closes it
   useEffect(() => { setState({ inspector: null, lensOpen: false }); window.scrollTo({ top: 0 }); }, [route.page]);
 
-  const page = <PageHost route={route.raw} phone={phone} />;
+  const page = <><PageHost route={route.raw} phone={phone} /><PageFeather /></>;
 
   return phone ? (
     <div className="app app--phone" data-role={role === "teacher" ? "teacher" : undefined}>
@@ -148,12 +152,12 @@ function PhoneTop({ page }: { page: string }) {
     {curtain && <PhoneRail onClose={() => setCurtain(false)} />}
     <header className={"ptop" + (scrolled ? " is-scrolled" : "")}>
       {pushed
-        ? <button type="button" className="ptop-back" onClick={() => (history.length > 1 ? history.back() : go(PARENT[page] ?? "today"))} aria-label="返回"><svg viewBox="0 0 16 16"><path d="M10 3 L5 8 L10 13" /></svg><span>{TITLES[PARENT[page]] ?? "返回"}</span></button>
-        : <button type="button" className="ptop-seal" aria-label="全部去处" onClick={() => setCurtain(true)}>海</button>}
+        ? <GlassButton size="sm" type="button"  onClick={() => (history.length > 1 ? history.back() : go(PARENT[page] ?? "today"))} aria-label="返回"><svg viewBox="0 0 16 16"><path d="M10 3 L5 8 L10 13" /></svg><span>{TITLES[PARENT[page]] ?? "返回"}</span></GlassButton>
+        : <GlassButton size="sm" type="button" material="tinted" className="bg-[#146552] text-white" aria-label="全部去处" onClick={() => setCurtain(true)}>海</GlassButton>}
       <span className="ptop-t">{TITLES[page]}</span>
       <span className="ptop-r">
         <ThemeToggle size="sm" />
-        <button type="button" className="ptop-btn" aria-label="通知" onClick={(e) => go("campus/notice", e.currentTarget)}><Icon kind="bell" size={21} />{unread && <i className="ptop-dot" />}</button>
+        <GlassButton size="sm" type="button"  aria-label="通知" onClick={(e) => go("campus/notice", e.currentTarget)}><Icon kind="bell" size={21} />{unread && <i className="ptop-dot" />}</GlassButton>
       </span>
     </header>
     </>
@@ -260,14 +264,3 @@ function DeskDock({ page, focusLive, focusText, paused }: { page: string; focusL
     />
   );
 }
-
-/* ---------------- toasts: they rise from the dock (phone) or drop from the bar (desk) ---------------- */
-function Toasts({ phone }: { phone?: boolean }) {
-  const toasts = useStore((s) => s.toasts);
-  return (
-    <div className={"toasts" + (phone ? " toasts--phone" : "")} aria-live="polite">
-      {toasts.map((t) => <div key={t.id} className={"toast glaze" + (t.tone === "lit" ? " toast--lit" : "")}><i className="toast-dot" />{t.text}</div>)}
-    </div>
-  );
-}
-

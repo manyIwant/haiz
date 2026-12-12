@@ -1,3 +1,4 @@
+import {GlassButton} from '@/components/liquid-glass'
 /**
  * 我 · who you are this semester, and how the product should behave for you. The settings are
  * real: 动态强度 drives the one global clock (0 lands everything instantly), the theme writes
@@ -90,10 +91,10 @@ export function Me({ phone }: { phone: boolean }) {
       <Section title="接入">
         <div className="set">
           <Row t="班群通知接入" d="默认关闭，只在本机处理">
-            <button type="button" className="set-btn" onClick={(e) => go("inbox", e.currentTarget)}>打开收件</button>
+            <GlassButton size="sm" onClick={(e) => go("inbox", e.currentTarget)}>打开收件</GlassButton>
           </Row>
           <Row t="班级空间" d="老师发布的内容进入收件，确认后才加入。目前是本机模拟服务器">
-            <button type="button" className="set-btn" onClick={(e) => go("class", e.currentTarget)}>打开</button>
+            <GlassButton size="sm" onClick={(e) => go("class", e.currentTarget)}>打开</GlassButton>
           </Row>
         </div>
       </Section>
@@ -103,19 +104,20 @@ export function Me({ phone }: { phone: boolean }) {
       <Section title="高级">
         <div className="set">
           <Row t="智能与资源" d="识别引擎、资源包、校园词典与诊断">
-            <button type="button" className="set-btn" onClick={(e) => go("intel", e.currentTarget)}>打开</button>
+            <GlassButton size="sm" onClick={(e) => go("intel", e.currentTarget)}>打开</GlassButton>
           </Row>
-          {__FLAVOR__ === "afterword" && <Row t="设计实验室" d="玻璃三档、日程捏合、可抛掷面板、展开与收回">
-            <button type="button" className="set-btn" onClick={(e) => go("lab", e.currentTarget)}>打开</button>
+          <Row t="折光 · 组件试验台" d="拖动、折射、波前与帧率"><GlassButton size="sm" onClick={()=>location.assign("./glass.html")}>打开</GlassButton></Row>
+          {__FLAVOR__ === "refraction" && <Row t="设计实验室" d="玻璃三档、日程捏合、可抛掷面板、展开与收回">
+            <GlassButton size="sm" onClick={(e) => go("lab", e.currentTarget)}>打开</GlassButton>
           </Row>}
-          <Row t="版本与更新" d={__FLAVOR__ === "afterword" ? <>{ver} · 实验版，数据与正式版分开，不自动更新</> : <>{ver}</>}>
-            <button type="button" className="set-btn" onClick={() => setState({ updateOpen: true })}>检查更新</button>
+          <Row t="版本与更新" d={__FLAVOR__ === "refraction" ? <>{ver} · 实验版，数据与正式版分开，不自动更新</> : <>{ver}</>}>
+            <GlassButton size="sm" onClick={() => setState({ updateOpen: true })}>检查更新</GlassButton>
           </Row>
           <Row t="性能面板" d="帧率、长任务与内存">
             <Switch checked={perf} onChange={(v) => setState({ perfPanel: v })} label="性能面板" />
           </Row>
           {isNative() && <Row t="输入法列表">
-            <button type="button" className="set-btn" onClick={() => void HaizNative.pickInputMethod()}>选择</button>
+            <GlassButton size="sm" onClick={() => void HaizNative.pickInputMethod()}>选择</GlassButton>
           </Row>}
           <Row t="教师身份" d="切换后出现教师工作台">
             <Switch checked={teacher} onChange={(v) => { setState({ role: v ? "teacher" : "student" }); if (v) go("teacher"); }} label="教师身份" />

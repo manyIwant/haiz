@@ -1,3 +1,6 @@
+import {Finder} from '../refraction/Navigation'
+import {Segmented} from '../ui/controls'
+import {GlassAccordion,GlassAccordionItem,GlassAccordionTrigger,GlassAccordionContent} from '@/components/liquid-glass/glass-accordion'
 import { useState } from "react";
 import { setState, startFocus } from "../app/store";
 import { go } from "../app/router";
@@ -31,7 +34,7 @@ export function Study({ phone }: { phone: boolean }) {
         sub={<>{n.now ? "这节" : n.label.startsWith("明天") ? "明天第一节" : "下一节"} <b>{n.course.subject}</b>　{n.course.topic}</>}
         aside={!phone && <Button kind="pri" icon="focus" onClick={() => { startFocus(25, "预习"); go("focus"); }}>预习 25 分钟</Button>} />
 
-      {!hasDesk && <div className="study-relay" data-rv>
+      <div className="rf-study"><Finder/></div>{!hasDesk && <div className="study-relay" data-rv>
         <div className="relay-l">
           <span className="relay-k">上次停在</span>
           <b className="relay-t">楞次定律 第 2 页</b>
@@ -46,22 +49,9 @@ export function Study({ phone }: { phone: boolean }) {
       <StudySlips />
 
       <Section title="笔记" action={<span className="t-meta">{notes.length} 篇</span>}>
-        <div className="chips" role="tablist" aria-label="按学科筛选">
-          {SUBJECTS.filter((s) => s === "全部" || counts[s]).map((s) => <Chip key={s} on={sub === s} onClick={() => setSub(s)}>{s}{s !== "全部" && counts[s] ? <span className="chip-n t-num">{counts[s]}</span> : null}</Chip>)}
-        </div>
-        <ul className="notes">
-          {notes.map((m) => (
-            <li key={m.id}>
-              <button type="button" className="note" onClick={(e) => setState({ inspector: { kind: "note", id: m.id, from: e.currentTarget.getBoundingClientRect() } })}>
-                <span className="note-sub">{m.subject}</span>
-                <span className="note-m"><span className="note-t">{m.title}</span><span className="note-x">{m.excerpt}</span></span>
-                <span className="note-k t-num">{m.when}<small>{m.pages} 页</small></span>
-              </button>
-            </li>
-          ))}
-          {!notes.length && <li className="empty">这个学科还没有笔记</li>}
-        </ul>
-      </Section>
+        <Segmented label="按学科筛选" value={sub} onChange={setSub} options={SUBJECTS.filter(s=>s==="全部"||counts[s]).map(id=>({id,label:id}))}/>
+<GlassAccordion variant="tiles">{notes.map(m=><GlassAccordionItem key={m.id} value={m.id}><GlassAccordionTrigger>{m.subject}　{m.title}</GlassAccordionTrigger><GlassAccordionContent><p>{m.excerpt}</p><small>{m.when} · {m.pages} 页</small><Button onClick={e=>setState({inspector:{kind:'note',id:m.id,from:e.currentTarget.getBoundingClientRect()}})}>阅读笔记</Button></GlassAccordionContent></GlassAccordionItem>)}</GlassAccordion>
+</Section>
 
       <Section title="交互实验册" action={<a className="link" href="https://haiz.space/lab/" target="_blank" rel="noopener">主站完整实验册 ↗</a>}>
         <div className={"labs" + (lab ? "" : " is-closed")}>

@@ -199,7 +199,7 @@ function CutTray({ paper, onDone }: { paper: Paper; onDone: () => void }) {
     const y = Math.max(0, Math.min(H, ((e.clientY - r.top) / r.height) * H));
     setCuts((cs) => cs.map((c, i) => i !== d.i ? c : d.edge === "y0" ? { ...c, y0: Math.min(y, c.y1 - H * 0.02) } : { ...c, y1: Math.max(y, c.y0 + H * 0.02) }));
   };
-  const commit = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const commit = (e: React.MouseEvent<HTMLElement>) => {
     const at = nowT();
     const paperName = name.trim() || `${new Date(at).getMonth() + 1}月${new Date(at).getDate()}日的卷子`;
     const slips = cuts.filter((c) => c.on).map((c, i) => cutSlip({ id: uid() + i, subject, paper: paperName, ...slipImages(paper, c), at }));

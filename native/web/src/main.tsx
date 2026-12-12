@@ -13,10 +13,11 @@ import "./styles/tier.css";
 import { applyTier } from "./ui/tier";
 applyTier();
 import { Root } from "./app/Root";
-import { installLight } from "./ui/light";
 import { installPostClock } from "./post/clock";
 
-installLight();
+import "./glass.css";
+import "./refraction/screen.css";
+
 installAndroid();
 installNative();
 installPostClock();

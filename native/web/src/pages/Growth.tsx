@@ -1,3 +1,4 @@
+import {GlassTabs,GlassActionButton} from '@/components/liquid-glass'
 /** 成长记录 · what you kept, not how you rank. */
 import { useMemo, useState } from "react";
 import { weekSoFar } from "../data/demo";
@@ -42,7 +43,8 @@ export function Growth({ phone }: { phone: boolean }) {
         <div className="gr-facts">
           <p className="gr-lead" aria-live="polite"><Roll value={String(pick === null ? kept : weights[pick])} className="gr-n t-num" label={`${pick === null ? kept : weights[pick]} 件事`} /><span className="gr-u">件事</span></p>
           <p className="gr-sub">{pick === null ? "这学期记下的" : pick === wk - 1 ? "这周记下的" : `第 ${pick + 1} 周记下的`} <Demo /></p>
-          <dl className="facts">
+          <GlassTabs aria-label="统计范围" options={[{value:"term",label:"学期"},{value:"week",label:"本周"}]} value={pick===null?"term":pick===wk-1?"week":null} onValueChange={v=>setPick(v==="term"?null:wk-1)}/>
+<dl className="facts">
             <div><dt>这是第</dt><dd><b className="t-num">{wk}</b> 周</dd></div>
             <div><dt>这周专注</dt><dd><b className="t-num">{weekSum("focus")}</b> 分钟</dd></div>
             <div><dt>这周完成</dt><dd><b className="t-num">{weekSum("tasks")}</b> 项</dd></div>
@@ -60,7 +62,7 @@ export function Growth({ phone }: { phone: boolean }) {
           ))}
         </div>
       </Section>
-      <Section title="每个月" action={<button type="button" className="link" onClick={async () => { const d = new Date().toISOString().slice(0, 10); await saveText(`haiz-nianlun-${d}.html`, yearbookHtml()); await saveText(`haiz-nianlun-${d}.json`, archiveJson()); toast("已导出：纪念册（HTML）和完整数据（JSON）"); }}>导出纪念册</button>}>
+      <Section title="每个月" action={<GlassActionButton pendingLabel="导出中" successLabel="已导出" resetAfter={1800} onAction={async () => { const d = new Date().toISOString().slice(0, 10); await saveText(`haiz-nianlun-${d}.html`, yearbookHtml()); await saveText(`haiz-nianlun-${d}.json`, archiveJson()); toast("已导出：纪念册（HTML）和完整数据（JSON）"); }}>导出纪念册</GlassActionButton>}>
         <div className="arch arch--list">
           <ul className="arch-m">{arch.slice().reverse().slice(0, 6).map((r) => <li key={r.key}><b>{r.label}</b><span>{r.items.length} 件事 · 完成 {r.done}{r.changed ? ` · ${r.changed} 件有过变化` : ""}</span></li>)}</ul>
         </div>

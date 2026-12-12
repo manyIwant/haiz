@@ -42,9 +42,9 @@ function listen() {
 }
 
 /** 下文 · the experimental app is a separate package: it never fetches or installs HAIZ updates */
-export const AFTERWORD = __FLAVOR__ === "afterword";
+export const AFTERWORD = __FLAVOR__ === "refraction";
 export async function check(manual = false): Promise<UpdState> {
-  if (AFTERWORD) { set({ phase: "unsupported", error: "这是「下文」实验版，单独安装，不自动更新。新版本在 GitHub 的实验发布页下载；正式版 HAIZ 不受影响" }); return st; }
+  if (AFTERWORD) { set({ phase: "unsupported", error: "折光实验版单独安装，不自动更新。正式版和下文的数据保持独立。" }); return st; }
   if (!isNative()) { set({ phase: "unsupported", error: "浏览器版本随网页更新；一键更新只在 Android 安装包里可用。" }); return st; }
   if (["downloading", "verifying", "installing"].includes(st.phase)) return st;
   listen();

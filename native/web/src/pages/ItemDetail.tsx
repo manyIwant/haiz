@@ -1,3 +1,5 @@
+import {Checkbox} from '@/components/liquid-glass/controls/Checkbox'
+import {GlassInput} from '@/components/liquid-glass/glass-input'
 /**
  * 事项详情. What, why, when, where, what to bring, steps (each marked as the notice's, HAIZ's
  * suggestion or the student's own), and the full history back to the original messages.
@@ -61,15 +63,15 @@ export function ItemBody({ id, close }: { id: string; close: () => void }) {
         <div className="dt-sub">
           <span className="t-label">步骤</span>
           {it.steps.map((s) => (
-            <label key={s.id} className={"it-step" + (s.done ? " is-done" : "")}>
-              <input type="checkbox" checked={!!s.done} onChange={() => updateItem(it.id, (x) => toggleStep(x, s.id))} />
-              <span>{s.text}</span>
+            <div key={s.id} className={"it-step" + (s.done ? " is-done" : "")}>
+              <Checkbox label={s.text} checked={!!s.done} onChange={() => updateItem(it.id, (x) => toggleStep(x, s.id))} />
+
               <em>{s.origin === "notice" ? "通知要求" : s.origin === "haiz" ? "HAIZ 建议" : "我加的"}</em>
               {s.origin !== "notice" && <button type="button" aria-label="去掉这一步" onClick={(e) => { e.preventDefault(); updateItem(it.id, (x) => dropStep(x, s.id)); }}>×</button>}
-            </label>
+            </div>
           ))}
           <form className="it-add" onSubmit={(e) => { e.preventDefault(); if (step.trim()) { updateItem(it.id, (x) => addStep(x, step.trim())); setStep(""); } }}>
-            <input value={step} placeholder="加一步（可选）" onChange={(e) => setStep(e.target.value)} />
+            <GlassInput value={step} aria-label="加一步" placeholder="加一步（可选）" onValueChange={setStep}/>
           </form>
         </div>
       )}

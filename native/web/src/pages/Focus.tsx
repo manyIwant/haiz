@@ -7,7 +7,7 @@ import { useRef, useState } from "react";
 import { useStore, startFocus, pauseFocus, stopFocus, fmtClock } from "../app/store";
 import { clock, clamp } from "../kernel/motion";
 import { useConst, useTick } from "../kernel/react";
-import { Button, Chip, Demo } from "../ui/controls";
+import { Button, Segmented, Demo } from "../ui/controls";
 import { Roll } from "../afterword/Roll";
 import { now as clockNow } from "../app/time";
 import { focusDone } from "../data/demo";
@@ -68,7 +68,7 @@ export function Focus({ phone }: { phone: boolean }) {
       <div className="focus-ctl" data-rv>
         {!live ? (
           <>
-            <div className="chips">{[15, 25, 45, 90].map((x) => <Chip key={x} on={m === x} onClick={() => setM(x)}><span className="t-num">{x}</span> 分钟</Chip>)}</div>
+            <Segmented label="专注时长" value={String(m)} onChange={v=>setM(Number(v))} options={[15,25,45,90].map(x=>({value:String(x),id:String(x),label:x+" 分"}))}/>
             <Button kind="pri" size="lg" onClick={() => { three(); startFocus(m); }}>{f.state === "done" ? "再来一段" : "开始专注"}</Button>
           </>
         ) : (

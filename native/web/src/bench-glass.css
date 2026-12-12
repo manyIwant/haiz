@@ -1,0 +1,76 @@
+@layer reset {
+  * {
+    box-sizing: border-box;
+    border: 0 solid;
+  }
+  button,
+  input {
+    font: inherit;
+    color: inherit;
+    background: none;
+    padding: 0;
+  }
+  button {
+    cursor: pointer;
+  }
+  body {
+    margin: 0;
+    font: 16px system-ui;
+    background: #c9e6f5;
+    color: #102945;
+  }
+  html[data-theme="dark"] body {
+    background: #142838;
+    color: #fff;
+  }
+  main {
+    width: min(90%, 430px);
+    margin: 45px auto 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  h1 {
+    margin: 0;
+    font: 600 36px serif;
+  }
+  .lines {
+    position: fixed;
+    inset: -180px;
+    z-index: -1;
+    background: repeating-linear-gradient(
+      120deg,
+      transparent 0 84px,
+      #3591b35c 84px 101px,
+      #fff5 101px 104px,
+      transparent 104px 142px
+    );
+    animation: slide 7s linear infinite;
+  }
+  @keyframes slide {
+    to {
+      transform: translateX(164px);
+    }
+  }
+}
+body {
+  overflow-x: clip;
+}
+main > * {
+  min-width: 0;
+  max-width: 100%;
+}
+main > .lines {
+  max-width: none;
+}
+main > a {
+  color: inherit;
+  font-size: 14px;
+  text-decoration: none;
+}
+#root { overflow-x: clip; }
