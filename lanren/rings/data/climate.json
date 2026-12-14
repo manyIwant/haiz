@@ -1,8 +1,8 @@
 {
   "start": "1940-01-01",
-  "days": 31747,
-  "last": "2026-12-01",
-  "sha256": "6a6b4ca4f509174ad39fdbc9e9e69be0177f28d8cc335b62abcbdd00ce6d4b11",
+  "days": 31754,
+  "last": "2026-12-08",
+  "sha256": "d3cf191139dce6f52bf7168ba10b7e26958198d762c3e05d49b962e02e17800e",
   "fields": [
     {
       "name": "tmax",
@@ -66,5 +66,5 @@
   "source": "ERA5 reanalysis (Copernicus Climate Change Service / ECMWF) via Open-Meteo Historical Weather API",
   "licence": "Open-Meteo data CC BY 4.0; contains modified Copernicus Climate Change Service information",
   "caveat": "模式再分析，网格约 25 km；不是校内气象站观测。台风等极端值通常被低估。",
-  "built": "2026-12-07"
+  "built": "2026-12-14"
 }
