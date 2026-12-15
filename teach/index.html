@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f0e7">
+<title>HAIZ Teach · 目录</title>
+<meta name="claude:search" content="HAIZ Teach 活的课本实验版的目录页：五节可操作的高中课程（自由落体、函数单调性、地球的运动、细胞膜、中华文明起源），每节可以阅读、授课投影和动手实验。纸墨图版风格的交互式数字教科书，类似可探索解释（explorable explanation）。">
+<link rel="stylesheet" href="css/teach.css">
+<style>
+  body { min-height: 100vh; }
+  .front { max-width: 980px; margin: 0 auto; padding: clamp(36px, 7vw, 96px) clamp(20px, 5vw, 56px) 80px; }
+  .mast { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--ink); padding-bottom: 14px; }
+  .mast b { font-family: var(--sans); letter-spacing: .24em; font-size: 13px; }
+  .mast span { font-family: var(--sans); font-size: 12px; color: var(--graphite); letter-spacing: .08em; }
+  h1 { font-size: clamp(34px, 5.4vw, 60px); line-height: 1.2; margin: 1.1em 0 .25em; font-weight: 700; letter-spacing: .02em; }
+  .lede { max-width: 34em; color: var(--ink-2); margin: 0 0 2.6em; }
+  ol.toc { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
+  .toc li { display: grid; grid-template-columns: 3.2em 1fr auto; gap: 0 1.4em; padding: 1.35em 0 1.25em; border-bottom: 1px solid var(--hair); align-items: baseline; }
+  .toc .n { font-family: var(--math); font-size: 1.6em; color: var(--copper); font-style: italic; }
+  .toc .k { font-family: var(--sans); font-size: 12px; letter-spacing: .14em; color: var(--graphite); display: block; margin-bottom: .2em; }
+  .toc h2 { font-size: clamp(21px, 2.6vw, 27px); margin: 0; font-weight: 700; line-height: 1.35; }
+  .toc h2 a { text-decoration: none; }
+  .toc h2 a:hover { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  .toc p { margin: .35em 0 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.75; max-width: 36em; }
+  .toc .go { font-family: var(--sans); font-size: 13px; white-space: nowrap; display: flex; gap: 6px; }
+  .toc .go a { text-decoration: none; border: 1px solid var(--hair); padding: 6px 11px; }
+  .toc .go a:hover { border-color: var(--ink); }
+  .toc .go a.main { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .toc .slice { font-family: var(--sans); font-size: 11px; color: var(--c-v); letter-spacing: .1em; margin-left: .6em; }
+  h3 { font-family: var(--sans); font-size: 12px; letter-spacing: .2em; color: var(--graphite); font-weight: 600; margin: 4em 0 .8em; }
+  ul.back { list-style: none; padding: 0; margin: 0; columns: 2 300px; column-gap: 3em; }
+  ul.back li { break-inside: avoid; padding: .45em 0; border-bottom: 1px dotted var(--hair); font-size: 15.5px; }
+  ul.back a { text-decoration: none; }
+  ul.back a:hover { text-decoration: underline; }
+  ul.back small { font-family: var(--sans); color: var(--graphite); font-size: 12px; display: block; line-height: 1.5; }
+  .keys { font-family: var(--sans); font-size: 12.5px; color: var(--graphite); line-height: 2; margin-top: 3em; }
+  .keys kbd { font-family: var(--mono); font-size: 11.5px; border: 1px solid var(--hair); padding: 1px 6px; background: rgba(255,255,255,.4); }
+  @media (max-width: 640px) {
+    .toc li { grid-template-columns: 2.2em 1fr; }
+    .toc .go { grid-column: 2; margin-top: .9em; }
+  }
+</style>
+</head>
+<body>
+<main class="front">
+  <div class="mast"><b>HAIZ. TEACH</b><span>活的课本 · 实验版</span></div>
+  <h1>能被操作的课本</h1>
+  <p class="lede">每一课只有一个知识对象：同一组数据、同一套几何，可以读、可以讲、也可以亲手做实验。阅读时它跟着文字变化，授课时它放大到投影屏，实验时它把控制权交给学生。</p>
+
+  <ol class="toc">
+    <li>
+      <span class="n">1</span>
+      <div><span class="k">物理 · 必修第一册 · 第二章 第 4 节<span class="slice">完整示范课</span></span>
+        <h2><a href="lesson.html?c=free-fall">自由落体运动</a></h2>
+        <p>频闪照片可以展开成 x–t 图，再变成速度条、拟合出 g。比较钢球与羽毛、海口与月球，拖动地面改变高度。</p></div>
+      <div class="go"><a class="main" href="lesson.html?c=free-fall">阅读</a><a href="lesson.html?c=free-fall#teach">授课</a><a href="lesson.html?c=free-fall#explore">实验</a></div>
+    </li>
+    <li>
+      <span class="n">2</span>
+      <div><span class="k">数学 · 必修第一册 · 3.2.1</span>
+        <h2><a href="lesson.html?c=monotonic">函数的单调性</a></h2>
+        <p>沿图象走一走，再把“任意两点”变成一张三角形的比较图：每一格都是一对 x₁ &lt; x₂，颜色说明 f(x₁) 与 f(x₂) 谁大。</p></div>
+      <div class="go"><a class="main" href="lesson.html?c=monotonic">阅读</a><a href="lesson.html?c=monotonic#teach">授课</a><a href="lesson.html?c=monotonic#explore">实验</a></div>
+    </li>
+    <li>
+      <span class="n">3</span>
+      <div><span class="k">地理 · 选择性必修 1 · 第一章</span>
+        <h2><a href="lesson.html?c=earth-motion">地球的运动</a></h2>
+        <p>沿轨道拖动地球改变日期，转动地球改变时刻；同一个地球可以从立体照片过渡成课本里的光照图，海口的昼长和正午太阳高度随之读出。</p></div>
+      <div class="go"><a class="main" href="lesson.html?c=earth-motion">阅读</a><a href="lesson.html?c=earth-motion#teach">授课</a><a href="lesson.html?c=earth-motion#explore">实验</a></div>
+    </li>
+    <li>
+      <span class="n">4</span>
+      <div><span class="k">生物学 · 必修 1 · 第 3 章 第 1 节</span>
+        <h2><a href="lesson.html?c=cell-membrane">细胞膜的结构和功能</a></h2>
+        <p>从一个细胞放大到一块膜，切开看磷脂双分子层，再换成课本插图的画法；改变温度，重做人鼠细胞融合实验。</p></div>
+      <div class="go"><a class="main" href="lesson.html?c=cell-membrane">阅读</a><a href="lesson.html?c=cell-membrane#teach">授课</a><a href="lesson.html?c=cell-membrane#explore">实验</a></div>
+    </li>
+    <li>
+      <span class="n">5</span>
+      <div><span class="k">历史 · 中外历史纲要（上）· 第 1 课</span>
+        <h2><a href="lesson.html?c=early-china">中华文明的起源与早期国家</a></h2>
+        <p>拖动年代尺，十处遗址在地图上出现、废弃；同一批遗址可以变成年代图。每处遗址把考古发现与学者的解释分开写。</p></div>
+      <div class="go"><a class="main" href="lesson.html?c=early-china">阅读</a><a href="lesson.html?c=early-china#teach">授课</a><a href="lesson.html?c=early-china#explore">实验</a></div>
+    </li>
+  </ol>
+
+  <h3>研究与设计记录</h3>
+  <ul class="back">
+    <li><a href="directions/index.html">三个美术方向</a><small>A 活的书 · B 科学仪器 · C 世界即课本，可直接操作比较</small></li>
+    <li><a href="https://github.com/manyIwant/haiz/blob/experiment/teach-living-textbook/teach/docs/ART-DIRECTION.md">美术方向说明</a><small>选择与否决的理由，字体、颜色、材质、动效</small></li>
+    <li><a href="https://github.com/manyIwant/haiz/blob/experiment/teach-living-textbook/teach/research/REFERENCE-ARCHIVE.md">参考案例档案</a><small>19 个网站、20 个交互案例与许可调查</small></li>
+    <li><a href="https://github.com/manyIwant/haiz/blob/experiment/teach-living-textbook/teach/docs/INTERACTION-SPEC.md">教学交互规范</a><small>阅读、授课、实验三种模式与教师工作流</small></li>
+    <li><a href="https://github.com/manyIwant/haiz/blob/experiment/teach-living-textbook/teach/docs/KNOWLEDGE-OBJECT.md">知识对象技术文档</a><small>同源表示、状态、接口</small></li>
+    <li><a href="https://github.com/manyIwant/haiz/blob/experiment/teach-living-textbook/teach/docs/COURSE-PROTOCOL.md">课程协议</a><small>haiz-teach-course/1：怎样写一节新课</small></li>
+    <li><a href="https://github.com/manyIwant/haiz/blob/experiment/teach-living-textbook/teach/docs/ACCURACY.md">学科准确性报告</a><small>每个数字从哪里来、哪些地方做了简化</small></li>
+        <li><a href="https://github.com/manyIwant/haiz/blob/experiment/teach-living-textbook/teach/docs/REVIEW.md">独立审查与返工记录</a><small>截图、问题与修改</small></li>
+    <li><a href="https://github.com/manyIwant/haiz/blob/experiment/teach-living-textbook/teach/docs/PERFORMANCE.md">性能报告</a><small>加载、体积、帧率与画质分级</small></li>
+    <li><a href="https://github.com/manyIwant/haiz/blob/experiment/teach-living-textbook/teach/skill/SKILL.md">HAIZ Teach 设计 Skill</a><small>写新课时必须遵守的规则与验收步骤</small></li>
+    <li><a href="https://github.com/manyIwant/haiz/blob/experiment/teach-living-textbook/teach/docs/recordings/free-fall.mp4">操作录屏</a><small>五节课各一段（GitHub 上的 docs/recordings/）</small></li>
+  </ul>
+
+  <p class="keys">授课快捷键：<kbd>→</kbd> 下一步 <kbd>←</kbd> 上一步 <kbd>空格</kbd> 播放/暂停 <kbd>P</kbd> 笔 <kbd>E</kbd> 橡皮 <kbd>Z</kbd> 撤销 <kbd>B</kbd> 黑屏 <kbd>M</kbd> 书签 <kbd>S</kbd> 慢放 <kbd>G</kbd> 目录 <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 切换模式。翻页笔的上下页键可以直接使用。</p>
+</main>
+</body>
+</html>
