@@ -68,12 +68,22 @@ const exe = process.env.CHROMIUM_PATH || (fs.existsSync('/opt/pw-browsers/chromi
     // (falling 0, settled 1 — seen on CI and locally). Take the nearest distance along the view
     // whose release point is above that surface (≈15–20 m here; picking scales with distance),
     // and hold the leaf still: this step is about catching, not about how leaves fall.
+    // The heightfield is the 01 island's and is clamped at its edge, so out in the campus (06 stands
+    // at (-24.4, 0.79, 19.1) since the campus took its real bearing) what it reads depends on the
+    // island's edge, not on what is in view. Also try release points higher in the frame (kept on
+    // screen), and say what was tried if none is above that surface.
     let p = null;
-    for (const d of [6, 5, 7, 4, 8, 10, 12, 14, 16, 18, 20, 24]) {
-      const q = cam.position.clone().add(dir.clone().multiplyScalar(d)); q.y += 0.8;
-      if (q.y - 0.1 > w.litter.heightAt(q.x, q.z) + 0.3) { p = q; break; }
+    const tried = [];
+    for (const up of [0.8, 1.6, 2.6, 4, 6]) {
+      for (const d of [6, 5, 7, 4, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32]) {
+        const q = cam.position.clone().add(dir.clone().multiplyScalar(d)); q.y += up;
+        const v = q.clone().project(cam), h = w.litter.heightAt(q.x, q.z);
+        if (up === 0.8) tried.push([d, +q.y.toFixed(2), +h.toFixed(2)]);
+        if (Math.abs(v.x) < 0.85 && Math.abs(v.y) < 0.85 && q.y - 0.1 > h + 0.3) { p = q; break; }
+      }
+      if (p) break;
     }
-    if (!p) throw new Error('no point in front of the camera is above the ground to release a leaf');
+    if (!p) throw new Error('no point in front of the camera is above the ground to release a leaf: ' + JSON.stringify({ cam: cam.position.toArray().map((n) => +n.toFixed(2)), dir: dir.toArray().map((n) => +n.toFixed(2)), tried }));
     w.litter.falling.length = 0;
     const L = w.litter.release(p, 0.8, 0.2, true); L.slow = 0;
     const v = L.p.clone().project(cam);

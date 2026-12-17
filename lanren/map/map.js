@@ -43,7 +43,7 @@ const EYE_3D = 7;            // in 3D the camera may come down to look at a faca
 export function preload(opts = {}) {
   const base = new URL('../../', import.meta.url);
   const get = (p, optional) => fetch(new URL(p, base)).then((r) => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); }).catch((e) => { if (optional) return null; throw e; });
-  return Promise.all([get('assets/walk/campus.json'), get('data/buildings.json', true)]).then(([campus, extras]) => buildGeo(campus, extras, { rotation: opts.rotation || 0 }));
+  return Promise.all([get('assets/walk/campus.json'), get('data/buildings.json', true)]).then(([campus, extras]) => buildGeo(campus, extras, { rotation: opts.rotation || 0, clearTrees: opts.clearTrees || null }));
 }
 
 export { parseHash };
