@@ -1,0 +1,528 @@
+{
+ "summary": {
+  "pages": 48,
+  "matched": 17,
+  "correct_object": 17,
+  "valid": 17,
+  "ran": 17,
+  "science_ok": 11,
+  "science_na": 6,
+  "wrong_param": 0,
+  "wrong_object": 0,
+  "missed_object": 1
+ },
+ "rows": [
+  {
+   "image": "t01-clean.jpg",
+   "gold_ko": "freefall",
+   "ko": "freefall",
+   "valid": true,
+   "errors": [],
+   "problems": [
+    "例题里的 44 m 不在实验台范围 0.5–20 m 内，课件保留原来的 1.8 m"
+   ],
+   "notes": [
+    "g 取你笔记里的 9.79 m/s²"
+   ],
+   "params": {
+    "g": 9.79
+   },
+   "science": "ok",
+   "open_ms": 251,
+   "modes": {
+    "read": 70,
+    "teach": 65,
+    "explore": 69
+   },
+   "first_node": true,
+   "ran": true,
+   "console": []
+  },
+  {
+   "image": "t01-tilt.jpg",
+   "gold_ko": "freefall",
+   "ko": null
+  },
+  {
+   "image": "t01-shadow.jpg",
+   "gold_ko": "freefall",
+   "ko": "freefall",
+   "valid": true,
+   "errors": [],
+   "problems": [
+    "例题里的 44 m 不在实验台范围 0.5–20 m 内，课件保留原来的 1.8 m"
+   ],
+   "notes": [
+    "g 取你笔记里的 9.79 m/s²"
+   ],
+   "params": {
+    "g": 9.79
+   },
+   "science": "ok",
+   "open_ms": 198,
+   "modes": {
+    "read": 68,
+    "teach": 65,
+    "explore": 69
+   },
+   "first_node": true,
+   "ran": true,
+   "console": []
+  },
+  {
+   "image": "t02-blur.jpg",
+   "gold_ko": "freefall",
+   "ko": "freefall",
+   "valid": true,
+   "errors": [],
+   "problems": [],
+   "notes": [],
+   "params": {},
+   "science": "ok",
+   "open_ms": 192,
+   "modes": {
+    "read": 69,
+    "teach": 67,
+    "explore": 69
+   },
+   "first_node": true,
+   "ran": true,
+   "console": []
+  },
+  {
+   "image": "t02-curve.jpg",
+   "gold_ko": "freefall",
+   "ko": "freefall",
+   "valid": true,
+   "errors": [],
+   "problems": [],
+   "notes": [],
+   "params": {},
+   "science": "ok",
+   "open_ms": 175,
+   "modes": {
+    "read": 69,
+    "teach": 67,
+    "explore": 69
+   },
+   "first_node": true,
+   "ran": true,
+   "console": []
+  },
+  {
+   "image": "t02-glare.jpg",
+   "gold_ko": "freefall",
+   "ko": "freefall",
+   "valid": true,
+   "errors": [],
+   "problems": [],
+   "notes": [],
+   "params": {},
+   "science": "ok",
+   "open_ms": 179,
+   "modes": {
+    "read": 69,
+    "teach": 67,
+    "explore": 69
+   },
+   "first_node": true,
+   "ran": true,
+   "console": []
+  },
+  {
+   "image": "t03-board.jpg",
+   "gold_ko": "monotonic",
+   "ko": "monotonic",
+   "valid": true,
+   "errors": [],
+   "problems": [],
+   "notes": [],
+   "params": {},
+   "science": "ok",
+   "open_ms": 219,
+   "modes": {
+    "read": 68,
+    "teach": 82,
+    "explore": 80
+   },
+   "first_node": true,
+   "ran": true,
+   "console": []
+  },
+  {
+   "image": "t03-cut.jpg",
+   "gold_ko": "monotonic",
+   "ko": "monotonic",
+   "valid": true,
+   "errors": [],
+   "problems": [],
+   "notes": [
+    "图里的函数是你笔记里的那一个"
+   ],
+   "params": {
+    "a": -1,
+    "hh": 2
+   },
+   "science": "ok",
+   "open_ms": 202,
+   "modes": {
+    "read": 68,
+    "teach": 105,
+    "explore": 79
+   },
+   "first_node": true,
+   "ran": true,
+   "console": []
+  },
+  {
+   "image": "t03-clean.jpg",
+   "gold_ko": "monotonic",
+   "ko": "monotonic",
+   "valid": true,
+   "errors": [],
+   "problems": [],
+   "notes": [],
+   "params": {},
+   "science": "ok",
+   "open_ms": 190,
+   "modes": {
+    "read": 68,
+    "teach": 82,
+    "explore": 80
+   },
+   "first_node": true,
+   "ran": true,
+   "console": []
+  },
+  {
+   "image": "t04-tilt.jpg",
+   "gold_ko": "monotonic",
+   "ko": "monotonic",
+   "valid": true,
+   "errors": [],
+   "problems": [],
+   "notes": [],
+   "params": {},
+   "science": "ok",
+   "open_ms": 202,
+   "modes": {
+    "read": 68,
+    "teach": 82,
+    "explore": 80
+   },
+   "first_node": true,
+   "ran": true,
+   "console": []
+  },
+  {
+   "image": "t04-shadow.jpg",
+   "gold_ko": "monotonic",
+   "ko": "monotonic",
+   "valid": true,
+   "errors": [],
+   "problems": [],
+   "notes": [],
+   "params": {},
+   "science": "ok",
+   "open_ms": 204,
+   "modes": {
+    "read": 68,
+    "teach": 82,
+    "explore": 80
+   },
+   "first_node": true,
+   "ran": true,
+   "console": []
+  },
+  {
+   "image": "t04-blur.jpg",
+   "gold_ko": "monotonic",
+   "ko": "monotonic",
+   "valid": true,
+   "errors": [],
+   "problems": [],
+   "notes": [],
+   "params": {},
+   "science": "ok",
+   "open_ms": 178,
+   "modes": {
+    "read": 68,
+    "teach": 82,
+    "explore": 80
+   },
+   "first_node": true,
+   "ran": true,
+   "console": []
+  },
+  {
+   "image": "t05-curve.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t05-glare.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t05-board.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t06-cut.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t06-clean.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t06-tilt.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t07-shadow.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t07-blur.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t07-curve.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t08-glare.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t08-board.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t08-cut.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t09-clean.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t09-tilt.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t09-shadow.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t10-blur.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t10-curve.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t10-glare.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t11-board.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t11-cut.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t11-clean.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t12-tilt.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t12-shadow.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t12-blur.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t13-curve.jpg",
+   "gold_ko": "membrane",
+   "ko": "membrane",
+   "valid": true,
+   "errors": [],
+   "problems": [],
+   "notes": [],
+   "params": {},
+   "science": "n/a",
+   "open_ms": 551,
+   "modes": {
+    "read": -1,
+    "teach": -1,
+    "explore": -1
+   },
+   "first_node": true,
+   "ran": true,
+   "console": []
+  },
+  {
+   "image": "t13-glare.jpg",
+   "gold_ko": "membrane",
+   "ko": "membrane",
+   "valid": true,
+   "errors": [],
+   "problems": [],
+   "notes": [],
+   "params": {},
+   "science": "n/a",
+   "open_ms": 437,
+   "modes": {
+    "read": -1,
+    "teach": -1,
+    "explore": -1
+   },
+   "first_node": true,
+   "ran": true,
+   "console": []
+  },
+  {
+   "image": "t13-board.jpg",
+   "gold_ko": "membrane",
+   "ko": "membrane",
+   "valid": true,
+   "errors": [],
+   "problems": [],
+   "notes": [],
+   "params": {},
+   "science": "n/a",
+   "open_ms": 457,
+   "modes": {
+    "read": -1,
+    "teach": -1,
+    "explore": -1
+   },
+   "first_node": true,
+   "ran": true,
+   "console": []
+  },
+  {
+   "image": "t14-cut.jpg",
+   "gold_ko": "earth",
+   "ko": "earth",
+   "valid": true,
+   "errors": [],
+   "problems": [],
+   "notes": [],
+   "params": {},
+   "science": "n/a",
+   "open_ms": 266,
+   "modes": {
+    "read": -1,
+    "teach": -1,
+    "explore": -1
+   },
+   "first_node": true,
+   "ran": true,
+   "console": []
+  },
+  {
+   "image": "t14-clean.jpg",
+   "gold_ko": "earth",
+   "ko": "earth",
+   "valid": true,
+   "errors": [],
+   "problems": [],
+   "notes": [],
+   "params": {},
+   "science": "n/a",
+   "open_ms": 255,
+   "modes": {
+    "read": -1,
+    "teach": -1,
+    "explore": -1
+   },
+   "first_node": true,
+   "ran": true,
+   "console": []
+  },
+  {
+   "image": "t14-tilt.jpg",
+   "gold_ko": "earth",
+   "ko": "earth",
+   "valid": true,
+   "errors": [],
+   "problems": [],
+   "notes": [],
+   "params": {},
+   "science": "n/a",
+   "open_ms": 269,
+   "modes": {
+    "read": -1,
+    "teach": -1,
+    "explore": -1
+   },
+   "first_node": true,
+   "ran": true,
+   "console": []
+  },
+  {
+   "image": "t15-shadow.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t15-blur.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t15-curve.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t16-glare.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t16-board.jpg",
+   "gold_ko": null,
+   "ko": null
+  },
+  {
+   "image": "t16-cut.jpg",
+   "gold_ko": null,
+   "ko": null
+  }
+ ]
+}

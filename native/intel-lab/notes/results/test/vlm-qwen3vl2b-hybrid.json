@@ -1,0 +1,371 @@
+{
+"model": "Qwen3-VL-2B-Instruct",
+"mode": "hybrid",
+"dtype": "bf16",
+"threads": 4,
+"load_ms": 1119,
+"peak_rss_mb": 4640,
+"weights_mb": 4255,
+"results": [
+{
+"image": "t01-clean.jpg",
+"kp": "k3",
+"ocr": "v₀=0a=g",
+"flagged": true,
+"box": [
+109,
+302,
+248,
+356
+],
+"text": "$$v _ { 0 } = 0 \\quad a = g$$",
+"ms": 4968,
+"tokens": 17
+},
+{
+"image": "t01-clean.jpg",
+"kp": "k4",
+"ocr": "v=gt",
+"flagged": false,
+"box": [
+111,
+380,
+193,
+433
+],
+"text": "$$v = g t$$",
+"ms": 1610,
+"tokens": 7
+},
+{
+"image": "t01-clean.jpg",
+"kp": "k6",
+"ocr": "v²=2gh",
+"flagged": false,
+"box": [
+99,
+605,
+231,
+671
+],
+"text": "$$v ^ { 2 } = 2 g h$$",
+"ms": 2394,
+"tokens": 14
+},
+{
+"image": "t01-clean.jpg",
+"kp": "k7",
+"ocr": "海口g取9.79m/s²",
+"flagged": false,
+"box": [
+102,
+684,
+408,
+749
+],
+"text": "\\begin{equation}\n\\text{海口}g\\text{取}9.79m/s^2\n\\end{equation}",
+"ms": 4733,
+"tokens": 33
+},
+{
+"image": "t02-curve.jpg",
+"kp": "k3",
+"ocr": "h=qt²",
+"flagged": true,
+"box": [
+192,
+378,
+282,
+447
+],
+"text": "$$h = q t ^ { 2 }$$",
+"ms": 2131,
+"tokens": 12
+},
+{
+"image": "t02-curve.jpg",
+"kp": "k4",
+"ocr": "v=gt",
+"flagged": true,
+"box": [
+199,
+450,
+279,
+511
+],
+"text": "$$v = q t$$",
+"ms": 1600,
+"tokens": 7
+},
+{
+"image": "t02-curve.jpg",
+"kp": "k6",
+"ocr": "∆x=qT2",
+"flagged": true,
+"box": [
+203,
+572,
+323,
+646
+],
+"text": "$$\\Delta x = gT^2$$",
+"ms": 2086,
+"tokens": 11
+},
+{
+"image": "t04-tilt.jpg",
+"kp": "k2",
+"ocr": "F(x)=-",
+"flagged": true,
+"box": [
+272,
+289,
+360,
+346
+],
+"text": "$$f ( x ) = - \\frac { 1 } { x }$$",
+"ms": 2825,
+"tokens": 18
+},
+{
+"image": "t04-tilt.jpg",
+"kp": "k5",
+"ocr": "F(x,)-F(x2)=",
+"flagged": true,
+"box": [
+215,
+534,
+419,
+621
+],
+"text": "$$F ( x _ { 1 } ) - F ( x _ { 2 } ) = \\frac { x _ { 2 } - x _ { 1 } } { x _ { 1 } x _ { 2 } }$$",
+"ms": 7559,
+"tokens": 54
+},
+{
+"image": "t05-glare.jpg",
+"kp": "k2",
+"ocr": "y=a(x-h)²+k",
+"flagged": false,
+"box": [
+244,
+287,
+421,
+352
+],
+"text": "$$y = a ( x - h ) ^ { 2 } + k$$",
+"ms": 2851,
+"tokens": 18
+},
+{
+"image": "t06-tilt.jpg",
+"kp": "k2",
+"ocr": "sin²a+cos²a=1",
+"flagged": false,
+"box": [
+218,
+248,
+419,
+315
+],
+"text": "$$\\sin ^ { 2 } \\alpha + \\cos ^ { 2 } \\alpha = 1$$",
+"ms": 3619,
+"tokens": 25
+},
+{
+"image": "t06-tilt.jpg",
+"kp": "k3",
+"ocr": "tana=",
+"flagged": true,
+"box": [
+236,
+337,
+383,
+423
+],
+"text": "$$\\tan a = \\frac{\\sin a}{\\cos a}$$",
+"ms": 2689,
+"tokens": 17
+},
+{
+"image": "t07-shadow.jpg",
+"kp": "k2",
+"ocr": "2H2+O2=2H2O",
+"flagged": false,
+"box": [
+187,
+298,
+385,
+357
+],
+"text": "$$2 H _ { 2 } + O _ { 2 } = 2 H _ { 2 } O$$",
+"ms": 3946,
+"tokens": 27
+},
+{
+"image": "t07-shadow.jpg",
+"kp": "k5",
+"ocr": "H2+O2=H2O",
+"flagged": true,
+"box": [
+188,
+503,
+349,
+566
+],
+"text": "$$H _ { 2 } + O _ { 2 } = H _ { 2 } O$$",
+"ms": 3280,
+"tokens": 24
+},
+{
+"image": "t08-board.jpg",
+"kp": "k3",
+"ocr": "ns≈6.02×1023mdl-1",
+"flagged": true,
+"box": [
+101,
+365,
+391,
+507
+],
+"text": "$$n = \\frac { m } { M }$$\n$$n _ { a } \\approx 6 . 0 2 \\times 1 0 ^ { 2 3 } \\, m o l ^ { - 1 }$$",
+"ms": 8080,
+"tokens": 54
+},
+{
+"image": "t09-shadow.jpg",
+"kp": "k3",
+"ocr": "CaCO₃+2HCl=CaCl₂+H2O+CO₂↑",
+"flagged": false,
+"box": [
+219,
+353,
+590,
+416
+],
+"text": "$$CaCO_{3}+2HCl=CaCl_{2}+H_{2}O+CO_{2} \\uparrow$$",
+"ms": 4357,
+"tokens": 32
+},
+{
+"image": "t10-blur.jpg",
+"kp": "k2",
+"ocr": "1Ω=1V/A",
+"flagged": true,
+"box": [
+64,
+161,
+151,
+257
+],
+"text": "$$I = \\frac { U } { R }$$\n$$1 \\Omega = 1 V / A$$",
+"ms": 3518,
+"tokens": 25
+},
+{
+"image": "t11-cut.jpg",
+"kp": "k2",
+"ocr": "v=v+at",
+"flagged": true,
+"box": [
+98,
+217,
+230,
+279
+],
+"text": "$$v = v _ { 0 } + a t$$",
+"ms": 2405,
+"tokens": 14
+},
+{
+"image": "t11-cut.jpg",
+"kp": "k3",
+"ocr": "x=vot+at²",
+"flagged": true,
+"box": [
+101,
+285,
+256,
+359
+],
+"text": "$$x = v _ { 0 } t + a t ^ { 2 }$$",
+"ms": 3026,
+"tokens": 20
+},
+{
+"image": "t11-cut.jpg",
+"kp": "k4",
+"ocr": "v²-v²=2ax",
+"flagged": true,
+"box": [
+97,
+363,
+273,
+437
+],
+"text": "$$v ^ { 2 } - v _ { 0 } ^ { 2 } = 2 a x$$",
+"ms": 3504,
+"tokens": 26
+},
+{
+"image": "t12-blur.jpg",
+"kp": "k6",
+"ocr": "CO{2+H2O→(CH2O)+O2",
+"flagged": true,
+"box": [
+66,
+315,
+259,
+353
+],
+"text": "$$C O _ { 2 } + H _ { 2 } O \\rightarrow ( C H _ { 2 } O ) + O _ { 2 }$$",
+"ms": 5257,
+"tokens": 37
+},
+{
+"image": "t14-clean.jpg",
+"kp": "k2",
+"ocr": "周期1恒星年365日6时9分10秒",
+"flagged": false,
+"box": [
+112,
+213,
+682,
+272
+],
+"text": "周期 1恒星年 365日 6时 9分 10秒",
+"ms": 3270,
+"tokens": 22
+},
+{
+"image": "t14-clean.jpg",
+"kp": "k3",
+"ocr": "黄赤交角约23°26'",
+"flagged": false,
+"box": [
+107,
+292,
+436,
+351
+],
+"text": "\\begin{center}\n黄赤交角约$23^\\circ 26'$\\end{center}",
+"ms": 3920,
+"tokens": 25
+},
+{
+"image": "t15-curve.jpg",
+"kp": "k2",
+"ocr": "2元前356年开始",
+"flagged": false,
+"box": [
+210,
+294,
+471,
+354
+],
+"text": "\\begin{equation*}\n\\text{公元前356年开始}\n\\end{equation*}",
+"ms": 4017,
+"tokens": 25
+}
+]
+}

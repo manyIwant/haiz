@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f0e7">
+<title>来自笔记的课件 · HAIZ Teach</title>
+<link rel="stylesheet" href="../../../../teach-preview/css/teach.css">
+<link rel="stylesheet" href="../../../../teach-preview/css/lesson.css">
+</head>
+<body>
+<div id="shell"><p class="ui" style="padding:40px">正在打开课程……</p></div>
+<script type="module">
+// Opens a course built by pipeline/course.mjs inside the unchanged HAIZ Teach runtime.
+// The course is plain data: ?src=<json url> or sessionStorage['haiz-note-course'] (set by the lab page).
+import { COURSES } from '../../../../teach-preview/js/ko/registry.js';
+import { boot } from '../../../../teach-preview/js/core/lesson.js';
+const params = new URLSearchParams(location.search);
+const src = params.get('src');
+const course = src ? await (await fetch(src)).json() : JSON.parse(sessionStorage.getItem('haiz-note-course') || 'null');
+if (!course) { document.getElementById('shell').innerHTML = '<p class="ui" style="padding:40px">没有课程数据。请从笔记实验页打开。</p>'; }
+else {
+  COURSES[course.id] = async () => ({ default: course });
+  boot({ course: course.id, history: false }).then((api) => { window.__lesson = api; window.__ready = true; }).catch((e) => {
+    document.getElementById('shell').innerHTML = `<p class="ui" style="padding:40px">课程没有打开：${e.message}</p>`;
+    console.error(e); window.__ready = 'error';
+  });
+}
+</script>
+</body>
+</html>
