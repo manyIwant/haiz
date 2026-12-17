@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAIZ · 石与墨 · 网页</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="b.css">
+<style>
+/* Web density: the whole table is in view, the words sit beside it, every list is full length. */
+body{display:grid;grid-template-columns:76px minmax(0,1fr) 380px;height:100vh;overflow:hidden}
+nav{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 0;border-right:1px solid var(--line)}
+nav .brand{margin-bottom:18px}
+nav button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;width:60px;padding:8px 0;border-radius:3px;font-size:11px;color:var(--mute)}
+nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6}
+nav button[aria-current=page]{color:var(--ink);background:var(--paper2)}
+nav button:focus-visible{outline:2px solid var(--cin)}
+main{position:relative;background:radial-gradient(120% 90% at 50% 60%,#ece6d8 0%,#ddd5c4 100%)}
+.head{position:absolute;left:24px;top:18px;pointer-events:none}
+.head b{font:600 15px "Noto Serif SC",serif;letter-spacing:.2em}
+.head span{display:block;color:var(--mute);font-size:12px}
+.hint{position:absolute;left:24px;bottom:18px;color:var(--mute);font-size:12px}
+.pane{border-left:1px solid var(--line);padding:26px 26px 40px;overflow:auto;background:var(--paper)}
+@media (max-width:980px){body{grid-template-columns:64px minmax(0,1fr);grid-template-rows:60vh auto;overflow:auto;height:auto}.pane{grid-column:1/-1;border:0}}
+</style>
+</head>
+<body>
+<nav id="nav" aria-label="功能"></nav>
+<main>
+  <canvas class="world" id="c" aria-label="石与墨：同一张桌子上的五个功能"></canvas>
+  <div class="labels" id="labels"></div>
+  <div class="head"><b>HAIZ · 石与墨</b><span>网页 · 整张桌子一次看完</span></div>
+  <div class="hint">拖动可转动桌面 · 点砚开始研墨 · 点园石看历史</div>
+</main>
+<section class="pane" id="pane" aria-live="polite"></section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import { mount } from "./controller.js";
+import { mark } from "./ui.js";
+const nav = document.getElementById("nav");
+mount({ canvas: document.getElementById("c"), pane: document.getElementById("pane"), nav, labels: document.getElementById("labels"), density: "web", compact: false });
+nav.insertAdjacentHTML("afterbegin", `<div class="brand" title="HAIZ">${mark(40)}</div>`);
+</script>
+</body>
+</html>
