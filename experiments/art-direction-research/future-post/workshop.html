@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>邮票工坊 · 压印、叠印、撕取、贴附</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../proto/proto.css">
+<style>
+  .phone { touch-action: none; user-select: none; -webkit-user-select: none; }
+  .sheet { position: absolute; left: 52px; top: 262px; width: 286px; height: 354px; }
+  .st { position: absolute; width: 140px; height: 174px; transform-origin: 50% 50%; }
+  .st > div { position: absolute; inset: 0; }
+  .st svg { display: block; width: 140px; height: 174px; }
+  .st.lift { z-index: 20; filter: drop-shadow(0 10px 18px rgba(0,0,0,.18)); }
+  .ghost { position: absolute; width: 90px; height: 112px; pointer-events: none; opacity: .0; z-index: 30; transform: translate(-50%, -50%) rotate(-4deg); transition: opacity .15s; }
+  .ghost svg { width: 100%; height: 100%; filter: drop-shadow(0 8px 14px rgba(0,0,0,.16)); }
+  .rail { position: absolute; left: 24px; right: 24px; top: 652px; display: flex; justify-content: space-between; }
+  .plate { width: 74px; text-align: center; font-size: 12px; color: var(--ink-2); cursor: grab; }
+  .plate .pv { height: 74px; border-top: 1px solid var(--ink); display: grid; place-items: center; position: relative; }
+  .plate .pv svg { width: 56px; height: 70px; }
+  .plate.done .pv { border-color: var(--lamp); }
+  .plate b { display: block; font-weight: 600; color: var(--ink); margin-top: 6px; }
+  .modes { position: absolute; left: 24px; right: 24px; top: 776px; display: flex; gap: 22px; font-size: 14px; }
+  .modes span { cursor: pointer; font-weight: 300; }
+  .modes span.on { font-weight: 700; }
+  .slot { position: absolute; right: 24px; top: 132px; width: 74px; height: 92px; border: 1px dashed var(--ink-3); display: grid; place-items: center; font-size: 11px; color: var(--ink-3); }
+  .hint2 { position: absolute; left: 24px; top: 628px; font-size: 11px; color: var(--ink-3); letter-spacing: .06em; }
+  .pop { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--ink); pointer-events: none; z-index: 25; }
+</style>
+</head>
+<body>
+<div class="phone" id="ph">
+  <div class="status"><span>15:43</span><span class="sys"><b></b><i></i></span></div>
+  <div class="meta abs" style="left:24px;top:92px">邮票工坊</div>
+  <div class="abs" style="left:24px;top:116px;font-size:22px;font-weight:650;width:250px;line-height:1.3">给月考前一晚的自己</div>
+  <div class="abs" style="left:24px;top:178px;font-size:13px;color:var(--ink-2);width:250px;line-height:1.6">寄往 12 月 14 日 20:00<br>复习到电磁感应那一章了吗？……</div>
+  <div class="slot" id="slot">贴在这里</div>
+  <div class="sheet" id="sheet"></div>
+  <div class="hint2" id="hint">把印版拖到纸上，按住：按得越久，墨越浓</div>
+  <div class="rail" id="rail"></div>
+  <div class="modes" id="modes"><span data-m="free" class="on">自由</span><span data-m="smart">智能</span><span data-m="random">随机</span><span data-m="clear" style="margin-left:auto;color:var(--ink-3)">重来</span></div>
+  <div class="ghost" id="ghost"></div>
+  <div class="homebar"></div>
+</div>
+<script type="module">
+import { compose, renderStamp, hashStr, MOTIFS, MOTIF_NAMES, GROUNDS, GROUND_NAMES, PALETTES, SUBJECTS } from "./stamp.js";
+import { spring, clamp, lerp, ease, beats, sound, haptic } from "../kit/kit.js";
+const $ = (s) => document.querySelector(s);
+const ph = $("#ph"), sheet = $("#sheet"), ghost = $("#ghost"), hint = $("#hint");
+const item = { id: "letter-1", subject: "exam", title: "月考", keyChar: "考", send: "2026-12-05T07:40:00Z", arrive: "2026-12-14T12:00:00Z" };
+const base = hashStr(item.id + item.send);
+const LAYERS = ["ground", "motif", "numeral"];
+const state = { choices: { ground: "guilloche", motif: "spiral", layout: "center", palette: "dusk" }, printed: {}, density: {}, offset: {}, torn: new Set() };
+const LNAME = { ground: "底纹", motif: "主体", numeral: "面值与字", palette: "油墨" };
+const VARS = { ground: GROUNDS.filter((g) => g !== "plain"), motif: MOTIFS, numeral: ["center", "numeral", "horizon", "crop", "repeat"], palette: Object.keys(PALETTES) };
+// 2×2 整版：四枚是兄弟种子，同一套选择，裁切与细节各不相同
+const POS = [[0, 0], [146, 0], [0, 180], [146, 180]];
+const stamps = POS.map(([x, y], i) => {
+  const st = document.createElement("div"); st.className = "st"; st.style.left = x + "px"; st.style.top = y + "px";
+  const paper = document.createElement("div"); st.appendChild(paper);
+  const layers = {}; for (const L of LAYERS) { const d = document.createElement("div"); st.appendChild(d); layers[L] = d; }
+  sheet.appendChild(st);
+  return { st, paper, layers, i, x, y };
+});
+const specOf = (i) => compose({ seed: base + i * 7919, mode: "free", item, choices: { ...state.choices } });
+function drawAll() {
+  stamps.forEach((s) => {
+    const spec = specOf(s.i);
+    s.paper.innerHTML = renderStamp(spec, { width: 140, uid: "b" + s.i, layers: { ground: 0, motif: 0, numeral: 0, text: 0 } });
+    for (const L of LAYERS) {
+      const lay = { ground: 0, motif: 0, numeral: 0, text: 0 }; lay[L] = 1; if (L === "numeral") lay.text = 1;
+      const o = state.offset[L] || [0, 0];
+      s.layers[L].innerHTML = renderStamp(spec, { width: 140, uid: L + s.i, layers: lay, noPaper: true });
+      s.layers[L].style.transform = `translate(${o[0]}px, ${o[1]}px)`;
+      s.layers[L].style.opacity = state.printed[L] ? state.density[L] : 0;
+      s.layers[L].style.webkitMaskImage = s.layers[L].style.maskImage = "none";
+    }
+  });
+}
+// 印版
+const rail = $("#rail"); const plates = {};
+for (const L of [...LAYERS, "palette"]) {
+  const p = document.createElement("div"); p.className = "plate"; p.dataset.l = L;
+  p.innerHTML = `<div class="pv"></div><b>${LNAME[L]}</b><span class="vn"></span>`;
+  rail.appendChild(p); plates[L] = p;
+}
+function plateKey(L) { return L === "numeral" ? "layout" : L; }
+function drawPlates() {
+  const spec = specOf(0);
+  for (const L of LAYERS) {
+    const lay = { ground: 0, motif: 0, numeral: 0, text: 0 }; lay[L] = 1; if (L === "numeral") lay.text = 1;
+    plates[L].querySelector(".pv").innerHTML = renderStamp(spec, { width: 56, uid: "pl" + L, layers: lay });
+    const v = state.choices[plateKey(L)];
+    plates[L].querySelector(".vn").textContent = L === "ground" ? GROUND_NAMES[v] : L === "motif" ? MOTIF_NAMES[v] : ({ center: "居中", numeral: "大面值", horizon: "地平线", crop: "大裁切", repeat: "重复" })[v];
+    plates[L].classList.toggle("done", !!state.printed[L]);
+  }
+  const P = PALETTES[state.choices.palette];
+  plates.palette.querySelector(".pv").innerHTML = `<div style="display:flex;gap:4px">${[P.paper, P.key, P.spot].map((c) => `<i style="display:block;width:16px;height:46px;background:${c};border:1px solid var(--hair)"></i>`).join("")}</div>`;
+  plates.palette.querySelector(".vn").textContent = P.name;
+}
+drawAll(); drawPlates();
+
+// ── 压印 ──
+let drag = null;
+const local = (e) => { const r = ph.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+const overSheet = (p) => p.x > 40 && p.x < 350 && p.y > 250 && p.y < 630;
+rail.addEventListener("pointerdown", (e) => {
+  const p = e.target.closest(".plate"); if (!p) return;
+  const L = p.dataset.l; const pt = local(e);
+  drag = { L, start: pt, t0: performance.now(), moved: false, pressing: false, prog: 0, pressAt: null, pressT: 0 };
+  ph.setPointerCapture(e.pointerId);
+  if (L !== "palette") ghost.innerHTML = p.querySelector(".pv").innerHTML;
+});
+ph.addEventListener("pointermove", (e) => {
+  if (!drag) return; const pt = local(e);
+  if (Math.hypot(pt.x - drag.start.x, pt.y - drag.start.y) > 8) drag.moved = true;
+  if (drag.L === "palette" || drag.tear) return onTearMove(pt);
+  ghost.style.left = pt.x + "px"; ghost.style.top = pt.y + "px"; ghost.style.opacity = drag.moved ? 0.92 : 0;
+  if (drag.pressing) { const o = [clamp((pt.x - drag.pressAt.x) / 4, -6, 6), clamp((pt.y - drag.pressAt.y) / 4, -6, 6)]; state.offset[drag.L] = o; stamps.forEach((s) => (s.layers[drag.L].style.transform = `translate(${o[0]}px, ${o[1]}px)`)); }
+  else if (overSheet(pt) && drag.moved) { clearTimeout(drag.hold); drag.hold = setTimeout(() => startPress(pt), 160); }
+});
+function startPress(pt) {
+  if (!drag || drag.pressing) return;
+  drag.pressing = true; drag.pressAt = pt; drag.pressT = performance.now(); state.offset[drag.L] = [0, 0];
+  ghost.style.opacity = 0.25; sound.startSwell(); haptic.light();
+  const L = drag.L;
+  const loop = () => {
+    if (!drag || !drag.pressing) return;
+    const k = clamp((performance.now() - drag.pressT) / 900); drag.prog = k; sound.setSwell(k);
+    paintInk(L, drag.pressAt, k, 1 - k);
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+function paintInk(L, at, k, wobble) {
+  stamps.forEach((s) => {
+    if (state.torn.has(s.i)) return;
+    const lx = at.x - 52 - s.x, ly = at.y - 262 - s.y; const R = 30 + k * 300;
+    const m = `radial-gradient(circle at ${lx}px ${ly}px, #000 ${R}px, rgba(0,0,0,.0) ${R + 60}px)`;
+    const el = s.layers[L]; el.style.webkitMaskImage = el.style.maskImage = m;
+    el.style.opacity = lerp(0.25, 1, k); el.style.filter = wobble > 0.05 ? `blur(${(wobble * 0.6).toFixed(2)}px)` : "none";
+  });
+}
+ph.addEventListener("pointerup", (e) => {
+  if (!drag) return; const d = drag; drag = null; clearTimeout(d.hold);
+  if (d.tear) return endTear(d);
+  ghost.style.opacity = 0;
+  if (!d.moved) { // 点一下：换下一个变体
+    const key = plateKey(d.L); const arr = VARS[d.L]; state.choices[key] = arr[(arr.indexOf(state.choices[key]) + 1) % arr.length];
+    sound.soft(); drawAll(); drawPlates(); return;
+  }
+  if (d.pressing) {
+    sound.stopSwell();
+    if (d.prog > 0.12) { state.printed[d.L] = true; state.density[d.L] = lerp(0.35, 1, d.prog); sound.three(); haptic.three(); settle(d.L); }
+    else { paintInk(d.L, d.pressAt, 0, 0); stamps.forEach((s) => (s.layers[d.L].style.opacity = state.printed[d.L] ? state.density[d.L] : 0)); }
+    drawPlates(); updateHint();
+  }
+});
+function settle(L) { // 印完：版面轻轻一沉再回弹（三拍的“续”）
+  const t0 = performance.now();
+  const step = () => { const t = (performance.now() - t0) / 1000; const b = beats(t); sheet.style.transform = `scale(${1 - 0.012 * Math.sin(b.pre * Math.PI) + 0.008 * (1 - b.land) * Math.sin(b.move * Math.PI)})`; stamps.forEach((s) => { s.layers[L].style.webkitMaskImage = s.layers[L].style.maskImage = "none"; s.layers[L].style.filter = "none"; s.layers[L].style.opacity = state.density[L]; }); if (t < 0.8) requestAnimationFrame(step); else sheet.style.transform = ""; };
+  requestAnimationFrame(step);
+}
+function updateHint() {
+  hint.textContent = state.printed.ground && state.printed.motif ? "按住一枚，沿齿孔撕下来，贴到信上" : "把印版拖到纸上，按住：按得越久，墨越浓；拖动会错位";
+}
+// ── 撕取 ──
+sheet.addEventListener("pointerdown", (e) => {
+  const st = e.target.closest(".st"); if (!st) return;
+  const s = stamps.find((x) => x.st === st); if (state.torn.has(s.i) || !(state.printed.ground || state.printed.motif)) return;
+  drag = { tear: s, start: local(e), popped: 0, moved: false }; ph.setPointerCapture(e.pointerId); st.classList.add("lift");
+});
+function onTearMove(pt) {
+  const d = drag; if (!d.tear) return; const s = d.tear;
+  const dx = pt.x - d.start.x, dy = pt.y - d.start.y, dist = Math.hypot(dx, dy);
+  const free = dist > 70; const k = free ? 1 : dist / 70;
+  const res = free ? 1 : 0.35; // 撕开前有阻力
+  s.st.style.transform = `translate(${dx * res}px, ${dy * res}px) rotate(${clamp(dx / 14, -10, 10) * k}deg)`;
+  // 齿孔一颗颗断开：每 6px 一颗，带 tick
+  const n = Math.min(24, Math.floor(dist / 3));
+  while (d.popped < n) { d.popped++; pop(s, d.popped); if (d.popped % 2 === 0) sound.soft(); }
+  d.free = free;
+}
+function pop(s, k) {
+  const per = 2 * (140 + 174) / 24 * k; let x, y; // 沿周边走
+  if (per < 140) { x = per; y = 0; } else if (per < 314) { x = 140; y = per - 140; } else if (per < 454) { x = 140 - (per - 314); y = 174; } else { x = 0; y = 174 - (per - 454); }
+  const p = document.createElement("div"); p.className = "pop"; p.style.left = 52 + s.x + x - 2 + "px"; p.style.top = 262 + s.y + y - 2 + "px"; ph.appendChild(p);
+  p.animate([{ transform: "scale(1)", opacity: 0.9 }, { transform: `translate(${(Math.random() - 0.5) * 18}px, ${10 + Math.random() * 16}px) scale(.4)`, opacity: 0 }], { duration: 520, easing: "cubic-bezier(.2,.7,.3,1)" }).onfinish = () => p.remove();
+}
+function endTear(d) {
+  const s = d.tear;
+  if (!d.free) { s.st.animate([{ transform: s.st.style.transform }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,1.3,.35,1)" }); s.st.style.transform = ""; s.st.classList.remove("lift"); return; }
+  state.torn.add(s.i);
+  // 三拍：收 → 飞向信 → 贴上
+  const from = s.st.getBoundingClientRect(), pr = ph.getBoundingClientRect(), slot = $("#slot").getBoundingClientRect();
+  const sx = from.left - pr.left, sy = from.top - pr.top; const tx = slot.left - pr.left - 52 - s.x + (74 - 140) / 2, ty = slot.top - pr.top - 262 - s.y + (92 - 174) / 2;
+  const cur = s.st.style.transform; const t0 = performance.now(); sound.three(); haptic.three();
+  const m = cur.match(/translate\(([-\d.]+)px, ([-\d.]+)px\)/) || [0, 0, 0]; const ox = +m[1], oy = +m[2];
+  const step = () => {
+    const t = (performance.now() - t0) / 1000; const b = beats(t);
+    const mv = ease.inOut(b.move); const sc = lerp(1, 74 / 140, mv) * (1 - 0.05 * Math.sin(b.pre * Math.PI));
+    const x = lerp(ox, tx, mv), y = lerp(oy, ty, mv) - 30 * Math.sin(mv * Math.PI);
+    s.st.style.transform = `translate(${x}px, ${y}px) rotate(${lerp(4, -3, mv) + (1 - b.land) * 3 * (b.land > 0 ? 1 : 0)}deg) scale(${sc})`;
+    if (t < 1.0) requestAnimationFrame(step); else { $("#slot").style.borderColor = "transparent"; $("#slot").textContent = ""; s.st.classList.remove("lift"); hint.textContent = "贴好了。寄出时，这枚邮票会分成两半：一半留在过去，一半随信去未来。"; }
+  };
+  requestAnimationFrame(step);
+}
+// ── 模式 ──
+async function autoPrint() {
+  for (const L of LAYERS) {
+    const at = { x: 110 + Math.random() * 170, y: 320 + Math.random() * 230 };
+    state.printed[L] = false; drawAll();
+    await new Promise((res) => { const t0 = performance.now(); const f = () => { const k = clamp((performance.now() - t0) / 520); paintInk(L, at, k, 1 - k); if (k < 1) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); });
+    state.printed[L] = true; state.density[L] = 1; settle(L); sound.three();
+    await new Promise((r) => setTimeout(r, 260));
+  }
+  drawPlates(); updateHint();
+}
+$("#modes").addEventListener("click", (e) => {
+  const m = e.target.dataset.m; if (!m) return;
+  document.querySelectorAll("#modes span").forEach((x) => x.classList.toggle("on", x === e.target && m !== "clear"));
+  if (m === "clear") { state.printed = {}; state.offset = {}; state.torn.clear(); stamps.forEach((s) => { s.st.style.transform = ""; }); $("#slot").textContent = "贴在这里"; $("#slot").style.borderColor = ""; drawAll(); drawPlates(); updateHint(); return; }
+  if (m === "smart") { const s = compose({ seed: base, mode: "smart", item }); Object.assign(state.choices, { ground: s.ground === "plain" ? "guilloche" : s.ground, motif: s.motif, layout: s.layout, palette: s.palette }); drawAll(); drawPlates(); autoPrint(); }
+  if (m === "random") { const s = compose({ seed: (Math.random() * 1e9) | 0, mode: "random", item }); Object.assign(state.choices, { ground: s.ground === "plain" ? "hatch" : s.ground, motif: s.motif, layout: s.layout, palette: s.palette }); drawAll(); drawPlates(); autoPrint(); }
+});
+window.__ready = true;
+</script>
+</body>
+</html>

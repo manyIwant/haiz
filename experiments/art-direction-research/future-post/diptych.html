@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双联邮票 · 分离、路上、抵达、回信、重逢</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../proto/proto.css">
+<style>
+  .half { position: absolute; left: 0; top: 0; width: 220px; transform-origin: 0 0; will-change: transform; }
+  .half svg { display: block; filter: drop-shadow(0 6px 14px rgba(0,0,0,.12)); }
+  .ctl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; font: 12px var(--font); color: #444; background: rgba(255,255,255,.7); padding: 8px 14px; border-radius: 20px; }
+  .ctl input { width: 240px; } .ctl button { font: inherit; border: 0; background: none; cursor: pointer; }
+  body.frozen .ctl { display: none; }
+  .scene { position: absolute; left: 0; top: 0; width: 390px; height: 844px; }
+  .t { position: absolute; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="ctl"><button id="play">暂停</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="tt">0.0s</span><button id="snd">声音：关</button></div>
+<script type="module">
+import { compose, renderStamp, hashStr, fmtDate } from "./stamp.js";
+import { makeMark, numeralSVG, spring, clamp, lerp, ease, beats, sound } from "../kit/kit.js";
+sound.enabled = false;
+const P = (t, a, b) => clamp((t - a) / (b - a));
+const el = (tag, cls, style, html, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; Object.assign(e.style, style || {}); if (html) e.innerHTML = html; if (parent) parent.appendChild(e); return e; };
+const at = (x, y, o = {}) => ({ left: x + "px", top: y + "px", ...o });
+// 虚构示例：周六寄给“月考前一晚的自己”
+const SEND = "2026-12-05T07:40:00Z", ARRIVE = "2026-12-14T12:00:00Z", REPLY = "2026-12-16T09:30:00Z";
+const item = { id: "letter-1", subject: "exam", title: "月考", keyChar: "考", send: SEND, arrive: ARRIVE };
+const spec = compose({ seed: hashStr(item.id + SEND), mode: "smart", item, choices: { layout: "center", motif: "spiral", ground: "guilloche", palette: "dusk" } });
+const days = []; for (let d = new Date(SEND); ; ) { d = new Date(d.getTime() + 864e5); if (d > new Date(ARRIVE)) break; days.push(new Date(d)); }
+const SW = 220, SH = 220 * 372 / 300;
+
+const ph = el("div", "phone", {}, "", document.getElementById("stage"));
+el("div", "status", {}, "<span id='clock'>15:40</span><span class='sys'><b></b><i></i></span>", ph);
+el("div", "homebar", {}, "", ph);
+const clock = ph.querySelector("#clock");
+// 场景文字
+const meta = el("div", "meta abs", at(24, 92), "", ph);
+const title = el("div", "abs", at(22, 116, { fontSize: "30px", fontWeight: 650, width: "346px", lineHeight: "1.25" }), "", ph);
+const body = el("div", "abs", at(24, 330, { width: "342px", fontSize: "17px", lineHeight: "1.75" }), "", ph);
+const sub = el("div", "abs", at(24, 480, { width: "342px", fontSize: "13px", color: "var(--ink-2)", lineHeight: "1.7" }), "", ph);
+const big = el("div", "abs", at(24, 560), "", ph);
+// 存根簿与路上
+const stubLab = el("div", "tag abs", at(24, 772), "存根　·　留在过去", ph);
+const roadLab = el("div", "tag abs", at(262, 80), "路上", ph);
+// 两半邮票
+const past = el("div", "half", {}, renderStamp(spec, { half: "past", width: SW, uid: "p" }), ph);
+const fut = el("div", "half", {}, "", ph);
+const seamSvg = el("div", "half", { pointerEvents: "none" }, "", ph);
+// 下文线
+const svgNS = "http://www.w3.org/2000/svg";
+const line = document.createElementNS(svgNS, "svg"); Object.assign(line.style, { position: "absolute", left: 0, top: 0, width: "390px", height: "844px", pointerEvents: "none", overflow: "visible" }); line.setAttribute("viewBox", "0 0 390 844");
+const lp = document.createElementNS(svgNS, "path"); lp.setAttribute("fill", "none"); lp.setAttribute("stroke", "var(--lamp)"); lp.setAttribute("stroke-width", "1.2"); line.appendChild(lp); ph.appendChild(line);
+const LP = "M215,330 C300,300 330,200 300,110"; lp.setAttribute("d", LP); const LL = 260; lp.style.strokeDasharray = LL;
+// 年轮相册
+const album = document.createElementNS(svgNS, "svg"); Object.assign(album.style, { position: "absolute", left: "45px", top: "430px", width: "300px", height: "300px", opacity: 0 }); album.setAttribute("viewBox", "-150 -150 300 300");
+let d = ""; for (let k = 0; k <= 20 * 90; k++) { const a = (k / 90) * Math.PI * 2 - Math.PI / 2, r = 18 + (k / 90) * 6.2; d += (k ? "L" : "M") + (Math.cos(a) * r).toFixed(1) + "," + (Math.sin(a) * r).toFixed(1); }
+album.innerHTML = `<path d="${d}" fill="none" stroke="var(--ink)" stroke-width=".5" opacity=".35"/>` + [[3, .2], [5, .6], [7, .1], [9, .5], [10, .8], [12, .3]].map(([w, f]) => { const a = f * Math.PI * 2 - Math.PI / 2, r = 18 + (w + f) * 6.2; return `<rect x="${(Math.cos(a) * r - 4).toFixed(1)}" y="${(Math.sin(a) * r - 5).toFixed(1)}" width="8" height="10" fill="var(--ink)" opacity=".55"/>`; }).join("");
+ph.appendChild(album);
+const albumSlot = (() => { const w = 13, f = 2 / 7; const a = f * Math.PI * 2 - Math.PI / 2, r = 18 + (w + f) * 6.2; return { x: 45 + 150 + Math.cos(a) * r, y: 430 + 150 + Math.sin(a) * r }; })();
+const fg = el("div", "abs", { width: "46px", height: "46px", borderRadius: "50%", background: "rgba(128,128,124,.22)", border: "1px solid rgba(128,128,124,.45)", transform: "translate(-50%,-50%)", opacity: 0, zIndex: 40 }, "", ph);
+
+let lastKey = "";
+function futSVG(dev, arrived, reply, rw, post) {
+  const key = [Math.round(dev * 40), arrived ? 1 : 0, Math.round(post * 20), reply ? Math.round(rw / 40) : 0].join("|");
+  if (key === lastKey) return; lastKey = key;
+  fut.innerHTML = renderStamp(spec, { half: "future", width: SW, uid: "f", days, develop: dev, arrived: arrived ? ARRIVE : null, postScale: lerp(1.7, 1, post), postOpacity: 0.85 * Math.min(1, post * 3), reply: reply ? "考完了" : null, replyWeight: rw, replyOpacity: reply ? 1 : 0 });
+}
+const place = (n, x, y, s = 1, rot = 0, o = 1) => { n.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg) scale(${s})`; n.style.opacity = o; };
+const CX = 195 - SW / 2, CY = 190;
+
+function set(t) {
+  // 场景 1：写信（0–1.6）
+  const s1 = t < 1.8;
+  meta.textContent = t < 1.8 ? "寄给未来的自己" : t < 5.4 ? "路上" : t < 7.6 ? "来信　·　12 月 14 日 20:00" : t < 10.6 ? "回信　·　12 月 16 日" : "年轮　·　第 14 周";
+  clock.textContent = t < 1.8 ? "15:40" : t < 5.4 ? "15:41" : t < 7.6 ? "20:00" : "17:30";
+  if (s1) {
+    title.innerHTML = "给月考前一晚的自己";
+    body.innerHTML = "复习到电磁感应那一章了吗？<br>早点睡。明天的你，会比今天更清楚。";
+    sub.innerHTML = "寄往　<b style='color:var(--ink)'>12 月 14 日 20:00</b>（月考前一晚）<br>原事项：月考　12/15 — 12/16　·　来源：王老师 12/5 家长群";
+    big.innerHTML = ""; body.style.top = "330px"; sub.style.top = "470px"; body.style.opacity = 1;
+  }
+  // 邮票：贴在信上 → 放大 → 分离
+  const grow = ease.inOut(P(t, 1.6, 2.2));
+  const sp = P(t, 2.2, 3.2);         // 分离
+  const lift = ease.inOut(sp);
+  const s0 = lerp(0.5, 1, grow);
+  const x0 = lerp(254, CX, grow), y0 = lerp(160, CY, grow);
+  const ws = P(t, 3.2, 5.4); // 路上
+  // 过去的一半：去存根
+  const stubT = ease.inOut(P(t, 2.6, 3.4));
+  const back = ease.inOut(P(t, 7.8, 8.6)); // 回来重逢
+  const close = spring(clamp(t - 8.6, 0, 3), { stiffness: 160, damping: 16 });
+  // 未来的一半：沿下文线去路上
+  const fly = ease.inOut(P(t, 2.6, 3.4));
+  const arrive = P(t, 5.4, 6.0);
+  const ret = ease.inOut(P(t, 5.3, 5.9)); // 抵达时回到中央
+  let px, py, ps, fx, fy, fs, fo = 1, po = 1;
+  if (t < 2.2) { px = fx = x0; py = fy = y0; ps = fs = s0; }
+  else {
+    const gap = 10 * Math.sin(lift * Math.PI / 2);
+    px = lerp(CX - gap, 24, stubT); py = lerp(CY, 676, stubT); ps = lerp(1, 0.3, stubT);
+    fx = lerp(CX + gap, 250, fly); fy = lerp(CY, 112, fly); fs = lerp(1, 0.42, fly);
+    if (t > 5.3) { fx = lerp(250, CX + 10, ret); fy = lerp(112, 150, ret); fs = lerp(0.42, 1, ret); }
+    if (t > 7.8) { // 过去的一半回来
+      px = lerp(24, CX - 40, back); py = lerp(676, 150, back); ps = lerp(0.3, 1, back);
+      fx = lerp(CX + 10, CX + 40, back); fy = 150;
+      const g = (1 - close) * 40; px = CX - g; fx = CX + g;
+      if (t > 8.6) { px = CX - g; fx = CX + g; py = fy = 150; ps = fs = 1; }
+    }
+    if (t > 10.6) { // 落进年轮
+      const k = ease.inOut(P(t, 10.6, 11.6)); const tx = albumSlot.x - SW * 0.04 / 2, ty = albumSlot.y - SH * 0.04 / 2;
+      px = fx = lerp(CX, tx, k); py = fy = lerp(150, ty, k); ps = fs = lerp(1, 0.04, k);
+    }
+  }
+  place(past, px, py, ps, 0, po);
+  place(fut, fx, fy, fs, 0, fo);
+  place(seamSvg, fx, fy, fs);
+  // 分离时的缝：灯色线先画出，再撕开
+  const seamDraw = P(t, 2.0, 2.5), seamGone = P(t, 2.6, 2.8);
+  const zip = P(t, 8.6, 9.6), glow = 1 - P(t, 9.8, 10.4);
+  let seamW = 0;
+  if (t > 2.0 && t < 2.8) seamW = 2 * (1 - seamGone);
+  if (t > 8.6 && t < 10.6) seamW = 2.2 * glow + 0.6;
+  seamSvg.innerHTML = seamW ? renderStamp(spec, { half: "future", width: SW, uid: "z", layers: { ground: 0, motif: 0, numeral: 0, text: 0 }, noPaper: true, seamLine: seamW }).replace("<g clip-path", "<g style='display:none' clip-path") : "";
+  if (seamW) { const pth = seamSvg.querySelector("svg > path:last-of-type"); if (pth) { const L = 420; pth.style.strokeDasharray = L; pth.style.strokeDashoffset = t < 2.8 ? L * (1 - seamDraw) : L * (1 - zip); } }
+  // 显影与抵达
+  const dev = t < 3.2 ? 0 : clamp(ws);
+  const replyW = lerp(200, 760, ease.out(P(t, 6.6, 7.4)));
+  futSVG(t < 3.2 ? 0 : dev, t >= 5.4, t >= 6.6, replyW, ease.out(beats(clamp(t - 5.4, 0, 2) * 0.69).land));
+  // 路上的天数
+  if (t >= 1.8 && t < 5.4) {
+    title.innerHTML = ""; body.innerHTML = "";
+    const n = Math.round(lerp(0, days.length, ws));
+    big.innerHTML = t > 3.2 ? numeralSVG(String(n).padStart(2, "0"), { height: 72, weight: 0.8 }) + `<div class="meta" style="margin-top:12px">路上第 ${n} 天　·　${n ? fmtDate(days[n - 1].toISOString()) : ""}</div>` : "";
+    sub.innerHTML = t > 3.2 ? "未来的那一半每过一个真实的日子，多一圈细线；右缘的小月亮是那一天真实的月相。<br>过去的那一半留在存根里，不会变化。" : "";
+    big.style.top = "330px"; sub.style.top = "450px";
+  }
+  if (t >= 5.4 && t < 7.6) {
+    big.innerHTML = ""; title.innerHTML = ""; big.style.top = "560px";
+    body.style.top = "468px"; body.innerHTML = "<span style='color:var(--ink-3);font-size:13px'>12 月 5 日的你写道：</span><br>复习到电磁感应那一章了吗？<br>早点睡。明天的你，会比今天更清楚。";
+    sub.style.top = "600px"; sub.innerHTML = "原事项：月考　12/15 — 12/16。抵达邮戳上的日期是真实日期。";
+    body.style.opacity = P(t, 5.7, 6.2);
+    if (t >= 6.6) { body.innerHTML = "<span style='color:var(--ink-3);font-size:13px'>回信</span><br><span style='font-weight:" + Math.round(replyW) + "'>考完了。电磁感应那道大题做出来了。</span>"; body.style.opacity = 1; sub.innerHTML = "事项状态由你确认：已完成。回信写进未来的那一半。"; }
+  }
+  if (t >= 7.6 && t < 10.6) {
+    big.innerHTML = ""; body.innerHTML = ""; title.innerHTML = "";
+    sub.style.top = "600px";
+    sub.innerHTML = t < 9.8 ? "过去的那一半从存根里回来。时间缝的齿形由寄出的时刻决定，只有这两半能对上；齿一颗一颗咬合。" : `<b style="color:var(--ink);font-size:17px">12.05 → 12.16　·　11 天</b><br>一件作品跨过两个时间：由过去的你开始，由未来的你完成。`;
+  }
+  if (t >= 10.6) {
+    sub.style.top = "760px"; sub.innerHTML = "重逢的邮票按周落进年轮：一圈一周，角度是星期。";
+  }
+  stubLab.style.opacity = P(t, 3.0, 3.4) * (1 - P(t, 7.8, 8.2));
+  roadLab.style.opacity = P(t, 3.0, 3.4) * (1 - P(t, 5.3, 5.5));
+  lp.style.strokeDashoffset = LL * (1 - ease.inOut(P(t, 2.5, 3.3)));
+  lp.style.opacity = 1 - P(t, 3.6, 4.2);
+  album.style.opacity = P(t, 10.4, 10.9);
+  // 手指
+  if (t > 1.0 && t < 1.7) { fg.style.opacity = P(t, 1.0, 1.1) * (1 - P(t, 1.55, 1.7)); fg.style.left = "195px"; fg.style.top = "320px"; fg.style.transform = `translate(-50%,-50%) scale(${1 - 0.1 * P(t, 1.1, 1.5)})`; }
+  else if (t > 6.2 && t < 6.7) { fg.style.opacity = P(t, 6.2, 6.3) * (1 - P(t, 6.55, 6.7)); fg.style.left = "195px"; fg.style.top = "520px"; }
+  else fg.style.opacity = 0;
+}
+await document.fonts.ready;
+const D = 12;
+window.__set = set; window.__duration = D;
+const q = new URLSearchParams(location.search);
+if (q.has("t")) { document.body.classList.add("frozen"); set(+q.get("t")); window.__ready = true; }
+else {
+  let t0 = performance.now(), playing = true, cur = 0; const scrub = document.getElementById("scrub"), tt = document.getElementById("tt"); let played = {};
+  (function loop(now) { if (playing) cur = ((now - t0) / 1000) % (D + 1.5); const t = Math.min(cur, D); set(t); scrub.value = t / D * 1000; tt.textContent = t.toFixed(1) + "s";
+    if (playing) { if (t < 0.1) played = {}; const cue = (k, at, fn) => { if (t >= at && !played[k]) { played[k] = 1; fn(); } }; cue("split", 2.2, () => sound.three()); cue("arr", 5.4, () => sound.three()); cue("zip", 8.6, () => sound.soft()); cue("done", 9.7, () => sound.three()); }
+    requestAnimationFrame(loop); })(performance.now());
+  document.getElementById("play").onclick = (e) => { playing = !playing; e.target.textContent = playing ? "暂停" : "播放"; t0 = performance.now() - cur * 1000; };
+  scrub.oninput = () => { playing = false; cur = scrub.value / 1000 * D; };
+  document.getElementById("snd").onclick = (e) => { sound.enabled = !sound.enabled; e.target.textContent = "声音：" + (sound.enabled ? "开" : "关"); };
+  window.__ready = true;
+}
+</script>
+</body>
+</html>

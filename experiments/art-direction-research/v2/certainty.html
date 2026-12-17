@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>信息确定性 · 四个通道，各管一件事</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../samples/sample.css">
+<style>
+  main { max-width: 1180px; }
+  h2 { font-size: 28px; font-weight: 650; margin: 72px 0 6px; }
+  .chan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--ink); margin-top: 24px; }
+  .chan > div { padding: 18px 18px 22px 0; border-right: 1px solid var(--hair); }
+  .chan > div + div { padding-left: 18px; }
+  .chan > div:last-child { border-right: 0; }
+  .chan h3 { font-size: 13px; font-weight: 640; letter-spacing: .06em; margin: 0 0 4px; }
+  .chan .q { font-size: 12px; color: var(--ink-3); margin-bottom: 18px; }
+  .chan .v { display: flex; align-items: baseline; gap: 10px; margin: 10px 0; font-size: 18px; }
+  .chan .v small { font-size: 11px; color: var(--ink-3); }
+  .chan p { font-size: 12px; color: var(--ink-2); line-height: 1.7; margin: 14px 0 0; }
+  /* 来源印 */
+  .seal { display: inline-grid; place-items: center; width: 18px; height: 18px; font-size: 10.5px; font-weight: 500; border: 1px solid currentColor; border-radius: 2px; color: var(--ink-2); line-height: 1; flex: none; }
+  .seal.school { color: var(--ink); border-width: 1.4px; }
+  .seal.self { border-radius: 50%; }
+  .seal.relay { border-style: dashed; }
+  /* 模型置信：只在候选上，逐字段 */
+  .unsure { background-image: linear-gradient(90deg, var(--ink-3) 50%, transparent 0); background-size: 3px 1px; background-repeat: repeat-x; background-position: 0 100%; padding-bottom: 2px; }
+  .unsure::after { content: "？"; font-size: .72em; color: var(--ink-3); margin-left: 1px; font-weight: 400; }
+  /* 时间确定性：雾 */
+  .fog { color: transparent; background: repeating-linear-gradient(90deg, var(--ink-3) 0 5px, transparent 5px 9px); background-size: 100% 1px; background-repeat: no-repeat; background-position: 0 60%; -webkit-mask: linear-gradient(90deg, #000 30%, transparent); mask: linear-gradient(90deg, #000 30%, transparent); display: inline-block; min-width: 52px; }
+  .fogtxt { color: var(--ink-3); font-size: 12px; }
+  .w-cand { font-weight: 230; } .w-plain { font-weight: 400; } .w-conf { font-weight: 640; }
+  /* 矩阵 */
+  table { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 13px; }
+  th { text-align: left; font-weight: 500; font-size: 11px; letter-spacing: .06em; color: var(--ink-3); padding: 8px 10px 8px 0; border-bottom: 1px solid var(--ink); }
+  td { padding: 16px 10px 16px 0; border-bottom: 1px solid var(--hair); vertical-align: baseline; }
+  td.item { font-size: 18px; width: 30%; }
+  td.item .t { display: block; font-size: 12px; color: var(--ink-3); margin-top: 6px; font-weight: 400; }
+  td .why { color: var(--ink-2); font-size: 12px; line-height: 1.6; }
+  .old { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 22px; }
+  .old > div { border-top: 1px solid var(--hair); padding-top: 14px; }
+  .old h3 { font-size: 13px; font-weight: 640; margin: 0 0 12px; }
+  .strike { color: var(--ink-3); }
+  .phonewrap { display: grid; grid-template-columns: 390px 1fr; gap: 48px; margin-top: 26px; align-items: start; }
+  .mini { position: relative; width: 390px; height: 520px; background: var(--paper); border: 1px solid var(--hair); border-radius: 28px; overflow: hidden; }
+  .mini .row { position: absolute; left: 24px; right: 24px; }
+  .steps { font-size: 13px; line-height: 1.8; color: var(--ink-2); }
+  .steps b { color: var(--ink); font-weight: 640; }
+  .ctlc { display: flex; gap: 10px; align-items: center; font-size: 12px; color: var(--ink-3); margin-top: 10px; }
+  .ctlc input { width: 260px; }
+  .lampbar { position: absolute; width: 2px; background: var(--lamp); }
+</style>
+</head>
+<body>
+<header><a href="./index.html">← 第二轮</a><span>信息确定性 · 重新拆分</span></header>
+<main>
+  <h1>字重只回答一个问题：你确认了吗？</h1>
+  <p>第一版里，粗体同时在说“学校发的”“模型很有把握”“你已经确认”。这三件事经常不一致：学校通知也可能被模型读错；模型很有把握的东西你还没看过；你自己记下的事不是学校发的，但你确认了。第二版把它拆成四个通道，每个通道只管一件事，互不借用。</p>
+
+  <section class="chan">
+    <div>
+      <h3>① 用户确认 → 字重</h3>
+      <div class="q">你看过、点头了吗？</div>
+      <div class="v"><span class="w-cand">物理实验报告</span><small>230 候选</small></div>
+      <div class="v"><span class="w-plain">物理实验报告</span><small>400 普通</small></div>
+      <div class="v"><span class="w-conf">物理实验报告</span><small>640 已确认</small></div>
+      <p>只有你的动作能让字变粗。来源再权威、模型再有把握，没确认之前都是细的。字重变化本身就是确认的反馈（三拍：预、动、续）。</p>
+    </div>
+    <div>
+      <h3>② 来源 → 来源印</h3>
+      <div class="q">这条消息是谁说的？</div>
+      <div class="v"><span class="seal school">校</span><span>学校通知</span></div>
+      <div class="v"><span class="seal">师</span><span>老师</span></div>
+      <div class="v"><span class="seal relay">转</span><span>家长 / 同学转述</span></div>
+      <div class="v"><span class="seal self">我</span><span>自己记的</span></div>
+      <p>来源是一枚小印，放在行尾，不改变字重和颜色。学校印的边线略粗，只是辨认，不代表“更真”。来源会一直留着，确认后也不消失。</p>
+    </div>
+    <div>
+      <h3>③ 模型置信 → 逐字段虚线</h3>
+      <div class="q">机器读这一格有多大把握？</div>
+      <div class="v"><span class="w-cand">周四　<span class="unsure">302 室</span></span></div>
+      <div class="v"><span class="w-cand"><span class="unsure">周五</span>　实验楼</span></div>
+      <p>只出现在<b>未确认的候选</b>上，而且只标在拿不准的那一格（时间、地点、科目），整行不加任何“置信度百分比”。你改过或确认后，虚线和问号立即消失：确认之后，模型当时有多犹豫就不再重要。</p>
+    </div>
+    <div>
+      <h3>④ 时间确定性 → 雾</h3>
+      <div class="q">这件事的时间定了吗？</div>
+      <div class="v"><span class="w-conf">月考</span><span class="fogtxt">周四 全天</span></div>
+      <div class="v"><span class="w-conf">家长会</span><span class="fog">另行</span><span class="fogtxt">另行通知</span></div>
+      <p>“另行通知”“下周某天”是事件本身的属性，不是谁的错误，也不是模型的问题。它用渐隐的虚线表示，和字重无关：一件你已确认、但学校尚未定时间的事，字是粗的，时间是雾。</p>
+    </div>
+  </section>
+
+  <h2>组合矩阵</h2>
+  <p class="note">四个通道互相独立，所以任何组合都能被准确表达。下表每一行都是真实会出现的情况（内容为示例）。</p>
+  <table>
+    <thead><tr><th>屏幕上的样子</th><th>确认</th><th>来源</th><th>模型</th><th>时间</th><th>为什么这样画</th></tr></thead>
+    <tbody>
+      <tr><td class="item"><span class="w-conf">月考</span>　<span class="seal school">校</span><span class="t">周四 全天</span></td><td>已确认</td><td>学校</td><td>—</td><td>确定</td><td class="why">最常见的情况。粗体来自你的确认，不来自“学校”。</td></tr>
+      <tr><td class="item"><span class="w-cand">物理实验 <span class="unsure">302 室</span></span>　<span class="seal school">校</span><span class="t">周五 14:00</span></td><td>未确认</td><td>学校（照片）</td><td>地点没把握</td><td>确定</td><td class="why">学校发的，但模型从照片里读“302”时没把握。来源印照常显示，地点一格带虚线。</td></tr>
+      <tr><td class="item"><span class="w-cand">交英语周记</span>　<span class="seal relay">转</span><span class="t">周一 早读前</span></td><td>未确认</td><td>家长转述</td><td>很有把握</td><td>确定</td><td class="why">模型很有把握，所以没有虚线；但你还没确认，所以仍是细的。<b>把握 ≠ 确认。</b></td></tr>
+      <tr><td class="item"><span class="w-conf">家长会</span>　<span class="seal">师</span><span class="t"><span class="fog">另行</span> 另行通知</span></td><td>已确认</td><td>老师</td><td>—</td><td>未定</td><td class="why">你确认了“有这件事”，时间还没定。粗体与雾同时出现，不矛盾。</td></tr>
+      <tr><td class="item"><span class="w-conf">给 12 月 14 日的我</span>　<span class="seal self">我</span><span class="t">寄出 12.05 · 抵达 12.14（实）</span></td><td>已确认</td><td>自己</td><td>—</td><td>确定</td><td class="why">未来信箱的信。自己写的，没有学校来源，但完全确定。</td></tr>
+      <tr><td class="item"><span class="w-cand">给“高考出分那天”的我</span>　<span class="seal self">我</span><span class="t"><span class="fog">某天</span> 等事件发生</span></td><td>未确认（事件匹配）</td><td>自己</td><td>匹配待你确认</td><td>未定</td><td class="why">按事件寄送的信：模型发现“可能是这件事”时只给候选，你确认后才算抵达。</td></tr>
+      <tr><td class="item"><span class="w-plain">语文课</span><span class="t">周二 第 3 节</span></td><td>普通</td><td>课表</td><td>—</td><td>确定</td><td class="why">日常的、重复的课表条目用 400，不需要每周确认一次。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>和第一版的区别</h2>
+  <div class="old">
+    <div><h3>第一版（混在一起）</h3><p class="note">粗 = 学校发的 / 很确定 / 已确认。<br>细 = 推测 / 模型读的 / 没确认。<br>问题：学校照片被读错时仍是粗体；你自己确认的事看起来“不权威”；模型的把握会伪装成你的确认。</p></div>
+    <div><h3>第二版（四个通道）</h3><p class="note">字重 = 你的确认（230 / 400 / 640）。<br>来源印 = 谁说的（校 / 师 / 转 / 我），永远留着。<br>虚线与问号 = 模型对某一格没把握，只在候选上，确认即消失。<br>雾 = 事件的时间没定，与其他三者无关。</p></div>
+  </div>
+
+  <h2>一次确认：先改那一格，再让字变粗</h2>
+  <div class="phonewrap">
+    <div>
+      <div class="mini" id="mini"></div>
+      <div class="ctlc"><input type="range" id="sc" min="0" max="1000" value="0"><span id="st">0.0s</span></div>
+    </div>
+    <div class="steps">
+      <p><b>0–1 秒</b>　照片识别出一条候选：细字，学校印，地点“302 室”带虚线和问号。</p>
+      <p><b>1–2.4 秒</b>　点那一格，出现两个读法（302 / 308）。选 308：虚线消失，那一格的字从灰回到墨色。整行仍是细的，因为整件事你还没确认。</p>
+      <p><b>2.8–4 秒</b>　右滑确认：三拍。字重 230 → 640，灯色细线落在行首。来源印不变。</p>
+      <p><b>之后</b>　这条在列表里就是一条普通的已确认事项。没有“AI 识别”的痕迹残留，也没有百分比。</p>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { clamp, lerp, ease, spring } from "../kit/kit.js";
+const P = (t, a, b) => clamp((t - a) / (b - a));
+const mini = document.getElementById("mini");
+mini.innerHTML = `
+  <div class="row" style="top:34px;font-size:12px;color:var(--ink-3);letter-spacing:.06em">从照片里读到 1 条</div>
+  <div class="row" style="top:70px;height:1px;background:var(--hair)"></div>
+  <div class="row" id="r" style="top:96px">
+    <div style="font-size:12px;color:var(--ink-3)">周五 14:00</div>
+    <div style="display:flex;align-items:baseline;gap:10px;margin-top:6px"><span id="name" style="font-size:22px">物理实验 <span id="room" class="unsure">302 室</span></span><span class="seal school" style="margin-left:auto">校</span></div>
+  </div>
+  <div class="lampbar" id="lb" style="left:14px;top:118px;height:0"></div>
+  <div class="row" style="top:170px;height:1px;background:var(--hair)"></div>
+  <div class="row" id="pick" style="top:186px;display:flex;gap:12px;font-size:15px;opacity:0">
+    <span id="o1" style="border:1px solid var(--hair);border-radius:16px;padding:4px 14px">302 室</span>
+    <span id="o2" style="border:1px solid var(--hair);border-radius:16px;padding:4px 14px">308 室</span>
+    <span style="color:var(--ink-3);font-size:12px;align-self:center">原图里这一格有反光</span>
+  </div>
+  <div class="row" id="hint" style="top:470px;font-size:11px;color:var(--ink-3)"></div>
+  <div id="finger" style="position:absolute;width:34px;height:34px;border-radius:50%;background:rgba(80,80,80,.22);transform:translate(-50%,-50%);opacity:0"></div>`;
+const $ = (id) => mini.querySelector("#" + id);
+function set(t) {
+  const name = $("name"), room = $("room"), pick = $("pick"), r = $("r"), f = $("finger"), lb = $("lb"), hint = $("hint");
+  // 字重：只由确认驱动
+  const c = t < 2.8 ? 0 : t < 2.89 ? 0 : spring(t - 2.89, { stiffness: 200, damping: 18 });
+  name.style.fontWeight = Math.round(lerp(230, 640, clamp(c, 0, 1.08)));
+  // 那一格
+  const fixed = t > 2.0;
+  room.textContent = fixed ? "308 室" : "302 室"; room.classList.toggle("unsure", !fixed); room.style.color = fixed ? "" : "var(--ink-2)";
+  pick.style.opacity = P(t, 1.2, 1.4) * (1 - P(t, 2.2, 2.5));
+  $("o2").style.background = t > 1.95 ? "var(--ink)" : ""; $("o2").style.color = t > 1.95 ? "var(--paper)" : "";
+  // 右滑
+  const sw = t > 2.8 && t < 3.3 ? Math.sin(P(t, 2.8, 3.3) * Math.PI) * 26 : 0; r.style.transform = `translateX(${sw}px)`;
+  lb.style.height = (t > 2.95 ? 28 * ease.out(P(t, 2.95, 3.25)) : 0) + "px";
+  // 手指
+  let fo = 0, fx = 0, fy = 0;
+  if (t > 0.9 && t < 1.3) { fo = 1 - P(t, 1.2, 1.3); fx = 150; fy = 130; }
+  else if (t > 1.7 && t < 2.1) { fo = 1 - P(t, 2.0, 2.1); fx = 150; fy = 198; }
+  else if (t > 2.6 && t < 3.4) { fo = P(t, 2.6, 2.7) * (1 - P(t, 3.3, 3.4)); fx = lerp(90, 250, ease.inOut(P(t, 2.75, 3.25))); fy = 128; }
+  f.style.opacity = fo; f.style.left = fx + "px"; f.style.top = fy + "px";
+  hint.textContent = t < 1.2 ? "候选：字是细的；地点这一格没把握" : t < 2.6 ? "改了这一格：问号消失，整行仍未确认" : t < 3.5 ? "右滑确认：字重 230 → 640" : "已确认：来源印仍在，模型的犹豫不再显示";
+  document.getElementById("st").textContent = t.toFixed(1) + "s";
+}
+const D = 5; window.__set = set; window.__duration = D;
+const q = new URLSearchParams(location.search);
+await document.fonts.ready;
+if (q.has("t")) { set(+q.get("t")); window.__ready = true; }
+else {
+  let t0 = performance.now(), playing = true, cur = 0; const sc = document.getElementById("sc");
+  (function loop(now) { if (playing) cur = ((now - t0) / 1000) % (D + 1.2); const t = Math.min(cur, D); set(t); sc.value = t / D * 1000; requestAnimationFrame(loop); })(performance.now());
+  sc.oninput = () => { playing = false; cur = sc.value / 1000 * D; };
+  window.__ready = true;
+}
+</script>
+</body>
+</html>

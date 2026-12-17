@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>验证样本 · 长按确认与左滑忽略</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="sample.css">
+<style>
+  .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: start; margin-top: 20px; }
+  .list { position: relative; border-top: 1px solid var(--hair); user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+  .item { position: relative; padding: 18px 40px 18px 0; border-bottom: 1px solid var(--hair); cursor: pointer; overflow: hidden; }
+  .item .q { font-size: 12px; color: var(--ink-3); }
+  .item .ti { font-size: 30px; font-weight: 230; letter-spacing: .04em; margin: 4px 0 2px; white-space: nowrap; }
+  .item .wh { font-size: 13px; color: var(--ink-2); }
+  .item svg.m { position: absolute; right: 0; top: 34px; color: var(--ink-3); }
+  .item .ti span { display: inline-block; }
+  .dest { margin-top: 26px; position: relative; height: 120px; }
+  .dest .base { position: absolute; left: 0; right: 0; top: 74px; height: 1px; background: var(--ink); opacity: .35; }
+  .dest .wall { position: absolute; left: 86%; top: 40px; width: 2px; height: 42px; background: var(--ink); }
+  .dest .lab { position: absolute; top: 86px; font-size: 11px; color: var(--ink-3); }
+  .dest .got { position: absolute; top: 34px; font-size: 13px; font-weight: 650; white-space: nowrap; }
+  .fly { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 20; white-space: nowrap; transform-origin: 0 0; }
+  .log { font-size: 12px; color: var(--ink-3); margin-top: 14px; min-height: 1.6em; }
+  svg.trail { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 19; }
+  @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><a href="../index.html">← 提案</a><span>验证样本 02 · 长按确认 / 左滑忽略 / 点一下先放着</span><button id="snd">声音：开</button></header>
+<main>
+  <div class="wrap">
+    <div>
+      <div class="list" id="list"></div>
+      <div class="dest" id="dest"><div class="base"></div><div class="wall"></div>
+        <div class="lab" style="left:0">现在</div><div class="lab" style="left:36%">周日</div><div class="lab" style="left:62%">18:30 返校</div><div class="lab" style="left:86%;transform:translateX(-60%)">周一 08:00</div></div>
+      <div class="log" id="log"></div>
+    </div>
+    <div>
+      <h1>字重即确定性</h1>
+      <p><b>按住</b>一条候选：字从细（230）长到粗（720），字距收紧，右边的三点依次变实，同时有一股升高的气声。到阈值（0.9 秒）时触发三拍：收一下，沿着下文线飞进它在时间带上的位置，弹簧落定，tok。</p>
+      <p><b>中途松手</b>：字重按弹簧回落，什么都没发生。<b>左滑</b>：字按阅读顺序一个个变细、淡出——“不是事”，原文仍保留在来源里。<b>点一下</b>：先放着，保持细字。</p>
+      <p>按 A10 原则，手势只是加速器：每一条右侧都有可点的三点标，读屏下是“确认 / 不是事 / 先放着”三个按钮；减少动态效果时直接到达结果。</p>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { makeMark, sound, haptic, spring, beats, clamp, lerp, ease } from "../kit/kit.js";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.getElementById("snd").onclick = (e) => { sound.enabled = !sound.enabled; e.target.textContent = "声音：" + (sound.enabled ? "开" : "关"); };
+const DATA = [
+  { q: "周日返校请带齐物理实验报告，周一第一节课收；", ti: "物理实验报告", wh: "周一第一节前交 · 返校前写完", x: 0.86 },
+  { q: "周日18:30前到校，晚修照常。", ti: "周日 18:30 前到校", wh: "晚修照常", x: 0.62 },
+  { q: "请同学们周日上午完成数学周末卷第3套；", ti: "数学周末卷 · 第 3 套", wh: "周日上午", x: 0.42 },
+];
+const list = document.getElementById("list"), dest = document.getElementById("dest"), log = document.getElementById("log");
+const HOLD = 0.9;
+DATA.forEach((d) => {
+  const it = document.createElement("div"); it.className = "item";
+  it.innerHTML = `<div class="q">${d.q}</div><div class="ti">${[...d.ti].map((c) => `<span>${c === " " ? "&nbsp;" : c}</span>`).join("")}</div><div class="wh">${d.wh}</div>`;
+  const m = makeMark(20); m.el.classList.add("m"); it.appendChild(m.el);
+  list.appendChild(it);
+  const ti = it.querySelector(".ti"), spans = [...ti.querySelectorAll("span")];
+  let st = null, p = 0, raf = 0, done = false, sx = 0, dx = 0, swiping = false, relaxFrom = 0, relaxT = 0;
+  const paint = (k) => {
+    ti.style.fontWeight = Math.round(lerp(230, 720, ease.inOut(k)));
+    ti.style.letterSpacing = lerp(0.04, -0.01, k) + "em";
+    m.set({ k1: 1 + 0.25 * clamp(k * 3), k2: 1 + 0.25 * clamp(k * 3 - 1), len: 1 + 0.2 * clamp(k * 3 - 2) });
+    m.el.style.color = k > 0.66 ? "var(--ink)" : k > 0.01 ? "var(--ink-2)" : "";
+  };
+  const tick = () => {
+    if (done) return;
+    if (st !== null) {
+      p = clamp((performance.now() - st) / 1000 / HOLD);
+      sound.setSwell(p); paint(p);
+      if (p >= 1) return land();
+    } else if (relaxFrom > 0) {
+      const t = (performance.now() - relaxT) / 1000;
+      const k = relaxFrom * (1 - spring(t, { stiffness: 200, damping: 14 }));
+      paint(Math.max(0, k)); if (t > 0.8) { relaxFrom = 0; paint(0); return; }
+    }
+    raf = requestAnimationFrame(tick);
+  };
+  it.addEventListener("pointerdown", (e) => {
+    if (done) return; sx = e.clientX; dx = 0; swiping = false;
+    st = performance.now(); relaxFrom = 0; sound.startSwell(); haptic.light();
+    it.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+  });
+  it.addEventListener("pointermove", (e) => {
+    if ((st === null && !swiping) || done) return; dx = e.clientX - sx;
+    if (dx < -14) { swiping = true; st = null; sound.stopSwell(); paint(0); }
+    if (swiping) { it.style.transform = `translateX(${Math.min(0, dx)}px)`; spans.forEach((s, i) => { const k = clamp((-dx - 20 - i * 14) / 120); s.style.fontWeight = Math.round(lerp(230, 100, k)); s.style.opacity = 1 - k; }); }
+  });
+  const up = () => {
+    if (done) return;
+    if (swiping) {
+      if (dx < -110) reject(); else { it.style.transition = "transform .3s"; it.style.transform = ""; spans.forEach((s) => (s.style.opacity = 1, s.style.fontWeight = "")); setTimeout(() => (it.style.transition = ""), 300); }
+      swiping = false; return;
+    }
+    if (st !== null) {
+      const held = (performance.now() - st) / 1000; st = null; sound.stopSwell();
+      if (held < 0.18) { log.textContent = "先放着：「" + d.ti + "」保持候选（细字）"; sound.soft(); }
+      relaxFrom = p; relaxT = performance.now(); raf = requestAnimationFrame(tick);
+    }
+  };
+  it.addEventListener("pointerup", up); it.addEventListener("pointercancel", up);
+  function reject() {
+    done = true; log.textContent = "不是事：「" + d.ti + "」已忽略，原文仍在来源里";
+    spans.forEach((s, i) => setTimeout(() => { s.style.transition = "opacity .25s, font-weight .25s"; s.style.fontWeight = 100; s.style.opacity = 0; }, reduce ? 0 : i * 40));
+    collapse(it, spans.length * 40 + 200);
+  }
+  function land() {
+    done = true; sound.stopSwell(); sound.three(); haptic.three();
+    const r = ti.getBoundingClientRect(), dr = dest.getBoundingClientRect();
+    const fly = document.createElement("div"); fly.className = "fly"; fly.textContent = d.ti;
+    fly.style.font = getComputedStyle(ti).font; fly.style.fontWeight = 720; document.body.appendChild(fly);
+    ti.style.visibility = "hidden";
+    const got = document.createElement("div"); got.className = "got"; got.textContent = d.ti; got.style.opacity = 0; dest.appendChild(got);
+    const gw = got.getBoundingClientRect().width;
+    const tx = dr.left + dr.width * d.x - gw - 6, ty = dr.top + 34;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.classList.add("trail");
+    const A = { x: r.left, y: r.top }, c1 = { x: r.left + 260, y: r.top + 40 }, c2 = { x: tx + 140, y: ty - 200 };
+    const path = document.createElementNS(svg.namespaceURI, "path");
+    path.setAttribute("d", `M${A.x},${A.y + r.height} C${c1.x},${c1.y + r.height} ${c2.x},${c2.y} ${tx},${ty + 18}`);
+    path.setAttribute("fill", "none"); path.setAttribute("stroke", "var(--lamp)"); path.setAttribute("stroke-width", "1.2");
+    svg.appendChild(path); document.body.appendChild(svg);
+    const L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = L;
+    const bz = (t) => { const u = 1 - t; return { x: u*u*u*A.x + 3*u*u*t*c1.x + 3*u*t*t*c2.x + t*t*t*tx, y: u*u*u*A.y + 3*u*u*t*c1.y + 3*u*t*t*c2.y + t*t*t*ty }; };
+    const s1 = 13 / parseFloat(getComputedStyle(ti).fontSize);
+    const t0 = performance.now();
+    const step = () => {
+      const t = (performance.now() - t0) / 1000;
+      const b = reduce ? { pre: 1, move: 1, land: 1 } : beats(t);
+      const q = bz(ease.inOut(b.move));
+      const lift = -5 * ease.pre(b.pre) * (1 - b.move);
+      fly.style.transform = `translate(${q.x}px, ${q.y + lift}px) scale(${lerp(1, s1, ease.inOut(b.move)) * (1 - 0.05 * b.pre * (1 - b.move))})`;
+      path.style.strokeDashoffset = L * (1 - ease.inOut(b.move));
+      if (b.land > 0) { fly.style.opacity = 0; got.style.opacity = 1; got.style.left = (tx - dr.left) + "px"; got.style.transform = `translateY(${(1 - b.land) * -7}px)`; }
+      if (t < 1.3 && !reduce) requestAnimationFrame(step); else { fly.remove(); svg.style.transition = "opacity .6s"; svg.style.opacity = 0; setTimeout(() => svg.remove(), 700); got.style.transform = ""; }
+    };
+    requestAnimationFrame(step);
+    log.textContent = "确认：「" + d.ti + "」落进时间带";
+    collapse(it, 560);
+  }
+});
+function collapse(it, delay) {
+  setTimeout(() => { const h = it.offsetHeight; it.style.height = h + "px"; it.style.transition = "height .42s cubic-bezier(.2,1.2,.35,1), padding .42s"; requestAnimationFrame(() => { it.style.height = "0px"; it.style.paddingTop = it.style.paddingBottom = "0px"; it.style.borderBottomWidth = "0"; }); }, reduce ? 0 : delay);
+}
+</script>
+</body>
+</html>

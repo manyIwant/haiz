@@ -1,0 +1,50 @@
+/* HAIZ · 「下文」艺术指导 · 设计变量（验证样本用，不是正式 App 代码） */
+@import url("./fonts/fonts.css");
+:root {
+  /* 纸与墨：白天 */
+  --paper: #f3f1ea;
+  --paper-2: #ebe8df;
+  --ink: #151513;
+  --ink-2: #5d5b55;
+  --ink-3: #9a978e;
+  --hair: rgba(21, 21, 19, 0.13);
+  --hair-2: rgba(21, 21, 19, 0.07);
+  /* 灯色：用户在开机时选的那一盏，只给“下一件事” */
+  --lamp: #e2862a;           /* 琥珀 */
+  --lamp-soft: rgba(226, 134, 42, 0.14);
+  /* 字重态 */
+  --w-candidate: 230;
+  --w-plain: 400;
+  --w-confirmed: 640;
+  --w-now: 760;
+  /* 三拍 */
+  --beat-pre: 90ms;
+  --beat-move: 180ms;
+  --beat-land: 420ms;
+  --ease-pre: cubic-bezier(0.4, 0, 0.6, 1);
+  --ease-move: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-land: cubic-bezier(0.2, 1.3, 0.35, 1); /* 近似弹簧，实际用 kit.js 的 spring */
+  --font: "HAIZ Sans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+:root[data-light="night"] {
+  --paper: #0f100e;
+  --paper-2: #171815;
+  --ink: #ecebe5;
+  --ink-2: #a3a199;
+  --ink-3: #66645d;
+  --hair: rgba(236, 235, 229, 0.14);
+  --hair-2: rgba(236, 235, 229, 0.07);
+}
+:root[data-lamp="moon"] { --lamp: #9fb3c8; --lamp-soft: rgba(159, 179, 200, 0.16); }
+:root[data-lamp="jade"] { --lamp: #4f9a84; --lamp-soft: rgba(79, 154, 132, 0.15); }
+:root[data-lamp="dusk"] { --lamp: #8a6fb5; --lamp-soft: rgba(138, 111, 181, 0.15); }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--font);
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "palt" 1;
+}

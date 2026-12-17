@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重逢纹 · 三年的信长成一枚扭索纹</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../samples/sample.css">
+<style>
+  .wrap { display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: center; }
+  #art { width: 100%; max-width: 680px; aspect-ratio: 1; display: block; margin: 0 auto; }
+  .ctl { margin: 18px 0; font-size: 13px; color: var(--ink-2); }
+  .ctl input { width: 100%; }
+  .stat { font-size: 13px; color: var(--ink-2); line-height: 1.9; border-top: 1px solid var(--hair); padding-top: 12px; }
+  .stat b { color: var(--ink); font-weight: 650; }
+  body.frozen header, body.frozen .side { display: none; }
+  body.frozen .wrap { display: block; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><a href="../index.html#post">← 提案</a><span>未来信箱 · 重逢纹</span></header>
+<main>
+  <div class="wrap">
+    <svg id="art" viewBox="-320 -320 640 640"></svg>
+    <div class="side">
+      <h1>重逢纹</h1>
+      <p>每一对重逢的双联邮票，都会在这里留下一条扭索纹曲线：它的花瓣数来自那封信的学科，起伏来自信在路上的天数，半径来自寄出的那一周，颜色来自那枚邮票的油墨。还没有重逢的信，是一段开口的虚线——“未完”，不是失败。</p>
+      <p>扭索纹是钞票和邮票上用来防伪的雕刻纹样：没有人能复制另一个人的这一枚。高中三年结束时，它是只属于你的一枚“毕业邮票”。</p>
+      <div class="ctl">时间：<b id="wk"></b><input id="t" type="range" min="1" max="120" value="120"></div>
+      <div class="stat" id="stat"></div>
+      <p class="note" style="font-size:12px;color:var(--ink-3)">示例数据是虚构的 140 封信。曲线只记录“有过这封信、它在路上多久”，不记录完成率、不打分、不和别人比较。</p>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { rng, PALETTES, SUBJECTS } from "./stamp.js";
+const svg = document.getElementById("art");
+const subs = Object.keys(SUBJECTS);
+const PET = { physics: 7, chemistry: 6, biology: 5, math: 9, chinese: 4, english: 8, pe: 3, exam: 11, campus: 12, return: 2 };
+const r = rng(20260901);
+// 虚构的三年：120 个教学周，约 140 封信
+const L = [];
+for (let w = 1; w <= 120; w++) { const n = r() < 0.55 ? 1 : r() < 0.5 ? 2 : 0; for (let i = 0; i < n; i++) { const s = subs[Math.floor(r() * subs.length)]; const days = 1 + Math.floor(r() * r() * 40); const back = r() < 0.82; const pal = SUBJECTS[s].palette[0]; L.push({ w, s, days, back, backWeek: w + Math.ceil(days / 7) + (back ? Math.floor(r() * 2) : 0), pal, ph: (Math.floor(r() * 7) / 7) * Math.PI * 2 / (PET[s] * 2) }); } }
+function curve(l, R) {
+  const k = PET[l.s] * 2, amp = 0.025 + Math.min(40, l.days) / 40 * 0.11;
+  let d = ""; const N = 520, end = l.backDone ? 1 : 0.5;
+  for (let i = 0; i <= N * end; i++) { const t = (i / N) * Math.PI * 2; const rr = R * (1 - amp + amp * Math.cos(k * t + l.ph)); d += (i ? "L" : "M") + (rr * Math.cos(t)).toFixed(1) + "," + (rr * Math.sin(t)).toFixed(1); }
+  return d;
+}
+function draw(now) {
+  let s = `<circle r="312" fill="none" stroke="var(--ink)" stroke-width=".6" opacity=".25"/>`;
+  let met = 0, open = 0, sent = 0;
+  for (const l of L) {
+    if (l.w > now) continue; sent++;
+    l.backDone = l.back && l.backWeek <= now;
+    if (l.backDone) met++; else open++;
+    const R = 40 + (l.w / 120) * 250;
+    const c = PALETTES[l.pal].spot;
+    s += `<path d="${curve(l, R)}" fill="none" stroke="${c}" stroke-width="${l.backDone ? 0.55 : 0.5}" opacity="${l.backDone ? 0.8 : 0.5}" ${l.backDone ? "" : 'stroke-dasharray="2 3"'} style="mix-blend-mode:multiply"/>`;
+  }
+  // 学期分界
+  for (let term = 1; term < 6; term++) { const R = 40 + (term * 20 / 120) * 250; if (term * 20 <= now) s += `<circle r="${R}" fill="none" stroke="var(--ink)" stroke-width=".35" opacity=".35"/>`; }
+  s += `<g font-family="HAIZ Sans, Noto Sans SC, sans-serif" fill="var(--ink)"><text y="-6" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="3">HAIZ</text><text y="12" text-anchor="middle" font-size="9" letter-spacing="2">高中三年</text></g>`;
+  svg.innerHTML = s;
+  const year = Math.ceil(now / 40), term = Math.ceil(now / 20);
+  document.getElementById("wk").textContent = `第 ${now} 个教学周（高${"一二三"[Math.min(2, year - 1)]} · 第 ${term} 学期）`;
+  document.getElementById("stat").innerHTML = `寄出 <b>${sent}</b> 封　·　已重逢 <b>${met}</b>　·　还在路上或未完 <b>${open}</b>`;
+}
+const q = new URLSearchParams(location.search);
+const t = document.getElementById("t");
+if (q.has("w")) { document.body.classList.add("frozen"); t.value = q.get("w"); }
+t.oninput = () => draw(+t.value);
+await document.fonts.ready; draw(+t.value);
+window.__ready = true;
+</script>
+</body>
+</html>

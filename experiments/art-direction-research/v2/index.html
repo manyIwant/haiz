@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAIZ · 第二轮：日常的克制，仪式的爆发</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../samples/sample.css">
+<style>
+  main { max-width: 1180px; }
+  h2 { font-size: 30px; font-weight: 650; margin: 96px 0 8px; }
+  h3 { font-size: 15px; font-weight: 640; margin: 0 0 6px; }
+  .lead { font-size: 19px; line-height: 1.75; max-width: 760px; }
+  .note { font-size: 12px; color: var(--ink-3); line-height: 1.7; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 26px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 26px; }
+  .three > div, .two > div.c { border-top: 1px solid var(--hair); padding-top: 14px; font-size: 13px; line-height: 1.75; color: var(--ink-2); }
+  img { max-width: 100%; display: block; }
+  .film { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; margin-top: 20px; }
+  .film figure { margin: 0; } .film img { border-radius: 10px; }
+  .film figcaption { font-size: 11px; color: var(--ink-3); margin-top: 6px; line-height: 1.45; }
+  .stage { background: #111214; color: #e9e4d8; padding: 48px 40px; margin-top: 26px; display: grid; grid-template-columns: 400px 1fr; gap: 48px; align-items: start; }
+  .stage iframe { width: 400px; height: 910px; border: 0; background: #111214; }
+  .stage .note { color: #9c978c; }
+  .stage h3 { color: #fff; }
+  .stage ol { padding-left: 1.2em; font-size: 13px; line-height: 1.85; color: #cfc9bc; }
+  .stage ol b { color: #fff; font-weight: 600; }
+  .rules { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 13px; }
+  .rules th { text-align: left; font-weight: 500; font-size: 11px; letter-spacing: .06em; color: var(--ink-3); padding: 8px 12px 8px 0; border-bottom: 1px solid var(--ink); }
+  .rules td { padding: 13px 12px 13px 0; border-bottom: 1px solid var(--hair); vertical-align: top; line-height: 1.65; }
+  .rules td:first-child { width: 18%; font-weight: 600; }
+  .links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 18px; font-size: 14px; }
+  .links a { color: var(--ink); border-bottom: 1px solid var(--lamp); text-decoration: none; padding-bottom: 2px; }
+  .mech { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 48px; margin-top: 18px; }
+  .mech > div { border-top: 1px solid var(--hair); padding: 14px 0 18px; font-size: 13px; line-height: 1.75; color: var(--ink-2); }
+  .mech b { color: var(--ink); font-weight: 640; }
+  .tag { display: inline-block; font-size: 10.5px; letter-spacing: .06em; color: var(--ink-3); border: 1px solid var(--hair); border-radius: 10px; padding: 0 8px; margin-left: 6px; font-weight: 400; }
+  .dark { background: #26282b; padding: 30px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<header><a href="../index.html">← 第一轮提案（研究成果保留）</a><span>HAIZ · 艺术指导 · 第二轮 · <a href="../v3/index.html">第三轮已发布 →</a></span></header>
+<main>
+  <h1>日常极度克制，仪式强烈爆发。</h1>
+  <p class="lead">「下文」继续做整个 App 的地面：纸、墨、一盏灯色、三拍动效。它负责每天打开二十次的那些屏幕，越安静越好。未来信箱不再服从这套规则的上限：寄出、撕下、分离、抵达、重逢这几个时刻，屏幕交给一个暗下来的“舞台”，邮票是唯一被照亮的东西，有压力、有声音、有震动。仪式结束，舞台退回纸面。</p>
+  <div class="links"><a href="./ritual.html">仪式原型（32 秒，可拖动，可开声音）</a><a href="./stamps.html">第一辑邮票 · 雕刻引擎 0.2</a><a href="./certainty.html">信息确定性：四个通道</a></div>
+
+  <h2>一天里的表现力曲线</h2>
+  <p class="note">横轴是一天，纵轴是屏幕的表现强度。日常屏幕几乎贴着底线；只有罕见的、你主动发起的时刻才冲到顶。反差本身就是设计。</p>
+  <svg viewBox="0 0 1180 230" style="width:100%;margin-top:18px" font-family="HAIZ Sans, sans-serif">
+    <line x1="0" y1="200" x2="1180" y2="200" stroke="rgba(21,21,19,.13)"/>
+    <path d="M0,192 L160,192 L170,186 L180,192 L330,192 L338,187 L346,192 L520,192 L560,192 C575,192 578,40 590,30 C602,40 605,192 620,192 L860,192 L868,186 L876,192 L1000,192 C1012,192 1015,70 1024,62 C1033,70 1036,192 1048,192 L1180,192" fill="none" stroke="#151513" stroke-width="1.4"/>
+    <g font-size="12" fill="#9a978e"><text x="160" y="220">07:10 看“下一件事”</text><text x="320" y="220">课间</text><text x="840" y="220">晚修</text></g>
+    <g font-size="12" fill="#e2862a"><text x="600" y="26">寄出一封信：印、撕、分、寄</text><text x="1034" y="56">（九天后）抵达与重逢</text></g>
+    <text x="0" y="16" font-size="11" fill="#9a978e">表现强度</text>
+  </svg>
+
+  <div class="three">
+    <div><h3>地面：「下文」</h3>纸色背景、墨色字、发丝线、一种灯色只给“下一件事”。动效只有三拍（预 90ms、动 180ms、续 420ms）。没有插画、没有渐变、没有声音。高频任务一步到位。</div>
+    <div><h3>舞台：未来信箱</h3>屏幕暗下，顶上一束灯。允许：满屏暗场、强烈的专色、材质（纸、钢板、线）、物理感（压、撕、飞屑）、声音与震动、长时间的连续动作。</div>
+    <div><h3>门：进出都是一根灯色的线</h3>入口只是列表里的一行字。按下时灯色细线从那一行升起变成舞台的光；结束时邮票缩回相册，灯熄，纸面回来。任何时候点“跳过”，立即得到结果。</div>
+  </div>
+
+  <h2>仪式：一枚双联邮票的一生</h2>
+  <section class="stage">
+    <iframe src="./ritual.html?embed=1" title="仪式原型" loading="lazy"></iframe>
+    <div>
+      <h3>32 秒走完全部环节（实际使用时分散在两次打开里）</h3>
+      <ol>
+        <li><b>门</b>　在“今天”屏的一行“写给未来的自己”上按下，灯色细线升起，纸面退后、暗下。</li>
+        <li><b>印刷 · 一纸</b>　带相邻纸边的邮票纸从下方送进灯下。</li>
+        <li><b>印刷 · 专色</b>　灯色滚筒自上而下滚过，颗粒状专色落在纸上；滚完回弹出一点套印错位（由种子决定，每枚不同）。</li>
+        <li><b>印刷 · 雕版</b>　钢板压下：白光、震动、低沉一声。抬起后，<b>过去半枚</b>刻满了线，<b>未来半枚</b>只有专色草图。</li>
+        <li><b>撕取</b>　邮票从整版上撕下，纸屑从齿孔飞出，空出一个洞；邮票抬起，影子变大。</li>
+        <li><b>沿时间缝分离</b>　灯光沿缝走一遍。缝的形状由寄出那一刻（日、时、分）决定，两半各带一缕撕开的纤维。</li>
+        <li><b>封缄 · 投递</b>　过去半枚落进存根簿；未来半枚贴上信封右上角，封口合上，信封沿下文线飞走。</li>
+        <li><b>回到日常 · 路上</b>　舞台退场。“路上”是一个安静的列表：剩余天数用 HAIZ 数字，每过一天未来半枚多刻一段线（真实天数驱动）。</li>
+        <li><b>抵达 · 邮戳</b>　抵达那天再次进入舞台：信封回来，半枚滑出，已经刻完；邮戳砸下，日期为真实抵达日。</li>
+        <li><b>回信压印</b>　你写下一两个字作为回信；按住越久，压得越深（字重 100 → 760）。</li>
+        <li><b>重逢 · 缝合</b>　存根里的过去半枚升起，两条纤维边交错合拢，灯色的线一针一针缝上，铃声。</li>
+        <li><b>收进第一辑</b>　舞台退回纸面，邮票缩进相册第 7 格。</li>
+      </ol>
+      <p class="note">原型中的信、日期为虚构示例；“实”标出的寄出、抵达日期，以及天数、月相等由日期计算的值，在正式实现中一律来自真实数据。声音默认关闭，点“声音：开”可听到示意音效。</p>
+    </div>
+  </section>
+  <div class="film">
+    <figure><img src="shots/ritual-1.0.jpg" alt=""><figcaption>日常：列表</figcaption></figure>
+    <figure><img src="shots/ritual-3.0.jpg" alt=""><figcaption>门：灯线升起</figcaption></figure>
+    <figure><img src="shots/ritual-4.9.jpg" alt=""><figcaption>专色滚筒</figcaption></figure>
+    <figure><img src="shots/ritual-6.2.jpg" alt=""><figcaption>钢板压下</figcaption></figure>
+    <figure><img src="shots/ritual-7.2.jpg" alt=""><figcaption>过去刻完，未来草图</figcaption></figure>
+    <figure><img src="shots/ritual-8.6.jpg" alt=""><figcaption>撕取与纸屑</figcaption></figure>
+    <figure><img src="shots/ritual-10.0.jpg" alt=""><figcaption>灯走时间缝</figcaption></figure>
+    <figure><img src="shots/ritual-11.4.jpg" alt=""><figcaption>分离，纤维</figcaption></figure>
+    <figure><img src="shots/ritual-13.4.jpg" alt=""><figcaption>封缄，存根</figcaption></figure>
+    <figure><img src="shots/ritual-16.8.jpg" alt=""><figcaption>路上：逐日雕刻</figcaption></figure>
+    <figure><img src="shots/ritual-22.7.jpg" alt=""><figcaption>抵达邮戳</figcaption></figure>
+    <figure><img src="shots/ritual-24.6.jpg" alt=""><figcaption>回信压印</figcaption></figure>
+    <figure><img src="shots/ritual-27.0.jpg" alt=""><figcaption>两半合拢</figcaption></figure>
+    <figure><img src="shots/ritual-27.9.jpg" alt=""><figcaption>一针一针</figcaption></figure>
+    <figure><img src="shots/ritual-28.5.jpg" alt=""><figcaption>重逢</figcaption></figure>
+    <figure><img src="shots/ritual-31.0.jpg" alt=""><figcaption>第一辑 7 / 9</figcaption></figure>
+  </div>
+
+  <h2>邮票本身：从矢量拼贴到雕版</h2>
+  <p class="lead">第一轮的邮票是 SVG 图形与底纹的组合，干净但像图标。第二轮改成模拟凹版雕刻：画面由成百上千根平行线构成，线宽随明暗变化，线条被地形推出起伏；下面一层颗粒状专色像孔版印刷，套印带错位；纸有纤维。这让每一枚都有“被印出来”的物质感，而不是“被渲染出来”。</p>
+  <div class="dark"><img src="shots/stamps-series.jpg" alt="第一辑九枚"></div>
+  <p class="note" style="margin-top:10px">第一辑九个画面：返校的海上日、月相（按日期计算的真实月相）、单摆、双缝干涉、烧瓶、叶脉、字（用户选的一个字）、台风眼、晚修台灯。六种油墨，三种框式（细框、波纹框、出血）。面值 = 路上的真实天数；没有抵达日期时写“号”。</p>
+  <div class="two">
+    <div><img src="shots/stamps-layers.jpg" alt="四层"><p class="note">纸 → 专色 → 雕刻线 → 框字面值；最后一格是抵达后的样子（邮戳 + 回信）。印刷仪式就是按这个顺序把层压下去。</p></div>
+    <div><img src="shots/stamps-progress.jpg" alt="雕刻进度"><p class="note">刻刀进度 0% → 100%。未来半枚寄出时在 0%，每过一天前进 1/天数，抵达日刚好刻完。</p></div>
+  </div>
+
+  <h2>新的原创机制</h2>
+  <div class="mech">
+    <div><b>刻刀日历</b><span class="tag">实</span><br>未来半枚每天多刻一段线。“还有几天”不再只是数字，而是一张逐渐成形的版画。中途打开能看到刀走到了哪里，但看不到最后的样子。</div>
+    <div><b>时间缝</b><span class="tag">实</span><br>分离的锯齿缝由寄出那一刻的日、时、分生成。两半的纤维来自同一个种子，重逢时严丝合缝：它们只能和彼此合上。</div>
+    <div><b>回信压印</b><br>回信只写一两个字，按住的时长决定压印深度（字重）。和“确认让字变粗”是同一种语言：字重 = 你投入的确认。</div>
+    <div><b>灯色缝线</b><br>重逢不是简单拼回，而是被一根灯色的线缝上，留下针孔。相册里的每一枚都带着这条缝，是“这封信真的走完了”的证据。</div>
+    <div><b>套印错位</b><br>每一枚的专色与雕版之间有一个由种子决定的微小错位，像真正的印刷误差。它是邮票独一无二的签名，也是复现时的校验。</div>
+    <div><b>整版与空洞</b><br>撕下的邮票在整版上留下一个洞。将来可以做成“一版九枚”的整版收藏：寄出一封，撕走一枚，版面上的洞记录你寄过什么。</div>
+  </div>
+
+  <h2>舞台上可以打破什么，永远不能打破什么</h2>
+  <table class="rules">
+    <thead><tr><th></th><th>日常（「下文」）</th><th>仪式（舞台）</th></tr></thead>
+    <tbody>
+      <tr><td>颜色</td><td>纸、墨、一种灯色</td><td>暗场 + 邮票自带的六种油墨与专色；光锥与辉光</td></tr>
+      <tr><td>动效</td><td>三拍，420ms 以内落定</td><td>连续的物理动作（滚压、撕、飞、缝），整段可长达数秒</td></tr>
+      <tr><td>声音 / 震动</td><td>无（或仅确认时轻触）</td><td>压印、撕纸、邮戳、铃，配合震动</td></tr>
+      <tr><td>材质</td><td>无</td><td>纸纤维、钢板、线、纸屑</td></tr>
+      <tr><td>永远不变</td><td colspan="2">① 真实数据标“实”，艺术意象不冒充天气、日期、事件；② 识别、匹配、改动都要你确认；③ 重要信息（抵达日、谁寄的、还有几天）始终可见；④ 任何仪式随时可“跳过”，立即得到结果；开启“减少动态”时仪式压缩为 0.6 秒的淡入；⑤ 仪式只在你主动寄出或信件抵达时发生，不打断高频任务。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>字重与信息确定性</h2>
+  <p class="lead">第一轮把“学校来源”“模型置信度”“用户确认”都压在字重上。第二轮拆成四个独立通道：字重只表示你的确认；来源是一枚小印；模型没把握的那一格用虚线和问号，仅出现在候选上；时间未定用雾。</p>
+  <img src="shots/certainty-channels.jpg" alt="四个通道" style="margin-top:18px">
+  <div class="links"><a href="./certainty.html">看组合矩阵与一次确认的动态</a></div>
+
+  <h2>需要你审核的决定</h2>
+  <div class="three">
+    <div><h3>1. 反差模型</h3>是否接受“「下文」做地面、信箱做舞台”的双层结构：舞台允许暗场、多色油墨、声音和长动作，日常保持第一轮的克制。</div>
+    <div><h3>2. 邮票美术方向</h3>凹版雕刻 + 专色 + 纸纤维是否作为 HAIZ POST 的主美术语言；第一辑九个画面里哪些保留、哪些重画。</div>
+    <div><h3>3. 确定性四通道</h3>字重只表示用户确认（230 / 400 / 640），来源印、逐字段虚线、雾各自独立。这会改写第一轮提案里的字重规则。</div>
+  </div>
+  <p class="note" style="margin-top:24px">认可后的下一阶段：雕刻引擎改为 WebGL / Metal 着色器以支持实时（目前是 Canvas 2D 原型，在测试环境中单枚 2 倍分辨率约 15–55 毫秒，逐日雕刻与整版预览够用，但仪式中实时变化的部分仍需着色器）；为每个画面请插画师或版画师校准一版“母版”；录制真实的纸、钢板与邮戳音效；在真机上调震动。第二轮所有文件位于 experiments/art-direction-research/v2/，未改动正式 App、线上网站、Signal 实验、实验 002 或 Intelligence 研究分支。</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>验证样本 · 海口日光</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="sample.css">
+<style>
+  .sheet { position: relative; height: 420px; border-radius: 4px; overflow: hidden; transition: background .2s; }
+  .sheet .shade { position: absolute; inset: 0; }
+  .sheet .txt { position: absolute; left: 40px; top: 46px; }
+  .sheet .big { font-size: 56px; font-weight: 650; }
+  .sheet .small { font-size: 15px; margin-top: 10px; opacity: .7; }
+  .ctl { display: flex; gap: 20px; align-items: center; margin: 18px 0; font-size: 13px; color: var(--ink-2); flex-wrap: wrap; }
+  .ctl input[type=range] { width: 360px; }
+  .read { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<header><a href="../index.html">← 提案</a><span>验证样本 04 · 光即时间（海口）</span></header>
+<main>
+  <h1>光即时间</h1>
+  <p>页面的纸色与一道极淡的侧光，按海口（北纬 20.04°，东经 110.34°）此刻的太阳高度计算。正午是中性的白纸，日落前后纸色变暖，太阳落到地平线下 6° 后自动进入夜间。它不是主题开关，而是“现在几点”的第二种读法。</p>
+  <div class="ctl"><label>时刻 <input id="h" type="range" min="0" max="1439" step="1"></label><label>日期 <input id="d" type="date"></label><button id="now">回到现在</button></div>
+  <div class="sheet" id="sheet"><div class="shade" id="shade"></div><div class="txt"><div class="big">周六</div><div class="small" id="st"></div></div></div>
+  <div class="read" id="read"></div>
+</main>
+<script type="module">
+import { paperLight } from "../kit/kit.js";
+const h = document.getElementById("h"), d = document.getElementById("d");
+function setNow() { const n = new Date(); const local = new Date(n.getTime() + 8 * 3600e3); d.value = local.toISOString().slice(0, 10); h.value = local.getUTCHours() * 60 + local.getUTCMinutes(); draw(); }
+function draw() {
+  const [Y, M, D] = d.value.split("-").map(Number);
+  const mins = +h.value;
+  const date = new Date(Date.UTC(Y, M - 1, D, 0, 0) + (mins - 480) * 60e3);
+  const L = paperLight(date);
+  const sheet = document.getElementById("sheet");
+  sheet.style.background = L.rgb; sheet.style.color = L.night ? "#ecebe5" : "#151513";
+  const a = L.angle, k = Math.max(0, Math.min(1, L.elev / 50));
+  document.getElementById("shade").style.background = L.night ? "none" : `linear-gradient(${a}deg, rgba(255,250,235,${0.25 * (1 - k)}) 0%, rgba(0,0,0,0) 45%, rgba(40,30,10,${0.06 + 0.06 * (1 - k)}) 100%)`;
+  const hh = String(Math.floor(mins / 60)).padStart(2, "0"), mm = String(mins % 60).padStart(2, "0");
+  document.getElementById("st").textContent = `${hh}:${mm}　海口`;
+  document.getElementById("read").textContent = `太阳高度 ${L.elev.toFixed(1)}°　·　时角 ${L.ha.toFixed(1)}°　·　纸色 ${L.rgb}　·　${L.night ? "夜间" : "白天"}`;
+}
+h.oninput = draw; d.oninput = draw; document.getElementById("now").onclick = setNow;
+setNow();
+</script>
+</body>
+</html>
