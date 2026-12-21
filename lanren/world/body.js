@@ -118,6 +118,10 @@ export function createBody() {
       L.arm.sh.rotation.x = -a.armL; R.arm.sh.rotation.x = -a.armR;
       L.arm.out.rotation.z = a.armOut; R.arm.out.rotation.z = -a.armOut;
       L.arm.el.rotation.x = -a.elbowL; R.arm.el.rotation.x = -a.elbowR;
+      api.shade(b, groundY);
+    },
+    /** the contact shade under the feet (also used by the rigged walker, rigged.js) */
+    shade(b, groundY = b.y) {
       const above = Math.max(0, b.y - groundY);
       blob.position.set(b.x, groundY + 0.025, b.z);
       blob.material.opacity = Math.max(0, 1 - above / 3);

@@ -81,8 +81,8 @@ const SHOTS = process.env.SHOTS ? path.resolve(process.env.SHOTS) : null;
         await page.evaluate((pp) => window.__haizHome.seek(pp), p);
         await frames(page, 2);
         out.push(await page.evaluate((pp) => {
-          const h = window.__haizHome, w = h.world, f = h.life.film(pp - 4);
-          const cam = w.camera.position, g = w.scene.getObjectByName('walker');
+          const h = window.__haizHome, w = h.world, f = h.life.shown(pp - 4);   // the directed film (director.js)
+          const cam = w.camera.position, g = w.scene.getObjectByName('walker-rigged') || w.scene.getObjectByName('walker');
           return { p: pp, cam: cam.toArray(), want: [f.cam.ex, f.cam.ey, f.cam.ez], feet: g.position.toArray(), body: [f.body.x, f.body.y, f.body.z], visible: w.scene.getObjectByName('walker-group').visible };
         }, p));
       }
@@ -92,12 +92,12 @@ const SHOTS = process.env.SHOTS ? path.resolve(process.env.SHOTS) : null;
     for (let i = 0; i < samples.length; i++) {
       const a = fwd[i], b = bwd[i];
       for (let k = 0; k < 3; k++) {
-        assert(Math.abs(a.cam[k] - a.want[k]) < 1e-4, `p ${a.p}: the camera is the walker's eye`);
+        assert(Math.abs(a.cam[k] - a.want[k]) < 1e-4, `p ${a.p}: the camera is where the directed film puts it`);
         assert(Math.abs(a.cam[k] - b.cam[k]) < 1e-6 && Math.abs(a.feet[k] - b.feet[k]) < 1e-6, `p ${a.p}: backwards = forwards`);
         if (a.visible) assert(Math.abs(a.feet[k] - a.body[k]) < 1e-6, `p ${a.p}: the drawn feet are the film's feet`);
       }
     }
-    ok(`05 → 06 film: at ${samples.length} points the camera is exactly the walker's eye and the drawn body the film's body; scrolling back gives the same frames (Δ < 1e-6 m)`);
+    ok(`05 → 06 film: at ${samples.length} points the camera is exactly the directed lens (over the shoulder, then the walker's eye) and the drawn body the film's body; scrolling back gives the same frames (Δ < 1e-6 m)`);
     for (const [p, name] of [[4.2, 'film-1-limb'], [4.4, 'film-2-leap'], [4.55, 'film-3-landed'], [4.82, 'film-4-away'], [4.91, 'film-5-turn']]) {
       await page.evaluate((pp) => window.__haizHome.seek(pp), p); await frames(page, 3); await shot(page, name);
       const g = await page.evaluate(() => { const h = window.__haizHome, s = h.map.section, w = h.world; return { ground: s.ground.visible, sweep: Math.round(s.sweepR), water: w.water.visible, near: w.camera.near, shadowAuto: w.renderer.shadowMap.autoUpdate }; });
