@@ -1,0 +1,75 @@
+/* HAIZ Teach · base typography and tokens. See docs/ART-DIRECTION.md. */
+@import url('../fonts/fonts.css');
+
+:root {
+  --paper: #f3f0e7;
+  --paper-2: #ebe7db;
+  --ink: #1d2422;
+  --ink-2: #3b4440;
+  --graphite: #5c6560;
+  --faint: rgba(29, 36, 34, .14);
+  --hair: rgba(29, 36, 34, .22);
+  --copper: #9a7230;
+  --glaze: #2f7a58;
+  --clay: #a4583b;
+  /* semantic variables: identical in every view */
+  --c-x: #2c5f8d;
+  --c-v: #b8462b;
+  --c-a: #2f7a58;
+  --c-t: #9a7230;
+  --c-air: #7d8b93;
+  --serif: "HAIZ Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+  --sans: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --hand: "HAIZ Hand", "LXGW WenKai", "Kaiti SC", KaiTi, serif;
+  --math: "Cormorant Garamond", "Times New Roman", serif;
+  --mono: ui-monospace, "SF Mono", Consolas, monospace;
+  --ease: cubic-bezier(.32, .72, 0, 1);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body { font-family: var(--serif); font-size: 17px; line-height: 1.9; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+
+/* math: italic Latin symbol, upright numbers */
+.m { font-family: var(--math); font-style: italic; font-size: 1.16em; font-weight: 500; letter-spacing: .01em; }
+.m.up { font-style: normal; }
+.x { color: var(--c-x); } .v { color: var(--c-v); } .a, .g { color: var(--c-a); } .t { color: var(--c-t); } .air { color: var(--c-air); }
+.eq { display: block; text-align: center; margin: 1.1em 0; font-size: 1.22em; letter-spacing: .02em; }
+.eq .m { font-size: 1.2em; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.15; margin: 0 .15em; }
+.frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 .2em; }
+sup, sub { font-size: .66em; line-height: 0; }
+
+/* concept term: first definition of an academic concept */
+.term { font-weight: 650; letter-spacing: .02em; }
+.term::before { content: ""; }
+
+/* sources & primary material */
+.source { font-family: var(--sans); font-size: 12.5px; color: var(--graphite); letter-spacing: .02em; }
+.quote-src { border-left: 2px solid var(--copper); padding: .2em 0 .2em 1em; font-family: var(--serif); color: var(--ink-2); }
+
+/* teacher's annotation voice */
+.hand { font-family: var(--hand); color: var(--clay); }
+
+/* labels and UI */
+.ui { font-family: var(--sans); font-size: 13px; letter-spacing: .02em; }
+.kicker { font-family: var(--sans); font-size: 12px; letter-spacing: .18em; color: var(--graphite); }
+
+/* live word: a value in prose that can be dragged or clicked (Tangle-style) */
+.live { font-family: var(--sans); font-weight: 600; font-size: .92em; color: var(--ink); border-bottom: 1.5px dashed currentColor; cursor: ew-resize; padding: 0 .1em; white-space: nowrap; user-select: none; touch-action: none; }
+.live.pick { cursor: pointer; border-bottom-style: dotted; }
+.live:focus-visible { outline: 2px solid var(--c-t); outline-offset: 2px; }
+.live.x { color: var(--c-x); } .live.v { color: var(--c-v); } .live.g { color: var(--c-a); } .live.t { color: var(--c-t); }
+
+/* action link: performs a change of representation, written as prose */
+.act { font-family: var(--serif); background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; text-decoration-color: var(--copper); }
+.act::before { content: "→ "; color: var(--copper); font-family: var(--sans); }
+.act:hover, .act[aria-current="true"] { color: var(--copper); }
+
+.ko-canvas { display: block; width: 100%; height: 100%; }
+
+:focus-visible { outline: 2px solid var(--c-t); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
