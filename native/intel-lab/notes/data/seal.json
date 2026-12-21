@@ -1,0 +1,8 @@
+{
+ "set": "TEST",
+ "pages": 16,
+ "lines": 95,
+ "sha256": "6dbfb25741b4ccf3a4737aee65aba03e4ae5d016e41aa04ce513705dfe7a1213",
+ "sealed_at": "2026-12-11T15:44Z",
+ "note": "TEST content sealed before any structuring, extraction or matching code was written. Render conditions are fixed by seed in render.py."
+}
