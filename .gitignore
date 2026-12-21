@@ -68,3 +68,10 @@ backend/cloudflare/.generated/
 /docs/lanren/**/raw-frames/
 
 /test-results/
+
+# Consolidation: renderer debug symbols are not production web assets.
+# Preserve diagnostic copies in the asset vault or build artifacts.
+# Scope narrowly; do not ignore general source assets or WASM.
+/pocket/canvaskit/**/*.symbols
+/lamp-preview/app/canvaskit/**/*.symbols
+/app-preview/canvaskit/**/*.symbols

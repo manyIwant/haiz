@@ -1,0 +1,74 @@
+[
+  {
+    "path": "lamp-preview/app/canvaskit/canvaskit.js.symbols",
+    "size": 1356926,
+    "git_blob_sha": "0d48a222ac56bfaee0e7439115b0f2b72692454f",
+    "sha256": "384f80b392972c83fd4f262527e3d06215a297d33ed59732c726721e9d9311bd"
+  },
+  {
+    "path": "lamp-preview/app/canvaskit/chromium/canvaskit.js.symbols",
+    "size": 1235870,
+    "git_blob_sha": "5e5d688dc1146088ca7d924e59643118ef738ca4",
+    "sha256": "31c86fac6042dd8b756150832c1d15495d0d07742e2718f75dbdde5a5a91455e"
+  },
+  {
+    "path": "lamp-preview/app/canvaskit/skwasm.js.symbols",
+    "size": 1540006,
+    "git_blob_sha": "127115692633326a02ceae638b8b8e8681dc8284",
+    "sha256": "9137f1a3ae744dea575043abfc6e063a047e910e6dab1ee53e496c975d1c033e"
+  },
+  {
+    "path": "lamp-preview/app/canvaskit/skwasm_heavy.js.symbols",
+    "size": 1672152,
+    "git_blob_sha": "0df2168ada5971ee6c3c4440f8c32019818eeba0",
+    "sha256": "b6b79ed497e11d4cd13cc46724f9e289eacc744d2d185e31c72d595cdf62772b"
+  },
+  {
+    "path": "lamp-preview/app/canvaskit/webparagraph/canvaskit.js.symbols",
+    "size": 963641,
+    "git_blob_sha": "78d0d086eb4cd83aa0fb60571f5bc10cb57af989",
+    "sha256": "44d6c47919106235cf32252252490cdf798d907ee874ba343ab53dc94bc2a9dc"
+  },
+  {
+    "path": "lamp-preview/app/canvaskit/wimp.js.symbols",
+    "size": 1813030,
+    "git_blob_sha": "d827597a81842fefdc67edab756588391262c3da",
+    "sha256": "b4907ebd33131302a8cd99f7c55f52357bdfde04f421b605a616ba8764ae1de4"
+  },
+  {
+    "path": "pocket/canvaskit/canvaskit.js.symbols",
+    "size": 1356926,
+    "git_blob_sha": "0d48a222ac56bfaee0e7439115b0f2b72692454f",
+    "sha256": "384f80b392972c83fd4f262527e3d06215a297d33ed59732c726721e9d9311bd"
+  },
+  {
+    "path": "pocket/canvaskit/chromium/canvaskit.js.symbols",
+    "size": 1235870,
+    "git_blob_sha": "5e5d688dc1146088ca7d924e59643118ef738ca4",
+    "sha256": "31c86fac6042dd8b756150832c1d15495d0d07742e2718f75dbdde5a5a91455e"
+  },
+  {
+    "path": "pocket/canvaskit/skwasm.js.symbols",
+    "size": 1540006,
+    "git_blob_sha": "127115692633326a02ceae638b8b8e8681dc8284",
+    "sha256": "9137f1a3ae744dea575043abfc6e063a047e910e6dab1ee53e496c975d1c033e"
+  },
+  {
+    "path": "pocket/canvaskit/skwasm_heavy.js.symbols",
+    "size": 1672152,
+    "git_blob_sha": "0df2168ada5971ee6c3c4440f8c32019818eeba0",
+    "sha256": "b6b79ed497e11d4cd13cc46724f9e289eacc744d2d185e31c72d595cdf62772b"
+  },
+  {
+    "path": "pocket/canvaskit/webparagraph/canvaskit.js.symbols",
+    "size": 963641,
+    "git_blob_sha": "78d0d086eb4cd83aa0fb60571f5bc10cb57af989",
+    "sha256": "44d6c47919106235cf32252252490cdf798d907ee874ba343ab53dc94bc2a9dc"
+  },
+  {
+    "path": "pocket/canvaskit/wimp.js.symbols",
+    "size": 1813030,
+    "git_blob_sha": "d827597a81842fefdc67edab756588391262c3da",
+    "sha256": "b4907ebd33131302a8cd99f7c55f52357bdfde04f421b605a616ba8764ae1de4"
+  }
+]
