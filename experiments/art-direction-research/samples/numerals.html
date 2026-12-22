@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>验证样本 · HAIZ 时数字</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="sample.css">
+<style>
+  .count { display: flex; justify-content: center; padding: 40px 0 10px; color: var(--lamp); }
+  .set { display: flex; flex-wrap: wrap; gap: 26px; justify-content: center; padding: 30px 0; border-top: 1px solid var(--hair); }
+  .weights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; border-top: 1px solid var(--hair); padding-top: 26px; }
+  .weights div { text-align: center; font-size: 12px; color: var(--ink-3); }
+  .cap { text-align: center; font-size: 13px; color: var(--ink-3); }
+</style>
+</head>
+<body>
+<header><a href="../index.html">← 提案</a><span>验证样本 03 · HAIZ 时数字</span></header>
+<main>
+  <h1>时数字</h1>
+  <p>6×10 网格上的折线数字：切角，不用圆角；收笔是平的，转折是斜切。数字之间用同一组 64 个采样点形变，所以 9 → 0 不是翻牌，而是一笔“收拢、展开、落定”——同样是三拍。笔画粗细就是字重态：未确定的时间用细笔，确定的用粗笔。</p>
+  <div class="count" id="count"></div>
+  <div class="cap">距周日 18:30 返校（演示时钟以 60 倍速走）</div>
+  <div class="set" id="set"></div>
+  <div class="weights" id="w"></div>
+</main>
+<script type="module">
+import { numeralSVG } from "../kit/kit.js";
+const set = document.getElementById("set");
+for (let i = 0; i <= 9; i++) set.insertAdjacentHTML("beforeend", numeralSVG(String(i), { height: 72, weight: 0.9 }));
+const W = document.getElementById("w");
+[["候选 · 0.35", 0.35], ["自己的安排 · 0.7", 0.7], ["学校确定 · 1.1", 1.1], ["此刻 · 1.5", 1.5]].forEach(([l, w]) => W.insertAdjacentHTML("beforeend", `<div>${numeralSVG("18:30", { height: 46, weight: w })}<br>${l}</div>`));
+let secs = 27 * 3600 + 10 * 60, prev = null, changeAt = 0;
+const fmt = (s) => String(Math.floor(s / 3600)).padStart(2, "0") + ":" + String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+const el = document.getElementById("count");
+let last = performance.now();
+function loop(now) {
+  if (now - last > 1000) { last = now; prev = fmt(secs); secs -= 60; changeAt = now; }
+  const t = Math.min(1, (now - changeAt) / 690);
+  el.innerHTML = numeralSVG(fmt(secs), { height: 120, weight: 1.1, prev: prev || fmt(secs), t, color: "var(--lamp)" });
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

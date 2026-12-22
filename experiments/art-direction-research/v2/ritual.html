@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>未来信箱 · 仪式：印、撕、寄、分、路上、抵达、重逢</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../proto/proto.css">
+<style>
+  .phone canvas { position: absolute; inset: 0; width: 390px; height: 844px; }
+  .ctl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; font: 12px var(--font); color: #444; background: rgba(255,255,255,.75); padding: 8px 14px; border-radius: 20px; z-index: 9; }
+  .ctl input { width: 300px; } .ctl button { font: inherit; border: 0; background: none; cursor: pointer; }
+  .chap { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); font: 12px var(--font); color: #555; letter-spacing: .06em; }
+  body.frozen .ctl, body.frozen .chap { display: none; }
+  body.embed { display: block; min-height: 0; background: #111214; margin: 0; }
+  body.embed .phone { margin: 0 auto; border-radius: 30px; }
+  body.embed .ctl { position: static; transform: none; margin: 10px auto 0; width: fit-content; }
+  body.embed .chap { display: none; }
+  #load { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: var(--ink-3); }
+</style>
+</head>
+<body>
+<div class="chap" id="chap"></div>
+<div class="phone" id="phone"><canvas id="cv" width="780" height="1688"></canvas><div id="load">正在雕版…</div></div>
+<div class="ctl"><button id="play">暂停</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="tt">0.0s</span><button id="snd">声音：关</button></div>
+<script type="module">
+import { composeV2, renderIntaglio, fibers, perfPath, seamPts, fmt, INKS, W, H } from "./engrave.js";
+import { rng } from "../future-post/stamp.js";
+import { digitPath, clamp, lerp, ease, spring, sound } from "../kit/kit.js";
+sound.enabled = false;
+await document.fonts.load('700 12px "HAIZ Sans"'); await document.fonts.load('300 12px "HAIZ Sans"'); await document.fonts.ready;
+
+// ───── 虚构示例（日期为示例，月相等数据按日期计算） ─────
+const SEND = "2026-12-05T22:15:00+08:00", ARRIVE = "2026-12-14T08:00:00+08:00";
+const item = { title: "月考前一晚", subject: "return", send: SEND, arrive: ARRIVE };
+const spec = composeV2({ seed: 2605, mode: "smart", item, choices: { scene: "sunset", ink: "dusk", frame: "rule" } });
+const DAYS = spec.days; // 8
+const C = INKS[spec.ink];
+const REPLY = "还在";
+// ───── 预先雕版 ─────
+const T = {
+  paper: renderIntaglio(spec, { engrave: 0, spot: 0, noText: 1 }),
+  spot: renderIntaglio(spec, { engrave: 0, spot: 1, noText: 1 }),
+  full: renderIntaglio(spec, { engrave: 1, spot: 1 }),
+  sketch: renderIntaglio(spec, { engrave: 0, spot: 1 }),
+  day: Array.from({ length: DAYS + 1 }, (_, k) => renderIntaglio(spec, { engrave: k / DAYS, spot: 1 })),
+  mark: renderIntaglio(spec, { engrave: 1, spot: 1, postmark: ARRIVE }),
+  reply: Array.from({ length: 14 }, (_, k) => renderIntaglio(spec, { engrave: 1, spot: 1, postmark: ARRIVE, reply: REPLY, replyW: 100 + k * 50 })),
+};
+const ALBUM = [["leaf", "umber", 1106], ["moon", "night", 1102], ["pendulum", "harbor", 1103], ["flask", "jade", 1105], ["waves", "lamp", 1104], ["typhoon", "harbor", 1108], [null], ["glyph", "umber", 1107], ["desklamp", "night", 1109]]
+  .map(([scene, ink, seed]) => scene ? renderIntaglio(composeV2({ seed, mode: "free", item: { send: "2026-10-01T09:00:00+08:00", arrive: "2026-11-01T09:00:00+08:00", keyChar: "等" }, choices: { scene, ink, frame: "rule" } }), { scale: 1 }) : null);
+document.getElementById("load").remove();
+
+// ───── 工具 ─────
+const cv = document.getElementById("cv"), g = cv.getContext("2d"); const DPR = 2;
+const P = (t, a, b) => clamp((t - a) / (b - a));
+const SP = (t, a, o) => t < a ? 0 : spring(t - a, o);
+const font = (w, s) => `${w} ${s}px "HAIZ Sans", sans-serif`;
+const PAPER = "#f3f1ea", INK = "#151513", INK2 = "#5d5b55", INK3 = "#9a978e", HAIR = "rgba(21,21,19,.13)", LAMP = "#e2862a", STAGE = "#111214";
+const perf = perfPath(); const seam = seamPts(spec);
+const halfClip = (side) => { const pts = side === "past" ? [[-1, -1], ...seam, [-1, H + 1]] : [[W + 1, -1], ...seam, [W + 1, H + 1]]; const p = new Path2D(); p.moveTo(...pts[0]); for (const q of pts) p.lineTo(q[0], q[1]); p.closePath(); return p; };
+const CLIP = { past: halfClip("past"), future: halfClip("future") };
+const FIB = { past: fibers(spec, "past"), future: fibers(spec, "future") };
+// 在 (cx,cy) 为中心、缩放 s 处画邮票的一部分。tex 可为函数(side)→canvas
+function stamp(tex, { cx, cy, s, rot = 0, half = null, alpha = 1, lift = 0, fiber = 0, wipe = null }) {
+  g.save(); g.globalAlpha = alpha; g.translate(cx, cy); g.rotate(rot); g.scale(s * (1 + lift * 0.05), s * (1 + lift * 0.05));
+  if (lift) g.transform(1, lift * 0.04, -lift * 0.05, 1, 0, 0); // 抬起时的透视近似
+  g.translate(-W / 2, -H / 2);
+  if (half) { g.save(); g.clip(CLIP[half]); }
+  // 投影
+  g.save(); g.shadowColor = `rgba(0,0,0,${0.25 + lift * 0.25})`; g.shadowBlur = 14 + lift * 40; g.shadowOffsetY = 6 + lift * 30; g.fillStyle = C.paper; g.fill(perf, "evenodd"); g.restore();
+  g.save(); g.clip(perf, "evenodd");
+  if (wipe) { // wipe: {a, b, y}：y 以上画 b，以下画 a
+    g.drawImage(wipe.a, 0, 0, W, H); g.save(); g.beginPath(); g.rect(-5, -5, W + 10, wipe.y + 5); g.clip(); g.drawImage(wipe.b, wipe.dx || 0, wipe.dy || 0, W, H); g.restore();
+  } else g.drawImage(typeof tex === "function" ? tex(half) : tex, 0, 0, W, H);
+  g.restore();
+  if (half) g.restore();
+  if (half && fiber > 0) { g.strokeStyle = C.paper; for (const [fx, fy, dx, dy, w] of FIB[half]) { if (fy < 5 || fy > H - 5) continue; g.lineWidth = w * 1.4; g.globalAlpha = alpha * Math.min(1, fiber * 1.5) * 0.95; g.beginPath(); g.moveTo(fx, fy); g.lineTo(fx + dx * fiber * 1.4, fy + dy * fiber); g.stroke(); } }
+  g.restore();
+}
+function digits(str, x, y, h, color, lw = 2, prev = null, tt = 1) { g.save(); g.translate(x, y); g.strokeStyle = color; g.lineWidth = lw; g.lineJoin = "bevel"; g.lineCap = "round"; for (let i = 0; i < str.length; i++) g.stroke(new Path2D(digitPath(prev ? prev[i] ?? str[i] : str[i], str[i], tt, { x: i * h * 0.62, y: 0, s: h }))); g.restore(); }
+function text(s, x, y, { w = 400, size = 15, color = INK, align = "left", ls = 0, alpha = 1 } = {}) { g.save(); g.globalAlpha *= alpha; g.font = font(w, size); g.fillStyle = color; g.textAlign = align; if (ls) g.letterSpacing = ls + "px"; g.fillText(s, x, y); g.restore(); }
+function hair(x, y, w, a = 1) { g.fillStyle = `rgba(21,21,19,${0.13 * a})`; g.fillRect(x, y, w, 1); }
+function dotted(x, y, w, color = INK3) { g.fillStyle = color; for (let i = 0; i < w; i += 3) g.fillRect(x + i, y, 1.2, 1); }
+function status(color) { text("22:15", 34, 38, { w: 600, size: 15, color }); g.fillStyle = color; g.globalAlpha = 0.8; g.fillRect(332, 28, 22, 10); g.globalAlpha = 1; }
+function homebar(color) { g.fillStyle = color; g.globalAlpha = 0.85; g.beginPath(); g.roundRect(128, 831, 134, 5, 3); g.fill(); g.globalAlpha = 1; }
+
+// ───── 下文线：信封走的路 ─────
+const ROUTE = (k) => { const p0 = [195, 470], p1 = [330, 420], p2 = [360, 210], p3 = [310, 70]; const u = 1 - k; return [u * u * u * p0[0] + 3 * u * u * k * p1[0] + 3 * u * k * k * p2[0] + k * k * k * p3[0], u * u * u * p0[1] + 3 * u * u * k * p1[1] + 3 * u * k * k * p2[1] + k * k * k * p3[1]]; };
+
+// ───── 纸屑（撕取时从齿孔飞出） ─────
+const BITS = (() => { const r = rng(77); const out = []; for (let i = 0; i < 90; i++) { const side = Math.floor(r() * 4); const u = r(); const [x, y] = side === 0 ? [u * W, 0] : side === 1 ? [W, u * H] : side === 2 ? [u * W, H] : [0, u * H]; out.push({ x, y, vx: (x - W / 2) / W * (60 + r() * 140), vy: (y - H / 2) / H * (60 + r() * 120) - 40 * r(), rot: r() * 6, vr: (r() - 0.5) * 12, s: 1.5 + r() * 3 }); } return out; })();
+
+// ───── 日常屏 A：今天（克制） ─────
+function dailyA(a, recede) {
+  g.save(); g.globalAlpha = a; const k = 1 - 0.05 * recede; g.translate(195, 422); g.scale(k, k); g.translate(-195, -422);
+  text("12月5日 周六 · 晚", 24, 104, { size: 12, color: INK3, ls: 0.8 });
+  text("下一件事", 24, 142, { w: 640, size: 30 });
+  const rows = [["明天", "08:00", "返校", 640, "学校"], ["周一", "07:30", "早读：英语", 400, "学校"], ["周四", "全天", "月考", 640, "学校"], ["待确认", "—", "物理实验报告", 230, "照片识别"]];
+  rows.forEach(([d, tm, x, w, src], i) => {
+    const y = 214 + i * 66; hair(24, y - 34, 342);
+    text(d, 24, y, { size: 13, color: INK3 }); text(tm, 24, y + 20, { size: 12, color: INK3 });
+    text(x, 108, y + 6, { w, size: 18, color: i === 0 ? INK : w < 300 ? INK2 : INK });
+    if (w < 300) { dotted(108, y + 14, 108); text("？", 222, y + 6, { size: 14, color: INK3 }); }
+    text(src, 366, y + 6, { size: 11, color: INK3, align: "right" });
+    if (i === 0) { g.fillStyle = LAMP; g.fillRect(24 - 10, y - 14, 2, 30); }
+  });
+  hair(24, 448, 342);
+  // 未来信箱入口：只是一行
+  text("写给未来的自己", 24, 520, { size: 15, color: INK2 }); text("2 封在路上", 366, 520, { size: 12, color: INK3, align: "right" });
+  hair(24, 540, 342, 0.6);
+  text("今天　　日历　　信箱　　我", 34, 790, { size: 15, color: INK2, ls: 1.2 });
+  g.restore();
+}
+// ───── 日常屏 B：路上（克制，只有雕刻在长） ─────
+function dailyB(a, dayF) {
+  const d = Math.min(DAYS, Math.floor(dayF)); const dt = clamp((dayF - Math.floor(dayF)) * 3);
+  g.save(); g.globalAlpha = a;
+  text("信箱", 24, 104, { size: 12, color: INK3, ls: 0.8 });
+  text("路上", 24, 142, { w: 640, size: 30 });
+  hair(24, 176, 342);
+  text("给 12月14日 的我", 24, 212, { w: 640, size: 18 });
+  text("月考前一晚 · 抵达条件：日期（实）", 24, 236, { size: 12, color: INK3 });
+  // 未来半枚：每过一天多刻几行
+  stamp(T.day[d], { cx: 262, cy: 350, s: 0.62, half: "future", alpha: a });
+  text("未来半枚 · 第 " + d + " / " + DAYS + " 天", 262, 485, { size: 11, color: INK3 });
+  // 剩余天数（用时数字）
+  const left = String(DAYS - d), prev = String(DAYS - Math.max(0, d - 1));
+  text("还有", 24, 300, { size: 12, color: INK3 });
+  digits(left.padStart(1), 24, 312, 64, INK, 2.4, d > 0 ? prev : null, d > 0 ? ease.out(dt) : 1);
+  text("天", 24 + left.length * 40 + 8, 372, { size: 13, color: INK3 });
+  // 日格
+  for (let i = 0; i < DAYS; i++) { g.fillStyle = i < d ? INK : HAIR; g.fillRect(24 + i * 22, 420, 16, i < d ? 3 : 1); }
+  text("寄出 " + fmt(SEND), 24, 452, { size: 12, color: INK3 }); text("抵达 " + fmt(ARRIVE) + "　实", 24, 472, { size: 12, color: INK3 });
+  hair(24, 520, 342, 0.6);
+  text("另一封：给“高考出分那天”的我", 24, 556, { w: 230, size: 15, color: INK2 });
+  text("事件 · 等你确认", 366, 556, { size: 11, color: INK3, align: "right" });
+  g.globalAlpha = a * 0.55; g.fillStyle = INK3; for (let i = 0; i < 20; i++) g.fillRect(24 + i * 9, 572, 5, 1); // 时间未定：雾
+  g.globalAlpha = a;
+  text("今天　　日历　　信箱　　我", 34, 790, { size: 15, color: INK2, ls: 1.2 });
+  g.restore();
+}
+// ───── 舞台背景 ─────
+function stageBg(k, glow = 1) {
+  g.save(); g.globalAlpha = k; g.fillStyle = STAGE; g.fillRect(0, 0, 390, 844);
+  const rg = g.createRadialGradient(195, 360, 10, 195, 380, 420); rg.addColorStop(0, `rgba(226,134,42,${0.20 * glow})`); rg.addColorStop(0.45, `rgba(226,134,42,${0.06 * glow})`); rg.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = rg; g.fillRect(0, 0, 390, 844);
+  // 光锥
+  const lg = g.createLinearGradient(0, 0, 0, 640); lg.addColorStop(0, `rgba(255,236,200,${0.07 * glow})`); lg.addColorStop(1, "rgba(255,236,200,0)"); g.fillStyle = lg; g.beginPath(); g.moveTo(150, 0); g.lineTo(240, 0); g.lineTo(360, 640); g.lineTo(30, 640); g.closePath(); g.fill();
+  g.restore();
+}
+function caption(s, a) { if (a > 0) text(s, 195, 760, { size: 12, color: "rgba(233,228,216,.62)", align: "center", ls: 1.5, alpha: a }); }
+// 信封
+function envelope(cx, cy, s, flap, a = 1, rot = 0) {
+  g.save(); g.globalAlpha = a; g.translate(cx, cy); g.rotate(rot); g.scale(s, s);
+  g.save(); g.shadowColor = "rgba(0,0,0,.4)"; g.shadowBlur = 30; g.shadowOffsetY = 14; g.fillStyle = "#ebe4d4"; g.fillRect(-150, -95, 300, 190); g.restore();
+  text("致", -130, 22, { size: 11, color: INK3 }); text("12月14日 的我", -130, 46, { w: 640, size: 17 }); text("抵达条件　日期 · 实", -130, 68, { size: 10, color: INK3 });
+  g.fillStyle = "rgba(60,40,20,.12)"; g.fillRect(-130, 78, 150, 1);
+  // 盖口：先张开（朝上），封缄时合下
+  g.fillStyle = flap > 0.5 ? "#e3dbc9" : "#ddd4c1"; g.beginPath(); g.moveTo(-150, -95); g.lineTo(0, -95 + 80 * (2 * flap - 1)); g.lineTo(150, -95); g.closePath(); g.fill(); g.strokeStyle = "rgba(60,40,20,.15)"; g.lineWidth = 1; g.stroke();
+  g.restore();
+}
+
+// ───── 时间线 ─────
+const D = 32;
+const CHAPS = [[0, "日常：极度克制"], [2.4, "进入仪式"], [3.4, "印刷 · 一纸"], [4.4, "印刷 · 专色"], [5.6, "印刷 · 雕版"], [7.8, "撕取"], [9.6, "沿时间缝分离"], [12, "封缄 · 投递"], [14.8, "回到日常：路上逐日雕刻"], [20, "抵达 · 邮戳"], [23.4, "回信压印"], [25.6, "重逢 · 缝合"], [29, "收进第一辑"]];
+const CX = 195, CY = 380, S = 0.74;
+function set(t) {
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  // 舞台强度
+  const stg = P(t, 2.4, 3.3) * (1 - P(t, 14.6, 15.4)) + P(t, 19.8, 20.6) * (1 - P(t, 28.8, 29.6));
+  // 震动
+  const hits = [6.0, 12.75, 22.5, 28.3]; let shake = 0; for (const h of hits) if (t > h && t < h + 0.5) shake += Math.exp(-(t - h) * 9) * Math.sin((t - h) * 90) * 3;
+  g.fillStyle = PAPER; g.fillRect(0, 0, 390, 844);
+  if (t < 3.4) dailyA(1 - P(t, 2.5, 3.2), P(t, 2.4, 3.3));
+  if (t > 14.6 && t < 20.6) dailyB((t < 17 ? P(t, 15.0, 15.6) : 1) * (1 - P(t, 19.8, 20.3)), clamp((t - 15.8) / 3.6) * DAYS);
+  if (t > 28.8) album(t);
+  // 入口被按下：灯色细线从那一行升起，变成舞台的光
+  if (t > 1.6 && t < 3.4) { const k = P(t, 1.7, 2.6); g.fillStyle = LAMP; g.globalAlpha = 1 - P(t, 2.8, 3.3); g.fillRect(24, 539, 342 * ease.inOut(k), 1.5); g.fillRect(195 - 1, 539 - 400 * ease.in(P(t, 2.3, 3.0)), 2, 400 * ease.in(P(t, 2.3, 3.0))); g.globalAlpha = 1; }
+  if (stg > 0) stageBg(stg, 1 + (t > 6 && t < 6.4 ? (1 - P(t, 6, 6.4)) * 1.5 : 0) + (t > 28.3 && t < 28.9 ? (1 - P(t, 28.3, 28.9)) * 2 : 0));
+  g.save(); g.translate(shake, shake * 0.4);
+  if (t >= 3.4 && t < 14.8) printToPost(t);
+  if (t >= 19.8 && t < 29.6) arriveToReunion(t);
+  g.restore();
+  // 状态栏与 home 条
+  const dark = stg > 0.5; status(dark ? "#e9e4d8" : INK); homebar(dark ? "#e9e4d8" : INK);
+  // 章节字幕（舞台上）
+  if (stg > 0.5) text("跳过", 362, 84, { size: 12, color: "rgba(233,228,216,.45)", align: "right", alpha: stg });
+  if (stg > 0.5) { let c = ""; for (const [a, s] of CHAPS) if (t >= a) c = s; caption(c, stg); }
+  document.getElementById("chap").textContent = CHAPS.filter(([a]) => t >= a).pop()[1];
+}
+function printToPost(t) {
+  // 纸张从下方滑入（带相邻邮票的纸边）
+  const inK = ease.out(P(t, 3.4, 4.2)); const sheetY = lerp(900, CY, inK);
+  const tearK = P(t, 7.8, 9.4); const lift = SP(t, 8.0, { stiffness: 120, damping: 14 });
+  // 纸张（撕取后下坠）
+  if (t < 9.6) {
+    const drop = ease.in(P(t, 8.2, 9.4)); g.save(); g.globalAlpha = 1 - drop; g.translate(CX, sheetY + drop * 300); g.rotate(drop * 0.15); g.scale(S, S);
+    g.fillStyle = C.paper; g.shadowColor = "rgba(0,0,0,.35)"; g.shadowBlur = 20; g.fillRect(-W / 2 - 40, -H / 2 - 40, W + 80, H + 80); g.shadowBlur = 0;
+    g.fillStyle = "rgba(0,0,0,.22)"; { const nx = Math.round(W / 18), ny = Math.round(H / 18); for (let i = 0; i < nx; i++) { const x = (i + 0.5) * W / nx - W / 2; for (const yy of [-H / 2, H / 2]) { g.beginPath(); g.arc(x, yy, 7.5, 0, 7); g.fill(); } } for (let i = 0; i < ny; i++) { const y = (i + 0.5) * H / ny - H / 2; for (const xx of [-W / 2, W / 2]) { g.beginPath(); g.arc(xx, y, 7.5, 0, 7); g.fill(); } } }
+    if (t > 8.0) { g.fillStyle = STAGE; g.globalAlpha *= 0.85; g.fillRect(-W / 2, -H / 2, W, H); } // 邮票被撕走后留下的空洞
+    g.restore();
+  }
+  if (t < 12.0) {
+    const y = t < 9.6 ? sheetY - lift * 30 : CY - 30;
+    let wipe = null, tex = null;
+    if (t < 4.4) tex = T.paper;
+    else if (t < 5.6) { const ry = ease.inOut(P(t, 4.4, 5.3)) * (H + 20) - 10; const mr = Math.sin(P(t, 5.0, 5.6) * 14) * (1 - P(t, 5.0, 5.6)) * 6; wipe = { a: T.paper, b: T.spot, y: ry, dx: mr, dy: mr * 0.4 }; }
+    else tex = null;
+    const sp = (t >= 9.6) ? ease.inOut(P(t, 10.4, 11.6)) : 0; const fib = t >= 9.6 ? P(t, 10.4, 11.2) : 0;
+    const pressed = t >= 5.6 && t < 6.0 ? 0 : 1;
+    const engr = t >= 6.0; // 6.0 钢板落下
+    const sc = S * (1 - (t > 5.9 && t < 6.25 ? 0.018 * Math.sin(P(t, 5.9, 6.25) * Math.PI) : 0));
+    if (wipe || tex) stamp(tex, { cx: CX, cy: y, s: sc, lift: lift * (1 - P(t, 9.6, 10.2)), wipe });
+    else {
+      stamp(engr ? T.full : T.spot, { cx: CX - sp * 70, cy: y + sp * 40, s: sc, half: "past", rot: -sp * 0.08, lift: lift * (1 - P(t, 9.6, 10.2)) + sp * 0.3, fiber: fib });
+      stamp(engr ? T.sketch : T.spot, { cx: CX + sp * 70, cy: y - sp * 40, s: sc, half: "future", rot: sp * 0.06, lift: lift * (1 - P(t, 9.6, 10.2)) + sp * 0.3, fiber: fib });
+    }
+    // 压印滚筒
+    if (t > 4.4 && t < 5.4) { const ry = ease.inOut(P(t, 4.4, 5.3)) * (H + 20) - 10; const yy = y - H * S / 2 + ry * S; const lg = g.createLinearGradient(0, yy - 14, 0, yy + 14); lg.addColorStop(0, "rgba(255,240,210,0)"); lg.addColorStop(0.5, "rgba(255,226,170,.9)"); lg.addColorStop(1, "rgba(80,40,10,.0)"); g.fillStyle = lg; g.fillRect(CX - W * S / 2 - 20, yy - 14, W * S + 40, 28); g.fillStyle = C.spot; g.globalAlpha = 0.9; g.fillRect(CX - W * S / 2 - 20, yy - 1, W * S + 40, 2); g.globalAlpha = 1; }
+    // 钢板：从上方压下
+    if (t > 5.6 && t < 6.6) { const k = t < 6.0 ? ease.in(P(t, 5.6, 6.0)) : 1 - ease.out(P(t, 6.05, 6.6)); g.save(); g.globalAlpha = 0.85 * k; g.translate(CX, y); g.scale(S * lerp(1.5, 1.02, k), S * lerp(1.5, 1.02, k)); const pg = g.createLinearGradient(-W / 2, -H / 2, W / 2, H / 2); pg.addColorStop(0, "#6c6f74"); pg.addColorStop(0.5, "#cfd2d6"); pg.addColorStop(1, "#4b4e53"); g.fillStyle = pg; g.fillRect(-W / 2 - 8, -H / 2 - 8, W + 16, H + 16); g.globalAlpha = 0.25 * k; g.drawImage(T.full, -W / 2, -H / 2, W, H); g.restore(); }
+    // 压下瞬间的白光
+    if (t > 6.0 && t < 6.5) { g.save(); g.globalAlpha = (1 - P(t, 6.0, 6.5)) * 0.5; g.fillStyle = "#fff4dc"; g.fillRect(0, 0, 390, 844); g.restore(); }
+    // 纸屑
+    if (t > 8.0 && t < 9.8) { const tt = t - 8.0; g.save(); g.translate(CX - W * S / 2, sheetY - H * S / 2); g.fillStyle = C.paper; for (const b of BITS) { const x = (b.x + b.vx * tt) * S, y2 = (b.y + b.vy * tt + 160 * tt * tt) * S; g.save(); g.globalAlpha = 1 - P(tt, 0.8, 1.6); g.translate(x, y2); g.rotate(b.rot + b.vr * tt); g.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2); g.restore(); } g.restore(); }
+    // 时间缝：灯光沿缝走一遍
+    if (t > 9.6 && t < 10.8) { const k = P(t, 9.6, 10.4); g.save(); g.translate(CX - W * S / 2, CY - 30 - H * S / 2); g.scale(S, S); g.strokeStyle = LAMP; g.lineWidth = 2.2; g.shadowColor = LAMP; g.shadowBlur = 14; g.globalAlpha = 1 - P(t, 10.4, 10.8); g.beginPath(); const n = Math.floor(seam.length * k); g.moveTo(...seam[0]); for (let i = 1; i <= n && i < seam.length; i++) g.lineTo(...seam[i]); g.stroke(); g.restore(); }
+    if (t > 7.0 && t < 7.8) caption("", 0);
+    if (t > 6.6 && t < 7.8) { text("过去半枚 · 已刻完", CX - 58, 640, { size: 11, color: "rgba(233,228,216,.7)", align: "center", alpha: P(t, 6.6, 7) }); text("未来半枚 · 只有草图", CX + 58, 640, { size: 11, color: "rgba(233,228,216,.7)", align: "center", alpha: P(t, 6.6, 7) }); }
+    if (t > 11.2 && t < 12.0) { text("寄出 " + fmt(SEND) + " 22:15（实）· 缝形来自这一刻", CX, 650, { size: 11, color: "rgba(233,228,216,.7)", align: "center", alpha: P(t, 11.2, 11.6) }); }
+  }
+  // 封缄与投递
+  if (t >= 12.0) {
+    // 过去半枚：落进存根簿（左下）
+    const k1 = ease.inOut(P(t, 12.0, 13.0)); stamp(T.full, { cx: lerp(CX - 70, 70, k1), cy: lerp(CY + 10, 666, k1), s: lerp(S, 0.32, k1), half: "past", rot: lerp(-0.08, 0, k1), fiber: 1 - k1 * 0.4 });
+    if (t > 12.6) text("存根 · 留在过去", 40, 760, { size: 11, color: "rgba(233,228,216,.6)", alpha: P(t, 12.6, 13) * (1 - P(t, 14.2, 14.6)) });
+    // 信封
+    const ek = ease.out(P(t, 12.0, 12.6)); const rk = ease.inOut(P(t, 13.7, 14.6)); const [rx, ry] = ROUTE(rk);
+    const ex = rk > 0 ? rx : CX, ey = rk > 0 ? ry : lerp(900, 470, ek), es = rk > 0 ? lerp(0.9, 0.08, rk) : 0.9;
+    envelope(ex, ey, es, ease.inOut(P(t, 13.1, 13.6)), 1 - P(t, 14.4, 14.6), rk * 0.3);
+    // 未来半枚：飞到信封右上角，按下
+    const fk = ease.inOut(P(t, 12.2, 12.75)); const press = t > 12.75 ? 1 - SP(t, 12.75, { stiffness: 260, damping: 12 }) * 0.0 : 0;
+    const sx = ex + (150 - 50) * es, sy = ey + (-95 + 58) * es; // 信封右上角（半枚的中心偏左）
+    const fs = lerp(S, 0.3 * es / 0.9, fk) * (t > 12.75 && t < 12.95 ? 1 - 0.06 * Math.sin(P(t, 12.75, 12.95) * Math.PI) : 1);
+    if (t < 14.6) stamp(T.sketch, { cx: lerp(CX + 70, sx - 30 * es, fk), cy: lerp(CY - 70, sy, fk), s: fs, half: "future", rot: lerp(0.06, 0.05 + rk * 0.3, fk), alpha: 1 - P(t, 14.4, 14.6), lift: (1 - fk) * 0.3, fiber: 1 - fk * 0.5 });
+    // 下文线
+    if (t > 13.6) { g.save(); g.strokeStyle = LAMP; g.lineWidth = 1.4; g.globalAlpha = 1 - P(t, 14.4, 14.8); g.beginPath(); for (let i = 0; i <= 60 * rk; i++) { const [x, y] = ROUTE(i / 60); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.restore(); }
+  }
+}
+function arriveToReunion(t) {
+  // 信封沿下文线回来
+  if (t < 22.2) { const rk = 1 - ease.out(P(t, 20.0, 21.0)); const [x, y] = ROUTE(rk); const flap = 1 - ease.inOut(P(t, 21.1, 21.5)); envelope(x, y, lerp(0.9, 0.08, rk), flap, 1 - P(t, 21.8, 22.2), rk * 0.3); }
+  // 未来半枚滑出，已经刻完（八天，一天一段）
+  if (t >= 21.4 && t < 25.6) {
+    const k = ease.out(P(t, 21.4, 22.2)); const k3 = ease.inOut(P(t, 25.0, 25.6)); const cx = lerp(lerp(CX + 20, CX - 50, k), CX + 45, k3), cy = lerp(470, CY, k);
+    const tex = t < 22.5 ? T.day[DAYS] : t < 23.4 ? T.mark : T.reply[Math.round(13 * ease.inOut(P(t, 23.6, 24.8)))];
+    stamp(tex, { cx, cy, s: S * 1.05, half: "future", alpha: P(t, 21.4, 21.7), lift: 0.2 });
+    // 邮戳落下前的影子
+    if (t > 22.0 && t < 22.5) { const k2 = P(t, 22.0, 22.5); g.save(); g.translate(cx - W * S * 1.05 / 2 + W * 0.64 * S * 1.05, cy - H * S * 1.05 / 2 + H * 0.6 * S * 1.05); g.globalAlpha = 0.25 * k2; g.fillStyle = "#000"; g.beginPath(); g.arc(0, 0, 44 * S * lerp(2, 1.05, k2), 0, 7); g.fill(); g.restore(); }
+    if (t > 22.5 && t < 23.1) { const r = P(t, 22.5, 23.1); g.save(); g.strokeStyle = LAMP; g.globalAlpha = 1 - r; g.lineWidth = 2; g.beginPath(); g.arc(cx - W * S * 1.05 / 2 + W * 0.64 * S * 1.05, cy - H * S * 1.05 / 2 + H * 0.6 * S * 1.05, 40 + r * 90, 0, 7); g.stroke(); g.restore(); }
+    if (t > 22.6) text("抵达 " + fmt(ARRIVE) + "（实）", CX, 650, { size: 11, color: "rgba(233,228,216,.7)", align: "center", alpha: P(t, 22.6, 23) * (1 - P(t, 23.3, 23.5)) });
+    if (t > 23.5) { const w = Math.round(lerp(100, 760, ease.inOut(P(t, 23.6, 24.8)))); text("回信压印：字重 " + w + " · 按住多久，压多深", CX, 650, { size: 11, color: "rgba(233,228,216,.7)", align: "center", alpha: P(t, 23.5, 23.8) * (1 - P(t, 25.2, 25.6)) }); }
+  }
+  // 重逢
+  if (t >= 25.6) {
+    const up = ease.inOut(P(t, 25.6, 26.6)); const close = ease.inOut(P(t, 26.6, 27.4));
+    const gap = lerp(90, 0, close);
+    const pcx = lerp(70, CX - gap / 2, up), pcy = lerp(666, CY, up), ps = lerp(0.32, S * 1.05, up);
+    const fin = t > 28.8 ? ease.inOut(P(t, 28.8, 29.6)) : 0;
+    const tgt = albumSlot(6); const fx = (x) => lerp(x, tgt.cx, fin), fy = (y) => lerp(y, tgt.cy, fin), fsz = (s) => lerp(s, tgt.s, fin);
+    const fibK = 1 - P(t, 27.2, 28.4) * 0.7;
+    stamp(T.full, { cx: fx(pcx), cy: fy(pcy), s: fsz(ps), half: "past", fiber: fibK, lift: 0.2 * (1 - close) });
+    stamp(T.reply[13], { cx: fx(CX + gap / 2), cy: fy(CY), s: fsz(S * 1.05), half: "future", fiber: fibK, lift: 0.2 * (1 - close) });
+    // 缝线：灯色的线一针一针缝上
+    const st = P(t, 27.4, 28.3);
+    if (st > 0) {
+      const s = fsz(S * 1.05); g.save(); g.translate(fx(CX) - W * s / 2, fy(CY) - H * s / 2); g.scale(s, s);
+      // 沿缝采样
+      const pts = []; for (let i = 0; i < seam.length - 1; i++) { const [ax, ay] = seam[i], [bx, by] = seam[i + 1]; const L = Math.hypot(bx - ax, by - ay); for (let d = 0; d < L; d += 7) pts.push([ax + (bx - ax) * d / L, ay + (by - ay) * d / L]); }
+      const n = Math.floor(pts.length * st);
+      g.strokeStyle = LAMP; g.lineWidth = 1.6; g.shadowColor = LAMP; g.shadowBlur = 6 * (1 - fin); g.beginPath();
+      for (let i = 0; i < n; i++) { const [x, y] = pts[i]; const o = i % 2 ? 5 : -5; i ? g.lineTo(x + o, y) : g.moveTo(x + o, y); } g.stroke();
+      g.shadowBlur = 0; g.fillStyle = "rgba(20,15,10,.55)"; for (let i = 0; i < n; i++) { const [x, y] = pts[i]; g.beginPath(); g.arc(x + (i % 2 ? 5 : -5), y, 1.1, 0, 7); g.fill(); }
+      // 针
+      if (st < 1) { const [x, y] = pts[Math.min(n, pts.length - 1)]; g.strokeStyle = "#d8dade"; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 26, y - 18); g.stroke(); }
+      g.restore();
+    }
+    if (t > 28.3 && t < 28.8) text("重逢 · 同一枚，走过 " + DAYS + " 天", CX, 650, { size: 11, color: "rgba(233,228,216,.75)", align: "center", alpha: P(t, 28.3, 28.5) });
+  }
+}
+function albumSlot(i) { const col = i % 3, row = Math.floor(i / 3); return { cx: 74 + col * 121, cy: 250 + row * 150, s: 0.33 }; }
+function album(t) {
+  const a = P(t, 29.0, 29.8);
+  g.save(); g.globalAlpha = a;
+  text("信箱 · 相册", 24, 104, { size: 12, color: INK3, ls: 0.8 }); text("第一辑", 24, 142, { w: 640, size: 30 }); text("7 / 9", 366, 142, { size: 15, color: INK3, align: "right" });
+  ALBUM.forEach((tex, i) => { if (!tex) return; const s = albumSlot(i); g.save(); g.translate(s.cx - W * s.s / 2, s.cy - H * s.s / 2); g.scale(s.s, s.s); g.save(); g.shadowColor = "rgba(0,0,0,.12)"; g.shadowBlur = 10; g.shadowOffsetY = 4; g.fillStyle = "#fff"; g.fill(perf, "evenodd"); g.restore(); g.clip(perf, "evenodd"); g.drawImage(tex, 0, 0, W, H); g.restore(); });
+  const s = albumSlot(6); g.strokeStyle = LAMP; g.lineWidth = 1; g.globalAlpha = a * P(t, 29.8, 30.4); g.strokeRect(s.cx - W * s.s / 2 - 6, s.cy - H * s.s / 2 - 6, W * s.s + 12, H * s.s + 12); g.globalAlpha = a;
+  text("12月14日 · 重逢", s.cx - W * s.s / 2, s.cy + H * s.s / 2 + 22, { size: 11, color: INK2, alpha: P(t, 29.8, 30.4) });
+  text("今天　　日历　　信箱　　我", 34, 790, { size: 15, color: INK2, ls: 1.2 });
+  g.restore();
+  if (t > 29.6) { // 重逢后的邮票留在第 7 格
+    const sl = albumSlot(6); stamp(T.full, { cx: sl.cx, cy: sl.cy, s: sl.s, half: "past" }); stamp(T.reply[13], { cx: sl.cx, cy: sl.cy, s: sl.s, half: "future" });
+    g.save(); g.translate(sl.cx - W * sl.s / 2, sl.cy - H * sl.s / 2); g.scale(sl.s, sl.s); g.strokeStyle = LAMP; g.lineWidth = 1.6; g.beginPath(); let i = 0; for (let k = 0; k < seam.length - 1; k++) { const [ax, ay] = seam[k], [bx, by] = seam[k + 1]; const L = Math.hypot(bx - ax, by - ay); for (let d = 0; d < L; d += 7, i++) { const x = ax + (bx - ax) * d / L + (i % 2 ? 5 : -5), y = ay + (by - ay) * d / L; i ? g.lineTo(x, y) : g.moveTo(x, y); } } g.stroke(); g.restore();
+  }
+}
+
+// ───── 声音（仅示意） ─────
+let AC = null; const ac = () => (AC ||= new AudioContext());
+function noise(dur, f0, f1, gain) { if (!sound.enabled) return; const a = ac(), len = a.sampleRate * dur, b = a.createBuffer(1, len, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2); const s = a.createBufferSource(); s.buffer = b; const f = a.createBiquadFilter(); f.type = "bandpass"; f.frequency.setValueAtTime(f0, a.currentTime); f.frequency.exponentialRampToValueAtTime(f1, a.currentTime + dur); const gg = a.createGain(); gg.gain.value = gain; s.connect(f).connect(gg).connect(a.destination); s.start(); }
+const CUES = [[4.4, () => noise(0.9, 300, 900, 0.25)], [6.0, () => { noise(0.25, 120, 60, 0.9); sound.three(); navigator.vibrate?.(30); }], [8.0, () => noise(0.5, 2500, 5000, 0.35)], [10.4, () => noise(0.9, 1500, 4000, 0.3)], [12.75, () => sound.three()], [13.8, () => noise(0.8, 600, 200, 0.15)], [22.5, () => { noise(0.2, 150, 70, 0.9); sound.three(); navigator.vibrate?.(30); }], [27.4, () => { for (let i = 0; i < 9; i++) setTimeout(() => sound.soft(), i * 100); }], [28.3, () => sound.bell()]];
+
+window.__set = set; window.__duration = D;
+const q = new URLSearchParams(location.search);
+if (q.has("embed")) document.body.classList.add("embed");
+if (q.has("t")) { document.body.classList.add("frozen"); set(+q.get("t")); window.__ready = true; }
+else {
+  let t0 = performance.now(), playing = true, cur = 0, last = 0; const scrub = document.getElementById("scrub"), tt = document.getElementById("tt");
+  (function loop(now) { if (playing) cur = ((now - t0) / 1000) % (D + 1.5); const t = Math.min(cur, D); set(t); scrub.value = t / D * 1000; tt.textContent = t.toFixed(1) + "s";
+    if (playing) { for (const [at, fn] of CUES) if (last < at && t >= at) fn(); last = t < last ? 0 : t; }
+    requestAnimationFrame(loop); })(performance.now());
+  document.getElementById("play").onclick = (e) => { playing = !playing; e.target.textContent = playing ? "暂停" : "播放"; t0 = performance.now() - cur * 1000; };
+  scrub.oninput = () => { playing = false; cur = scrub.value / 1000 * D; };
+  document.getElementById("snd").onclick = (e) => { sound.enabled = !sound.enabled; e.target.textContent = "声音：" + (sound.enabled ? "开" : "关"); };
+  window.__ready = true;
+}
+</script>
+</body>
+</html>

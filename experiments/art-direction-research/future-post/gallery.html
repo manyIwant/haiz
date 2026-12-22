@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAIZ POST · 程序化邮票</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../samples/sample.css">
+<style>
+  main { max-width: 1240px; }
+  h2 { font-size: 28px; font-weight: 650; margin: 64px 0 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 26px 20px; margin-top: 20px; }
+  .grid figure { margin: 0; }
+  .grid svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 12px rgba(0,0,0,.10)); }
+  .grid figcaption { font-size: 11px; color: var(--ink-3); margin-top: 8px; line-height: 1.5; }
+  .lib { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 18px; margin-top: 16px; }
+  .lib figure { margin: 0; text-align: center; font-size: 12px; color: var(--ink-2); }
+  .lib svg { width: 100%; height: auto; }
+  .pal { display: flex; gap: 0; height: 40px; border: 1px solid var(--hair); }
+  .pal i { flex: 1; }
+  .row { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--ink-2); flex-wrap: wrap; }
+  .row button { font: inherit; border: 1px solid var(--hair); background: none; border-radius: 14px; padding: 4px 12px; cursor: pointer; color: var(--ink); }
+  .note { font-size: 12px; color: var(--ink-3); }
+</style>
+</head>
+<body>
+<header><a href="../index.html#post">← 提案</a><span>HAIZ POST · 程序化邮票引擎 0.1</span></header>
+<main>
+  <h1>一个种子，一枚邮票。</h1>
+  <p>每枚邮票由一个种子决定：同一个种子永远得到同一枚。寄出时把组合结果（spec）随信保存，以后引擎升级也能原样复现。随机负责丰富度，规则负责品质：最多三种油墨；密的主体配疏的底纹；字主体不做重复构图；面值是路上的天数（真实）；没有日期时面值改为“号”（艺术编号），以免假装是真实数据。</p>
+  <h2>智能生成</h2>
+  <p>根据 Intelligence 提取的学科、事件和日期生成。下面 6 封示例信是虚构的。</p>
+  <div class="grid" id="smart"></div>
+  <h2>随机生成</h2>
+  <div class="row"><span id="seedInfo"></span><button id="more">再来 24 枚</button></div>
+  <div class="grid" id="random"></div>
+  <h2>原创资产库</h2>
+  <p>全部是程序化的原创线稿，没有使用任何图片或第三方素材。主体、底纹、构图、色板四类可以自由组合。</p>
+  <h3 style="font-size:16px;margin-top:30px">主体 · 15</h3><div class="lib" id="motifs"></div>
+  <h3 style="font-size:16px;margin-top:30px">底纹 · 6</h3><div class="lib" id="grounds"></div>
+  <h3 style="font-size:16px;margin-top:30px">构图 · 5</h3><div class="lib" id="layouts"></div>
+  <h3 style="font-size:16px;margin-top:30px">色板 · 7</h3><div class="lib" id="pals"></div>
+  <p class="note" style="margin-top:40px">“实”字标记的是真实数据（寄出日期、抵达日期、路上天数、月相），其余都是艺术意象。月相只按真实日期计算；不生成天气。</p>
+</main>
+<script type="module">
+import { compose, renderStamp, hashStr, MOTIFS, MOTIF_NAMES, GROUNDS, GROUND_NAMES, LAYOUTS, LAYOUT_NAMES, PALETTES } from "./stamp.js";
+const ITEMS = [
+  { id: "a1", subject: "physics", title: "物理实验报告", keyChar: "电", send: "2026-12-05T07:20:00Z", arrive: "2026-12-07T00:00:00Z" },
+  { id: "a2", subject: "exam", title: "月考", keyChar: "考", send: "2026-12-05T07:30:00Z", arrive: "2026-12-15T00:30:00Z" },
+  { id: "a3", subject: "chemistry", title: "化学错题", keyChar: "化", send: "2026-12-06T02:00:00Z", arrive: "2026-12-12T03:00:00Z" },
+  { id: "a4", subject: "return", title: "返校", keyChar: "返", send: "2026-12-05T08:00:00Z", arrive: "2026-12-06T10:30:00Z" },
+  { id: "a5", subject: "biology", title: "下一次生物实验", keyChar: "生", send: "2026-12-06T09:00:00Z", arrive: null },
+  { id: "a6", subject: "chinese", title: "作文", keyChar: "文", send: "2026-12-06T11:00:00Z", arrive: "2026-12-20T01:00:00Z" },
+];
+const fig = (spec, cap) => `<figure>${renderStamp(spec, { width: 300 })}<figcaption>${cap}</figcaption></figure>`;
+document.getElementById("smart").innerHTML = ITEMS.map((it) => { const s = compose({ seed: hashStr(it.id + it.send), mode: "smart", item: it }); return fig(s, `${it.title}<br>${MOTIF_NAMES[s.motif]} · ${GROUND_NAMES[s.ground]} · ${LAYOUT_NAMES[s.layout]} · ${PALETTES[s.palette].name}${it.arrive ? "" : "<br>寄往事件：尚未匹配，面值为号"}`); }).join("");
+let base = +(new URLSearchParams(location.search).get("seed") || 20261205);
+function more() {
+  document.getElementById("seedInfo").textContent = `种子 ${base} — ${base + 23}`;
+  document.getElementById("random").innerHTML = Array.from({ length: 24 }, (_, i) => { const s = compose({ seed: base + i, mode: "random", item: { subject: "campus", title: "", send: null } }); return fig(s, `#${base + i}　${MOTIF_NAMES[s.motif]} · ${GROUND_NAMES[s.ground]} · ${LAYOUT_NAMES[s.layout]}`); }).join("");
+}
+more();
+document.getElementById("more").onclick = () => { base += 24; more(); };
+const mk = (choices, seed = 7) => compose({ seed, mode: "free", item: { subject: "campus", keyChar: "海", arrive: "2026-12-07T00:00:00Z", send: "2026-12-05T07:20:00Z" }, choices });
+document.getElementById("motifs").innerHTML = MOTIFS.map((m, i) => `<figure>${renderStamp(mk({ motif: m, ground: "plain", layout: "center", palette: "lamp" }, 100 + i), { width: 300, layers: { numeral: 0, text: 0 } })}${MOTIF_NAMES[m]}</figure>`).join("");
+document.getElementById("grounds").innerHTML = GROUNDS.map((g, i) => `<figure>${renderStamp(mk({ motif: "moon", ground: g, layout: "center", palette: "inkblue" }, 200 + i), { width: 300, layers: { motif: 0, numeral: 0, text: 0 } })}${GROUND_NAMES[g]}</figure>`).join("");
+document.getElementById("layouts").innerHTML = LAYOUTS.map((l, i) => `<figure>${renderStamp(mk({ motif: "palm", ground: "hatch", layout: l, palette: "seasalt" }, 300 + i), { width: 300 })}${LAYOUT_NAMES[l]}</figure>`).join("");
+document.getElementById("pals").innerHTML = Object.entries(PALETTES).map(([k, p]) => `<figure><div class="pal"><i style="background:${p.paper}"></i><i style="background:${p.key}"></i><i style="background:${p.spot}"></i></div>${p.name}</figure>`).join("");
+window.__ready = true;
+</script>
+</body>
+</html>

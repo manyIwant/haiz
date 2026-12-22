@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAIZ「下文」关键屏原型</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="proto.css">
+<style>
+  .ctl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; font: 12px var(--font); color: #444; background: rgba(255,255,255,.7); padding: 8px 14px; border-radius: 20px; backdrop-filter: blur(10px); }
+  .ctl button { font: inherit; border: 0; background: none; cursor: pointer; padding: 2px 6px; }
+  .ctl input { width: 220px; }
+  .flows { position: fixed; left: 16px; top: 16px; display: flex; flex-direction: column; gap: 6px; font: 13px var(--font); }
+  .flows a { color: #333; text-decoration: none; font-weight: 300; }
+  .flows a.on { font-weight: 700; }
+  body.bare .ctl, body.bare .flows { display: none; }
+  @media (max-width: 600px) { .flows { display: none; } }
+</style>
+</head>
+<body>
+<div class="flows" id="flows"></div>
+<div id="stage"></div>
+<div class="ctl"><button id="play">暂停</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="tt">0.0s</span><button id="snd">声音：关</button></div>
+<script type="module">
+import { FLOWS } from "./screens.js";
+import { sound } from "../kit/kit.js";
+const q = new URLSearchParams(location.search);
+const name = q.get("flow") || "home";
+if (q.has("bare")) document.body.classList.add("bare");
+if (q.get("lamp")) document.documentElement.dataset.lamp = q.get("lamp");
+const names = { home: "今天", intake: "智能收件 · 确认", notify: "智能通知 · 更正", courses: "课程", zoom: "一卷 · 语义缩放", focus: "专注 · 静场" };
+document.getElementById("flows").innerHTML = Object.keys(FLOWS).map((k) => `<a href="?flow=${k}" class="${k === name ? "on" : ""}">${names[k]}</a>`).join("");
+const flow = FLOWS[name](document.getElementById("stage"));
+await document.fonts.ready;
+window.__set = (t) => flow.set(t, false);
+window.__duration = flow.duration;
+sound.enabled = false;
+const fixed = q.get("t");
+if (fixed !== null) { document.querySelector(".ctl").remove(); document.getElementById("flows").remove(); flow.set(+fixed); window.__ready = true; }
+else {
+  let t0 = performance.now(), playing = true, cur = 0;
+  const scrub = document.getElementById("scrub"), tt = document.getElementById("tt");
+  const hold = 1.4;
+  function loop(now) {
+    if (playing) { cur = ((now - t0) / 1000) % (flow.duration + hold); }
+    const t = Math.min(cur, flow.duration);
+    flow.set(t, playing);
+    scrub.value = (t / flow.duration) * 1000; tt.textContent = t.toFixed(1) + "s";
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  document.getElementById("play").onclick = (e) => { playing = !playing; e.target.textContent = playing ? "暂停" : "播放"; t0 = performance.now() - cur * 1000; };
+  scrub.oninput = () => { playing = false; document.getElementById("play").textContent = "播放"; cur = (scrub.value / 1000) * flow.duration; };
+  document.getElementById("snd").onclick = (e) => { sound.enabled = !sound.enabled; e.target.textContent = "声音：" + (sound.enabled ? "开" : "关"); };
+  window.__ready = true;
+}
+</script>
+</body>
+</html>

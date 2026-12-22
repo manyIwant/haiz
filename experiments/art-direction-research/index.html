@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAIZ APP · 艺术指导研究与原创设计提案「下文」</title>
+<link rel="stylesheet" href="kit/tokens.css">
+<style>
+  body { font-size: 15px; line-height: 1.75; }
+  a { color: inherit; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 40px; }
+  nav.toc { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--hair); }
+  nav.toc .wrap { display: flex; gap: 22px; align-items: center; height: 52px; overflow-x: auto; white-space: nowrap; font-size: 13px; scrollbar-width: none; }
+  nav.toc a { text-decoration: none; color: var(--ink-2); font-weight: 300; }
+  nav.toc a.on { color: var(--ink); font-weight: 700; }
+  nav.toc .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); margin-right: 8px; }
+  section { padding: 96px 0 40px; border-bottom: 1px solid var(--hair); }
+  .kicker { font-size: 12px; letter-spacing: .14em; color: var(--ink-3); }
+  .kicker b { color: var(--lamp); font-weight: 600; }
+  h2 { font-size: 56px; line-height: 1.1; font-weight: 700; letter-spacing: -.015em; margin: 14px 0 28px; }
+  h3 { font-size: 26px; font-weight: 650; margin: 56px 0 14px; letter-spacing: -.005em; }
+  h4 { font-size: 15px; font-weight: 650; margin: 26px 0 6px; }
+  p { max-width: 42em; color: var(--ink-2); }
+  p.lead { font-size: 19px; line-height: 1.75; color: var(--ink); max-width: 36em; }
+  .muted { color: var(--ink-3); }
+  .hair { height: 1px; background: var(--hair); margin: 28px 0; }
+  /* 封面 */
+  .cover { min-height: calc(100vh - 52px); display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: center; padding: 60px 0; border: 0; }
+  .cover h1 { font-size: 92px; line-height: 1.02; font-weight: 760; letter-spacing: -.02em; margin: 18px 0 26px; }
+  .cover h1 .thin { font-weight: 200; }
+  .cover .mission { font-size: 22px; font-weight: 300; color: var(--ink); }
+  .cover .markbox { display: grid; place-items: center; height: 420px; cursor: pointer; }
+  .cover .facts { display: grid; grid-template-columns: repeat(3, auto); gap: 6px 36px; margin-top: 36px; font-size: 13px; color: var(--ink-2); }
+  .cover .facts b { display: block; font-size: 28px; font-weight: 650; color: var(--ink); }
+  /* 表 */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 14px 0; }
+  th, td { text-align: left; vertical-align: top; padding: 11px 14px 11px 0; border-top: 1px solid var(--hair); }
+  th { font-weight: 600; font-size: 12px; color: var(--ink-3); letter-spacing: .06em; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  td.ok, td.no { white-space: nowrap; }
+  .ok { color: var(--ink); } .no { color: var(--ink-3); }
+  /* 案例 */
+  .case { padding: 56px 0 28px; border-top: 1px solid var(--hair); }
+  .case h3 { margin: 0 0 6px; font-size: 34px; }
+  .case .url { font-size: 13px; color: var(--ink-3); word-break: break-all; }
+  .case .method { font-size: 13px; color: var(--ink-2); margin: 10px 0 18px; max-width: 60em; padding-left: 14px; border-left: 2px solid var(--hair); }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin: 8px 0 22px; }
+  .shots img { width: 100%; display: block; cursor: zoom-in; background: #ddd; aspect-ratio: 16/10; object-fit: cover; object-position: top; }
+  .fields { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 44px; }
+  .field { padding: 12px 0; border-top: 1px solid var(--hair-2); }
+  .field .k { font-size: 12px; color: var(--ink-3); letter-spacing: .08em; }
+  .field .v { font-size: 14px; line-height: 1.75; color: var(--ink); }
+  .field.transfer .k { color: var(--lamp); font-weight: 600; }
+  .field.wide { grid-column: 1 / -1; }
+  /* 结论 */
+  .findings { counter-reset: f; }
+  .finding { display: grid; grid-template-columns: 80px 1fr; gap: 20px; padding: 22px 0; border-top: 1px solid var(--hair); }
+  .finding::before { counter-increment: f; content: counter(f, decimal-leading-zero); font-size: 40px; font-weight: 200; color: var(--ink-3); line-height: 1; }
+  .finding b { font-size: 20px; font-weight: 650; display: block; margin-bottom: 6px; }
+  /* 方向 */
+  .big-quote { font-size: 44px; line-height: 1.3; font-weight: 300; letter-spacing: -.005em; max-width: 20em; margin: 30px 0; }
+  .big-quote b { font-weight: 720; }
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 36px; }
+  .rule { padding: 22px 0; border-top: 1px solid var(--hair); }
+  .rule .n { font-size: 12px; color: var(--ink-3); letter-spacing: .1em; }
+  .rule b { display: block; font-size: 22px; font-weight: 650; margin: 6px 0; }
+  .rule p { font-size: 14px; margin: 0; }
+  .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin: 18px 0; }
+  .sw { font-size: 12px; color: var(--ink-2); }
+  .sw i { display: block; height: 96px; border: 1px solid var(--hair); margin-bottom: 8px; }
+  .weights { display: flex; gap: 0; align-items: baseline; flex-wrap: wrap; border-top: 1px solid var(--hair); padding-top: 18px; }
+  .weights div { flex: 1; min-width: 160px; font-size: 40px; }
+  .weights small { display: block; font-size: 12px; color: var(--ink-3); font-weight: 400; }
+  .demo-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; align-items: end; margin: 20px 0; }
+  .demo-row figure { margin: 0; }
+  .demo-row figcaption { font-size: 12px; color: var(--ink-3); border-top: 1px solid var(--hair); padding-top: 8px; margin-top: 10px; }
+  .assets { width: 100%; }
+  .assets td { font-size: 13px; } .assets td:first-child { font-size: 15px; }
+  /* 关键屏 */
+  .screens { display: grid; grid-template-columns: repeat(3, 1fr); gap: 46px 32px; margin-top: 30px; }
+  .screen img { width: 100%; max-width: 330px; display: block; margin: 0 auto; filter: drop-shadow(0 18px 40px rgba(0,0,0,.12)); cursor: zoom-in; }
+  .screen h4 { font-size: 18px; margin: 18px 0 4px; }
+  .screen p { font-size: 13px; line-height: 1.75; margin: 0; }
+  /* 分镜 */
+  .board { margin: 28px 0 54px; }
+  .board .frames { display: grid; grid-auto-flow: column; grid-auto-columns: 172px; gap: 14px; overflow-x: auto; padding: 6px 2px 16px; scrollbar-width: thin; }
+  .board figure { margin: 0; }
+  .board img { width: 172px; display: block; cursor: zoom-in; filter: drop-shadow(0 8px 18px rgba(0,0,0,.10)); }
+  .board figcaption { font-size: 12px; line-height: 1.6; color: var(--ink-2); margin-top: 8px; }
+  .board figcaption b { display: block; color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .board .live { font-size: 13px; font-weight: 600; text-decoration: none; }
+  .board .live::before { content: "⟋ "; color: var(--lamp); }
+  .timeline { display: flex; height: 36px; margin: 18px 0 6px; font-size: 12px; }
+  .timeline div { border-top: 2px solid var(--ink); padding-top: 6px; color: var(--ink-2); }
+  .timeline div:last-child { border-color: var(--lamp); }
+  .samples { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .samples a { display: block; text-decoration: none; padding: 20px 0; border-top: 2px solid var(--ink); }
+  .samples a b { display: block; font-size: 20px; }
+  .samples a span { font-size: 13px; color: var(--ink-2); }
+  .road { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 26px; }
+  .road div { border-top: 2px solid var(--ink); padding-top: 12px; }
+  .road div:first-child { border-color: var(--lamp); }
+  .road b { display: block; font-size: 18px; margin-bottom: 6px; }
+  .road ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); }
+  .redlines td:nth-child(2) { color: var(--ink); }
+  .note { font-size: 12px; color: var(--ink-3); }
+  .stampRow { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px; margin: 18px 0 8px; }
+  .stampRow svg { width: 100%; height: auto; filter: drop-shadow(0 6px 12px rgba(0,0,0,.10)); }
+  @media (max-width: 900px) { .stampRow { grid-template-columns: repeat(4, 1fr); } }
+  #lb { position: fixed; inset: 0; background: rgba(15,16,14,.92); display: none; place-items: center; z-index: 100; cursor: zoom-out; padding: 30px; }
+  #lb img { max-width: 100%; max-height: 100%; }
+  #lb.on { display: grid; }
+  @media (max-width: 900px) {
+    .wrap { padding: 0 20px; }
+    .cover { grid-template-columns: 1fr; } .cover h1 { font-size: 56px; } .cover .markbox { height: 220px; }
+    h2 { font-size: 38px; } .fields, .rules, .demo-row, .screens, .samples, .road { grid-template-columns: 1fr; }
+    .swatches { grid-template-columns: repeat(3, 1fr); } .big-quote { font-size: 28px; }
+    .finding { grid-template-columns: 50px 1fr; }
+  }
+</style>
+</head>
+<body>
+<nav class="toc"><div class="wrap" id="toc">
+  <span class="brand"><span id="navmark"></span>HAIZ · 下文</span>
+  <a href="#method">方法</a><a href="#archive">参考档案</a><a href="#self">HAIZ 自身</a><a href="#findings">研究结论</a><a href="#concept">方向</a><a href="#visual">视觉系统</a><a href="#assets">原创资产</a><a href="#motion">动效识别</a><a href="#screens">关键屏</a><a href="#boards">分镜</a><a href="#spec">交互规范</a><a href="#redlines">红线自检</a><a href="#post"><b style="color:var(--lamp)">未来信箱</b></a><a href="#road">制作路线</a>
+</div></nav>
+
+<div class="wrap">
+<a href="v3/index.html" style="display:block;margin:28px 0 0;padding:16px 20px;background:#1f3b34;color:#efe9dc;text-decoration:none;border-radius:4px;font-size:14px;line-height:1.6"><b style="color:#f0b45a;font-weight:640">第三轮（2026.12.05）· 从复刻开始，到亲手创造 →</b><br><span style="color:#b9c4bd;font-size:12px">邮票工坊（亲手制版、印刷、撕取、分离、寄出、重逢）、四个系列（雕版 / 孔版 / 压印 / 蓝晒）、六个原件复刻实验（史密森尼国家邮政博物馆 CC0 藏品）。</span></a>
+<a href="v2/index.html" style="display:block;margin:28px 0 0;padding:16px 20px;background:#111214;color:#e9e4d8;text-decoration:none;border-radius:4px;font-size:14px;line-height:1.6"><b style="color:#e2862a;font-weight:640">第二轮（2026.12.05）· 日常的克制 × 仪式的爆发 →</b><br><span style="color:#a9a49a;font-size:12px">「下文」做地面，未来信箱做舞台：雕版邮票第一辑、32 秒仪式原型（印、撕、分、寄、逐日雕刻、抵达、缝合重逢）、信息确定性四通道（字重只表示用户确认）。本页第一轮研究成果原样保留；第一轮的“字重即确定性”已被第二轮修订。</span></a>
+<section class="cover">
+  <div>
+    <div class="kicker">HAIZ APP　·　艺术指导研究与原创设计提案　·　2026.12</div>
+    <h1>下文<span class="thin">。</span></h1>
+    <div class="mission">让每一件事，都有下文。</div>
+    <p style="margin-top:22px">一个方向，而不是三个。它不用一种物件解释整个产品；统一性来自一套共同的艺术指导：<b>字重即确定性、一屏一盏灯、一镜到底、三拍落定</b>。静止时只有纸、墨和发丝线；动起来时，字重、位置和节奏都在说话。</p>
+    <div class="facts"><div><b>13</b>个案例实际打开、录屏、抽帧</div><div><b>11 + 26</b>项原创资产与邮票部件</div><div><b>8</b>组关键屏与动态分镜</div></div><p style="margin-top:22px"><a href="#post">重点方向：未来信箱 →</a></p>
+  </div>
+  <div class="markbox" id="coverMark" title="点一下：三拍"></div>
+</section>
+
+<!-- 方法 -->
+<section id="method">
+  <div class="kicker">01　研究方法</div>
+  <h2>先体验，再判断。<br>看不到的，就写看不到。</h2>
+  <p class="lead">每个网站都用 Playwright 驱动的 Chromium 实际打开：桌面 1440×900，必要时再用 390×844 手机视口；滚动、移动鼠标、点击入口，全程录屏，再按时间抽帧，拼成帧条。文章导出全文阅读。两段参考视频逐帧看完，每 3 秒抽一帧。</p>
+  <table id="methodTable"><thead><tr><th>对象</th><th>这次实际做了什么</th><th>状态</th></tr></thead><tbody></tbody></table>
+  <p class="note">截图、帧条只用于内部研究，版权归原作者。本环境不能安装 iOS App，Not Boring、Flighty、Things 的 App 本身没有上手，只看了官网的实机演示，所以档案里关于“手感”的判断来自它们公开的演示与文章。</p>
+</section>
+
+<!-- 档案 -->
+<section id="archive">
+  <div class="kicker">02　参考档案</div>
+  <h2>13 个案例，每个 10 项。</h2>
+  <p>网址、关键截图、动效与交互过程、最好的想法、构图、原创资产、动效规则、与业务的关系、可以迁移给 HAIZ 的、不该模仿的。点图片可以放大。</p>
+  <div id="cases"></div>
+  <h3>扩展资源</h3>
+  <table id="resTable"><thead><tr><th>资源</th><th>实际情况</th></tr></thead><tbody></tbody></table>
+</section>
+
+<!-- 自身 -->
+<section id="self">
+  <div class="kicker">03　重新研究 HAIZ 自己</div>
+  <h2>保留属于 HAIZ 的，<br>放下只是好看的。</h2>
+  <div id="selfList"></div>
+</section>
+
+<!-- 结论 -->
+<section id="findings">
+  <div class="kicker">04　研究结论</div>
+  <h2>七条结论</h2>
+  <div class="findings">
+    <div class="finding"><div><b>统一靠艺术指导，不靠同一个物件。</b><p>Not Boring 的每个 App 有自己的主角物体，却一眼是一家人：共同的是材质、光、声音与“手感优先”。002 的问题正好相反：一片叶子要解释整个产品。</p></div></div>
+    <div class="finding"><div><b>最频繁的小动作，值得最多的预算。</b><p>Not Boring 把一个打勾做到极致。HAIZ 最频繁的动作是“确认一件事”和“完成一件事”，它们应该成为签名动作，并且画面、声音、触感三通道同时表达。</p></div></div>
+    <div class="finding"><div><b>可信来自准确的句子。</b><p>Flighty 的通知是一句完整、准确、讲清楚变化与原因的话。HAIZ 处理的是学校的通知，最大的价值是可信：谁说的、什么时候说的、改了什么。</p></div></div>
+    <div class="finding"><div><b>静止克制，运动才有表现力。</b><p>1820、Things、Immersive Garden 都在静止时极少；1820 说“极简不等于静止”。静止时只有纸和墨，才让运动有分量。</p></div></div>
+    <div class="finding"><div><b>颜色是奖励，不是底色。</b><p>Lusion Labs 默认灰、悬停才有颜色；Immersive Garden 单色浮雕上开窗显色。HAIZ 整屏只给一处颜色，而且是用户自己选的那盏灯。</p></div></div>
+    <div class="finding"><div><b>一镜到底，尺度连续。</b><p>TUMI 从太空一路到机舱不剪断。HAIZ 的一件事，从群消息到被确认、安排、完成、记住，应该始终是同一个物体；时间从今天缩放到年轮，也不剪断。</p></div></div>
+    <div class="finding"><div><b>资产要从自己的业务里长出来。</b><p>VIGA 的工字钢、Tadpole 的线缆、House of Yellow 的可重排字母，都来自自己。HAIZ 自己有什么？海字的三点水、学校的节次与铃声、返校的时刻、Intelligence 的分句概率。这些就是原料。</p></div></div>
+  </div>
+</section>
+
+<!-- 方向 -->
+<section id="concept">
+  <div class="kicker">05　方向　·　6.1 概念</div>
+  <h2>「下文」</h2>
+  <div class="big-quote">HAIZ 的产品不是清单，是<b>每一件事的后续</b>：一条群消息 → 被分成几件事 → 候选 → 确认 → 安排 → 现在 → 完成 → 被记住。</div>
+  <p class="lead">所以 HAIZ 的视觉不讲物件，讲<b>后续</b>：画面里的一切都在说明“这件事从哪里来，要到哪里去”。</p>
+  <div class="rules">
+    <div class="rule"><span class="n">核心想法</span><b>事情有来处，也有去处</b><p>每个动作都像一个不剪断的镜头：东西不会凭空出现或消失，它从原文里被分出来，沿着下文线落到时间里，最后被压进过去。</p></div>
+    <div class="rule"><span class="n">气质</span><b>安静、准确、有分寸</b><p>像一份排得很好的学校通知，或一位靠谱的班长：话不多，但每句都准确；需要时才出声。不可爱、不科幻、不像游戏。</p></div>
+    <div class="rule"><span class="n">原创性来源</span><b>来自 HAIZ 自己的业务数据</b><p>字重由确定性决定；分句动画由 Intelligence 的边界概率驱动；三点标取自“海”字；灯色是用户开机时自己点亮的；纸色来自海口此刻的太阳。没有一项能被别的产品直接拿走。</p></div>
+    <div class="rule"><span class="n">与校园产品</span><b>为住校生的周末而设计</b><p>海南中学的住校生只在周末能用手机：30 秒看清返校前要做什么；5 分钟把家长群截图变成可信的安排；周日晚上随便看看这学期。首页因此围绕“返校前”，而不是“下一节课”。</p></div>
+    <div class="rule"><span class="n">与参考的区别</span><b>没有主角物体，主角是字</b><p>不像 Not Boring 有 3D 主角，不像 Lusion 有物理堆叠，不像 Flighty 有驾驶舱。HAIZ 的表现力几乎全部在中文排版里：字重、字距、位置与时序。</p></div>
+    <div class="rule"><span class="n">与年轮母本</span><b>母本管结构，「下文」管表达</b><p>继承 v4《一卷》的 A1–A11：长度即注意力、雾珠槽墙迹、事件谱系、软件不知道 ≠ 未完成、不用红色、年轮不评价人。「下文」给这些规则一套能贯穿所有页面的视觉与动效语言。</p></div>
+  </div>
+</section>
+
+<!-- 视觉系统 -->
+<section id="visual">
+  <div class="kicker">06　6.2 视觉系统</div>
+  <h2>纸、墨、一盏灯。</h2>
+  <h3>五条共同的艺术指导</h3>
+  <div class="rules">
+    <div class="rule"><span class="n">规则 1</span><b>字重即确定性</b><p>可变字重 100–900。机器的猜测（候选）用 230；自己的安排 400；学校确定的 640；“现在”760。一眼就能看出哪些是真的。</p></div>
+    <div class="rule"><span class="n">规则 2</span><b>一屏一盏灯</b><p>唯一的强调色是用户开机时点亮的那盏灯（琥珀 / 月白 / 青玉 / 暮紫），每屏只用在“下一件事”上。不用红色，不用状态色。</p></div>
+    <div class="rule"><span class="n">规则 3</span><b>光即时间</b><p>纸色跟随海口此刻的太阳高度：正午中性，傍晚偏暖，日落后自动入夜。不需要主题开关。</p></div>
+    <div class="rule"><span class="n">规则 4</span><b>过去会被压缩</b><p>过去的日子被压成一叠发丝线（地层），越远越密。时间本身成了材料（继承母本“材料感随时间距离出现”）。</p></div>
+    <div class="rule"><span class="n">规则 5</span><b>一镜到底</b><p>一件事在分句、确认、落位、完成、归档中始终是同一个对象；视图之间用语义缩放连接，不跳页。</p></div>
+    <div class="rule"><span class="n">构图</span><b>一屏一句最大的话</b><p>每屏只有一行巨大的字；没有卡片和底框，层级靠字号、字重、留白和发丝线；左对齐的不对称四栏；物件只在它“正在做事”时出现。</p></div>
+  </div>
+  <h3>颜色</h3>
+  <div class="swatches">
+    <div class="sw"><i style="background:#f3f1ea"></i>纸 #F3F1EA<br>随日光变化</div>
+    <div class="sw"><i style="background:#151513"></i>墨 #151513<br>文字与发丝线</div>
+    <div class="sw"><i style="background:#9a978e"></i>淡墨 #9A978E<br>元信息、来源</div>
+    <div class="sw"><i style="background:#e2862a"></i>灯 · 琥珀（默认）<br>只给“下一件事”</div>
+    <div class="sw"><i style="background:radial-gradient(closest-side,rgba(150,170,190,.7),rgba(150,170,190,.05)),#f3f1ea"></i>雾 · 灰蓝<br>时间未定（母本）</div>
+    <div class="sw"><i style="background:#0f100e"></i>夜纸 #0F100E<br>日落后</div>
+  </div>
+  <p class="note">与母本的对齐：母本的“蓝 = 现在与学生的安排”由用户自己的灯色承担；“琥珀 = 记忆”改为由纸色变暖、发丝线变密来表达（材料而不是色相），这样即使用户选了琥珀灯也不会冲突；灰蓝的雾保留；仍然不用红色。</p>
+  <h3>字与数字</h3>
+  <div class="weights">
+    <div style="font-weight:230">候选<small>230 · 机器的猜测</small></div>
+    <div style="font-weight:400">自己的<small>400 · 自己的安排</small></div>
+    <div style="font-weight:640">学校的<small>640 · 学校确定</small></div>
+    <div style="font-weight:760">现在<small>760 · 此刻</small></div>
+  </div>
+  <div class="demo-row">
+    <figure><div id="numDemo" class="lamp"></div><figcaption>HAIZ 时数字：6×10 网格上的折线，切角、平收笔；笔画粗细也遵守字重态。数字之间用同一组采样点形变。</figcaption></figure>
+    <figure><div id="markDemo" style="display:flex;gap:26px;align-items:end"></div><figcaption>三点标：两点一提，取自“海”的三点水，也是省略号“……”。第三笔的提指向下文。</figcaption></figure>
+    <figure><div style="font-size:15px;line-height:2.2"><div style="border-top:1px solid var(--ink);opacity:.35"></div><div style="display:flex;gap:10px;align-items:center"><span style="display:inline-block;width:110px;height:8px;border:1px solid var(--ink);border-right:0"></span><span style="display:inline-block;width:2px;height:24px;background:var(--ink)"></span><span style="display:inline-block;width:6px;height:28px;border-radius:3px;background:var(--lamp)"></span><span style="display:inline-block;width:70px;height:8px;background:repeating-linear-gradient(-45deg,var(--ink) 0 1px,transparent 1px 4px)"></span></div></div><figcaption>母本的时间形态在「下文」里的画法：槽（空心）· 墙（粗竖线）· 珠（灯色短条）· 迹（斜线）· 雾（柔边灰蓝）。</figcaption></figure>
+  </div>
+  <h3>图形、图标、材质、光、空间、品牌识别</h3>
+  <table>
+    <tr><td>原创图形</td><td>只有三种基本笔画：点、发丝线、提。下文线是一根带提的发丝线；地层是一叠发丝线；三点标是两点一提。不画插图、不画装饰性形状。</td></tr>
+    <tr><td>图标</td><td>由同一套“点 + 笔画”词汇组成，1.5 px 线宽、切角；状态不用颜色区分，用笔画粗细与虚实。底部导航不用图标，用字重：当前页 720，其余 260。</td></tr>
+    <tr><td>材质</td><td>界面只有一种材质：纸。不用玻璃、不用渐变卡片。只有“专注”里出现一个哑光陶瓷般的形体，因为那一刻需要一个可以按住的东西。</td></tr>
+    <tr><td>光</td><td>没有投影和高光；唯一的光是纸色随海口日光的变化，以及专注形体上的一道柔光。</td></tr>
+    <tr><td>空间</td><td>纵向是时间（越往下越晚，越往下越被压缩）；横向只在“去处”的时间带上出现。语义缩放是唯一的“深度”。</td></tr>
+    <tr><td>品牌识别</td><td>三点标 + 三拍 + 字重态 + 一盏灯。即使去掉 Logo，“细字变粗、沿一根线落定、一声 tok”也能让人认出是 HAIZ。</td></tr>
+  </table>
+</section>
+
+<!-- 资产 -->
+<section id="assets">
+  <div class="kicker">07　6.3 原创资产</div>
+  <h2>11 项原创资产，<br>形态各不相同。</h2>
+  <p>它们不是同一个物件的变体：有字形、有动画规则、有数据驱动的效果、有程序生成的形体、有声音。共同点只是同一套艺术指导。</p>
+  <table class="assets"><thead><tr><th>资产</th><th>形态</th><th>用途</th><th>结构 / 材质</th><th>运动方式</th><th>为什么是 HAIZ 的</th></tr></thead><tbody id="assetRows"></tbody></table>
+</section>
+
+<!-- 动效 -->
+<section id="motion">
+  <div class="kicker">08　6.4 动效识别</div>
+  <h2>三拍：预、动、续。</h2>
+  <p class="lead">所有重要的动作都是三拍：先轻轻收一下（预），再沿着一根看得见的线移动（动），最后在另一个地方落定，用弹簧回稳（续）。“续”永远落在别处——这就是“下文”。</p>
+  <div class="timeline"><div style="width:13%">预 90 ms · 收 · tick</div><div style="width:26%">动 180 ms · 沿下文线 · tick</div><div style="width:61%">续 420 ms · 在别处落定（弹簧）· tok · 中等触感</div></div>
+  <table>
+    <thead><tr><th>规则</th><th>说明</th></tr></thead>
+    <tr><td>来去有据</td><td>任何东西出现都从某处来，消失都去往某处；不淡入淡出凭空出现。</td></tr>
+    <tr><td>字重会动</td><td>确认是字重从 230 长到 720、字距收紧；忽略是字按阅读顺序一个个变细、淡出；退场是变细到 100。</td></tr>
+    <tr><td>速度分两档</td><td>手指在动时，跟手、无延迟；手指离开后，才轮到三拍。蓄力过程可逆，过阈值后一气呵成。</td></tr>
+    <tr><td>静止时不动</td><td>没有循环装饰动画。唯一的常驻运动是“有下文未确认”时三点标极慢的呼吸（2.8 秒一周期）。</td></tr>
+    <tr><td>声音与触感同时设计</td><td>tick · tick · tok；轻 · 轻 · 中。长按时有一股升高的气声；节次变化用两个音的钟声，不用电子铃。声音默认很轻，第一次出现时告诉用户可以关掉。</td></tr>
+    <tr><td>减少动态效果</td><td>系统开启“减少动态效果”时，所有形变直接到达结果，只保留字重变化和声音（母本 B5）。</td></tr>
+  </table>
+  <p>不看 Logo 也认得出：<b>细字变粗 → 收一下 → 沿一根发丝线飞走 → 在时间里落定 → tok</b>。这一串在 App 里每天会发生很多次，它就是 HAIZ 的识别。</p>
+</section>
+
+<!-- 关键屏 -->
+<section id="screens">
+  <div class="kicker">09　6.5 落到真实的 App</div>
+  <h2>关键屏</h2>
+  <p>以下画面都是可运行的原型在某一时刻的真实截图（390×844），不是效果图。文字和数据是虚构的示例。<a href="proto/index.html">打开可播放的原型 →</a></p>
+  <div class="screens" id="screenGrid"></div>
+</section>
+
+<!-- 分镜 -->
+<section id="boards">
+  <div class="kicker">10　动态分镜</div>
+  <h2>交互分镜</h2>
+  <p>每一帧都是原型时间线上的一刻。原型按真实时长运行（三拍在分镜里放慢到约 1 秒，实机为 0.69 秒）。</p>
+  <div id="boardList"></div>
+</section>
+
+<!-- 交互规范 -->
+<section id="spec">
+  <div class="kicker">11　交互规范</div>
+  <h2>手势只是加速器。</h2>
+  <table>
+    <thead><tr><th>动作</th><th>手势</th><th>阈值 / 时长</th><th>反馈</th><th>不用手势时</th></tr></thead>
+    <tr><td>确认候选</td><td>按住</td><td>0.9 s；松手早于阈值则弹簧回落</td><td>字重 230→720、字距收紧、三点依次变实；气声升高；过阈值三拍 + tok + 中等触感</td><td>点右侧三点标 → “确认”</td></tr>
+    <tr><td>不是事</td><td>左滑</td><td>位移 &gt; 110 px</td><td>字按阅读顺序变细淡出；原文保留在来源里</td><td>三点标 → “不是事”</td></tr>
+    <tr><td>先放着</td><td>点一下</td><td>&lt; 0.18 s</td><td>一声极轻的 tick，保持细字</td><td>默认状态</td></tr>
+    <tr><td>批量看过</td><td>在收件页底部下拉</td><td>—</td><td>剩下的候选依次以三拍落进“先放着”，间隔 60 ms</td><td>“全部先放着”按钮</td></tr>
+    <tr><td>展开一节课</td><td>点</td><td>—</td><td>就地展开（弹簧 190 / 18），下方节次被推开；不弹层</td><td>同</td></tr>
+    <tr><td>缩放时间</td><td>双指捏合 / 张开</td><td>每级 1.35 倍</td><td>今天 → 这周 → 这学期 → 年轮，锚点是“今天”</td><td>顶部标题点按切换层级（母本 A10）</td></tr>
+    <tr><td>专注暂停</td><td>按住形体</td><td>0.4 s</td><td>数字变细变淡；形体在暂停处留下折角</td><td>“暂停”按钮</td></tr>
+    <tr><td>回到现在</td><td>点状态栏 / 双击当前页标签</td><td>—</td><td>一镜到底地缩放回今天</td><td>同（母本 B7）</td></tr>
+  </table>
+  <h4>读屏与无障碍</h4>
+  <p>字重表达的确定性必须同时读出来：“物理实验报告，候选，来自王老师 12 月 5 日家长群，周一第一节前交”。每个可点区域 ≥ 44 pt（母本 B3）。灯色与纸的对比度在四盏灯、白天与夜间都要 ≥ 3:1（大字）/ 4.5:1（正文），月白灯在白天模式下只用于大字与线条。</p>
+  <h4>声音</h4>
+  <p>默认开启但很轻；第一次出现声音时，状态行告诉用户“可以在‘我’里关掉”；系统静音时完全无声，只保留触感。</p>
+</section>
+
+<!-- 红线 -->
+<section id="redlines">
+  <div class="kicker">12　对照被否定的做法</div>
+  <h2>红线自检</h2>
+  <table class="redlines"><thead><tr><th>被否定的做法</th><th>这次怎么避开</th></tr></thead>
+    <tr><td>新颜色的卡片 UI</td><td>没有卡片、没有底框；层级靠字号、字重、留白和发丝线。</td></tr>
+    <tr><td>粗糙的几何堆叠</td><td>图形只有点、发丝线、提三种笔画，且都有功能。</td></tr>
+    <tr><td>廉价粒子、发光描边</td><td>没有粒子和发光；确认的“庆祝”只是字重、位置和一声 tok。</td></tr>
+    <tr><td>为 3D 而 3D</td><td>全 App 只有专注里有一个形体，而且它由这次专注的时间线生成，可以按住暂停。</td></tr>
+    <tr><td>上面一个模型、下面一个列表</td><td>首页上方是一句话和返校倒计时，不是模型。</td></tr>
+    <tr><td>一个隐喻解释整个 App</td><td>没有贯穿的物件；首页、收件、课程、一卷、专注各有自己的表现，靠同一套规则统一。</td></tr>
+    <tr><td>模仿参考</td><td>每个案例都写了“不该模仿的”；资产全部来自 HAIZ 自己（海字三点水、分句概率、灯色、海口日光）。</td></tr>
+    <tr><td>只有动效技术，没有艺术</td><td>动效有一套规则（三拍、来去有据、字重会动），并且每一次运动都在说明业务状态的变化。</td></tr>
+    <tr><td>好看但不能用</td><td>每个手势都有不用手势的替代；读屏可读出确定性；减少动态效果时直接到达结果。</td></tr>
+  </table>
+  <p class="note">还没解决的风险，也写在这里：①中文可变字重在旧安卓机上的渲染与性能需要真机验证；②“字重即确定性”需要学生实测能否看懂（母本 §2.2 的访谈）；③分句模型 F1 51.2，候选出错率高，收件页必须让“改”比“确认”更容易发现；④月白灯在白天对比度偏低。</p>
+</section>
+
+<!-- 未来信箱 -->
+<section id="post">
+  <div class="kicker"><b>重点方向</b>　·　未来信箱 Future Post</div>
+  <h2>让“下文”成为一种机制。</h2>
+  <p class="lead">传统信箱连接不同地点的人；未来信箱连接不同时间的同一个人。一件被确认的事，可以作为一封信寄给未来的自己；信到了，你做完这件事，再给过去的自己回一封信。原信是起点，回信是结果。</p>
+  <div class="rules">
+    <div class="rule"><span class="n">它是什么</span><b>一件事的两端</b><p>不是把待办改名叫信。待办照常可以一键完成；信是叠在确认过的事情上的一层，记下“当时的我怎么想”和“后来怎样了”。</p></div>
+    <div class="rule"><span class="n">寄往哪里</span><b>一个日期，或一件还没发生的事</b><p>寄往“12 月 14 日 20:00”，或寄往“下一次物理实验”。寄往事件的信先是一团雾；Intelligence 找到可能匹配的课或通知时，会问你“是这一次吗？”，你确认后它才有日期。</p></div>
+    <div class="rule"><span class="n">情感价值</span><b>和自己说话</b><p>住校生一周只有周末能拿到手机。周六写给“月考前一晚的自己”，周日晚上收到上周的自己的回信——一周两次的手机时间，被连成一条线。</p></div>
+    <div class="rule"><span class="n">实用价值</span><b>带着上下文的提醒</b><p>到点出现的不只是“月考”，而是当时的你写下的话：要复习哪一章、要带什么、上次哪里错了。回信把结果记下来，下一次同样的事情会用得上。</p></div>
+    <div class="rule"><span class="n">艺术空间</span><b>艺术住在邮票里</b><p>界面仍然是纸和墨。每封信有一枚独一无二的邮票——这是继专注形体之后，「下文」允许出现丰富图像的第二个地方，也是唯一一个“可以收藏”的地方。</p></div>
+    <div class="rule"><span class="n">不变的原则</span><b>重要的事永远看得见</b><p>信上事项的名称、时间、来源用正文字直接写在邮票之上，从不藏进图里；模型识别、事件匹配、改期都要你确认；不寄信也能完成一切。</p></div>
+  </div>
+
+  <h3>一封信的一生：分离、路上、抵达、回信、重逢</h3>
+  <p>以下每一帧都截自可运行的样本（虚构的信）。<a class="live" href="future-post/diptych.html">播放这段动画（可开声音）→</a></p>
+  <div class="board"><div class="frames" id="dipFrames"></div></div>
+
+  <h3>双联邮票：一件作品跨过两个时间</h3>
+  <table>
+    <tr><td>分离</td><td>寄出的那一刻，邮票沿一条“时间缝”撕成两半。缝的齿形由寄出时刻（日、时、分）决定，所以世界上只有这两半能对上。过去的一半落进“存根”，未来的一半沿下文线飞走。</td></tr>
+    <tr><td>路上：显影</td><td>未来的那一半每过一个真实的日子，就多一圈细线，像照片在显影；右缘的小月亮是那一天真实的月相。等待本身变成了材料。过去的那一半不变——它就是“当时的你”。</td></tr>
+    <tr><td>抵达</td><td>到期时，未来的一半盖上抵达邮戳（真实日期），带着原信回到你面前。</td></tr>
+    <tr><td>回信</td><td>你确认事项的结果，写一句回信；回信的关键词以字重由细到粗的方式压进未来的那一半（“考完了”）。</td></tr>
+    <tr><td>重逢</td><td>过去的一半从存根里回来，两半靠近，齿一颗一颗咬合（每颗一声极轻的 tick），合上的瞬间缝亮一下灯色，然后变成一条印好的线，旁边写着跨过的日子：12.05 → 12.16 · 11 天。</td></tr>
+    <tr><td>新的形态</td><td>重逢的邮票按周落进年轮（一圈一周，角度是星期）；它同时贡献一条曲线，长进三年后的“重逢纹”。</td></tr>
+  </table>
+
+  <h3>HAIZ POST：程序化邮票引擎</h3>
+  <p>本地模型不生成图片，也不调用付费图片 API。邮票由原创的程序化线稿部件，按一套构图规则组合：15 种主体（摆、干涉、晶格、烧瓶、叶脉、细胞、李萨如、螺线、字、跑道、海上日、椰叶、铃、台风眼、真实月相）、6 种底纹（扭索纹、波纹线、等高线、排线、网点、素纸）、5 种构图（居中、地平线、大裁切、大面值、重复）、7 套色板。<a href="future-post/gallery.html">打开邮票库，看智能、随机生成和全部部件 →</a></p>
+  <div class="stampRow" id="stampRow"></div>
+  <table>
+    <tr><td>智能生成</td><td>按 Intelligence 提取的学科、事件类型、日期选主体和色板；“字”主体用事项里的关键字（考、电、返）。</td></tr>
+    <tr><td>自由创作</td><td>在邮票工坊里换印版、换油墨、决定按多久、错位多少。</td></tr>
+    <tr><td>随机生成</td><td>种子随机，但规则不随机：最多三种油墨；密的主体配疏的底纹；字主体不做重复构图；夜印只配细底纹。</td></tr>
+    <tr><td>稳定复现</td><td>寄出时把组合结果（spec，约 300 字节的 JSON，含引擎版本）随信保存；重新打开 App、换手机、引擎升级，邮票都不会变。</td></tr>
+    <tr><td>真实与意象</td><td>真实数据只有：寄出与抵达日期、路上天数（面值）、真实月相、教学周。它们旁边印一个小小的“实”字。其余都是艺术意象；不生成天气，没有日期的信面值写“号”而不是“天”。</td></tr>
+  </table>
+
+  <h3>邮票工坊：一个现实里不存在的印刷台</h3>
+  <p>没有参数面板和下拉菜单。工坊只有一张 2×2 的整版纸和四块印版（底纹、主体、面值与字、油墨）。<a href="future-post/workshop.html">亲手试一试（建议用手机打开）→</a></p>
+  <div class="board"><div class="frames" id="wsFrames"></div></div>
+  <table>
+    <tr><td>压印</td><td>把印版拖到纸上按住：墨从手指下面晕开。<b>按得越久，墨越浓</b>（按一下是淡印，按满是浓印）。</td></tr>
+    <tr><td>错位</td><td>按住时拖动，这一层就错开几像素——套印不准在这里是一种创作，而不是错误。</td></tr>
+    <tr><td>兄弟版</td><td>整版上的四枚是“兄弟种子”：同一套选择，裁切和细节各不相同，你从中挑一枚。</td></tr>
+    <tr><td>撕取</td><td>按住一枚往外拉：先有阻力，齿孔一颗一颗断开（每两颗一声 tick），过了阈值整枚脱离。</td></tr>
+    <tr><td>贴附</td><td>松手后邮票以三拍飞到信上贴好。寄出时，它再被时间缝分成两半。</td></tr>
+    <tr><td>快</td><td>不想做的时候：确认事项时长按“寄给未来”，智能邮票立刻生成，整个过程不到两秒。工坊永远是可选的。</td></tr>
+  </table>
+
+  <h3>我另外提出的六个新机制</h3>
+  <div class="findings">
+    <div class="finding"><div><b>显影：等待成为材料</b><p>信在路上的每一个真实日子都会改变未来的那一半。等待不再是空白，它在邮票上留下看得见的痕迹。</p></div></div>
+    <div class="finding"><div><b>时间缝：寄出的时刻就是钥匙</b><p>分割线的齿形由寄出时刻生成，两半只能和彼此咬合。重逢因此是“唯一的那一个”，而不是两张图拼在一起。</p></div></div>
+    <div class="finding"><div><b>改寄：信也会收到更正</b><p>当王老师更正“体检改到周四”，寄往“体检那天”的信会盖一个改寄邮戳、换一条路，旧的日期作为谱系保留——前提是你确认这次更正。</p></div></div>
+    <div class="finding"><div><b>回声：明年的同一件事</b><p>高二的物理实验前一天，高一那次实验后写的回信可以（经你同意）再次抵达：“去年的你说，数据表一定要先画好。”校园的年复一年，变成个人的经验。</p></div></div>
+    <div class="finding"><div><b>存根簿：学期末装订</b><p>每学期结束，所有过去的那一半按寄出顺序装订成一本存根簿；重逢的那页是完整的，没重逢的保持一半——“未完”，不评价。</p></div></div>
+    <div class="finding"><div><b>重逢纹：三年长成的毕业邮票</b><p>每一对重逢的邮票贡献一条扭索纹曲线（花瓣数来自学科、起伏来自在路上的天数、半径来自寄出的周）。三年后，它们叠成一枚只属于你的扭索纹——钞票上用来防伪的纹样，因为没有人能复制另一个人的三年。<a href="future-post/rosette.html">拖动时间看它生长 →</a></p></div></div>
+  </div>
+  <div class="demo-row" style="grid-template-columns:repeat(3,1fr)">
+    <figure><img src="shots/post-rosette-20.png" style="width:100%" alt=""><figcaption>第 20 周</figcaption></figure>
+    <figure><img src="shots/post-rosette-60.png" style="width:100%" alt=""><figcaption>第 60 周</figcaption></figure>
+    <figure><img src="shots/post-rosette-120.png" style="width:100%" alt=""><figcaption>第 120 周 · 毕业（虚构的 140 封信）</figcaption></figure>
+  </div>
+  <p class="note">研究说明：你提到的“明信片投进碎纸机、碎纸长成一棵树”的 App，我没能找到原作（搜到的 Animade “plantable postcards” 页面已经 404），所以没有把它当作已体验的参考。未来信箱的设计只借用了它“行为创造出另一件会持续存在的东西”这一层意思。</p>
+</section>
+
+<!-- 样本 -->
+<section id="samples">
+  <div class="kicker">13　验证样本</div>
+  <h2>少量验证样本</h2>
+  <div class="samples">
+    <a href="samples/mark.html"><b>01 三点标与三拍</b><span>签名动作、等待、待确认呼吸、尺寸阶梯，含声音与触感</span></a>
+    <a href="samples/confirm.html"><b>02 长按确认</b><span>真的可以按住、松手、左滑、点一下；三拍沿下文线落进时间带</span></a>
+    <a href="samples/numerals.html"><b>03 时数字</b><span>0–9 字形、字重态、倒计时形变</span></a>
+    <a href="samples/light.html"><b>04 光即时间</b><span>按海口太阳高度计算纸色，可拖动时刻与日期</span></a>
+  </div>
+  <p style="margin-top:20px">分句、专注形体、语义缩放、智能通知的验证在 <a href="proto/index.html">关键屏原型</a> 里。</p>
+</section>
+
+<!-- 路线 -->
+<section id="road">
+  <div class="kicker">14　制作路线</div>
+  <h2>得到认可之后</h2>
+  <p>只有在这份提案得到认可之后才开始。以下是建议的顺序，每一步都有可验收的产出。</p>
+  <div class="road">
+    <div><b>阶段 1 · 定稿（1–2 周）</b><ul><li>根据审核意见修改方向</li><li>四盏灯 × 日 / 夜的对比度定稿</li><li>时数字完整字形（含 : / - 与小号）</li><li>三点标矢量定稿与 App 图标</li><li>和 3–5 位住校生做纸面测试：字重能否被看懂</li></ul></div>
+    <div><b>阶段 2 · 资产（2–3 周）</b><ul><li>三拍、蓄力、钟声的正式声音设计与触感曲线（iOS Core Haptics / Android VibrationEffect）</li><li>三点标与时数字做成 Rive 或 Lottie 状态机</li><li>分句动画接入真实的边界概率</li><li>专注形体的生成器（WebGL 或原生）与性能预算</li></ul></div>
+    <div><b>阶段 3 · 工程（3–4 周）</b><ul><li>在 native 分支上先做“今天”和“收件”两屏</li><li>字体子集与可变字重的真机性能</li><li>海口日光纸色接入</li><li>读屏、减少动态效果、44 pt 目标的验收</li></ul></div>
+    <div><b>阶段 4 · 扩展</b><ul><li>未来信箱：信的数据模型（寄往日期 / 事件、匹配确认、改寄谱系）、spec 持久化、双联与重逢动画原生实现</li><li>邮票部件扩充到每类 3–5 倍，由美术逐件审定；工坊的触感曲线</li><li>课程、一卷（接年轮 v4）、专注</li><li>网页版沿用同一套艺术指导</li><li>学生实测后再调参数（字重档位、三拍时长）</li></ul></div>
+  </div>
+  <p class="note" style="margin-top:30px">本阶段没有修改正式 App、线上网站、Signal 实验、实验 002 或 Intelligence 研究分支；全部内容在 experiments/art-direction-research/。</p>
+</section>
+</div>
+<div id="lb"><img alt=""></div>
+
+<script type="module">
+import { CASES, RESOURCES, SELF } from "./data/cases.js";
+import { makeMark, numeralSVG, sound } from "./kit/kit.js";
+import { compose, renderStamp, hashStr } from "./future-post/stamp.js";
+sound.enabled = false;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+// 封面三点标
+const cm = makeMark(260); $("#coverMark").appendChild(cm.el);
+const nm = makeMark(18); $("#navmark").appendChild(nm.el);
+let t0 = performance.now() - 2000;
+$("#coverMark").onclick = () => { t0 = performance.now(); sound.enabled = true; sound.three(); };
+(function loop(now) { const t = (now - t0) / 1000; cm.signature(t < 1.4 ? t : 0); if (t > 4.2) t0 = now; nm.set({ k1: .92 + .08 * Math.sin(now / 446), k2: .92 + .08 * Math.sin(now / 446 - .7), len: .9 + .1 * Math.sin(now / 446 - 1.4) }); requestAnimationFrame(loop); })(performance.now());
+// 方法表
+const statusOf = (c) => /拦截|没有看到|报错/.test(c.method) ? "部分" : "已体验";
+$("#methodTable tbody").innerHTML = CASES.map((c) => `<tr><td>${esc(c.name)}</td><td>${esc(c.method)}</td><td class="${statusOf(c) === "已体验" ? "ok" : "no"}">${statusOf(c)}</td></tr>`).join("") +
+  RESOURCES.filter((r) => /拦截|没有看到/.test(r.note)).map((r) => `<tr><td>${esc(r.name)}</td><td>${esc(r.note)}</td><td class="no">未看到</td></tr>`).join("");
+// 案例
+const F = [["motion", "动效与交互过程"], ["best", "最好的想法"], ["composition", "构图"], ["assets", "原创资产"], ["rules", "动效规则"], ["business", "与业务的关系"], ["transfer", "可以迁移给 HAIZ 的"], ["avoid", "不该模仿的"]];
+$("#cases").innerHTML = CASES.map((c, i) => `
+  <article class="case" id="case-${c.id}">
+    <div class="kicker">案例 ${String(i + 1).padStart(2, "0")}</div>
+    <h3>${esc(c.name)}</h3>
+    <div class="url">${/^https?:/.test(c.url) ? `<a href="${c.url}" target="_blank" rel="noopener">${c.url}</a>` : esc(c.url)}${(c.also || []).map((u) => `　·　<a href="${u}" target="_blank" rel="noopener">${u}</a>`).join("")}</div>
+    <div class="method">研究方法：${esc(c.method)}</div>
+    <div class="shots">${c.shots.map((s) => `<img loading="lazy" src="refs/${s}.jpg" alt="${esc(c.name)} · ${s}">`).join("")}</div>
+    <div class="fields">${F.map(([k, l]) => `<div class="field ${k === "transfer" ? "transfer" : ""} ${k === "motion" ? "wide" : ""}"><div class="k">${l}</div><div class="v">${esc(c[k])}</div></div>`).join("")}</div>
+  </article>`).join("");
+$("#resTable tbody").innerHTML = RESOURCES.map((r) => `<tr><td><a href="${r.url}" target="_blank" rel="noopener">${esc(r.name)}</a></td><td>${esc(r.note)}</td></tr>`).join("");
+// 自身
+$("#selfList").innerHTML = SELF.map((s) => `
+  <article class="case"><h3>${esc(s.name)}</h3><div class="method">${esc(s.method)}</div>
+  ${s.shot ? `<div class="shots"><img loading="lazy" src="refs/${s.shot}.jpg" alt="${esc(s.name)}"></div>` : ""}
+  <div class="fields"><div class="field transfer"><div class="k">保留</div><div class="v">${esc(s.keep)}</div></div><div class="field"><div class="k">问题</div><div class="v">${esc(s.problem)}</div></div></div></article>`).join("");
+// 数字与三点标演示
+$("#numDemo").innerHTML = numeralSVG("27:10", { height: 70, weight: 1.1, color: "var(--lamp)" });
+for (const s of [18, 32, 64]) { const m = makeMark(s); $("#markDemo").appendChild(m.el); }
+// 资产
+const A = [
+  ["三点标", "字形 + 动作", "Logo、加载、“有下文未确认”标记、确认的视觉核心", "两点一提的矢量；14–64 px 五档，小尺寸提更粗", "签名三拍；等待时三笔轮流加重；待确认时 2.8 s 呼吸", "取自“海”字三点水与省略号“……”，第三笔的提指向下文"],
+  ["HAIZ 时数字", "数字字形", "倒计时、时钟、节次时间、统计", "6×10 网格折线，切角、平收笔；64 点重采样", "数字之间一笔形变（收拢—展开—落定）", "专为“返校倒计时”与时间而做；笔画粗细遵守字重态"],
+  ["字重态", "排版系统", "全 App 的确定性表达", "可变中文字体 230 / 400 / 640 / 760 四档", "确认时字重增长；忽略时按阅读顺序变细淡出", "把 Intelligence 的“猜测”与学校的“确定”直接写进字里"],
+  ["分句", "数据驱动的动画", "收件：一条群消息被分成几件事", "每个字之后的边界概率 P → 缝隙宽度与缝线高度", "缝隙按概率张开，原文的字飞成各条候选的引用行", "只有 HAIZ 有这份分句模型的数据"],
+  ["下文线", "发丝线 + 提", "连接一件事与它的去处", "1.2 px 灯色贝塞尔线，末端一个提", "随三拍的“动”画出，落定后淡去", "“下文”本身的图形化"],
+  ["节次带", "时间排版", "课程：一天的节次", "高度与时长成比例的发丝线分隔；午休、晚饭是空白", "进场从第一节向两边展开；点开就地展开", "海南中学自己的作息表就是构图"],
+  ["地层", "时间材料", "被压缩的过去（这周在学校、上周……）", "一叠越来越密、越来越暖的发丝线", "过去一天时，弹簧压入地层", "住校五天被压成一束，周末被拉开——住校生的时间形状"],
+  ["专注形体", "程序生成的形体", "专注：唯一可以按住的物体", "由本次专注的时间线生成的哑光缎带；暂停处留下折角；灯色只在边缘", "随时间缠绕生长；结束时压扁成“迹”落进任务的槽", "每一次专注都留下一个独一无二、但不比较大小的形状（年轮不评价人）"],
+  ["年轮", "时间结构（继承母本）", "一卷的最远缩放", "一圈一周、角度为星期的螺旋；只由日历决定", "语义缩放的终点", "母本 A3：年轮是卷的端面"],
+  ["海口日光", "环境光", "全 App 的纸色与夜间", "按北纬 20.04°、东经 110.34° 计算太阳高度 → 纸色", "随真实时间连续变化", "只属于海口的光"],
+  ["声音与触感", "声音资产", "确认、蓄力、节次变化、轻提示", "tick · tick · tok；升高的气声；两个音的钟声", "与三拍同步", "钟声取自校园生活，木质的 tok 像盖章"],
+];
+$("#assetRows").innerHTML = A.map((r) => `<tr>${r.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("");
+// 关键屏
+const SC = [
+  ["home-3_20", "今天", "一屏只有一句最大的话：下一件事。下面是灯色的返校倒计时（小时:分），然后是“返校前”的三件事，字重区分自己的安排与学校的安排。底部是被压缩成地层的“这周在学校”。没有卡片。"],
+  ["intake-3_60", "智能收件 · 候选", "家长群的一条消息被分成四件事。每件事上面是原文（来源），中间是细字的标题（机器的猜测），右边是三点标。体检的时间未定，用更淡、略带雾感的字。底部是它们会去的时间带。"],
+  ["intake-4_60", "事项确认 · 按住", "按住“物理实验报告”：字从 230 长到 720，字距收紧，右边三点依次变实，气声升高。松手太早会回落。"],
+  ["notify-5_60", "智能通知 · 更正", "通知是一句完整准确的话。点开后，原本在周三的“雾”凝聚成周四 15:20 的“珠”；旧的说法划掉，作为谱系保留在下面。"],
+  ["courses-3_40", "课程 · 下周一", "节次的高度与时长成比例。第一节物理带着灯色的提：它连着“交实验报告”这件事。点开就地展开，看到已写 38 分钟的“迹”。"],
+  ["focus-4_40", "专注 · 静场", "其他文字变细直到消失，只剩任务名。形体随这次专注的时间缠绕生长；按住形体暂停，暂停的地方会留下一个折角。"],
+];
+$("#screenGrid").innerHTML = SC.map(([f, t, d]) => `<div class="screen"><img loading="lazy" src="shots/${f}.png" alt="${t}"><h4>${t}</h4><p>${d}</p></div>`).join("");
+// 分镜
+const B = {
+  intake: ["A　收件 → 分句 → 候选 → 确认 → 落位", [[0.6, "原文", "王老师的一条群消息原样出现，带来源和发送时间（相对日期按发送时间解析）。"], [1.5, "分句", "缝隙按 Intelligence 给出的边界概率张开；问候语变细变淡——“不是事”。"], [2.6, "重排", "原文的字飞到各条候选的引用行：来源始终可见，身份不断。"], [3.6, "候选", "四件事以细字出现。机器的猜测一眼可辨。"], [4.6, "按住", "字重增长、三点依次变实、气声升高。"], [5.3, "过阈值 · 预", "收一下。tick。"], [5.62, "动", "沿下文线飞向时间带上的位置。tick。"], [5.95, "续", "在“周一 08:00”的墙前落定，槽出现；行塌陷，下方的候选用弹簧上移。tok。"], [7.4, "结果", "剩下三件事等待处理；体检会以雾的形态先放进下周。"]]],
+  notify: ["B　智能通知 → 雾凝聚成珠", [[1.2, "锁屏", "通知以三拍进入：一句准确的话，说清谁改了什么。"], [2.2, "点开", ""], [2.9, "雾", "原来“下周三下午、另行通知”的体检是一团柔边的雾。"], [3.6, "凝聚", "雾收缩、下移到周四。身份不变。"], [4.0, "成珠", "灯色的珠出现在 15:20；字重从细到粗。"], [5.6, "谱系", "旧说法划掉保留，写明来源。"]]],
+  courses: ["C　课程：下周一", [[0.2, "进场", "节次从第一节向两边展开（时间被拉开）。"], [1.6, "静止", "高度即时长；午休、晚饭是空白。"], [2.2, "点开", "物理就地展开，不弹层。"], [3.4, "展开", "实验报告的迹、课本页码、来源。下方被推开。"]]],
+  zoom: ["D　一卷：语义缩放", [[0, "今天", "按小时拉开的一天；灯色发丝线是现在。"], [1.45, "缩放中", "今天缩小、这周放大进来，锚点是今天。"], [1.7, "这周", "在校五天被压成地层，周末被拉开。"], [3.4, "这学期", "二十周，一周一根线；月考和期末是墙。"], [5.1, "年轮", "一圈一周，角度是星期。不记分、不比较。"], [5.8, "", ""]]],
+  focus: ["E　专注：静场", [[0.7, "开始", "点“开始专注”。"], [1.4, "退场", "其他文字变细到 100，直到消失；任务名缩到顶部。"], [2.6, "生长", "形体随时间缠绕生长（演示把 38 分钟压缩到 5 秒）。"], [4.4, "暂停", "按住形体：数字变细变淡，形体留下折角。"], [6.6, "继续", ""], [7.6, "压扁", "结束：形体压扁成“迹”。"], [8.2, "落进槽", "迹落进任务“可以做的时间”的槽里：已写 38 分钟。"], [9.4, "回到今天", "文字以原来的字重回来。"]]],
+  home: ["F　打开 App：今天", [[0, "打开", ""], [0.5, "字重落定", "标题从细到粗，像一件事被确认。"], [1.0, "数字形变", "倒计时从 00:00 一笔形变到 27:10。"], [1.6, "过去压缩", "这周在学校的五天被压成地层。"], [3.2, "静止", "然后，一切不动。"]]],
+};
+$("#boardList").innerHTML = Object.entries(B).map(([k, [title, frames]]) => `
+  <div class="board"><h3>${title}</h3><a class="live" href="proto/index.html?flow=${k}">播放这个分镜</a>
+  <div class="frames">${frames.map(([t, h, d]) => `<figure><img loading="lazy" src="shots/${k}-${t.toFixed(2).replace(".", "_")}.png" alt="${h}"><figcaption><b>${t.toFixed(2)} s　${h}</b>${d}</figcaption></figure>`).join("")}</div></div>`).join("");
+
+// 未来信箱：邮票与分镜
+const SI = [["physics","物理实验报告","电","2026-12-07T00:00:00Z"],["exam","月考","考","2026-12-14T12:00:00Z"],["chemistry","化学错题","化","2026-12-12T03:00:00Z"],["return","返校","返","2026-12-06T10:30:00Z"],["biology","下一次生物实验","生",null],["chinese","作文","文","2026-12-20T01:00:00Z"],["math","数学周末卷","数","2026-12-06T02:00:00Z"],["pe","体测","体","2026-12-18T07:00:00Z"]];
+$("#stampRow").innerHTML = SI.map(([sub, ti, k, ar], i) => { const it = { id: "s" + i, subject: sub, title: ti, keyChar: k, send: "2026-12-05T07:20:00Z", arrive: ar }; return renderStamp(compose({ seed: hashStr(it.id + ti), mode: "smart", item: it }), { width: 300, uid: "row" + i }); }).join("");
+const DF = [[0.8, "写信", "给月考前一晚的自己。寄往一个日期。"], [2.4, "寄出 · 分离", "邮票沿时间缝撕开。"], [3.0, "存根与路上", "过去的一半留下，未来的一半沿下文线飞走。"], [4.4, "显影", "路上第 5 天：每个真实的日子多一圈线，月相为真。"], [5.6, "抵达", "抵达邮戳以三拍落下。"], [6.0, "原信", "当时的你写的话回到眼前。"], [7.2, "回信", "“考完了”由细到粗压进未来的一半。"], [8.8, "重逢", "过去的一半回来，两半靠近。"], [9.4, "咬合", "齿一颗颗咬合，缝亮起灯色。"], [10.2, "完成", "12.05 → 12.16 · 11 天。"], [11.8, "年轮", "重逢的邮票按周落进年轮。"]];
+$("#dipFrames").innerHTML = DF.map(([t, h, d]) => `<figure><img loading="lazy" src="shots/post-diptych-${t.toFixed(2).replace(".", "_")}.png" alt="${h}"><figcaption><b>${t.toFixed(1)} s　${h}</b>${d}</figcaption></figure>`).join("");
+const WF = [["0", "空白整版", "2×2 的纸，四块印版。"], ["1-press", "压印", "把底纹拖到纸上按住，墨从手指下晕开。"], ["2-ground", "印好底纹", "按满：浓印。"], ["3-press2", "叠印主体", "按住时拖动会错位。"], ["4-printed", "三层完成", "四枚兄弟版，细节各不相同。"], ["5-tear", "撕取", "齿孔一颗颗断开。"], ["6-fly", "飞向信", "三拍。"], ["7-stuck", "贴好", "寄出时再分成两半。"]];
+$("#wsFrames").innerHTML = WF.map(([n, h, d]) => `<figure><img loading="lazy" src="shots/post-workshop-${n}.png" alt="${h}"><figcaption><b>${h}</b>${d}</figcaption></figure>`).join("");
+// 放大
+document.addEventListener("click", (e) => { if (e.target.matches(".shots img, .screen img, .board img, .demo-row img")) { $("#lb img").src = e.target.src; $("#lb").classList.add("on"); } });
+$("#lb").onclick = () => $("#lb").classList.remove("on");
+// 目录高亮
+const links = [...document.querySelectorAll("#toc a")];
+const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("section[id]").forEach((s) => io.observe(s));
+</script>
+</body>
+</html>
