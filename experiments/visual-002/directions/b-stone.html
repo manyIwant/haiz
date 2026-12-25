@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方向 B · 石与墨 — HAIZ 视觉语言 002</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dir.css">
+<style>
+:root{--acc:#b8322a;--bg:#efe9dc;--card:#f6f2e8}
+.paper{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(120% 100% at 50% 45%,#f3eee2,#e3dccb)}
+#pad{width:min(92%,760px);aspect-ratio:4/3;background:#f2ecdd;box-shadow:0 1px 0 #d9cfba,0 18px 40px rgba(60,40,20,.12);cursor:crosshair;touch-action:none}
+.shots{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;align-items:start}
+.shots figure{margin:0}
+.shots img{width:100%;display:block;border:1px solid var(--line)}
+.shots figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.go{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+.go a{text-decoration:none;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:2px;font-size:14px}
+.go a+a{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+</style>
+</head>
+<body>
+<header class="top"><span class="k">方向 B · 推荐</span><h1>石与墨</h1><p>校园自己的材料：路面的两种石、砚池、立石上的红字。</p>
+<nav><a href="../index.html">总目录</a><a href="a-leaf.html">方向 A</a><a href="c-paper.html">方向 C</a><a href="../lab/index.html#seal">资产实验场</a></nav></header>
+
+<div class="hero">
+  <div class="text">
+    <h2>为什么是石与墨</h2>
+    <p>海南中学的路面用两种石料铺成：火烧面的<b>海南黑</b>（火山玄武岩，满是气孔）和带黑点的<b>芝麻白</b>花岗岩。校园里有一方<b>砚池</b>，池边假山叠石，一块立石上刻着红色的「砚池」二字。</p>
+    <p>这些东西给出了一整套语言，而且都是这所学校自己的：石是承载（日程走在石上），墨是积累（专注磨出墨，通知落进墨池），朱砂是决定（只有盖印的那一刻才出现红色），园石是时间（每次改动穿一个孔）。</p>
+    <p>HAIZ 的标志也从这里来：H A I Z 四个字母按九叠篆的折线方式排进 15 格，同一份格点数据生成石面雕刻、朱砂印痕和 SVG。右边可以直接在纸上盖印试试。</p>
+    <div class="go"><a href="../unity/web.html">打开网页版样张</a><a href="../unity/app.html">打开 App 样张</a></div>
+    <p class="mute">铺地石料据 campus.json 引学校官网《校园景观简介》；砚池轮廓、假山、红字立石据 twin/data/yanchi.json（OSM 与照片，位置为估计）。样张里的课表、通知和改动记录是虚构的。</p>
+  </div>
+  <div class="stagebox">
+    <div class="paper"><canvas id="pad" width="1520" height="1140" aria-label="在纸上点击即盖一方 HAIZ 印"></canvas></div>
+    <div class="readout" id="out" aria-live="polite"><b>在纸上点一下</b>盖下一方印。每一方的印泥浓淡、纸纹都不同。</div>
+    <div class="ctrls">
+      <label>印泥 <input type="range" id="ink" min="0.25" max="1" step="0.01" value="0.8"></label>
+      <button type="button" id="revoke">撤销最后一方</button>
+      <button type="button" id="clear">换一张纸</button>
+    </div>
+  </div>
+</div>
+
+<div class="wide">
+  <h3>一张桌子，五个功能（网页与 App 是同一个世界）</h3>
+  <div class="shots">
+    <figure><img src="../shots/unity-web-overview.jpg" alt="网页版：整张桌子一次看完，右侧是详细文字" loading="lazy"><figcaption>网页：整张桌子在视野里，右栏是完整列表。</figcaption></figure>
+    <figure><img src="../shots/unity-app-confirm.jpg" alt="App：只看确认这一处，下面一张短卡" loading="lazy"><figcaption>App：一次只看一处，镜头沿着同一张桌子移动。</figcaption></figure>
+  </div>
+</div>
+
+<div class="grid">
+  <section><h3>视觉语法</h3>
+    <table class="gram">
+      <tr><th>形态如何生成</th><td>雕与蚀：程序雕出砚堂，距离场蚀出园石，格点刻出印面</td></tr>
+      <tr><th>如何变化</th><td>石面干 / 湿 / 磨亮；墨的多少；孔的多少</td></tr>
+      <tr><th>如何连接</th><td>一条铺石路把桌上的东西连成一段路程</td></tr>
+      <tr><th>信息出现 / 消失</th><td>墨滴落入墨池、涟漪散开；专注时停在砚边</td></tr>
+      <tr><th>时间</th><td>石被走过会磨亮；改动穿孔，孔不会长回</td></tr>
+      <tr><th>操作改变状态</th><td>盖印 = 决定；撤销 = 在印上划墨线，印仍在</td></tr>
+      <tr><th>尺度切换</th><td>砚 ↔ 砚池：桌上的墨池与校园的水池是同一个名字</td></tr>
+      <tr><th>色 · 光 · 材 · 字</th><td>纸 #efe9dc、墨 #1b1a18、玄武岩 #2a2b28、芝麻白 #d9d5cc；朱砂 #b8322a 只给决定；Noto Serif SC 刻字</td></tr>
+    </table></section>
+  <section><h3>原创资产</h3>
+    <div class="chips"><a href="../lab/index.html#paving">海南黑 · 芝麻白</a><a href="../lab/index.html#inkstone">砚</a><a href="../lab/index.html#seal">HAIZ 印</a><a href="../lab/index.html#taihu">园石</a></div>
+    <p class="mute" style="margin-top:12px">石材贴图（气孔、黑云母斑、火烧面晶点）、砚的雕刻曲面、印钮的浪形轮廓、园石的距离场与自写 marching cubes 全部是代码，可调可复现。</p></section>
+  <section><h3>为什么推荐它</h3>
+    <p>材料全部来自这所学校本身，别人拿不走；同时足够中性，课程、通知、确认、历史都能放进去而不必硬套一个比喻。</p>
+    <p>它有天然的「只有一种红」：朱砂只在决定时出现，信息层级因此很清楚。</p>
+    <p>风险：石与墨容易显得老气，需要靠现代的排版和克制的动效平衡。</p></section>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import { impressionCanvas } from "../assets/seal.js";
+const pad = document.getElementById("pad"), g = pad.getContext("2d"), out = document.getElementById("out");
+const stamps = [];
+function paperBase() {
+  g.fillStyle = "#f2ecdd"; g.fillRect(0, 0, pad.width, pad.height);
+  g.globalAlpha = 0.06; for (let i = 0; i < 1600; i++) { g.fillStyle = i % 2 ? "#8c7a5a" : "#fff"; g.fillRect(Math.random() * pad.width, Math.random() * pad.height, 1 + Math.random() * 6, 1); } g.globalAlpha = 1;
+  g.fillStyle = "#1b1a18"; g.font = `500 54px "Noto Serif SC",serif`; g.fillText("物理实验 · 周三第 8 节 → 周四第 6 节", 110, 220);
+  g.font = `28px "Noto Sans SC",sans-serif`; g.fillStyle = "#6d665a"; g.fillText("教务处 · 12 月 5 日 · 请确认", 112, 280);
+}
+function draw() { paperBase(); stamps.forEach((s) => { g.save(); g.translate(s.x, s.y); g.rotate(s.r); g.drawImage(s.c, -s.size / 2, -s.size / 2, s.size, s.size); g.restore(); }); }
+draw();
+pad.addEventListener("pointerdown", (e) => {
+  const r = pad.getBoundingClientRect(), x = (e.clientX - r.left) * pad.width / r.width, y = (e.clientY - r.top) * pad.height / r.height;
+  const ink = +document.getElementById("ink").value, seed = (Math.random() * 1e6) | 0;
+  stamps.push({ x, y, r: (Math.random() - 0.5) * 0.06, size: 230, c: impressionCanvas({ size: 384, ink, seed }), ink, seed });
+  draw(); out.innerHTML = `<b>盖印 · 第 ${stamps.length} 方</b>印泥 ${ink.toFixed(2)}。盖下去的印就是这件事的决定。`;
+});
+document.getElementById("revoke").onclick = () => { const s = stamps.at(-1); if (!s || s.ghost) return; s.ghost = 1; s.c = impressionCanvas({ size: 384, ink: s.ink, seed: s.seed, ghost: 1 }); draw(); out.innerHTML = "<b>撤销</b>印还在，上面多了一道墨线。撤销本身也是一次记录。"; };
+document.getElementById("clear").onclick = () => { stamps.length = 0; draw(); out.innerHTML = "<b>换了一张纸</b>在纸上点一下盖印。"; };
+window.__dir = { stamps, pad };
+</script>
+</body>
+</html>

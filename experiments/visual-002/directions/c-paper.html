@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方向 C · 答题卡 — HAIZ 视觉语言 002</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dir.css">
+<style>:root{--acc:#c8363d;--bg:#ebe7de}</style>
+</head>
+<body>
+<header class="top"><span class="k">方向 C</span><h1>答题卡</h1><p>学校本来就是纸做的：印好的格子是系统，铅笔是你。</p>
+<nav><a href="../index.html">总目录</a><a href="a-leaf.html">方向 A</a><a href="b-stone.html">方向 B</a><a href="../lab/index.html#sheet">资产实验场</a></nav></header>
+
+<div class="hero">
+  <div class="text">
+    <h2>为什么是纸</h2>
+    <p>中学生每天摸得最多的不是屏幕，是印刷品：答题卡、课表、回执、复写的请假条。它们有一套自己的语言：红色印刷的格子、读卡机用的定时标记、2B 铅笔、擦过留下的灰、复写纸下面那一联的蓝。</p>
+    <p>这个方向只用两种「墨」：<b>系统印好的红</b>和<b>用户手里的铅笔</b>。系统给出选项，用户亲手涂满，才算确认。</p>
+    <p>日程是一条折页，一格一天：网页上摊开，手机上收成一本只露出今天的小册子。同一张纸，两种折法，这是密度变化而不是两套设计。</p>
+    <p>历史是一本复写本：每改一次就写一页新的原件，旧的一页成了下面一联存根，越往下越淡。</p>
+    <p class="mute">答题卡的定时标记、选项圆圈是对通用印刷表格的原创重绘，没有复制任何考试机构的版式。</p>
+  </div>
+  <div class="stagebox">
+    <canvas id="c" aria-label="答题卡方向样张：答题卡、折页周历、复写本"></canvas>
+    <div class="readout" id="out" aria-live="polite"><b>今日 · 答题卡</b>3 件事已经涂好。</div>
+    <div class="ctrls">
+      <button type="button" class="main" id="fill">涂下一行</button>
+      <button type="button" id="erase" aria-pressed="false">擦掉第 2 行</button>
+      <button type="button" id="fold" aria-pressed="false">收起这一周</button>
+      <button type="button" id="rev">再改一次</button>
+      <label>掀开原件 <input type="range" id="lift" min="0" max="1" step="0.01" value="0.35"></label>
+    </div>
+  </div>
+</div>
+
+<div class="grid">
+  <section><h3>视觉语法</h3>
+    <table class="gram">
+      <tr><th>形态如何生成</th><td>印刷版式：格子、圆圈、定时标记、横线</td></tr>
+      <tr><th>如何变化</th><td>铅笔填涂、橡皮擦痕、纸张折叠与掀起</td></tr>
+      <tr><th>如何连接</th><td>一联压一联（复写）、一格接一格（折页）</td></tr>
+      <tr><th>信息出现 / 消失</th><td>涂上；擦掉但留灰（不会真正消失）</td></tr>
+      <tr><th>时间</th><td>定时标记是时间轴；折页一格一天</td></tr>
+      <tr><th>操作改变状态</th><td>亲手涂满 = 确认；擦 = 撤回</td></tr>
+      <tr><th>尺度切换</th><td>摊开 ↔ 折起（网页 ↔ 手机）</td></tr>
+      <tr><th>色 · 光 · 材 · 字</th><td>答题卡红 #c8363d、石墨灰、复写蓝；纸纤维；Noto Sans 印刷字 + 手写体</td></tr>
+    </table></section>
+  <section><h3>原创资产</h3>
+    <div class="chips"><a href="../lab/index.html#sheet">答题卡</a><a href="../lab/index.html#carbon">复写本</a><a href="../lab/index.html#fold">折页</a></div>
+    <p class="mute" style="margin-top:12px">纸纤维、铅笔排线（每一笔有压力和抖动）、复写偏移和模糊都由代码生成；纸张卷角是实时几何形变。</p></section>
+  <section><h3>它的风险</h3>
+    <p>答题卡天然带着考试的压力，用在日常功能里可能让人紧张。</p>
+    <p>纸是平的，3D 的价值主要在折叠和掀起，长时间看会单调；与校园空间（地图、年轮）的联系最弱。</p>
+    <p>结论：适合「确认」和「表单」这类局部交互，不宜作为整个 HAIZ 的世界。</p></section>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import { makeStage } from "./stage.js";
+import { sheet, carbon, fold } from "../assets/paper.js";
+const st = makeStage(document.getElementById("c"), { bg: "#ebe7de", exposure: 1.15 });
+if (st) {
+  const $ = (id) => document.getElementById(id), out = $("out"), say = (t, s) => (out.innerHTML = `<b>${t}</b>${s}`);
+  const SP = { filled: 3, pressure: 0.85, erase: 0, lift: 0.12 }, CP = { rev: 1, lift: 0.35, spread: 0.4 }, FP = { fold: 0.12, today: 2 };
+  const A = sheet.build(), B = carbon.build(), C = fold.build();
+  A.update(SP); B.update(CP); C.update(FP);
+  A.object.position.set(-0.45, 0, 0.05); A.object.rotation.y = 0.08;
+  B.object.position.set(0.42, 0, 0.32); B.object.rotation.y = -0.18; B.object.scale.setScalar(0.8);
+  C.object.position.set(0.45, 0, -0.42); C.object.scale.setScalar(0.85);
+  [A, B, C].forEach((x) => st.scene.add(x.object)); st.shadows(st.scene);
+  st.frame([0.02, 0.05, 0.02], 2.5, 0.0, 0.95);
+  const anim = (ms, f, done) => { const s = performance.now(); const off = st.onTick(() => { const k = Math.min(1, (performance.now() - s) / ms); f(k); if (k >= 1) { off(); done && done(); } }); };
+  const ROWS = ["数学", "物理实验", "体检回执", "社团招新", "语文", "晚自习"];
+  $("fill").onclick = () => { if (SP.filled >= 6) return say("都涂完了", "今天的六件事都已经亲手确认。"); const f0 = Math.floor(SP.filled); anim(1100, (k) => { SP.filled = f0 + k; A.update(SP); }, () => say(`涂好 · ${ROWS[f0]}`, "一笔一笔排线涂满才算确认，涂不满读卡机不认。")); };
+  $("erase").onclick = (e) => { SP.erase = SP.erase ? 0 : 1; e.target.setAttribute("aria-pressed", !!SP.erase); A.update(SP); say(SP.erase ? "擦掉 · 物理实验" : "重新涂上", SP.erase ? "擦过的地方留着一层灰：撤回了，但看得出这里曾经有过决定。" : "第 2 行又是确认状态。"); };
+  $("fold").onclick = (e) => { const to = FP.fold > 0.5 ? 0.12 : 0.97, f0 = FP.fold; e.target.setAttribute("aria-pressed", to > 0.5); e.target.textContent = to > 0.5 ? "摊开这一周" : "收起这一周"; anim(1200, (k) => { FP.fold = f0 + (to - f0) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2); C.update(FP); }); say(to > 0.5 ? "收起 · 手机的折法" : "摊开 · 网页的折法", to > 0.5 ? "七格折成一本，只露出今天那一格。" : "一周七格同时可见。"); };
+  $("rev").onclick = () => { CP.rev = (CP.rev + 1) % 3; B.update(CP); say(`复写本 · 第 ${CP.rev + 1} 版`, CP.rev ? "新写了一页原件，上一版留成下面一联的蓝色存根。" : "回到第一版（样张循环）。"); };
+  $("lift").oninput = (e) => { CP.lift = +e.target.value; B.update(CP); };
+  window.__dir = { st, SP, CP, FP };
+}
+</script>
+</body>
+</html>

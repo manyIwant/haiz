@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAIZ 资产实验场</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a specimen cabinet: quiet, exact, the object is the only loud thing.
+   IDEA   a museum study room — one object on the table, a drawer of others, a card that says what it is and how it changes.
+   PICTURE the live asset, lit like a product shot, with its states on sliders and six fixed review angles.
+   COLOUR warm grey table #e6e3dc, ink #1d1e1c, direction colours only as small tabs (A leaf green, B basalt, C answer-sheet red).
+   TYPE   Noto Serif SC for names, Noto Sans SC for everything else. */
+:root{--bg:#e6e3dc;--ink:#1d1e1c;--mute:#6f6a60;--line:#cdc8bd;--card:#f2f0ea;--A:#2f5a26;--B:#2a2b28;--C:#d8484e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.55 "Noto Sans SC",system-ui,sans-serif;display:grid;grid-template-columns:240px minmax(0,1fr) 320px;overflow:hidden}
+aside{overflow:auto;padding:20px 16px;border-right:1px solid var(--line)}
+aside h1{font:700 20px/1.2 "Noto Serif SC",serif;margin:0 0 4px}
+aside p{color:var(--mute);font-size:12px;margin:0 0 18px}
+.grp{margin:0 0 18px}
+.grp h2{font-size:12px;font-weight:500;color:var(--mute);margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.grp h2 i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.grp button{all:unset;cursor:pointer;display:flex;justify-content:space-between;width:100%;padding:8px 10px;border-radius:6px;box-sizing:border-box}
+.grp button small{color:var(--mute)}
+.grp button[aria-current=true]{background:var(--ink);color:#f2f0ea}.grp button[aria-current=true] small{color:#b9b4a9}
+.grp button:focus-visible{outline:2px solid var(--ink)}
+main{position:relative}
+main canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.angles{position:absolute;left:16px;bottom:16px;display:flex;gap:6px;flex-wrap:wrap}
+.angles button,.tools button{all:unset;cursor:pointer;background:var(--card);border:1px solid var(--line);padding:6px 11px;border-radius:999px;font-size:12px}
+.angles button[aria-pressed=true],.tools button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.tools{position:absolute;right:16px;bottom:16px;display:flex;gap:6px}
+.title{position:absolute;left:20px;top:16px;pointer-events:none}
+.title b{display:block;font:700 30px/1.1 "Noto Serif SC",serif}
+.title span{color:var(--mute);font-size:13px}
+.panel{overflow:auto;padding:20px;border-left:1px solid var(--line);background:var(--card)}
+.panel h3{font-size:12px;font-weight:500;color:var(--mute);margin:18px 0 8px}
+.panel p{margin:0;font-size:13px}
+.ctl{display:grid;grid-template-columns:72px minmax(0,1fr) 40px;gap:8px;align-items:center;margin:8px 0}
+.ctl input{width:100%;accent-color:var(--ink)}
+.ctl output{font-variant-numeric:tabular-nums;font-size:12px;color:var(--mute);text-align:right}
+.ctl select{font:inherit;padding:4px}
+.sizes{display:flex;gap:10px;align-items:flex-end;margin-top:6px}
+.sizes figure{margin:0;text-align:center;font-size:11px;color:var(--mute)}
+.sizes img{display:block;background:#dcd8cf;border-radius:4px}
+#sheet{position:absolute;inset:0;background:var(--bg);display:none;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:1px;padding:56px 16px 60px}
+#sheet.on{display:grid}
+#sheet figure{margin:0;position:relative;background:#eeebe4;overflow:hidden}
+#sheet img{width:100%;height:100%;object-fit:contain}
+#sheet figcaption{position:absolute;left:8px;top:6px;font-size:11px;color:var(--mute)}
+.perf{font-size:12px;color:var(--mute);margin-top:4px;font-variant-numeric:tabular-nums}
+@media(max-width:900px){body{grid-template-columns:1fr;grid-template-rows:auto 60vh auto;overflow:auto}aside,.panel{border:0}}
+</style>
+</head>
+<body>
+<aside>
+  <h1>HAIZ 资产实验场</h1>
+  <p>每件资产都由代码生成，可以单独观察、换角度、换状态。三个方向分组陈列。</p>
+  <div id="list"></div>
+</aside>
+<main>
+  <canvas id="c"></canvas>
+  <div class="title"><b id="nm"></b><span id="en"></span></div>
+  <div id="sheet"></div>
+  <div class="angles" id="angles"></div>
+  <div class="tools"><button type="button" id="spin" aria-pressed="false">转台</button><button type="button" id="light" aria-pressed="false">傍晚光</button><button type="button" id="contact" aria-pressed="false">六视图</button></div>
+</main>
+<section class="panel">
+  <h3>这是什么</h3><p id="note"></p>
+  <h3>状态</h3><div id="ctls"></div>
+  <h3>小尺寸可读性</h3><div class="sizes" id="sizes"></div>
+  <h3>性能</h3><div class="perf" id="perf">—</div>
+</section>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { REGISTRY, DIRS } from "../assets/registry.js";
+{
+const $ = (id) => document.getElementById(id);
+const cv = $("c");
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(); scene.background = new THREE.Color("#e6e3dc");
+const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55;
+const cam = new THREE.PerspectiveCamera(32, 1, 0.01, 200);
+const ctl = new OrbitControls(cam, cv); ctl.enableDamping = true;
+const key = new THREE.DirectionalLight("#fff4e6", 2.4); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
+scene.add(key, key.target, new THREE.HemisphereLight("#f4f1ea", "#8b8577", 0.5));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.22 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+let cur = null, inst = null, params = {}, spin = false, dusk = false, t0 = performance.now();
+const ANG = [["正面", 0, 0.12], ["侧面", Math.PI / 2, 0.12], ["背面", Math.PI, 0.15], ["俯视", 0.001, 1.45], ["四分之三", Math.PI / 4, 0.45], ["仰视", Math.PI / 5, -0.08]];
+
+function setLight() {
+  const s = cur?.frame?.dist || 2;
+  if (dusk) { key.color.set("#ffb27a"); key.intensity = 2.8; key.position.set(-s * 2.2, s * 0.7, s * 1.2); scene.environmentIntensity = 0.3; }
+  else { key.color.set("#fff4e6"); key.intensity = 2.4; key.position.set(s * 1.4, s * 2.6, s * 1.8); scene.environmentIntensity = 0.55; }
+  const sc = key.shadow.camera; sc.left = sc.bottom = -s; sc.right = sc.top = s; sc.near = 0.01; sc.far = s * 10; sc.updateProjectionMatrix();
+}
+function view(az, el, dist) {
+  const f = cur.frame || {}, t = new THREE.Vector3(...(f.target || [0, 0.3, 0])), d = dist || f.dist || 2;
+  ctl.target.copy(t);
+  cam.position.set(t.x + Math.sin(az) * Math.cos(el) * d, t.y + Math.sin(el) * d, t.z + Math.cos(az) * Math.cos(el) * d);
+  cam.lookAt(t); ctl.update();
+}
+function list() {
+  $("list").innerHTML = DIRS.map((d) => `<div class="grp"><h2><i style="background:${d.color}"></i>${d.id} · ${d.name}</h2>${REGISTRY.filter((a) => a.dir === d.id).map((a) => `<button type="button" data-id="${a.id}" aria-current="${cur && cur.id === a.id}">${a.name}<small>${a.en}</small></button>`).join("")}</div>`).join("");
+}
+$("list").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) open(b.dataset.id); });
+function controls() {
+  $("ctls").innerHTML = cur.params.map((p) => p.options
+    ? `<label class="ctl"><span>${p.label}</span><select data-k="${p.key}">${p.options.map((o, i) => `<option value="${i}" ${i === params[p.key] ? "selected" : ""}>${o}</option>`).join("")}</select><output></output></label>`
+    : `<label class="ctl"><span>${p.label}</span><input type="range" data-k="${p.key}" min="${p.min}" max="${p.max}" step="${p.step}" value="${params[p.key]}"><output>${(+params[p.key]).toFixed(p.step < 1 ? 2 : 0)}</output></label>`).join("");
+}
+$("ctls").addEventListener("input", (e) => { const k = e.target.dataset.k; if (!k) return; params[k] = +e.target.value; const o = e.target.parentElement.querySelector("output"); if (o && e.target.type === "range") o.textContent = (+e.target.value).toFixed(e.target.step < 1 ? 2 : 0); inst.update(params, 0); sizes(); });
+async function open(id) {
+  cur = REGISTRY.find((a) => a.id === id) || REGISTRY[0];
+  if (inst) { scene.remove(inst.object); inst.dispose && inst.dispose(); }
+  params = Object.fromEntries(cur.params.map((p) => [p.key, p.value]));
+  const tb = performance.now();
+  inst = await cur.build({ THREE, renderer, scene });
+  inst.update(params, 0);
+  inst.object.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = o.receiveShadow || false; } });
+  scene.add(inst.object);
+  const buildMs = performance.now() - tb;
+  let tris = 0; inst.object.traverse((o) => { if (o.isMesh) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; });
+  $("perf").dataset.base = `生成 ${buildMs.toFixed(0)} ms · ${Math.round(tris).toLocaleString()} 三角面`;
+  $("nm").textContent = cur.name; $("en").textContent = `${cur.dir} · ${cur.en}`; $("note").textContent = cur.note;
+  $("sheet").classList.remove("on"); $("contact").setAttribute("aria-pressed", "false");
+  list(); controls(); setLight(); view(...ANG[4].slice(1)); sizes();
+  history.replaceState(null, "", "#" + cur.id);
+}
+$("angles").innerHTML = ANG.map((a, i) => `<button type="button" data-i="${i}">${a[0]}</button>`).join("");
+$("angles").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; spin = false; $("spin").setAttribute("aria-pressed", "false"); view(...ANG[+b.dataset.i].slice(1)); });
+$("spin").onclick = () => { spin = !spin; $("spin").setAttribute("aria-pressed", spin); };
+$("light").onclick = () => { dusk = !dusk; $("light").setAttribute("aria-pressed", dusk); setLight(); };
+function snap(w, h) { renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); renderer.render(scene, cam); const u = cv.toDataURL("image/png"); resize(); return u; }
+$("contact").onclick = () => {
+  const on = !$("sheet").classList.contains("on");
+  $("contact").setAttribute("aria-pressed", on);
+  if (!on) { $("sheet").classList.remove("on"); return; }
+  const keep = cam.position.clone(), kt = ctl.target.clone();
+  const shots = ANG.map((a) => { view(a[1], a[2]); return [a[0], snap(600, 450)]; });
+  cam.position.copy(keep); ctl.target.copy(kt); ctl.update();
+  $("sheet").innerHTML = shots.map(([n, u]) => `<figure><img alt="${cur.name} ${n}" src="${u}"><figcaption>${n}</figcaption></figure>`).join("");
+  $("sheet").classList.add("on");
+};
+let sizeTimer = 0;
+function sizes() {
+  clearTimeout(sizeTimer);
+  sizeTimer = setTimeout(() => {
+    const keep = cam.position.clone(), kt = ctl.target.clone(); view(...ANG[4].slice(1));
+    const big = snap(256, 256); cam.position.copy(keep); ctl.target.copy(kt); ctl.update();
+    $("sizes").innerHTML = [96, 48, 24].map((s) => `<figure><img src="${big}" width="${s}" height="${s}" alt=""><figcaption>${s}px</figcaption></figure>`).join("");
+  }, 250);
+}
+function resize() { const w = cv.clientWidth, h = cv.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(cv);
+let frames = 0, acc = 0, last = performance.now();
+renderer.setAnimationLoop((now) => {
+  const dt = now - last; last = now; frames++; acc += dt;
+  if (acc > 1000) { $("perf").textContent = `${$("perf").dataset.base || ""} · 帧 ${(acc / frames).toFixed(1)} ms`; frames = 0; acc = 0; }
+  if (spin) { const t = ctl.target, d = cam.position.clone().sub(t); d.applyAxisAngle(new THREE.Vector3(0, 1, 0), dt * 0.0004); cam.position.copy(t).add(d); }
+  ctl.update();
+  if (inst && inst.tick) inst.tick(params, (now - t0) / 1000);
+  renderer.render(scene, cam);
+});
+open(location.hash.slice(1) || REGISTRY[0].id);
+window.__lab = { open, REGISTRY, view, ANG, setParams: (p) => { Object.assign(params, p); inst.update(params, 0); controls(); } };
+}
+</script>
+</body>
+</html>
