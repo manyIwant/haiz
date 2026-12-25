@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="haiz-root" content="../../../">
+<meta name="theme-color" content="#0b0c0b">
+<title>HAIZ App · Signal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;900&family=Noto+Serif+SC:wght@300;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a student's week as a building site: plain, quick to read on a Saturday afternoon, with one brave picture per tab.
+   IDEA   every school day is a tower: periods are floors poured from the ground up; the week is a lit facade; focus is concrete rising.
+   PICTURE the tower on 今天, the facade on 一周, the rising red pour on 专注, the ERA5 disc on 年轮, the real tree + campus on 校园.
+   COLOUR ink #0b0c0b, bone #ece8df, 榄仁冬叶红 #ff4b1f as the only signal (now, urgent, exam).
+   TYPE   Archivo hairline-wide for clocks, black-condensed for subjects; Noto Sans SC 900 / 400 for Chinese. */
+:root{--ink:#0b0c0b;--bone:#ece8df;--paper:#f3f0e9;--red:#ff4b1f;--mute:#8d887e;--line:#d3cdc1;--dl:rgba(236,232,223,.14);
+  --disp:"Archivo",system-ui,sans-serif;--cn:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#151614;color:var(--ink);font:15px/1.5 var(--cn);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit}
+.thin{font-family:var(--disp);font-stretch:125%;font-weight:100;letter-spacing:-.04em;line-height:.9;font-variant-numeric:tabular-nums}
+.d{font-family:var(--disp);font-stretch:62%;font-weight:850;line-height:.88;text-transform:uppercase}
+.x{font-weight:900;letter-spacing:-.02em}
+
+/* stage: on a desktop the app sits in a device beside its notes; on a phone it is the whole screen */
+.stage{height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:48px;padding:24px 40px}
+.notes{color:var(--bone);max-width:340px;justify-self:end}
+.notes h1{font-family:var(--disp);font-stretch:62%;font-weight:900;font-size:64px;line-height:.85;margin:0 0 14px}
+.notes h1 i{font-style:normal;color:var(--red)}
+.notes p{color:#b8b3a8;margin:0 0 12px;font-size:14px}
+.notes ol{margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--dl)}
+.notes li{padding:10px 0;border-bottom:1px solid var(--dl);font-size:13px;color:#cfcac0}
+.notes li b{color:var(--bone);margin-right:8px}
+.notes.r{justify-self:start}
+.notes small{display:block;color:#7d786e;font-size:12px;margin-top:14px}
+.device{width:390px;height:min(844px,calc(100vh - 48px));border-radius:46px;background:var(--ink);padding:10px;box-shadow:0 0 0 1px #2a2b28,0 40px 80px rgba(0,0,0,.5)}
+.screen{position:relative;width:100%;height:100%;border-radius:37px;overflow:hidden;background:var(--paper)}
+@media(max-width:1100px){.notes.r{display:none}.stage{grid-template-columns:minmax(0,1fr) auto}}
+@media(max-width:760px){.stage{display:block;padding:0}.notes{display:none}.device{width:100%;height:100%;border-radius:0;padding:0;box-shadow:none}.screen{border-radius:0}}
+
+/* app chrome */
+.view{position:absolute;inset:0 0 72px;overflow-y:auto;overflow-x:hidden;padding:calc(env(safe-area-inset-top) + 18px) 18px 28px;display:none;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.view.on{display:block}
+.top{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute);margin-bottom:12px}
+.top .seal{font-family:var(--disp);font-stretch:62%;font-weight:900;font-size:18px;color:inherit;letter-spacing:.02em}
+.top .seal i{font-style:normal;color:var(--red)}
+.top .r{margin-left:auto}
+.demo{font-size:11px;border:1px solid currentColor;border-radius:3px;padding:0 4px;opacity:.7}
+nav.tabs{position:absolute;left:0;right:0;bottom:0;height:72px;padding-bottom:env(safe-area-inset-bottom);background:var(--ink);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:5}
+nav.tabs button{all:unset;cursor:pointer;display:grid;place-items:center;align-content:center;gap:2px;color:#9a958a;position:relative}
+nav.tabs b{font-family:var(--disp);font-stretch:62%;font-weight:800;font-size:11px;letter-spacing:.08em}
+nav.tabs span{font-size:14px;font-weight:500}
+nav.tabs button[aria-selected=true]{color:var(--ink);background:var(--red)}
+nav.tabs button:focus-visible{outline:2px solid var(--bone);outline-offset:-4px}
+
+/* 今天 */
+#v-today{background:var(--paper)}
+.clock{margin:2px 0 8px}
+.clock .thin{font-size:100px}
+.clock .side{display:flex;gap:10px;align-items:baseline;font-size:12px;color:var(--mute);margin-top:8px}
+.clock .side b{color:var(--ink);font-size:14px}
+.scrub{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute);margin-bottom:14px}
+.scrub input{flex:1;accent-color:var(--red);height:28px}
+.next{background:var(--red);color:var(--ink);padding:14px 16px 16px;border-radius:2px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:end;margin-bottom:22px}
+.next small{grid-column:1/-1;font-size:12px;font-weight:500}
+.next .subj{font-size:42px}
+.next .meta{font-size:13px}
+.next .left{text-align:right}
+.next .left b{display:block;font-family:var(--disp);font-stretch:125%;font-weight:200;font-size:40px;line-height:.9}
+.next.done{background:var(--ink);color:var(--bone)}
+.sect{display:flex;align-items:baseline;justify-content:space-between;margin:4px 0 10px}
+.sect h2{margin:0;font-size:20px}
+.sect span{font-size:12px;color:var(--mute)}
+.tower{display:flex;flex-direction:column-reverse;gap:4px;margin-bottom:26px;position:relative}
+.floor{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:stretch;gap:8px;cursor:pointer}
+.floor .t{font-family:var(--disp);font-stretch:110%;font-weight:300;font-size:12px;color:var(--mute);padding-top:6px;line-height:1.1}
+.floor .t small{display:block;font-size:10px;opacity:.8}
+.slab{position:relative;height:52px;border:1.5px dashed #b9b2a4;display:flex;align-items:center;gap:10px;padding:0 12px;overflow:hidden;background:transparent}
+.slab .s{font-family:var(--disp);font-stretch:62%;font-weight:850;font-size:26px;text-transform:none}
+.slab .s{font-family:var(--cn);font-weight:900;font-size:19px;letter-spacing:-.02em}
+.slab .p{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slab .rm{margin-left:auto;font-size:11px;color:var(--mute);white-space:nowrap}
+.floor.built .slab{background:var(--ink);border:1.5px solid var(--ink);color:var(--bone)}
+.floor.built .slab .p,.floor.built .slab .rm{color:#8f8a80}
+.floor.now .slab{border:1.5px solid var(--ink);background:var(--paper)}
+.floor.now .slab::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--k,0%);background:var(--red)}
+.floor.now .slab>*{position:relative}
+.floor.now .slab .p,.floor.now .slab .rm{color:var(--ink)}
+.floor.now .t{color:var(--red);font-weight:600}
+.lunch{margin-left:54px;height:22px;border-top:3px solid var(--ink);border-bottom:1px solid var(--line);font-size:11px;color:var(--mute);display:flex;align-items:center;justify-content:center;letter-spacing:.2em}
+.ground{margin-left:54px;height:8px;background:repeating-linear-gradient(45deg,var(--ink) 0 6px,var(--red) 6px 12px)}
+.punch{list-style:none;margin:0 0 10px;padding:0;border-top:2px solid var(--ink)}
+.punch li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.punch button.box{all:unset;cursor:pointer;width:22px;height:22px;border:2px solid var(--ink);display:grid;place-items:center;margin-top:1px}
+.punch button.box:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.punch li.done button.box{background:var(--ink)}
+.punch li.done button.box::after{content:"";width:10px;height:5px;border:2px solid var(--bone);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.punch li.done .tt{text-decoration:line-through;color:var(--mute)}
+.punch .tt{font-weight:500;line-height:1.35}
+.punch .tt small{display:block;font-weight:400;color:var(--mute);font-size:12px;margin-top:2px}
+.punch .due{font-size:12px;white-space:nowrap;padding:2px 6px;border:1px solid var(--ink)}
+.punch li.urgent .due{background:var(--red);border-color:var(--red)}
+
+/* 一周 */
+#v-week{background:var(--ink);color:var(--bone)}
+#v-week .top{color:#8f8a80}
+.wk{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:10px}
+.wk .d{font-size:84px}
+.wk .cd{text-align:right;font-size:12px;color:#a9a497}
+.wk .cd b{display:block;font-family:var(--disp);font-stretch:125%;font-weight:100;font-size:56px;line-height:.85;color:var(--red)}
+.seg{display:inline-flex;border:1px solid #3b3b37;margin-bottom:14px}
+.seg button{all:unset;cursor:pointer;padding:7px 14px;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--bone);color:var(--ink)}
+.facade{display:grid;grid-template-columns:28px repeat(5,minmax(0,1fr));gap:5px;padding:10px 10px 0;border:1px solid #2c2d2a;background:linear-gradient(#141513,#0f100e)}
+.facade .h{font-size:11px;color:#8f8a80;text-align:center;padding-bottom:2px}
+.facade .n{font-family:var(--disp);font-weight:300;font-size:11px;color:#6f6a60;display:grid;place-items:center}
+.win{all:unset;cursor:pointer;aspect-ratio:1/1.05;background:#fbe3b8;color:var(--ink);display:grid;place-items:center;font-weight:900;font-size:17px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08);position:relative}
+.win:nth-child(3n){background:#f6d79f}.win:nth-child(5n){background:#fff0d2}
+.win.dark{background:#22231f;color:#56534c;box-shadow:none}
+.win.exam{background:var(--red)}
+.win.now{outline:2px solid var(--red);outline-offset:2px}
+.win:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
+.lobby{grid-column:1/-1;height:14px;margin:4px -10px 0;background:#2a2b27;border-top:1px solid #3b3c37}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#a9a497;margin:12px 0 18px}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;background:#fbe3b8}
+.legend i.e{background:var(--red)}.legend i.o{background:#22231f;border:1px solid #444}
+.events{list-style:none;margin:0;padding:0;border-top:1px solid var(--dl)}
+.events li{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--dl);font-size:14px}
+.events li b{font-family:var(--disp);font-stretch:62%;font-weight:850;font-size:20px;line-height:1}
+.events li small{color:#8f8a80;font-size:12px}
+.events li.exam b{color:var(--red)}
+
+/* sheet */
+.sheet{position:absolute;left:0;right:0;bottom:72px;background:var(--bone);color:var(--ink);padding:18px 18px 22px;transform:translateY(110%);transition:transform .28s cubic-bezier(.22,1,.36,1);z-index:6;border-top:4px solid var(--red)}
+.sheet.on{transform:none}
+.sheet:not(.on){visibility:hidden;pointer-events:none;transition:transform .28s,visibility 0s .28s}
+.sheet .d{font-size:56px}
+.sheet .row{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#4a463f;margin-top:8px}
+.sheet button.x{position:absolute;right:12px;top:10px;all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;font-size:22px}
+.sheet .tp{margin-top:10px;font-size:15px}
+
+/* 专注 */
+#v-focus{background:var(--ink);color:var(--bone);padding:0;overflow:hidden}
+.pour{position:absolute;inset:0}
+.pour .lay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.pour .fill{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--red);overflow:hidden}
+.pour .fill .lay{top:auto;height:var(--H);color:var(--ink)}
+.pour .big{font-size:118px}
+.pour .pct{font-family:var(--disp);font-stretch:125%;font-weight:200;font-size:22px;margin-top:6px}
+.pour .lbl{font-size:13px;opacity:.75;margin-top:4px}
+.fhead{position:absolute;left:18px;right:18px;top:calc(env(safe-area-inset-top) + 18px);z-index:2}
+.fhead .top{color:#8f8a80}
+.fctl{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;display:grid;gap:10px}
+.fctl .pre{display:flex;gap:6px}
+.fctl .pre button{all:unset;cursor:pointer;flex:1;text-align:center;padding:9px 0;border:1px solid #4a4a45;font-family:var(--disp);font-weight:400;font-size:14px;background:rgba(11,12,11,.6)}
+.fctl .pre button[aria-pressed=true]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.fctl .go{all:unset;cursor:pointer;text-align:center;padding:16px 0;background:var(--bone);color:var(--ink);font-weight:900;font-size:17px}
+.fctl .go.run{background:var(--ink);color:var(--bone);outline:1px solid var(--bone)}
+.fctl label{font-size:12px;color:var(--bone);background:rgba(11,12,11,.6);padding:6px 10px;justify-self:center;display:flex;gap:8px;align-items:center;justify-content:center}
+.fctl input{accent-color:var(--red)}
+.ticks{position:absolute;right:10px;top:15%;bottom:15%;width:20px;display:flex;flex-direction:column;justify-content:space-between;z-index:1;pointer-events:none}
+.ticks i{height:1px;background:rgba(236,232,223,.35)}
+.ticks i:nth-child(5n+1){width:20px;background:rgba(236,232,223,.7)}
+.ticks i{width:10px;margin-left:auto}
+
+/* 年轮 */
+#v-rings{background:var(--paper)}
+.rhead .thin{font-size:64px}
+.rhead h2{margin:4px 0 6px;font-size:22px}
+.rhead p{margin:0 0 12px;color:#4a463f;font-size:14px}
+.disc{position:relative;width:100%;aspect-ratio:1;touch-action:none;margin:4px 0 10px}
+.disc canvas{position:absolute;inset:0;width:100%;height:100%}
+.disc .read{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:42%;font-size:11px;line-height:1.4;pointer-events:none}
+.disc .read b{display:block;font-family:var(--disp);font-stretch:110%;font-weight:300;font-size:19px}
+.same{border-top:2px solid var(--ink);margin-top:6px}
+.same .row{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.same .row b{font-family:var(--disp);font-stretch:62%;font-weight:850;font-size:22px;line-height:1}
+.src{font-size:11px;color:var(--mute);margin-top:12px}
+.loading{font:12px var(--mono);color:var(--mute);padding:40px 0;text-align:center}
+
+/* 校园 */
+#v-campus{background:#0c0e10;color:var(--bone);padding:0}
+#v-campus canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.hud{position:absolute;font:10.5px/1.55 var(--mono);color:rgba(236,232,223,.66);z-index:2;pointer-events:none}
+.hud.tl{left:16px;top:calc(env(safe-area-inset-top) + 18px)}
+.hud.tr{right:16px;top:calc(env(safe-area-inset-top) + 18px);text-align:right}
+.ctitle{position:absolute;left:16px;top:calc(env(safe-area-inset-top) + 84px);z-index:2;pointer-events:none}
+.ctitle .d{font-size:58px}
+.ctitle small{display:block;font-size:12px;color:#a9a497;margin-top:4px}
+.cbar{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;background:rgba(11,12,11,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid #2b2c29;padding:12px 14px}
+.cbar .modes{display:flex;gap:6px;margin-bottom:10px}
+.cbar .modes button{all:unset;cursor:pointer;flex:1;text-align:center;padding:9px 0;border:1px solid #474741;font-size:13px}
+.cbar .modes button[aria-pressed=true]{background:var(--red);color:var(--ink);border-color:var(--red)}
+.cbar label{display:flex;align-items:center;gap:10px;font-size:12px;color:#a9a497}
+.cbar input{flex:1;accent-color:var(--red)}
+.cbar .nums{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:#8f8a80}
+.cbar .nums b{font-family:var(--disp);font-stretch:62%;font-weight:850;font-size:20px;color:var(--bone);display:block}
+.cbar .nums div:last-child b{color:var(--red)}
+.cload{position:absolute;inset:0;display:grid;place-items:center;z-index:3;font:12px var(--mono);color:#a9a497;text-align:center}
+.cload b{display:block;font-family:var(--disp);font-stretch:125%;font-weight:100;font-size:72px;color:var(--bone)}
+
+/* launch */
+#launch{position:absolute;inset:0;z-index:20;background:#050605;color:#9fe08a;font:11.5px/1.7 var(--mono);padding:calc(env(safe-area-inset-top) + 26px) 18px;transition:transform .8s cubic-bezier(.7,0,.2,1);cursor:pointer}
+#launch.up{transform:translateY(-100%)}
+#launch pre{margin:0;white-space:pre-wrap}
+#launch .hang{position:absolute;left:50%;top:0;transform:translateX(-50%);text-align:center;color:var(--bone)}
+#launch .cable{position:absolute;left:50%;top:0;width:1px;background:#d8d3c8}
+#launch .hang b{display:block;font-family:var(--disp);font-stretch:62%;font-weight:900;font-size:88px;line-height:.85}
+#launch .hang b i{font-style:normal;background:var(--red);color:var(--ink);padding:0 .05em}
+#launch .pc{position:absolute;left:18px;bottom:28px;color:var(--bone);font-family:var(--disp);font-stretch:125%;font-weight:100;font-size:64px;line-height:1}
+#launch .tap{position:absolute;right:18px;bottom:36px;color:#777;font:12px var(--cn)}
+@media (prefers-reduced-motion:reduce){#launch,.sheet{transition:none}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="notes">
+    <h1>HAIZ<br>APP · <i>SIGNAL</i></h1>
+    <p>一个大胆的视觉方向试验：把一周当成一处工地。每天是一栋楼，每节课是一层，时间到了就"浇筑"一层。</p>
+    <ol>
+      <li><b>今天</b>课从地面往上盖，正在上的那层是红色施工线。拖动时间条预演一天。</li>
+      <li><b>一周</b>五天是一面亮着灯的立面，考试是红窗。</li>
+      <li><b>专注</b>红色像混凝土一样从下往上灌满。</li>
+      <li><b>年轮</b>1940 年起 ERA5 每一天，和"每年的今天"。</li>
+      <li><b>校园</b>真实的 V4 榄仁树与校园模型，逐层升起。</li>
+    </ol>
+    <small>课程、任务、人名为演示数据；年轮气候与三维模型来自仓库现有文件。</small>
+  </aside>
+  <div class="device"><div class="screen" id="screen">
+
+  <div id="launch" role="status"><pre id="llog"></pre><div class="cable" id="lc"></div><div class="hang" id="lh"><b>HA<i>I</i>Z</b></div><div class="pc"><span id="lp">0</span>%</div><div class="tap">轻点跳过</div></div>
+
+  <!-- 今天 -->
+  <section class="view on" id="v-today" aria-label="今天">
+    <div class="top"><span class="seal">HA<i>I</i>Z</span><span id="dateLine"></span><span class="r demo">演示</span></div>
+    <div class="clock"><div class="thin" id="clk">07:40</div><div class="side" id="clkSide"></div></div>
+    <div class="scrub"><span>07:00</span><input type="range" id="scrub" min="400" max="1080" step="1" aria-label="预演时间"><span>18:00</span></div>
+    <div class="next" id="next"></div>
+    <div class="sect"><h2 class="x" id="towerT">周一 · 8 层</h2><span id="towerS"></span></div>
+    <div class="tower" id="tower"></div>
+    <div class="sect"><h2 class="x">施工清单</h2><span id="punchS"></span></div>
+    <ul class="punch" id="punch"></ul>
+  </section>
+
+  <!-- 一周 -->
+  <section class="view" id="v-week" aria-label="一周">
+    <div class="top"><span class="seal">HA<i>I</i>Z</span><span>第 13 教学周</span><span class="r demo">演示</span></div>
+    <div class="wk"><div class="d" id="wkT">WEEK 13</div><div class="cd" id="wkCd"></div></div>
+    <div class="seg" role="group" aria-label="周"><button type="button" data-w="0" aria-pressed="true">本周</button><button type="button" data-w="1" aria-pressed="false">下周</button></div>
+    <div class="facade" id="facade"></div>
+    <div class="legend"><span><i></i>有课</span><span><i class="e"></i>考试</span><span><i class="o"></i>空</span></div>
+    <div class="sect"><h2 class="x">接下来</h2><span>班级群确认后才会出现在这里</span></div>
+    <ul class="events" id="events"></ul>
+  </section>
+
+  <!-- 专注 -->
+  <section class="view" id="v-focus" aria-label="专注">
+    <div class="fhead"><div class="top"><span class="seal">HA<i>I</i>Z</span><span>专注 · 一次浇筑一层</span></div></div>
+    <div class="ticks" aria-hidden="true" id="ticks"></div>
+    <div class="pour" id="pour">
+      <div class="lay"><div class="thin big" id="fT">25:00</div><div class="pct" id="fP">0.00%</div><div class="lbl" id="fL">准备浇筑</div></div>
+      <div class="fill" id="fill"><div class="lay"><div class="thin big" id="fT2">25:00</div><div class="pct" id="fP2">0.00%</div><div class="lbl" id="fL2">准备浇筑</div></div></div>
+    </div>
+    <div class="fctl">
+      <div class="pre" role="group" aria-label="时长"><button type="button" data-m="15" aria-pressed="false">15</button><button type="button" data-m="25" aria-pressed="true">25</button><button type="button" data-m="45" aria-pressed="false">45</button></div>
+      <button type="button" class="go" id="fGo">开始</button>
+      <label><input type="checkbox" id="fFast">演示：60 倍速</label>
+    </div>
+  </section>
+
+  <!-- 年轮 -->
+  <section class="view" id="v-rings" aria-label="年轮">
+    <div class="top"><span class="seal">HA<i>I</i>Z</span><span>年轮 · ERA5</span></div>
+    <div class="rhead"><div class="thin" id="rDays">—</div><h2 class="x">天，每圈一年</h2><p>越热越红，墨点是暴雨，刺是大风。那根黑线是每一年的今天。手指在盘上划过，读出那一天。</p></div>
+    <div class="disc" id="disc"><canvas id="ring"></canvas><div class="read" id="read"><b>划一圈</b>读一天</div></div>
+    <div class="same" id="same"><div class="loading">读取 climate.bin …</div></div>
+    <div class="src">ERA5 再分析（Copernicus C3S / ECMWF），经 Open-Meteo，CC BY 4.0。网格约 25 km 的模式数据，不是校内观测；极端值通常偏低。</div>
+  </section>
+
+  <!-- 校园 -->
+  <section class="view" id="v-campus" aria-label="校园">
+    <canvas id="cgl"></canvas>
+    <div class="hud tl">19.996°N 110.347°E<br>府城 · 海口</div>
+    <div class="hud tr" id="chud">TREE · CAMPUS<br>—</div>
+    <div class="ctitle"><div class="d" id="ctT">榄仁</div><small id="ctS">V4 榄仁树 · 叶簇来自 rosettes.bin</small></div>
+    <div class="cbar">
+      <div class="modes" role="group" aria-label="视图"><button type="button" data-c="tree" aria-pressed="true">树</button><button type="button" data-c="campus" aria-pressed="false">校园</button></div>
+      <label id="cslL"><span id="cslN">生长</span><input type="range" id="csl" min="0" max="100" value="100"></label>
+      <div class="nums" id="cnums"></div>
+    </div>
+    <div class="cload" id="cload"><div><b id="cpct">0</b>载入真实模型 · 约 17 MB</div></div>
+  </section>
+
+  <div class="sheet" id="sheet" role="dialog" aria-modal="false" aria-labelledby="shT"><button class="x" type="button" id="shX" aria-label="关闭">×</button><div id="shBody"></div></div>
+
+  <nav class="tabs" role="tablist" aria-label="主导航">
+    <button role="tab" aria-selected="true" data-v="today"><b>TODAY</b><span>今天</span></button>
+    <button role="tab" aria-selected="false" data-v="week"><b>WEEK</b><span>一周</span></button>
+    <button role="tab" aria-selected="false" data-v="focus"><b>FOCUS</b><span>专注</span></button>
+    <button role="tab" aria-selected="false" data-v="rings"><b>RINGS</b><span>年轮</span></button>
+    <button role="tab" aria-selected="false" data-v="campus"><b>CAMPUS</b><span>校园</span></button>
+  </nav>
+  </div></div>
+  <aside class="notes r">
+    <p><b style="color:var(--bone)">参考了什么</b><br>VIGA 的"施工即叙事"：楼随滚动一层层盖起、粗压缩字、黑白加一种信号色。TUMI 的开机终端、发丝般细的巨大数字和角落读数。</p>
+    <p><b style="color:var(--bone)">改了什么</b><br>不是玻璃与纸张的安静界面，而是每个页面一张大胆的图。信号色取自榄仁冬天的红叶，只用在"现在""紧急""考试"上。</p>
+    <p><b style="color:var(--bone)">保留了什么</b><br>真实的树、校园模型和年轮数据；演示数据照旧标"演示"。</p>
+    <small>这是独立试验，不改动 native 应用代码。</small>
+  </aside>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import { decodeClimate, drawRings, hitRings, fetchBin } from "../lib/rings.js";
+{
+const $ = (id) => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const root = document.querySelector('meta[name="haiz-root"]').content;
+const store = { get(k, d) { try { const v = localStorage.getItem("haiz-signal-" + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem("haiz-signal-" + k, JSON.stringify(v)); } catch {} } };
+const pad = (n) => String(n).padStart(2, "0");
+const hm = (m) => `${pad(Math.floor(m / 60))}:${pad(Math.round(m % 60))}`;
+const toM = (s) => { const [h, m] = s.split(":"); return +h * 60 + +m; };
+
+// ---------- demo data (same invented week as the native app's demo.ts) ----------
+const P = [["07:40", "08:20"], ["08:30", "09:10"], ["09:40", "10:20"], ["10:30", "11:10"], ["11:20", "12:00"], ["14:30", "15:10"], ["15:20", "16:00"], ["16:10", "16:50"]].map(([a, b]) => [toM(a), toM(b)]);
+const C = (s, room, b, t, topic) => ({ s, room, b, t, topic });
+const PHY = C("物理", "302", "一号教学楼", "陈老师", "电磁感应 · 楞次定律"), LAB = C("物理实验", "物理实验室 2", "科学馆实验大楼", "陈老师", "探究感应电流的方向"),
+  MATH = C("数学", "302", "一号教学楼", "王老师", "导数的几何意义"), CHN = C("语文", "302", "一号教学楼", "符老师", "《赤壁赋》"), ENG = C("英语", "302", "一号教学楼", "李老师", "Unit 4 · Reading"),
+  CHEM = C("化学", "化学实验室 1", "化学实验楼", "吴老师", "原电池"), BIO = C("生物", "302", "一号教学楼", "林老师", "基因的表达"), HIS = C("历史", "302", "一号教学楼", "云老师", "近代中国的社会变迁"),
+  PE = C("体育", "田径场", "操场", "邢老师", "800 米测试准备"), ART = C("美术", "美术教室", "艺术教育活动中心", "黄老师", "速写 · 校园一角"), READ = C("阅读", "阅览室", "图书馆", "符老师", "整本书阅读"),
+  IT = C("信息技术", "机房 3", "科技楼", "郑老师", "算法与程序"), CLS = C("班会", "302", "一号教学楼", "王老师", "期中复盘");
+const WEEK = [[CHN, MATH, PHY, ENG, BIO, PE, HIS, CLS], [MATH, ENG, CHEM, PHY, CHN, IT, BIO, READ], [ENG, PHY, MATH, CHN, HIS, LAB, LAB, ART], [CHN, CHEM, MATH, ENG, PHY, BIO, PE, HIS], [MATH, CHN, ENG, PHY, CHEM, READ, IT, CLS]];
+const EXAM = { 2: ["语文", "数学"], 3: ["英语", "物理"], 4: ["化学", "生物"] }; // 下周三至周五（演示）
+const DAYS = ["周一", "周二", "周三", "周四", "周五"];
+let TASKS = store.get("tasks", [
+  { id: "t1", title: "物理实验报告《感应电流的方向》", note: "附数据表与误差分析", due: "今天 22:00", urgent: true, done: false },
+  { id: "t2", title: "数学 · 导数练习 P56 第 1–12 题", note: "第 9–12 题选做两道", due: "周日 18:00", done: false },
+  { id: "t3", title: "背诵英语 Unit 4 第 3、4 段", note: "周一早课前抽查", due: "周一 07:40", done: false },
+  { id: "t4", title: "天文社 · 双子座流星雨观测申请表", note: "注明是否需要望远镜", due: "周四", done: false },
+  { id: "t5", title: "整理《赤壁赋》重点字词", note: "", due: "周五", done: true },
+]);
+
+// ---------- launch ----------
+const llog = $("llog"), L = [];
+const say = (s) => { L.push(s); llog.textContent = L.join("\n"); };
+const steps = ["HAIZ POCKET · signal 2026-12", "", "> 打开本机数据 ........ OK", "> 课表 · 第 13 教学周 ...... 40 节", "> 施工清单 ............ " + TASKS.filter((t) => !t.done).length + " 项未完成", "> 年轮 · ERA5 1940— ...... 待命", "> 校园模型 ............ 按需载入"];
+let li = 0, lp = 0, gone = false;
+const lift = () => { if (gone) return; gone = true; $("launch").classList.add("up"); setTimeout(() => $("launch").remove(), 900); };
+$("launch").onclick = lift;
+(function launchTick() {
+  if (gone) return;
+  lp = Math.min(100, lp + (reduce ? 100 : 2.2));
+  if (li < steps.length && lp > (li / steps.length) * 90) say(steps[li++]);
+  $("lp").textContent = Math.floor(lp);
+  const H = 300 * (lp / 100); $("lc").style.height = H + "px"; $("lh").style.top = H + "px";
+  if (lp >= 100) setTimeout(lift, 350); else requestAnimationFrame(launchTick);
+})();
+
+// ---------- tabs ----------
+const tabs = [...document.querySelectorAll("nav.tabs button")];
+function show(v) {
+  tabs.forEach((b) => b.setAttribute("aria-selected", b.dataset.v === v));
+  document.querySelectorAll(".view").forEach((s) => s.classList.toggle("on", s.id === "v-" + v));
+  $("sheet").classList.remove("on");
+  if (v === "rings") initRings();
+  if (v === "campus") initCampus();
+  campusActive = v === "campus";
+  store.set("tab", v);
+}
+tabs.forEach((b) => (b.onclick = () => show(b.dataset.v)));
+document.querySelector("nav.tabs").addEventListener("keydown", (e) => {
+  const i = tabs.findIndex((b) => b.getAttribute("aria-selected") === "true");
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = tabs[(i + (e.key === "ArrowRight" ? 1 : 4)) % 5]; n.focus(); show(n.dataset.v); }
+});
+
+// ---------- 今天: the day as a tower ----------
+const now = new Date();
+const wd = (now.getDay() + 6) % 7; // 0 = Monday
+const weekday = wd < 5;
+const dayIdx = weekday ? wd : 0; // weekends preview Monday
+const nowM = now.getHours() * 60 + now.getMinutes();
+let simM = weekday && nowM >= 420 && nowM <= 1080 ? nowM : 641; // a weekend preview opens mid-morning
+$("scrub").value = simM;
+$("dateLine").textContent = `${now.getMonth() + 1}月${now.getDate()}日 ${["周日", "周一", "周二", "周三", "周四", "周五", "周六"][now.getDay()]}`;
+function sheet(html) { $("shBody").innerHTML = html; $("sheet").classList.add("on"); }
+$("shX").onclick = () => $("sheet").classList.remove("on");
+const courseSheet = (c, d, p, exam) => sheet(`<div class="d" id="shT">${exam ? "期中 · " + exam : c.s}</div><div class="row"><span>${DAYS[d]} 第 ${p + 1} 节</span><span>${hm(P[p][0])}–${hm(P[p][1])}</span>${exam ? "<span>按考场安排</span>" : `<span>${c.b} ${c.room}</span><span>${c.t}</span>`}</div>${exam ? `<div class="tp">考场与时间以班级群为准（演示）。</div>` : `<div class="tp">${c.topic}</div>`}<div class="row"><span class="demo">演示</span></div>`);
+function renderToday() {
+  const m = simM, day = WEEK[dayIdx];
+  $("clk").textContent = hm(m);
+  const pre = !weekday || m !== nowM;
+  $("clkSide").innerHTML = weekday && !pre ? `<b>现在</b>${DAYS[wd]}` : `<b>${weekday ? "预演" : "周末 · 预演周一"}</b>拖动下面的时间条`;
+  let built = 0, nowP = -1, k = 0;
+  P.forEach(([a, b], i) => { if (m >= b) built++; else if (m >= a) { nowP = i; k = (m - a) / (b - a); } });
+  const nextP = nowP >= 0 ? nowP : P.findIndex(([a]) => a > m);
+  const nx = $("next");
+  if (nextP < 0) { nx.className = "next done"; nx.innerHTML = `<small>今天 8 层全部封顶</small><div class="subj x">放学</div><div class="left"><b>8/8</b>层</div>`; }
+  else {
+    const c = day[nextP], inP = nextP === nowP, left = inP ? P[nextP][1] - m : P[nextP][0] - m;
+    nx.className = "next";
+    nx.innerHTML = `<small>${inP ? "正在浇筑 · 第 " + (nextP + 1) + " 层" : "下一层 · 第 " + (nextP + 1) + " 节 " + hm(P[nextP][0])}</small><div><div class="subj x">${c.s}</div><div class="meta">${c.b} ${c.room} · ${c.t}</div></div><div class="left"><b>${Math.round(left)}</b>${inP ? "分钟后下课" : "分钟后开始"}</div>`;
+  }
+  $("towerT").textContent = `${DAYS[dayIdx]} · 8 层`;
+  $("towerS").textContent = `已封顶 ${built} 层`;
+  $("tower").innerHTML = '<div class="ground"></div>' + day.map((c, i) => {
+    const st = i < built ? "built" : i === nowP ? "now" : "";
+    const floor = `<div class="floor ${st}" data-p="${i}" style="--k:${(i === nowP ? k * 100 : 0).toFixed(1)}%"><div class="t">${hm(P[i][0])}<small>${i + 1}F</small></div><div class="slab"><span class="s">${c.s}</span><span class="p">${c.topic}</span><span class="rm">${c.room}</span></div></div>`;
+    return i === 4 ? floor + '<div class="lunch">午休 · 转换层 12:00–14:30</div>' : floor;
+  }).join("");
+}
+$("tower").addEventListener("click", (e) => { const f = e.target.closest(".floor"); if (f) courseSheet(WEEK[dayIdx][+f.dataset.p], dayIdx, +f.dataset.p); });
+$("scrub").addEventListener("input", (e) => { simM = +e.target.value; renderToday(); });
+function renderPunch() {
+  const open = TASKS.filter((t) => !t.done).length;
+  $("punchS").textContent = `${TASKS.length - open}/${TASKS.length} 完成`;
+  $("punch").innerHTML = TASKS.map((t) => `<li class="${t.done ? "done" : ""} ${t.urgent && !t.done ? "urgent" : ""}"><button class="box" type="button" data-id="${t.id}" aria-pressed="${t.done}" aria-label="完成：${t.title}"></button><div class="tt">${t.title}${t.note ? `<small>${t.note}</small>` : ""}</div><span class="due">${t.due}</span></li>`).join("");
+}
+$("punch").addEventListener("click", (e) => { const b = e.target.closest("button.box"); if (!b) return; const t = TASKS.find((x) => x.id === b.dataset.id); t.done = !t.done; store.set("tasks", TASKS); renderPunch(); });
+renderToday(); renderPunch();
+setInterval(() => { if (weekday && +$("scrub").value === simM && simM === nowM) { const d = new Date(); simM = d.getHours() * 60 + d.getMinutes(); $("scrub").value = simM; renderToday(); } }, 30000);
+
+// ---------- 一周: the week as a lit facade ----------
+let wk = 0;
+function renderWeek() {
+  $("wkT").textContent = wk ? "WEEK 14" : "WEEK 13";
+  const examStart = 2, daysTo = wk ? null : (7 - wd) + examStart;
+  $("wkCd").innerHTML = wk ? `<b>3</b>天期中考试` : `<b>${daysTo}</b>天后期中考试`;
+  let h = '<div></div>' + DAYS.map((d, i) => `<div class="h">${d.slice(1)}</div>`).join("");
+  for (let p = 7; p >= 0; p--) {
+    h += `<div class="n">${p + 1}</div>`;
+    for (let d = 0; d < 5; d++) {
+      const exam = wk && EXAM[d] ? (p === 0 ? EXAM[d][0] : p === 5 ? EXAM[d][1] : null) : null;
+      const off = wk && EXAM[d] && !exam;
+      const c = WEEK[d][p];
+      const isNow = !wk && weekday && d === wd && P[p][0] <= nowM && nowM < P[p][1];
+      h += `<button type="button" class="win ${exam ? "exam" : ""} ${off ? "dark" : ""} ${isNow ? "now" : ""}" data-d="${d}" data-p="${p}" aria-label="${DAYS[d]}第${p + 1}节 ${exam ? "考试 " + exam : off ? "自主复习" : c.s}">${exam ? exam[0] : off ? "·" : c.s[0]}</button>`;
+    }
+  }
+  h += '<div class="lobby"></div>';
+  $("facade").innerHTML = h;
+  const ev = wk
+    ? [["周三", "08:00", "期中考试 · 语文", "按考场安排", 1], ["周三", "14:30", "期中考试 · 数学", "按考场安排", 1], ["周四", "08:00", "期中考试 · 英语", "按考场安排", 1], ["周五", "14:30", "期中考试 · 生物", "按考场安排", 1]]
+    : [["周三", "16:10", "古筝社合奏排练", "艺术教育活动中心", 0], ["周四", "17:00", "足球队对抗训练", "田径场", 0], ["周五", "16:10", "模拟联合国议题研讨", "图书馆报告厅", 0], ["下周三", "08:00", "期中考试开始", "按考场安排", 1]];
+  $("events").innerHTML = ev.map(([d, t, n, pl, e]) => `<li class="${e ? "exam" : ""}"><b>${d}</b><div>${n}<br><small>${pl}</small></div><small>${t}</small></li>`).join("");
+}
+document.querySelector(".seg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; wk = +b.dataset.w; document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); renderWeek(); });
+$("facade").addEventListener("click", (e) => { const w = e.target.closest(".win"); if (!w) return; const d = +w.dataset.d, p = +w.dataset.p; const exam = wk && EXAM[d] ? (p === 0 ? EXAM[d][0] : p === 5 ? EXAM[d][1] : null) : null; if (wk && EXAM[d] && !exam) return sheet(`<div class="d">自主复习</div><div class="row"><span>${DAYS[d]} 第 ${p + 1} 节</span><span class="demo">演示</span></div>`); courseSheet(WEEK[d][p], d, p, exam); });
+renderWeek();
+
+// ---------- 专注: concrete rising ----------
+let fMin = 25, fLeft = fMin * 60, fRun = false, fLast = 0;
+$("ticks").innerHTML = "<i></i>".repeat(26);
+function renderFocus() {
+  const tot = fMin * 60, k = 1 - fLeft / tot, t = `${pad(Math.floor(fLeft / 60))}:${pad(Math.floor(fLeft % 60))}`;
+  const pc = (k * 100).toFixed(2) + "%", lb = fLeft <= 0 ? "这一层封顶了" : fRun ? "正在浇筑" : k > 0 ? "已暂停" : "准备浇筑";
+  $("fT").textContent = $("fT2").textContent = t; $("fP").textContent = $("fP2").textContent = pc; $("fL").textContent = $("fL2").textContent = lb;
+  const H = $("pour").clientHeight; $("fill").style.height = k * 100 + "%"; $("fill").style.setProperty("--H", H + "px");
+  $("fGo").textContent = fLeft <= 0 ? "再来一层" : fRun ? "暂停" : k > 0 ? "继续" : "开始"; $("fGo").classList.toggle("run", fRun);
+}
+function fTick(ts) { if (!fRun) return; const dt = (ts - fLast) / 1000; fLast = ts; fLeft = Math.max(0, fLeft - dt * ($("fFast").checked ? 60 : 1)); if (fLeft <= 0) fRun = false; renderFocus(); requestAnimationFrame(fTick); }
+$("fGo").onclick = () => { if (fLeft <= 0) fLeft = fMin * 60; fRun = !fRun; if (fRun) { fLast = performance.now(); requestAnimationFrame(fTick); } renderFocus(); };
+document.querySelector(".pre").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; fMin = +b.dataset.m; fLeft = fMin * 60; fRun = false; document.querySelectorAll(".pre button").forEach((x) => x.setAttribute("aria-pressed", x === b)); renderFocus(); });
+new ResizeObserver(renderFocus).observe($("pour"));
+
+// ---------- 年轮 ----------
+let climate = null, geom = null, ringsStarted = false;
+const doyNow = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 1)) / 864e5);
+async function initRings() {
+  if (ringsStarted) return; ringsStarted = true;
+  try {
+    const [b, m] = await Promise.all([fetchBin(root + "lanren/rings/data/climate.bin"), fetch(root + "lanren/rings/data/climate.json").then((r) => r.json())]);
+    climate = decodeClimate(b, m);
+    $("rDays").textContent = climate.days.toLocaleString("en-US");
+    redraw(); new ResizeObserver(redraw).observe($("disc"));
+    // the same calendar day in every year
+    const rows = []; const mo = now.getMonth(), da = now.getDate();
+    for (let y = 1940; y <= climate.date(climate.days - 1).getUTCFullYear(); y++) { const i = climate.index(y, mo, da); if (i >= 0 && i < climate.days && isFinite(climate.tmax[i])) rows.push({ y, i, t: climate.tmax[i], r: climate.rain[i] }); }
+    const avg = rows.reduce((s, r) => s + r.t, 0) / rows.length, hot = rows.reduce((a, b) => (b.t > a.t ? b : a)), cold = rows.reduce((a, b) => (b.t < a.t ? b : a)), wet = rows.reduce((a, b) => ((b.r || 0) > (a.r || 0) ? b : a));
+    $("same").innerHTML = `<div class="sect" style="margin-top:10px"><h2 class="x">每年的 ${mo + 1} 月 ${da} 日</h2><span>${rows.length} 年</span></div>` +
+      [["平均最高气温", avg.toFixed(1) + "°C"], [`最热 · ${hot.y}`, hot.t.toFixed(1) + "°C"], [`最凉 · ${cold.y}`, cold.t.toFixed(1) + "°C"], [`雨最大 · ${wet.y}`, (wet.r || 0).toFixed(1) + " mm"]].map(([a, b]) => `<div class="row"><span>${a}</span><b>${b}</b></div>`).join("");
+  } catch (e) { $("same").innerHTML = `<div class="loading">年轮数据没有读到：${e.message}</div>`; }
+}
+function redraw() { if (climate) geom = drawRings($("ring"), climate, { highlightDoy: doyNow }); }
+function readAt(e) {
+  if (!geom) return; const b = $("disc").getBoundingClientRect();
+  const i = hitRings(geom, climate, e.clientX - b.left - geom.R, e.clientY - b.top - geom.R);
+  if (i < 0) { $("read").innerHTML = "<b>划一圈</b>读一天"; return; }
+  const c = climate, f = (v, d = 1) => (isFinite(v) ? v.toFixed(d) : "—");
+  $("read").innerHTML = `<b>${c.date(i).toISOString().slice(0, 10)}</b>${f(c.tmax[i])}° / ${f(c.tmin[i])}°<br>雨 ${f(c.rain[i])} mm · 风 ${f(c.gust[i], 0)} km/h`;
+}
+$("disc").addEventListener("pointermove", readAt); $("disc").addEventListener("pointerdown", readAt);
+
+// ---------- 校园: the real tree and campus, loaded on demand ----------
+let campusStarted = false, campusActive = false;
+async function initCampus() {
+  if (campusStarted) return; campusStarted = true;
+  try {
+    const THREE = await import("three");
+    const S3 = await import("../lib/signal3d.js");
+    const ld = S3.makeLoader((p) => ($("cpct").textContent = Math.floor(p * 100)));
+    const [tb, ib, rb, mb, ab, cb] = await Promise.all([ld.get("lanren/assets/tree.glb", 4.4e6), ld.get("lanren/assets/island.glb", 3.4e5), ld.get("lanren/assets/rosettes.bin", 7e5), ld.get("lanren/assets/tree.json", 2400), ld.get("lanren/assets/campus-v3/architecture.glb", 1.17e7), ld.get("assets/walk/campus.json", 4.6e4)]);
+    const dec = new TextDecoder(), meta = JSON.parse(dec.decode(mb)), campus = JSON.parse(dec.decode(cb));
+    const T = S3.buildTree(await S3.parseGLB(tb), await S3.parseGLB(ib), new Float32Array(rb), meta);
+    const Cp = S3.buildCampus(await S3.parseGLB(ab), campus);
+    const cv = $("cgl"), renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor(0, 0);
+    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(42, 1, 0.1, 4000);
+    scene.add(T.group, Cp.root); Cp.setFade(0);
+    $("cload").remove();
+    $("chud").innerHTML = `叶簇 ${T.rosetteCount.toLocaleString()} · 光点 ${T.leafCount.toLocaleString()}<br>建筑 ${Cp.stats.sites} · 树 ${Cp.stats.trees}`;
+    let mode = "tree", yaw = 0.6, pitch = 0.18, drag = null, val = 1, fade = 0, build = 0;
+    const cc = Cp.bounds.getCenter(new THREE.Vector3()), cs = Cp.bounds.getSize(new THREE.Vector3()).length();
+    const nums = () => ($("cnums").innerHTML = mode === "tree"
+      ? `<div><b>${meta.counts.nodes.toLocaleString()}</b>树节点</div><div><b>${T.rosetteCount.toLocaleString()}</b>叶簇</div><div><b>12 月</b>红叶期（推演）</div>`
+      : `<div><b>${Cp.stats.sites}</b>栋建筑</div><div><b>${Cp.stats.tris.toLocaleString()}</b>三角面</div><div><b>${Cp.stats.terminalia}</b>棵榄仁</div>`);
+    nums();
+    document.querySelector(".cbar .modes").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return; mode = b.dataset.c;
+      document.querySelectorAll(".cbar .modes button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      $("ctT").textContent = mode === "tree" ? "榄仁" : "场域"; $("ctS").textContent = mode === "tree" ? "V4 榄仁树 · 叶簇来自 rosettes.bin" : "以树为原点逐层施工 · 近似表达，非测绘";
+      $("cslN").textContent = mode === "tree" ? "生长" : "施工"; $("csl").value = mode === "tree" ? 100 : 0; val = +$("csl").value / 100; pitch = mode === "tree" ? 0.18 : 0.75; nums();
+    });
+    $("csl").addEventListener("input", (e) => (val = +e.target.value / 100));
+    cv.addEventListener("pointerdown", (e) => { drag = [e.clientX, e.clientY, yaw, pitch]; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener("pointermove", (e) => { if (!drag) return; yaw = drag[2] - (e.clientX - drag[0]) * 0.006; pitch = Math.min(1.35, Math.max(0.02, drag[3] + (e.clientY - drag[1]) * 0.004)); });
+    cv.addEventListener("pointerup", () => (drag = null));
+    const look = new THREE.Vector3(), lookGoal = new THREE.Vector3(), pos = new THREE.Vector3(), posGoal = new THREE.Vector3();
+    const t0 = performance.now();
+    const loop = (ts) => {
+      requestAnimationFrame(loop);
+      if (!campusActive) return;
+      const W = cv.clientWidth, H = cv.clientHeight;
+      if (cv.width !== Math.floor(W * renderer.getPixelRatio())) { renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
+      const time = (ts - t0) / 1000; if (!drag && !reduce) yaw += 0.0012;
+      const tree = mode === "tree";
+      const R = tree ? 40 : cs * 0.95;
+      lookGoal.set(tree ? 0.6 : cc.x, tree ? 8 : 0, tree ? 0 : cc.z);
+      posGoal.set(lookGoal.x + Math.sin(yaw) * Math.cos(pitch) * R, lookGoal.y + Math.sin(pitch) * R + (tree ? 1 : 0), lookGoal.z + Math.cos(yaw) * Math.cos(pitch) * R);
+      pos.lerp(posGoal, 0.08); look.lerp(lookGoal, 0.08); cam.position.copy(pos); cam.lookAt(look);
+      fade += ((tree ? 0 : 1) - fade) * 0.08; Cp.setFade(fade);
+      build += ((tree ? 0 : val) - build) * 0.12; Cp.shared.uBuild.value = build * 1.02;
+      T.leafU.uGrow.value += ((tree ? val : 1) - T.leafU.uGrow.value) * 0.12; T.leafU.uTurn.value = 0.35; T.leafU.uTime.value = time; T.leafU.uPx.value = renderer.getPixelRatio() * (H / 800) * 1.2;
+      T.islandU.uFade.value = 1 - fade; T.group.children[1].visible = fade < 0.98;
+      renderer.render(scene, cam);
+    };
+    requestAnimationFrame(loop);
+  } catch (e) { const l = $("cload"); if (l) l.innerHTML = `<div>校园模型没有载入<br>${e.message}<br>需要从仓库根目录用静态服务器打开</div>`; }
+}
+
+const startTab = store.get("tab", "today");
+if (["today", "week", "focus", "rings", "campus"].includes(startTab) && startTab !== "today") show(startTab);
+}
+</script>
+</body>
+</html>
