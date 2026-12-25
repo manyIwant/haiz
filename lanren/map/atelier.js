@@ -2,6 +2,8 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { withinBudget, retryAsset, readAsset } from './resource-recovery.mjs';
+import { loadRecoverableTexture } from './asset-loaders.js';
 const RUNTIME=new URL('../../twin/assets/runtime/',import.meta.url);
 const MASTER=new URL('../../twin/assets/atelier/',import.meta.url);
 const PHASE2=new URL('../../twin/assets/phase1/',import.meta.url);
@@ -10,9 +12,37 @@ export const ATELIER_PARTS=Object.freeze(['yihao','erhao','science','south_class
 export const ATELIER_ORIGIN=Object.freeze([38.91,-17.67]);
 export const ATELIER_HOME_ROT=Math.PI/2;
 export const atelierEnabled=()=>new URLSearchParams(location.search).get('twin')!=='off';
-const cache=new Map(), loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const cache=new Map();
 let draco;
-function deadline(p,ms,label){let timer;return Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(label+' timed out')),ms);})]).finally(()=>clearTimeout(timer));}
+// GLTFLoader can resolve a model with missing textures. Reject that incomplete scene,
+// and keep each load's abort controller local to this particular model.
+async function completeModel(url, ms, label, configure = x => x) {
+  return withinBudget(async signal => {
+    const manager = new THREE.LoadingManager();
+    const failed = new Set();
+    manager.onError = uri => failed.add(uri);
+    manager.addHandler(/\.(png|jpe?g|webp)(?:[?#].*)?$/i, {
+      load(uri, onLoad, _onProgress, onError) {
+        loadRecoverableTexture(uri, signal).then(onLoad, error => {
+          failed.add(uri);
+          onError(error);
+        });
+      }
+    });
+    const gl = configure(new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder));
+    const { bytes } = await retryAsset((s, cache) => readAsset(url, s, cache), { signal, label });
+    const model = await gl.parseAsync(bytes, new URL('.', url).href);
+    if (signal.aborted) throw signal.reason;
+    if (failed.size) throw Error(label + ' incomplete: ' + [...failed].join(', '));
+    return model.scene;
+  }, ms, label);
+}
+function readTreeAsset(url, signal, json = false) {
+  return retryAsset(async (s, cache) => {
+    const { bytes } = await readAsset(url, s, cache);
+    return json ? JSON.parse(new TextDecoder().decode(bytes)) : bytes;
+  }, { signal, label: url });
+}
 export function cloneAtelier(root){
   const copy=root.clone(true),mats=new Map();
   copy.traverse(o=>{if(!o.isMesh)return;const clone=m=>{if(!mats.has(m))mats.set(m,m.clone());return mats.get(m);};o.material=Array.isArray(o.material)?o.material.map(clone):clone(o.material);o.castShadow=o.receiveShadow=true;});
@@ -24,10 +54,10 @@ async function source(part){
     if(part==='gate'){
       const {DRACOLoader}=await import('three/addons/loaders/DRACOLoader.js');
       draco??=new DRACOLoader().setDecoderPath(DRACO.href);
-      return (await deadline(new GLTFLoader().setDRACOLoader(draco).loadAsync(new URL('gate.glb',PHASE2).href),45000,part)).scene;
+      return completeModel(new URL('gate.glb',PHASE2).href,45000,part,gl=>gl.setDRACOLoader(draco));
     }
-    try{return (await deadline(loader.loadAsync(new URL(part+'.glb',RUNTIME).href),90000,part)).scene;}
-    catch(e){console.warn('HAIZ runtime failed; trying unchanged master',part,e);return (await deadline(loader.loadAsync(new URL(part+'.glb',MASTER).href),90000,part+' master')).scene;}
+    try{return await completeModel(new URL(part+'.glb',RUNTIME).href,part==='terminalia'?45000:90000,part);}
+    catch(e){console.warn('HAIZ runtime failed; trying unchanged master',part,e);return await completeModel(new URL(part+'.glb',MASTER).href,part==='terminalia'?20000:90000,part+' master');}
   })());
   try{return await cache.get(part);}catch(e){cache.delete(part);throw e;}
 }
@@ -48,8 +78,8 @@ export async function loadAtelierTree(){
   try{
     const [model,data,buffer]=await Promise.all([
       loadAtelierPart('terminalia'),
-      fetch(new URL('../../twin/data/trees.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('tree source');return r.json();}),
-      fetch(new URL('rosettes.bin',RUNTIME)).then(r=>{if(!r.ok)throw Error('rosettes');return r.arrayBuffer();})
+      readTreeAsset(new URL('../../twin/data/trees.json',import.meta.url).href,undefined,true),
+      readTreeAsset(new URL('rosettes.bin',RUNTIME).href)
     ]);
     const ros=new Float32Array(buffer);if(!ros.length||ros.length%16)throw Error('Invalid rosettes');
     const root=placeAtelierPart(model,{rotation:ATELIER_HOME_ROT,ground:-.85});hideMasterLeaves(root);

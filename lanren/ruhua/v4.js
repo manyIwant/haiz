@@ -5,6 +5,7 @@
 // here the tree, its islet and 06's eye are turned by −90° about the root instead: the tree stands
 // on the same spot of the campus, facing the same buildings, as it does in chapter 06.
 import * as THREE from 'three';
+import { loadRecoverableTexture } from '../map/asset-loaders.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
@@ -28,10 +29,9 @@ export function sun6Dir() {
 
 export async function loadV4(base, { mobile = false, onProgress = () => {} } = {}) {
   const url = (n) => new URL(n, base).href;
-  const tl = new THREE.TextureLoader();
   let done = 0;
   const tick = (x) => { onProgress(++done / 8); return x; };
-  const tex = (n, srgb) => tl.loadAsync(url(n)).then((t) => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return tick(t); });
+  const tex = (n, srgb) => loadRecoverableTexture(url(n)).then((t) => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return tick(t); });
   const gl = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const size = mobile ? 'lo' : 'web';
   const atelierPromise=import('../map/atelier.js').then(m=>m.loadAtelierTree()).catch(()=>null);

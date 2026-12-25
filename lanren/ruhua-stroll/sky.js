@@ -6,6 +6,7 @@
 // keep their drawn shape at any aspect ratio and cost a texture read, not a noise loop.
 // The dome itself is the shared skyColor() (so the air matches it) plus a faint cirrus veil.
 import * as THREE from 'three';
+import { loadRecoverableTexture } from '../map/asset-loaders.js';
 import { U, GLSL } from './atmos.js';
 
 export const SKY = {
@@ -163,7 +164,15 @@ export function createSky(atlasUrl) {
   const clouds = new THREE.Group();
   clouds.name = 'clouds';
   group.add(clouds);
-  const atlas = new THREE.TextureLoader().load(atlasUrl);
+  // Cloud cards are optional; keep the sky dome usable while their atlas recovers.
+  clouds.visible = false;
+  const atlas = new THREE.Texture();
+  loadRecoverableTexture(atlasUrl).then(texture => {
+    atlas.image = texture.image;
+    atlas.needsUpdate = true;
+    texture.dispose();
+    clouds.visible = true;
+  }).catch(error => console.warn('HAIZ cloud atlas unavailable; sky dome retained', error));
   atlas.colorSpace = THREE.NoColorSpace;
   atlas.generateMipmaps = true;
   atlas.minFilter = THREE.LinearMipmapLinearFilter;
